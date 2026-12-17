@@ -40,34 +40,34 @@ export const blogArticles = [
       <p>Every assessment must produce court-admissible audit dossiers containing timestamped event logs, proctoring incident records, and question-level difficulty analytics suitable for NAAC and NBA peer reviews.</p>
 
       <h2>Comparison: Traditional Paper vs. Nexify Examina Platform</h2>
-      <table style="width:100%; border-collapse:collapse; margin:20px 0; font-size:14px;">
+      <table style="width:100%; border-collapse:collapse; margin:24px 0; font-size:14px; border:1px solid #e2e8f0; border-radius:10px; overflow:hidden;">
         <thead>
-          <tr style="background:#0f172a; color:#10b981; border-bottom:1px solid #334155;">
-            <th style="padding:12px; text-align:left;">Evaluation Dimension</th>
-            <th style="padding:12px; text-align:left;">Traditional Physical Exams</th>
-            <th style="padding:12px; text-align:left;">Nexify Examina Platform</th>
+          <tr style="background:#0b1329; color:#ffffff; border-bottom:1px solid #1e293b;">
+            <th style="padding:13px 14px; text-align:left;">Evaluation Dimension</th>
+            <th style="padding:13px 14px; text-align:left;">Traditional Physical Exams</th>
+            <th style="padding:13px 14px; text-align:left; color:#93c5fd;">Nexify Examina Platform</th>
           </tr>
         </thead>
         <tbody>
-          <tr style="border-bottom:1px solid #1e293b;">
-            <td style="padding:12px; font-weight:600;">Question Paper Security</td>
-            <td style="padding:12px; color:#ef4444;">Vulnerable to physical paper leaks</td>
-            <td style="padding:12px; color:#10b981;">Encrypted in DB; shuffled per student</td>
+          <tr style="border-bottom:1px solid #e2e8f0;">
+            <td style="padding:13px 14px; font-weight:600; color:#0b1329;">Question Paper Security</td>
+            <td style="padding:13px 14px; color:#dc2626;">Vulnerable to physical paper leaks</td>
+            <td style="padding:13px 14px; color:#1d4ed8; font-weight:600;">Encrypted in DB; shuffled per student</td>
           </tr>
-          <tr style="border-bottom:1px solid #1e293b;">
-            <td style="padding:12px; font-weight:600;">Evaluation Turnaround</td>
-            <td style="padding:12px; color:#ef4444;">2 to 4 weeks of manual marking</td>
-            <td style="padding:12px; color:#10b981;">Instant objective & automated coding grading</td>
+          <tr style="border-bottom:1px solid #e2e8f0;">
+            <td style="padding:13px 14px; font-weight:600; color:#0b1329;">Evaluation Turnaround</td>
+            <td style="padding:13px 14px; color:#dc2626;">2 to 4 weeks of manual marking</td>
+            <td style="padding:13px 14px; color:#1d4ed8; font-weight:600;">Instant objective &amp; automated coding grading</td>
           </tr>
-          <tr style="border-bottom:1px solid #1e293b;">
-            <td style="padding:12px; font-weight:600;">Cheating Prevention</td>
-            <td style="padding:12px;">Limited to human classroom proctors</td>
-            <td style="padding:12px; color:#10b981;">6-Layer AI biometrics + browser kiosk lockdown</td>
+          <tr style="border-bottom:1px solid #e2e8f0;">
+            <td style="padding:13px 14px; font-weight:600; color:#0b1329;">Cheating Prevention</td>
+            <td style="padding:13px 14px; color:#475569;">Limited to human classroom proctors</td>
+            <td style="padding:13px 14px; color:#1d4ed8; font-weight:600;">6-Layer AI biometrics + browser kiosk lockdown</td>
           </tr>
           <tr>
-            <td style="padding:12px; font-weight:600;">Administrative Cost</td>
-            <td style="padding:12px; color:#ef4444;">High paper, printing & courier expense</td>
-            <td style="padding:12px; color:#10b981;">Up to 80% reduction in logistical costs</td>
+            <td style="padding:13px 14px; font-weight:600; color:#0b1329;">Administrative Cost</td>
+            <td style="padding:13px 14px; color:#dc2626;">High paper, printing &amp; courier expense</td>
+            <td style="padding:13px 14px; color:#1d4ed8; font-weight:600;">Up to 80% reduction in logistical costs</td>
           </tr>
         </tbody>
       </table>

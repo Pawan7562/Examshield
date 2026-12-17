@@ -8,7 +8,7 @@
   text-align: center;
 }
 .about-hero-section h1 {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: clamp(2.6rem, 5vw, 4rem);
   font-weight: 700;
   color: var(--es-text);
@@ -39,10 +39,10 @@
   transition: all 0.25s ease;
   gap: 8px;
 }
-.about-stat-card:hover { transform: translateY(-4px); box-shadow: var(--es-shadow-md); border-color: rgba(8,127,76,0.2); }
+.about-stat-card:hover { transform: translateY(-4px); box-shadow: var(--es-shadow-md); border-color: rgba(29, 78, 216,0.2); }
 .about-stat-icon { color: var(--es-green); }
 .about-stat-card strong {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 2rem;
   font-weight: 700;
   color: var(--es-text);
@@ -59,7 +59,7 @@
   align-items: start;
 }
 .about-mission-left h2 {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: clamp(1.8rem, 3vw, 2.4rem);
   font-weight: 700;
   color: var(--es-text);
@@ -73,12 +73,12 @@
   margin: 0 0 16px;
 }
 .about-mission-quote {
-  background: linear-gradient(135deg, #071f18, #0c3526);
+  background: linear-gradient(135deg, #0b1329, #1e3a8a);
   border-radius: var(--es-radius-lg);
   padding: 36px;
 }
 .about-quote-text {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 1.15rem;
   font-weight: 500;
   color: rgba(255,255,255,0.88);
@@ -138,7 +138,7 @@
   transition: all 0.2s;
 }
 .about-timeline-year {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 1.1rem;
   font-weight: 700;
   color: var(--es-muted);
@@ -165,28 +165,28 @@
 .about-timeline-item.active .about-timeline-year { color: var(--es-green); }
 .about-timeline-item.active .about-timeline-dot {
   background: var(--es-green);
-  box-shadow: 0 0 0 4px rgba(8,127,76,0.15);
+  box-shadow: 0 0 0 4px rgba(29, 78, 216,0.15);
 }
 .about-timeline-item.active .about-timeline-label { color: var(--es-green); }
 .about-timeline-item:hover .about-timeline-year { color: var(--es-green); }
 
 .about-timeline-panel {
-  background: linear-gradient(135deg, var(--es-green-light), #f0fff8);
-  border: 1px solid rgba(8,127,76,0.15);
+  background: linear-gradient(135deg, var(--es-green-light), #eff6ff);
+  border: 1px solid rgba(29, 78, 216,0.15);
   border-radius: var(--es-radius-lg);
   padding: 36px;
   animation: slideUp 0.25s ease;
 }
 .about-timeline-panel-year {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 4rem;
   font-weight: 800;
-  color: rgba(8,127,76,0.08);
+  color: rgba(29, 78, 216,0.08);
   line-height: 1;
   margin-bottom: -16px;
 }
 .about-timeline-panel h3 {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 1.5rem;
   font-weight: 700;
   color: var(--es-text);
@@ -215,7 +215,7 @@
 .about-value-card:hover { transform: translateY(-4px); box-shadow: var(--es-shadow-md); }
 .about-value-card h3 {
   margin: 0;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 1.05rem;
   font-weight: 600;
   color: var(--es-text);
@@ -261,12 +261,12 @@
   gap: 60px;
   align-items: center;
   padding: 48px;
-  background: linear-gradient(135deg, #071f18, #0c3526);
+  background: linear-gradient(135deg, #0b1329, #1e3a8a);
   border-radius: var(--es-radius-lg);
 }
-.about-certs-left .feat-kicker { color: #4ade80; }
+.about-certs-left .feat-kicker { color: #60a5fa; }
 .about-certs-left h2 {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: clamp(1.5rem, 2.5vw, 2rem);
   font-weight: 700;
   color: #fff;
@@ -293,7 +293,7 @@
   transition: all 0.2s;
 }
 .about-cert-badge:hover { background: rgba(74,222,128,0.1); border-color: rgba(74,222,128,0.3); }
-.about-cert-badge svg { color: #4ade80; flex-shrink: 0; }
+.about-cert-badge svg { color: #60a5fa; flex-shrink: 0; }
 
 /* ── About CTA ── */
 .about-cta-section {
@@ -301,7 +301,7 @@
   padding: 80px 0;
 }
 .about-cta-section h2 {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: clamp(1.8rem, 3vw, 2.6rem);
   font-weight: 700;
   color: var(--es-text);

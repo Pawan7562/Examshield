@@ -3631,6 +3631,105 @@ html[data-theme="light"] body {
   }
 }
 
+/* Enterprise Pricing Comparison Matrix Table */
+.nx-compare-table-wrap {
+  background: #ffffff;
+  border: 1px solid var(--es-border-subtle);
+  border-radius: 14px;
+  overflow-x: auto;
+  box-shadow: var(--es-shadow-xs);
+}
+
+.nx-compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 640px;
+  text-align: center;
+}
+
+.nx-compare-table th,
+.nx-compare-table td {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--es-border-subtle);
+  font-size: 0.9rem;
+}
+
+.nx-compare-table thead th {
+  background: var(--es-bg-surface);
+  text-align: center;
+  font-weight: 700;
+  color: var(--es-navy);
+}
+
+.nx-compare-table thead th:first-child {
+  text-align: left;
+}
+
+.nx-compare-table thead th span {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--es-text-secondary);
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.nx-compare-table thead th strong {
+  font-family: var(--es-font-heading);
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--es-navy);
+}
+
+.nx-compare-table thead th.is-featured {
+  background: #eff6ff;
+  border-bottom-color: #bfdbfe;
+}
+
+.nx-compare-table thead th.is-featured strong {
+  color: var(--es-brand);
+}
+
+.nx-compare-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.nx-cmp-feature {
+  text-align: left;
+  font-weight: 600;
+  color: var(--es-navy);
+}
+
+.nx-cmp-val {
+  color: var(--es-text-secondary);
+}
+
+.nx-cmp-val.is-featured {
+  background: rgba(239, 246, 255, 0.45);
+}
+
+.nx-cmp-val strong {
+  color: var(--es-navy);
+  font-weight: 700;
+}
+
+.nx-cmp-yes {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--es-brand-subtle);
+  color: var(--es-brand);
+}
+
+.nx-cmp-no {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #94a3b8;
+}
+
 /* ==========================================================================
    13. TABLET & MOBILE RESPONSIVENESS
    ========================================================================== */

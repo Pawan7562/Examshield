@@ -116,7 +116,7 @@ const faqs = [
 ];
 
 const colorMap = {
-  green: '#087f4c',
+  green: '#1d4ed8',
   blue: '#0a74da',
   red: '#dc2626',
   orange: '#d97706',

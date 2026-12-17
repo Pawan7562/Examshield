@@ -111,11 +111,11 @@ const leadership = [
 ];
 
 const stats = [
-  { value: '10+', label: 'Registered Institutions', icon: Building2 },
-  { value: '50K+', label: 'Exams Monitored', icon: ShieldCheck },
-  { value: '99.98%', label: 'AI Detection Accuracy', icon: TrendingUp },
+  { value: '10+', label: 'Partner Institutions', icon: Building2 },
+  { value: '2,000+', label: 'Concurrent Seat Scale', icon: ShieldCheck },
+  { value: '6-Layer', label: 'AI & Browser Security', icon: TrendingUp },
   { value: 'Mohali', label: 'Headquarters (Punjab)', icon: Globe },
-  { value: '+91 9934290491', label: 'Helpline / Contact', icon: Users },
+  { value: '8+', label: 'Code Sandboxes', icon: Users },
   { value: 'Feb 2025', label: 'Founded Date', icon: Award },
 ];
 

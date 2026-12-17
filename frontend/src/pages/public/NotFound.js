@@ -9,7 +9,7 @@ export default function NotFound() {
       <div style={styles.card}>
         <div style={styles.brandRow}>
           <div style={styles.brandIcon}>
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#10b981" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
             </svg>
           </div>
@@ -25,21 +25,21 @@ export default function NotFound() {
         </p>
 
         <div style={styles.quickLinksGrid}>
+          <Link to="/student/login" style={styles.quickLink}>
+            <span>Student Login</span>
+            <span style={{ color: '#1d4ed8' }}>&rarr;</span>
+          </Link>
           <Link to="/login" style={styles.quickLink}>
-            <span>Candidate Login</span>
-            <span style={{ color: '#10b981' }}>&rarr;</span>
+            <span>College Login</span>
+            <span style={{ color: '#1d4ed8' }}>&rarr;</span>
           </Link>
-          <Link to="/student/dashboard" style={styles.quickLink}>
-            <span>Student Dashboard</span>
-            <span style={{ color: '#10b981' }}>&rarr;</span>
-          </Link>
-          <Link to="/admin/login" style={styles.quickLink}>
-            <span>College Admin</span>
-            <span style={{ color: '#10b981' }}>&rarr;</span>
+          <Link to="/book-demo" style={styles.quickLink}>
+            <span>Book Demo</span>
+            <span style={{ color: '#1d4ed8' }}>&rarr;</span>
           </Link>
           <Link to="/" style={styles.quickLink}>
             <span>Platform Home</span>
-            <span style={{ color: '#10b981' }}>&rarr;</span>
+            <span style={{ color: '#1d4ed8' }}>&rarr;</span>
           </Link>
         </div>
 
@@ -58,7 +58,7 @@ export default function NotFound() {
 const styles = {
   wrapper: {
     minHeight: '100vh',
-    backgroundColor: '#070c16',
+    backgroundColor: '#f8fafc',
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
@@ -66,27 +66,27 @@ const styles = {
     fontFamily: 'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
     position: 'relative',
     overflow: 'hidden',
-    color: '#e2e8f0',
+    color: '#0f172a',
   },
   ambientGlow: {
     position: 'absolute',
     top: '-120px',
     left: '50%',
     transform: 'translateX(-50%)',
-    width: '500px',
-    height: '350px',
-    background: 'radial-gradient(circle, rgba(14, 165, 233, 0.12) 0%, rgba(7, 12, 22, 0) 70%)',
+    width: '600px',
+    height: '380px',
+    background: 'radial-gradient(circle, rgba(37, 99, 235, 0.08) 0%, rgba(248, 250, 252, 0) 70%)',
     pointerEvents: 'none',
   },
   card: {
-    maxWidth: '540px',
+    maxWidth: '520px',
     width: '100%',
-    backgroundColor: '#0e1726',
-    border: '1px solid rgba(255, 255, 255, 0.1)',
-    borderRadius: '20px',
+    backgroundColor: '#ffffff',
+    border: '1px solid #e2e8f0',
+    borderRadius: '16px',
     padding: '44px 36px',
     textAlign: 'center',
-    boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.6)',
+    boxShadow: '0 20px 50px -14px rgba(11, 19, 41, 0.1)',
     position: 'relative',
     zIndex: 10,
   },
@@ -94,55 +94,55 @@ const styles = {
     display: 'inline-flex',
     alignItems: 'center',
     gap: '10px',
-    marginBottom: '24px',
+    marginBottom: '22px',
   },
   brandIcon: {
-    width: '32px',
-    height: '32px',
-    backgroundColor: 'rgba(16, 185, 129, 0.15)',
-    border: '1px solid rgba(16, 185, 129, 0.3)',
-    borderRadius: '8px',
+    width: '34px',
+    height: '34px',
+    backgroundColor: '#eff6ff',
+    border: '1px solid #dbeafe',
+    borderRadius: '9px',
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
   },
   brandTitle: {
     fontSize: '16px',
-    fontWeight: 700,
-    color: '#ffffff',
+    fontWeight: 800,
+    color: '#0b1329',
     letterSpacing: '-0.02em',
   },
   errorCode: {
-    fontSize: '76px',
+    fontSize: '72px',
     fontWeight: 800,
     lineHeight: 1,
     letterSpacing: '-0.04em',
-    color: '#ffffff',
-    marginBottom: '8px',
+    color: '#0b1329',
+    marginBottom: '10px',
   },
   statusPill: {
     display: 'inline-flex',
     alignItems: 'center',
-    backgroundColor: 'rgba(239, 68, 68, 0.1)',
-    border: '1px solid rgba(239, 68, 68, 0.25)',
-    color: '#f87171',
+    backgroundColor: '#eff6ff',
+    border: '1px solid #dbeafe',
+    color: '#1d4ed8',
     fontSize: '12px',
-    fontWeight: 600,
+    fontWeight: 700,
     textTransform: 'uppercase',
-    letterSpacing: '0.04em',
+    letterSpacing: '0.05em',
     padding: '4px 12px',
     borderRadius: '9999px',
-    marginBottom: '14px',
+    marginBottom: '16px',
   },
   heading: {
     fontSize: '22px',
     fontWeight: 700,
-    color: '#ffffff',
+    color: '#0b1329',
     marginBottom: '10px',
   },
   subtext: {
     fontSize: '14px',
-    color: '#94a3b8',
+    color: '#475569',
     lineHeight: 1.6,
     marginBottom: '24px',
   },
@@ -153,14 +153,14 @@ const styles = {
     marginBottom: '22px',
   },
   quickLink: {
-    backgroundColor: 'rgba(255, 255, 255, 0.04)',
-    border: '1px solid rgba(255, 255, 255, 0.08)',
+    backgroundColor: '#f8fafc',
+    border: '1px solid #e2e8f0',
     borderRadius: '10px',
     padding: '12px 14px',
     textDecoration: 'none',
-    color: '#e2e8f0',
+    color: '#0f172a',
     fontSize: '13px',
-    fontWeight: 500,
+    fontWeight: 600,
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'space-between',
@@ -173,15 +173,14 @@ const styles = {
     gap: '8px',
     width: '100%',
     padding: '12px',
-    borderRadius: '10px',
-    backgroundColor: '#10b981',
+    borderRadius: '8px',
+    backgroundColor: '#1d4ed8',
     color: '#ffffff',
     fontSize: '14px',
     fontWeight: 600,
     textDecoration: 'none',
-    boxShadow: '0 4px 14px rgba(16, 185, 129, 0.3)',
+    boxShadow: '0 4px 12px rgba(29, 78, 216, 0.25)',
     border: 'none',
     cursor: 'pointer',
   },
 };
-

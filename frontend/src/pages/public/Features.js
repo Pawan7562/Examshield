@@ -242,31 +242,31 @@ function StatsStrip() {
     if (ref.current) obs.observe(ref.current);
     return () => obs.disconnect();
   }, []);
-  const exams = useCounter(1200000, 2000, visible);
-  const accuracy = useCounter(9998, 1500, visible);
+  const seats = useCounter(2000, 1400, visible);
+  const layers = useCounter(6, 900, visible);
   const latency = useCounter(180, 1200, visible);
-  const colleges = useCounter(150, 1800, visible);
+  const compilers = useCounter(8, 1000, visible);
 
   return (
     <div className="feat-stats-strip" ref={ref}>
       <div className="feat-stat-item">
-        <strong>{visible ? (exams / 1000).toFixed(0) : 0}k+</strong>
-        <span>Exams Secured</span>
+        <strong>{visible ? seats.toLocaleString('en-IN') : 0}+</strong>
+        <span>Concurrent Exam Capacity</span>
       </div>
       <div className="feat-stat-divider" />
       <div className="feat-stat-item">
-        <strong>{visible ? (accuracy / 100).toFixed(2) : 0}%</strong>
-        <span>Detection Accuracy</span>
+        <strong>{layers}-Layer</strong>
+        <span>AI &amp; Browser Security</span>
       </div>
       <div className="feat-stat-divider" />
       <div className="feat-stat-item">
         <strong>&lt;{latency}ms</strong>
-        <span>Stream Latency</span>
+        <span>Telemetry Latency</span>
       </div>
       <div className="feat-stat-divider" />
       <div className="feat-stat-item">
-        <strong>{colleges}+</strong>
-        <span>Institutions Served</span>
+        <strong>{compilers}+</strong>
+        <span>Sandboxed Compilers</span>
       </div>
     </div>
   );
@@ -360,7 +360,7 @@ export default function FeaturesPage() {
           Every tool to run <span>uncompromised</span> exams
         </h1>
         <p className="features-hero-sub">
-          Six integrated layers of AI proctoring, browser lockdown, acoustic intelligence, live invigilation, and forensic audit — deployed as a single zero-install SaaS platform trusted by 150+ institutions.
+          Six integrated layers of on-device AI proctoring, fullscreen browser lockdown, acoustic monitoring, live invigilation, and sandboxed coding assessment — built for Indian colleges and universities.
         </p>
         <div className="features-hero-actions">
           <Link to="/admin/register" className="feat-cta-primary">

@@ -1,30 +1,30 @@
 /* ═══════════════════════════════════════════════════════════
    PublicPages.css — ExamShield SaaS Public Pages Design System
    Covers: Features, How It Works, Contact
-   Color palette: Deep Emerald (#087f4c) · Blue (#0a74da) · Orange (#d97706)
+   Color palette: Deep Emerald (#1d4ed8) · Blue (#0a74da) · Orange (#d97706)
    ═══════════════════════════════════════════════════════════ */
 
-@import url('https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
 
 /* ── Shared Tokens ── */
 :root {
-  --es-green: #087f4c;
-  --es-green-light: #e9fff5;
-  --es-green-mid: #d1faec;
+  --es-green: #1d4ed8;
+  --es-green-light: #eff6ff;
+  --es-green-mid: #dbeafe;
   --es-blue: #0a74da;
   --es-blue-light: #eff6ff;
   --es-orange: #d97706;
   --es-orange-light: #fff7ed;
   --es-red: #dc2626;
   --es-red-light: #fef2f2;
-  --es-text: #071f18;
-  --es-muted: #52695f;
-  --es-border: rgba(7, 31, 24, 0.1);
-  --es-bg: #f7fbf8;
+  --es-text: #0b1329;
+  --es-muted: #475569;
+  --es-border: rgba(11, 19, 41, 0.1);
+  --es-bg: #f8fafc;
   --es-card: #ffffff;
-  --es-shadow-sm: 0 2px 8px rgba(7, 31, 24, 0.06);
-  --es-shadow-md: 0 8px 24px rgba(7, 31, 24, 0.08);
-  --es-shadow-lg: 0 20px 48px rgba(7, 31, 24, 0.1);
+  --es-shadow-sm: 0 2px 8px rgba(11, 19, 41, 0.06);
+  --es-shadow-md: 0 8px 24px rgba(11, 19, 41, 0.08);
+  --es-shadow-lg: 0 20px 48px rgba(11, 19, 41, 0.1);
   --es-radius: 12px;
   --es-radius-lg: 20px;
 }
@@ -46,7 +46,7 @@
   gap: 8px;
   padding: 6px 14px;
   background: var(--es-green-light);
-  border: 1px solid rgba(8, 127, 76, 0.2);
+  border: 1px solid rgba(29, 78, 216, 0.2);
   border-radius: 999px;
   color: var(--es-green);
   font-size: 0.75rem;
@@ -60,7 +60,7 @@
 .features-hero-section h1,
 .hiw-hero-section h1,
 .contact-hero-section h1 {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: clamp(2.6rem, 5vw, 4rem);
   font-weight: 700;
   color: var(--es-text);
@@ -102,13 +102,13 @@
   border: none;
   cursor: pointer;
   transition: all 0.25s ease;
-  box-shadow: 0 4px 16px rgba(8, 127, 76, 0.25);
+  box-shadow: 0 4px 16px rgba(29, 78, 216, 0.25);
 }
 
 .feat-cta-primary:hover {
-  background: #065f39;
+  background: #1e40af;
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(8, 127, 76, 0.3);
+  box-shadow: 0 8px 24px rgba(29, 78, 216, 0.3);
 }
 
 .feat-cta-primary.full-width {
@@ -181,7 +181,7 @@
 
 .fh-metric strong {
   display: block;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 1.8rem;
   font-weight: 700;
   color: var(--es-green);
@@ -216,7 +216,7 @@
   justify-content: center;
   padding: 6px;
   background: var(--es-green-light);
-  border: 1px solid rgba(8, 127, 76, 0.12);
+  border: 1px solid rgba(29, 78, 216, 0.12);
   border-radius: var(--es-radius);
   max-width: max-content;
   margin: 0 auto;
@@ -228,7 +228,7 @@
   border: none;
   background: transparent;
   color: var(--es-muted);
-  font-family: 'Public Sans', sans-serif;
+  font-family: 'Inter', sans-serif;
   font-size: 0.84rem;
   font-weight: 600;
   cursor: pointer;
@@ -236,7 +236,7 @@
 }
 
 .feat-tab-btn:hover {
-  background: rgba(8, 127, 76, 0.08);
+  background: rgba(29, 78, 216, 0.08);
   color: var(--es-green);
 }
 
@@ -281,7 +281,7 @@
 .feature-deep-card:hover {
   transform: translateY(-4px);
   box-shadow: var(--es-shadow-lg);
-  border-color: rgba(8, 127, 76, 0.2);
+  border-color: rgba(29, 78, 216, 0.2);
 }
 
 .fdc-top {
@@ -313,12 +313,12 @@
   border-radius: 4px;
   background: var(--es-green-light);
   color: var(--es-green);
-  border: 1px solid rgba(8, 127, 76, 0.15);
+  border: 1px solid rgba(29, 78, 216, 0.15);
 }
 
 .feature-deep-card h3 {
   margin: 0;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 1.05rem;
   font-weight: 600;
   color: var(--es-text);
@@ -359,7 +359,7 @@
 
 .fdc-stat strong {
   display: block;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 1.4rem;
   font-weight: 700;
   color: var(--es-green);
@@ -389,8 +389,8 @@
   grid-template-columns: repeat(3, 1fr);
   gap: 24px;
   padding: 36px;
-  background: linear-gradient(135deg, var(--es-green-light), #f0fff8);
-  border: 1px solid rgba(8, 127, 76, 0.15);
+  background: linear-gradient(135deg, var(--es-green-light), #eff6ff);
+  border: 1px solid rgba(29, 78, 216, 0.15);
   border-radius: var(--es-radius-lg);
 }
 
@@ -414,7 +414,7 @@
 
 .feat-guarantee-item h4 {
   margin: 0 0 6px;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 0.96rem;
   font-weight: 700;
   color: var(--es-text);
@@ -442,7 +442,7 @@
 
 .features-compliance-header h2 {
   margin: 0;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 1.4rem;
   font-weight: 700;
   color: var(--es-text);
@@ -467,7 +467,7 @@
 }
 
 .compliance-badge-card:hover {
-  border-color: rgba(8, 127, 76, 0.25);
+  border-color: rgba(29, 78, 216, 0.25);
   box-shadow: var(--es-shadow-md);
 }
 
@@ -506,7 +506,7 @@
 }
 
 .features-integrations-section h2 {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: clamp(1.6rem, 3vw, 2.4rem);
   font-weight: 700;
   color: var(--es-text);
@@ -537,7 +537,7 @@
   gap: 8px;
   padding: 10px 18px;
   background: var(--es-green-light);
-  border: 1px solid rgba(8, 127, 76, 0.18);
+  border: 1px solid rgba(29, 78, 216, 0.18);
   border-radius: 8px;
   font-size: 0.88rem;
   font-weight: 700;
@@ -547,7 +547,7 @@
 
 .integration-logo-pill:hover {
   background: var(--es-green-mid);
-  border-color: rgba(8, 127, 76, 0.3);
+  border-color: rgba(29, 78, 216, 0.3);
 }
 
 .integrations-api-note {
@@ -574,7 +574,7 @@
   gap: 64px;
   align-items: start;
   padding: 56px;
-  background: linear-gradient(135deg, #071f18 0%, #0f2e20 100%);
+  background: linear-gradient(135deg, #0b1329 0%, #172554 100%);
   border-radius: 24px;
   color: #ffffff;
 }
@@ -584,12 +584,12 @@
   font-weight: 800;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #b9ee71;
+  color: #93c5fd;
   margin: 0 0 16px;
 }
 
 .features-cta-left h2 {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: clamp(1.8rem, 3vw, 2.6rem);
   font-weight: 700;
   color: #ffffff;
@@ -632,7 +632,7 @@
 }
 
 .cta-feature-checklist li svg {
-  color: #b9ee71;
+  color: #93c5fd;
   flex-shrink: 0;
 }
 
@@ -666,7 +666,7 @@
 }
 
 .hiw-section-header h2 {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: clamp(1.8rem, 3vw, 2.6rem);
   font-weight: 700;
   color: var(--es-text);
@@ -718,11 +718,11 @@
 .hiw-phase-btn.active {
   border-color: var(--phase-color, var(--es-green));
   background: var(--es-green-light);
-  box-shadow: 0 0 0 3px rgba(8, 127, 76, 0.08);
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.08);
 }
 
 .hiw-phase-number {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 0.9rem;
   font-weight: 700;
   color: var(--es-muted);
@@ -822,7 +822,7 @@
 
 .hiw-panel-header h3 {
   margin: 0;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 1.3rem;
   font-weight: 700;
   color: var(--es-text);
@@ -897,7 +897,7 @@
   height: 8px;
   border-radius: 50%;
   border: none;
-  background: rgba(7, 31, 24, 0.15);
+  background: rgba(11, 19, 41, 0.15);
   cursor: pointer;
   transition: all 0.2s ease;
   padding: 0;
@@ -955,12 +955,12 @@
 .hiw-stat-card:hover {
   transform: translateY(-4px);
   box-shadow: var(--es-shadow-lg);
-  border-color: rgba(8, 127, 76, 0.2);
+  border-color: rgba(29, 78, 216, 0.2);
 }
 
 .hiw-stat-card strong {
   display: block;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 2.2rem;
   font-weight: 700;
   color: var(--es-green);
@@ -1005,7 +1005,7 @@
 .hiw-security-card:hover {
   transform: translateY(-3px);
   box-shadow: var(--es-shadow-md);
-  border-color: rgba(8, 127, 76, 0.2);
+  border-color: rgba(29, 78, 216, 0.2);
 }
 
 .hiw-sec-icon {
@@ -1022,7 +1022,7 @@
 
 .hiw-security-card h4 {
   margin: 0 0 10px;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 0.96rem;
   font-weight: 700;
   color: var(--es-text);
@@ -1071,7 +1071,7 @@
   border: none;
   cursor: pointer;
   text-align: left;
-  font-family: 'Public Sans', sans-serif;
+  font-family: 'Inter', sans-serif;
   font-size: 0.96rem;
   font-weight: 700;
   color: var(--es-text);
@@ -1149,7 +1149,7 @@
 }
 
 .contact-teams-section h2 {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: clamp(1.6rem, 3vw, 2.4rem);
   font-weight: 700;
   color: var(--es-text);
@@ -1180,7 +1180,7 @@
   box-shadow: var(--es-shadow-lg);
 }
 
-.contact-team-green:hover { border-color: rgba(8, 127, 76, 0.3); }
+.contact-team-green:hover { border-color: rgba(29, 78, 216, 0.3); }
 .contact-team-blue:hover { border-color: rgba(10, 116, 218, 0.3); }
 .contact-team-orange:hover { border-color: rgba(217, 119, 6, 0.3); }
 
@@ -1199,7 +1199,7 @@
 
 .contact-team-card h3 {
   margin: 0;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 1.05rem;
   font-weight: 700;
   color: var(--es-text);
@@ -1254,7 +1254,7 @@
 
 /* Info Column */
 .contact-info-col h2 {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 1.6rem;
   font-weight: 700;
   color: var(--es-text);
@@ -1341,7 +1341,7 @@
 }
 
 .contact-offices-section h3 {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 1rem;
   font-weight: 700;
   color: var(--es-text);
@@ -1416,7 +1416,7 @@
 
 .contact-form-header h3 {
   margin: 0 0 6px;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 1.35rem;
   font-weight: 700;
   color: var(--es-text);
@@ -1461,7 +1461,7 @@
   border: 1.5px solid var(--es-border);
   border-radius: 8px;
   background: var(--es-bg);
-  font-family: 'Public Sans', sans-serif;
+  font-family: 'Inter', sans-serif;
   font-size: 0.9rem;
   color: var(--es-text);
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
@@ -1473,13 +1473,13 @@
 .form-field select:focus,
 .form-field textarea:focus {
   border-color: var(--es-green);
-  box-shadow: 0 0 0 3px rgba(8, 127, 76, 0.1);
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.1);
   background: #ffffff;
 }
 
 .form-field input::placeholder,
 .form-field textarea::placeholder {
-  color: #a0b0a8;
+  color: #94a3b8;
 }
 
 .contact-newsletter-check {
@@ -1508,19 +1508,19 @@
   color: #ffffff;
   border: none;
   border-radius: 8px;
-  font-family: 'Public Sans', sans-serif;
+  font-family: 'Inter', sans-serif;
   font-size: 0.96rem;
   font-weight: 700;
   cursor: pointer;
   transition: all 0.25s ease;
-  box-shadow: 0 4px 16px rgba(8, 127, 76, 0.25);
+  box-shadow: 0 4px 16px rgba(29, 78, 216, 0.25);
   width: 100%;
 }
 
 .contact-submit-btn:hover {
-  background: #065f39;
+  background: #1e40af;
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(8, 127, 76, 0.3);
+  box-shadow: 0 8px 24px rgba(29, 78, 216, 0.3);
 }
 
 .contact-form-privacy {
@@ -1548,7 +1548,7 @@
 
 .contact-success-card h3 {
   margin: 0;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 1.5rem;
   font-weight: 700;
   color: var(--es-text);
@@ -1570,13 +1570,13 @@
 .contact-final-inner {
   text-align: center;
   padding: 64px 32px;
-  background: linear-gradient(135deg, var(--es-green-light), #f0fff8);
-  border: 1px solid rgba(8, 127, 76, 0.15);
+  background: linear-gradient(135deg, var(--es-green-light), #eff6ff);
+  border: 1px solid rgba(29, 78, 216, 0.15);
   border-radius: 24px;
 }
 
 .contact-final-inner h2 {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: clamp(1.8rem, 3vw, 2.6rem);
   font-weight: 700;
   color: var(--es-text);
@@ -1757,9 +1757,9 @@
   flex-wrap: wrap;
   margin: 0 0 64px;
   padding: 32px 40px;
-  background: linear-gradient(135deg, #071f18 0%, #0c3526 100%);
+  background: linear-gradient(135deg, #0b1329 0%, #1e3a8a 100%);
   border-radius: var(--es-radius-lg);
-  box-shadow: 0 12px 40px rgba(7,31,24,0.22);
+  box-shadow: 0 12px 40px rgba(11, 19, 41,0.22);
 }
 
 .feat-stat-item {
@@ -1769,10 +1769,10 @@
 
 .feat-stat-item strong {
   display: block;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 2.4rem;
   font-weight: 700;
-  color: #4ade80;
+  color: #60a5fa;
   line-height: 1;
 }
 
@@ -1800,7 +1800,7 @@
   justify-content: center;
   width: 20px;
   height: 20px;
-  background: rgba(8, 127, 76, 0.15);
+  background: rgba(29, 78, 216, 0.15);
   color: var(--es-green);
   border-radius: 999px;
   font-size: 0.65rem;
@@ -1906,7 +1906,7 @@
 }
 .feat-modal-header svg { flex-shrink: 0; }
 .feat-modal-header .fdc-badge { display: block; margin-bottom: 6px; }
-.feat-modal-header h2 { margin: 0; font-size: 1.15rem; font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: var(--es-text); }
+.feat-modal-header h2 { margin: 0; font-size: 1.15rem; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; color: var(--es-text); }
 
 .feat-modal-desc { margin: 0 0 20px; font-size: 0.9rem; color: var(--es-muted); line-height: 1.7; }
 
@@ -1920,7 +1920,7 @@
 .feat-modal-stat.feat-color-blue { background: var(--es-blue-light); }
 .feat-modal-stat.feat-color-red { background: var(--es-red-light); }
 .feat-modal-stat.feat-color-orange { background: var(--es-orange-light); }
-.feat-modal-stat strong { display: block; font-size: 1.8rem; font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: var(--es-green); }
+.feat-modal-stat strong { display: block; font-size: 1.8rem; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; color: var(--es-green); }
 .feat-modal-stat span { font-size: 0.76rem; color: var(--es-muted); font-weight: 600; }
 
 .feat-modal-highlights {
@@ -1947,7 +1947,7 @@
   margin-bottom: 12px;
 }
 .feat-section-header h2 {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: clamp(1.8rem, 3vw, 2.6rem);
   font-weight: 700;
   color: var(--es-text);
@@ -1992,10 +1992,10 @@
   z-index: 2;
 }
 .feat-arch-index {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 2rem;
   font-weight: 800;
-  color: rgba(8,127,76,0.08);
+  color: rgba(29, 78, 216,0.08);
   line-height: 1;
   margin-bottom: 8px;
 }
@@ -2012,7 +2012,7 @@
 }
 .feat-arch-body h3 {
   margin: 0 0 8px;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 0.95rem;
   font-weight: 600;
   color: var(--es-text);
@@ -2035,11 +2035,11 @@
 .feat-vs-table {
   width: 100%;
   border-collapse: collapse;
-  font-family: 'Public Sans', sans-serif;
+  font-family: 'Inter', sans-serif;
   background: #fff;
 }
 .feat-vs-table thead tr {
-  background: linear-gradient(135deg, #071f18, #0c3526);
+  background: linear-gradient(135deg, #0b1329, #1e3a8a);
 }
 .feat-vs-table thead th {
   padding: 18px 20px;
@@ -2053,7 +2053,7 @@
 .feat-vs-col-es { background: rgba(74,222,128,0.08) !important; }
 .feat-vs-header-es {
   display: flex; align-items: center; gap: 8px;
-  color: #4ade80 !important;
+  color: #60a5fa !important;
   font-weight: 800;
 }
 .feat-vs-table tbody tr { border-bottom: 1px solid var(--es-border); }

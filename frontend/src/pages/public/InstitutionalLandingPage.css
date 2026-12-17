@@ -479,7 +479,19 @@
 
 [data-theme="light"] .current-crumb,
 [data-theme="light"] .inst-metric-card .metric-val {
-  color: #2563eb;
+  color: #1d4ed8;
+}
+
+.inst-metric-card .metric-val {
+  font-size: clamp(1.35rem, 2.2vw, 2rem);
+  line-height: 1.18;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+[data-theme="light"] .feature-icon-box {
+  background: #eff6ff;
+  border: 1px solid #dbeafe;
 }
 
 [data-theme="light"] .btn-primary-action {
