@@ -1069,6 +1069,36 @@ exports.approveCollege = async (req, res) => {
       [req.user?.id || null, id]
     );
 
+    // If the college completed a paid subscription while pending approval, activate it cleanly starting now
+    const pendingSubRes = await pool.query(
+      `SELECT id, start_date, end_date FROM subscriptions WHERE college_id = $1 AND status = 'pending' ORDER BY created_at DESC LIMIT 1`,
+      [id]
+    );
+    if (pendingSubRes.rows.length > 0) {
+      const pendingSub = pendingSubRes.rows[0];
+      const durMs = pendingSub.start_date && pendingSub.end_date
+        ? Math.max(24 * 60 * 60 * 1000, new Date(pendingSub.end_date) - new Date(pendingSub.start_date))
+        : 30 * 24 * 60 * 60 * 1000;
+      const newEndDate = new Date(Date.now() + durMs);
+
+      await pool.query(
+        `UPDATE subscriptions
+         SET status = 'active', start_date = NOW(), end_date = $1, reviewed_by = $2, reviewed_at = NOW(), updated_at = NOW()
+         WHERE id = $3`,
+        [newEndDate, req.user?.id || null, pendingSub.id]
+      );
+      await pool.query(
+        `UPDATE colleges SET subscription_expiry = $1, updated_at = NOW() WHERE id = $2`,
+        [newEndDate, id]
+      );
+    }
+
+    subscriptionCache.delete(id);
+    try {
+      const { invalidateUserCache } = require('../middleware/auth');
+      if (invalidateUserCache) invalidateUserCache('college_admin', id);
+    } catch (_) {}
+
     const approvedCollege = updateResult.rows[0];
     console.log(`[SUPER-ADMIN] College approved: "${approvedCollege.email}" (${approvedCollege.name}) by admin ID: ${req.user?.id}`);
 
@@ -1134,6 +1164,19 @@ exports.rejectCollege = async (req, res) => {
        RETURNING id, name, email, status, is_active, rejection_reason`,
       [rejectionReason, id]
     );
+
+    await pool.query(
+      `UPDATE subscriptions
+       SET status = 'cancelled', rejection_reason = $1, reviewed_by = $2, reviewed_at = NOW(), updated_at = NOW()
+       WHERE college_id = $3 AND status = 'pending'`,
+      [rejectionReason, req.user?.id || null, id]
+    );
+
+    subscriptionCache.delete(id);
+    try {
+      const { invalidateUserCache } = require('../middleware/auth');
+      if (invalidateUserCache) invalidateUserCache('college_admin', id);
+    } catch (_) {}
 
     const rejectedCollege = updateResult.rows[0];
     console.log(`[SUPER-ADMIN] College rejected: "${rejectedCollege.email}" (${rejectedCollege.name}). Reason: ${rejectionReason}`);

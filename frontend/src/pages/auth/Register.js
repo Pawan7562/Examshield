@@ -26,7 +26,6 @@ import {
   CreditCard,
   Zap
 } from 'lucide-react';
-import { useAuth } from '../../context/AuthContext';
 import { authAPI, subscriptionAPI } from '../../services/api';
 import { openRazorpayCheckout } from '../../utils/razorpay';
 import RazorpaySandboxModal from '../../components/common/RazorpaySandboxModal';
@@ -84,7 +83,6 @@ export default function Register() {
   const [submittedCollege, setSubmittedCollege] = useState(null);
   const [showStatusModal, setShowStatusModal] = useState(false);
 
-  const { login } = useAuth();
   const navigate = useNavigate();
   const { status: platformStatus, refreshStatus } = usePlatformStatus();
   const trialDays = platformStatus?.default_trial_days ?? 14;
@@ -187,20 +185,16 @@ export default function Register() {
       billingCycle,
       ...paymentPayload,
     });
-    const payloadData = res?.data || res;
-    const userObj = payloadData?.user;
-    const tokens = {
-      accessToken: payloadData?.accessToken,
-      refreshToken: payloadData?.refreshToken,
-    };
-
-    toast.success(res?.message || `${activePlanObj?.name || 'Plan'} activated! Welcome to Nexify Examina.`);
-    if (userObj && tokens.accessToken) {
-      login(userObj, tokens);
-      navigate('/admin/dashboard');
-    } else {
-      navigate('/admin/login');
-    }
+    setSubmittedCollege({
+      collegeName: form.collegeName,
+      name: form.name,
+      email: form.email,
+      paidPlan: `${activePlanObj?.name || selectedPlan} (${billingCycle === 'annually' ? 'Annual' : 'Monthly'})`,
+      paidAmount: payableAmountInr,
+      paymentId: paymentPayload?.razorpayPaymentId || res?.data?.subscription?.payment_id,
+    });
+    setSubmittedSuccess(true);
+    toast.success(res?.message || 'Payment verified! Your registration is pending Super Admin approval.');
   };
 
   const handleSubmit = async (e) => {
@@ -318,7 +312,7 @@ export default function Register() {
           <div className="register-page-header">
             <div className="register-eyebrow-pill">
               <Sparkles size={14} aria-hidden="true" />
-              <span>{trialDays}-Day Full-Access Free Trial • Instant Activation</span>
+              <span>{trialDays}-Day Free Pilot or Instant Plan Selection • Super Admin Verified</span>
             </div>
 
             <h1 id="register-heading" className="register-page-title">
@@ -430,15 +424,15 @@ export default function Register() {
                     marginBottom: '16px'
                   }}>
                     <Clock size={13} />
-                    Pending Super Admin Approval
+                    {submittedCollege?.paidPlan ? 'Payment Received · Pending Super Admin Approval' : 'Pending Super Admin Approval'}
                   </span>
 
                   <h2 style={{ fontSize: '1.5rem', fontWeight: 800, color: '#0f172a', margin: '0 0 10px' }}>
-                    Registration Submitted!
+                    {submittedCollege?.paidPlan ? 'Payment Verified & Registration Submitted!' : 'Registration Submitted!'}
                   </h2>
 
                   <p style={{ color: '#64748b', fontSize: '0.92rem', lineHeight: 1.6, margin: '0 0 24px' }}>
-                    Thank you for registering <strong>{submittedCollege?.collegeName}</strong>. To maintain the highest standard of security and academic integrity, every new institution account must be reviewed and approved by the Super Admin before platform access is granted.
+                    Thank you for registering <strong>{submittedCollege?.collegeName}</strong>. To maintain the highest standard of security and academic integrity, every new institution account must be reviewed and approved by the Super Admin before dashboard access is granted.
                   </p>
 
                   {/* Summary Details Box */}
@@ -458,10 +452,18 @@ export default function Register() {
                       <span style={{ color: '#64748b' }}>Administrator:</span>
                       <strong style={{ color: '#0f172a' }}>{submittedCollege?.name}</strong>
                     </div>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', padding: '8px 0', fontSize: '0.88rem' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', padding: '8px 0', borderBottom: submittedCollege?.paidPlan ? '1px solid #e2e8f0' : 'none', fontSize: '0.88rem' }}>
                       <span style={{ color: '#64748b' }}>Institutional Email:</span>
                       <strong style={{ color: '#0f172a' }}>{submittedCollege?.email}</strong>
                     </div>
+                    {submittedCollege?.paidPlan && (
+                      <div style={{ display: 'flex', justifyContent: 'space-between', padding: '8px 0 0', fontSize: '0.88rem' }}>
+                        <span style={{ color: '#64748b' }}>Paid License Reserved:</span>
+                        <strong style={{ color: '#047857' }}>
+                          {submittedCollege.paidPlan} · &#8377;{Number(submittedCollege.paidAmount || 0).toLocaleString('en-IN')}
+                        </strong>
+                      </div>
+                    )}
                   </div>
 
                   <div style={{ background: '#eff6ff', border: '1px solid #bfdbfe', borderRadius: '10px', padding: '12px 16px', textAlign: 'left', marginBottom: '20px', display: 'flex', gap: '10px', alignItems: 'flex-start' }}>
@@ -829,7 +831,7 @@ export default function Register() {
                               onClick={() => setActivationMode('paid')}
                             >
                               <Zap size={15} />
-                              <span>Pay Online &amp; Activate</span>
+                              <span>Pay Online &amp; Submit</span>
                             </button>
                             <button
                               type="button"
@@ -969,7 +971,7 @@ export default function Register() {
                             ) : activationMode === 'paid' && razorpayEnabled ? (
                               <>
                                 <CreditCard size={17} />
-                                <span>Pay &#8377;{payableAmountInr.toLocaleString('en-IN')} &amp; Activate</span>
+                                <span>Pay &#8377;{payableAmountInr.toLocaleString('en-IN')} &amp; Submit</span>
                               </>
                             ) : (
                               <>
@@ -983,7 +985,7 @@ export default function Register() {
                         {activationMode === 'paid' && razorpayEnabled && (
                           <div className="reg-rzp-trust">
                             <Lock size={12} />
-                            <span>UPI · Cards · NetBanking · Instant Activation via Razorpay</span>
+                            <span>UPI · Cards · NetBanking · Access unlocks upon Super Admin approval</span>
                           </div>
                         )}
                       </>

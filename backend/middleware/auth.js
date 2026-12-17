@@ -84,12 +84,18 @@ const authenticate = async (req, res, next) => {
         .eq('id', decoded.id)
         .limit(1);
       user = data?.[0];
-      if (user && (user.is_active === false || user.status === 'pending' || user.status === 'rejected')) {
+      if (user && (user.is_active === false || user.status !== 'approved')) {
         userCache.delete(cacheKey);
-        const msg = user.status === 'pending'
-          ? 'Your registration request is pending approval by the Super Admin. You will be able to access the dashboard once approved.'
-          : (user.status === 'rejected' ? 'Your registration request was declined. Please contact support.' : 'Account has been deactivated.');
-        return res.status(403).json({ success: false, message: msg });
+        const msg = user.status === 'rejected'
+          ? 'Your registration request was declined. Please contact support.'
+          : (user.status !== 'approved'
+            ? 'Your registration request is pending approval by the Super Admin. You will be able to access the dashboard once approved.'
+            : 'Account has been deactivated.');
+        return res.status(403).json({
+          success: false,
+          code: user.status === 'rejected' ? 'ACCOUNT_REJECTED' : (user.status !== 'approved' ? 'ACCOUNT_PENDING_APPROVAL' : 'ACCOUNT_SUSPENDED'),
+          message: msg,
+        });
       }
     } else if (decoded.role === 'student') {
       const { data } = await supabase
@@ -186,4 +192,10 @@ const auditLog = (action, resourceType) => async (req, res, next) => {
   next();
 };
 
-module.exports = { authenticate, authorize, checkSubscription, auditLog };
+const invalidateUserCache = (role, id) => {
+  if (role && id) {
+    userCache.delete(`${role}:${id}`);
+  }
+};
+
+module.exports = { authenticate, authorize, checkSubscription, auditLog, invalidateUserCache };

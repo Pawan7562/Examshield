@@ -70,13 +70,28 @@ const PageFallback = () => (
 );
 
 const ProtectedRoute = ({ children, allowedRoles }) => {
-  const { user, loading } = useAuth();
+  const { user, loading, logout } = useAuth();
+
+  const isUnapprovedCollege = Boolean(
+    user &&
+    user.role === 'college_admin' &&
+    (user.is_active === false || (user.status && user.status !== 'approved'))
+  );
+
+  React.useEffect(() => {
+    if (isUnapprovedCollege) {
+      logout();
+    }
+  }, [isUnapprovedCollege, logout]);
 
   if (loading) {
     return <PageFallback />;
   }
 
-  if (!user) {
+  if (!user || isUnapprovedCollege) {
+    if (isUnapprovedCollege) {
+      return <Navigate to="/admin/login?track=true" replace />;
+    }
     if (window.location.pathname.startsWith('/super-admin')) {
       return <Navigate to="/super-admin/login" replace />;
     }

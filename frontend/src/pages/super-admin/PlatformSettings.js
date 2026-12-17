@@ -309,7 +309,7 @@ export default function PlatformSettings() {
                   Enable Online Registration &amp; Upgrade Checkout
                 </div>
                 <div style={{ fontSize: '0.76rem', color: 'var(--sa-mu)' }}>
-                  Allow institutions to pay online during registration for instant activation.
+                  Allow institutions to pay during registration (pending approval) and upgrade licenses online.
                 </div>
               </div>
               <label className="sa-switch">

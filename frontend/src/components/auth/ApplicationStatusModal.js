@@ -35,8 +35,21 @@ export default function ApplicationStatusModal({
     }
     if (initialStatusData) {
       setStatusData(initialStatusData);
+    } else if (isOpen && initialEmail && initialEmail.includes('@')) {
+      const clean = initialEmail.trim();
+      setLoading(true);
+      setErrorMsg('');
+      authAPI.checkApplicationStatus({ email: clean })
+        .then((res) => {
+          setStatusData(res?.data || res);
+        })
+        .catch((err) => {
+          setErrorMsg(err?.response?.data?.message || err?.message || '');
+          setStatusData(null);
+        })
+        .finally(() => setLoading(false));
     }
-  }, [initialEmail, initialStatusData]);
+  }, [isOpen, initialEmail, initialStatusData]);
 
   if (!isOpen) return null;
 

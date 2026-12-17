@@ -396,7 +396,7 @@ exports.completeCollegePaidRegistration = async (req, res) => {
         subscription_plan, subscription_expiry,
         status, is_active, approved_at, is_email_verified,
         created_at, updated_at
-      ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, 'approved', true, NOW(), false, NOW(), NOW())
+      ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, 'pending', false, NULL, false, NOW(), NOW())
       RETURNING id, name, email, phone, website, subscription_plan, subscription_expiry, status, is_active`,
       [
         institutionName,
@@ -417,7 +417,7 @@ exports.completeCollegePaidRegistration = async (req, res) => {
         college_id, plan, billing_cycle, start_date, end_date,
         amount, currency, payment_id, payment_gateway, status,
         max_students, max_exams, features, created_at, updated_at
-      ) VALUES ($1, $2, $3, $4, $5, $6, 'INR', $7, $8, 'active', $9, $10, $11, NOW(), NOW())
+      ) VALUES ($1, $2, $3, $4, $5, $6, 'INR', $7, $8, 'pending', $9, $10, $11, NOW(), NOW())
       RETURNING *`,
       [
         college.id,
@@ -448,6 +448,7 @@ exports.completeCollegePaidRegistration = async (req, res) => {
           amount: payableAmountINR,
           gateway: verification.gateway,
           paymentId: verification.paymentId,
+          status: 'pending',
         }),
         req.ip || null,
         req.headers?.['user-agent'] || null,
@@ -457,32 +458,23 @@ exports.completeCollegePaidRegistration = async (req, res) => {
     await client.query('COMMIT');
     txnStarted = false;
 
-    if (typeof sendCollegeWelcome === 'function') {
-      sendCollegeWelcome({
-        name: institutionName,
-        email: college.email,
-        collegeName: institutionName,
-      }).catch((e) => console.warn('[EMAIL] Paid registration welcome mail skipped:', e.message));
-    }
+    console.log(`[AUTH] Paid registration submitted (PENDING APPROVAL): "${college.email}" (${college.name}) Plan: ${planDetails.id}`);
 
-    const tokens = generateTokens({ id: college.id, role: 'college_admin' });
-
+    // Do NOT issue login tokens until Super Admin approves the institution
     return res.status(201).json({
       success: true,
-      status: 'approved',
-      message: `${planDetails.name} activated! Your institutional console is ready.`,
+      status: 'pending',
+      requiresApproval: true,
+      message: 'Payment verified and registration submitted! Your institutional account is awaiting review and approval by the Super Admin before dashboard access is enabled.',
       data: {
-        user: {
-          id: college.id,
-          name: college.name,
-          email: college.email,
-          role: 'college_admin',
-          subscriptionPlan: college.subscription_plan,
-          subscriptionExpiry: college.subscription_expiry,
-          subscriptionExpired: false,
-        },
+        id: college.id,
+        name: college.name,
+        email: college.email,
+        status: 'pending',
+        is_active: false,
+        requiresApproval: true,
+        subscriptionPlan: college.subscription_plan,
         subscription: insertSub.rows[0],
-        ...tokens,
       },
     });
   } catch (error) {
@@ -580,21 +572,21 @@ exports.collegeLogin = async (req, res) => {
       });
     }
 
-    // CHECK SUPER ADMIN APPROVAL STATUS
-    if (college.status === 'pending') {
-      return res.status(403).json({
-        success: false,
-        code: 'ACCOUNT_PENDING_APPROVAL',
-        message: 'Your registration request is pending approval by the Super Admin. You will be able to log in once your account has been reviewed and approved.',
-      });
-    }
-
+    // CHECK SUPER ADMIN APPROVAL STATUS (strict allowlist: only status === 'approved' && is_active !== false)
     if (college.status === 'rejected') {
       const reason = college.rejection_reason ? ` Reason: ${college.rejection_reason}` : '';
       return res.status(403).json({
         success: false,
         code: 'ACCOUNT_REJECTED',
         message: `Your registration request was declined.${reason} Please contact support for assistance.`,
+      });
+    }
+
+    if (college.status !== 'approved') {
+      return res.status(403).json({
+        success: false,
+        code: 'ACCOUNT_PENDING_APPROVAL',
+        message: 'Your registration request is pending approval by the Super Admin. You will be able to log in and access your dashboard once your account has been reviewed and approved.',
       });
     }
 
@@ -620,6 +612,8 @@ exports.collegeLogin = async (req, res) => {
           name: college.name,
           email: college.email,
           role: 'college_admin',
+          status: college.status,
+          is_active: college.is_active,
           subscriptionPlan: college.subscription_plan,
           subscriptionExpiry: college.subscription_expiry,
           subscriptionExpired,
@@ -899,6 +893,39 @@ exports.refreshToken = async (req, res) => {
 
     const jwtRefreshSecret = process.env.JWT_REFRESH_SECRET || 'CollegeExam_refresh_secret_key_change_in_production_123456';
     const decoded = jwt.verify(refreshToken, jwtRefreshSecret);
+
+    // Re-validate live account approval and active status before refreshing tokens
+    if (decoded.role === 'college_admin') {
+      const colCheck = await pool.query(
+        'SELECT id, status, is_active FROM colleges WHERE id = $1 LIMIT 1',
+        [decoded.id]
+      );
+      const col = colCheck.rows[0];
+      if (!col || col.status !== 'approved' || col.is_active === false) {
+        return res.status(403).json({
+          success: false,
+          code: col?.status === 'pending' ? 'ACCOUNT_PENDING_APPROVAL' : 'ACCOUNT_SUSPENDED',
+          message: col?.status === 'pending'
+            ? 'Your registration is still pending Super Admin approval.'
+            : 'Institutional account is inactive or unauthorized.',
+        });
+      }
+    } else if (decoded.role === 'student') {
+      const stuCheck = await pool.query(
+        'SELECT id, is_active FROM students WHERE id = $1 LIMIT 1',
+        [decoded.id]
+      );
+      const stu = stuCheck.rows[0];
+      if (!stu || stu.is_active === false) {
+        return res.status(403).json({ success: false, message: 'Student account is inactive.' });
+      }
+    } else if (decoded.role === 'super_admin') {
+      const saCheck = await pool.query('SELECT id FROM super_admins WHERE id = $1 LIMIT 1', [decoded.id]);
+      if (saCheck.rows.length === 0) {
+        return res.status(401).json({ success: false, message: 'Administrator account not found.' });
+      }
+    }
+
     const tokens = generateTokens({ id: decoded.id, role: decoded.role });
 
     res.json({ success: true, data: tokens });

@@ -48,6 +48,7 @@ const Login = ({ role }) => {
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
+  const [errorVariant, setErrorVariant] = useState('error'); // 'error' | 'pending' | 'rejected'
 
   // College Admin Forgot Password Modal
   const [showAdminForgotModal, setShowAdminForgotModal] = useState(false);
@@ -283,13 +284,37 @@ const Login = ({ role }) => {
       }
     } catch (err) {
       console.error('Login error details:', err);
-      const resCode = err?.response?.data?.code || err?.data?.code;
+      const resCode = err?.response?.data?.code || err?.data?.code || err?.code;
       const suggestedRole = err?.response?.data?.suggestedRole || err?.data?.suggestedRole;
       const rawMsg =
         err?.response?.data?.message ||
         err?.data?.message ||
         err?.message ||
         (typeof err === 'string' ? err : 'Unable to sign in. Please verify your credentials.');
+
+      if (resCode === 'ACCOUNT_PENDING_APPROVAL') {
+        setErrorVariant('pending');
+        const pendingMsg = rawMsg || 'Your registration request is pending approval by the Super Admin. You will be able to access your dashboard once approved.';
+        setErrorMessage(pendingMsg);
+        toast('Your institution account is pending Super Admin approval.', {
+          icon: '⏳',
+          duration: 6000,
+        });
+        setStatusTrackingEmail(cleanIdentifier);
+        setShowStatusModal(true);
+        return;
+      }
+
+      if (resCode === 'ACCOUNT_REJECTED') {
+        setErrorVariant('rejected');
+        setErrorMessage(rawMsg || 'Your institution registration request was declined.');
+        toast.error('Your registration request was declined.');
+        setStatusTrackingEmail(cleanIdentifier);
+        setShowStatusModal(true);
+        return;
+      }
+
+      setErrorVariant('error');
 
       // Intelligent Auto-Switching between Student & College Admin
       if (resCode === 'COLLEGE_ADMIN_ACCOUNT' || suggestedRole === 'admin') {
@@ -419,22 +444,82 @@ const Login = ({ role }) => {
             {/* Governance Maintenance Lock Notice */}
             <AuthGovernanceNotice status={platformStatus} mode="login" />
 
-            {/* Error Banner */}
+            {/* Error / Pending Approval Banner */}
             {errorMessage && (
-              <div className="login-error-banner" role="alert">
-                <div className="login-error-icon-box">
+              <div
+                className="login-error-banner"
+                role="alert"
+                style={
+                  errorVariant === 'pending'
+                    ? {
+                        background: '#fffbeb',
+                        borderColor: '#fde68a',
+                        borderLeft: '4px solid #f59e0b',
+                        color: '#92400e',
+                      }
+                    : undefined
+                }
+              >
+                <div
+                  className="login-error-icon-box"
+                  style={
+                    errorVariant === 'pending'
+                      ? { background: '#fef3c7', color: '#d97706' }
+                      : undefined
+                  }
+                >
                   <AlertCircle size={18} />
                 </div>
                 <div className="login-error-content">
-                  <div className="login-error-title">
-                    {isStudent ? 'Candidate Authentication Failed' : 'Authentication Failed'}
+                  <div
+                    className="login-error-title"
+                    style={errorVariant === 'pending' ? { color: '#92400e' } : undefined}
+                  >
+                    {errorVariant === 'pending'
+                      ? 'Pending Super Admin Approval'
+                      : errorVariant === 'rejected'
+                      ? 'Registration Request Declined'
+                      : isStudent
+                      ? 'Candidate Authentication Failed'
+                      : 'Authentication Failed'}
                   </div>
-                  <div className="login-error-desc">{errorMessage}</div>
+                  <div
+                    className="login-error-desc"
+                    style={errorVariant === 'pending' ? { color: '#78350f' } : undefined}
+                  >
+                    {errorMessage}
+                    {errorVariant === 'pending' && !isStudent && (
+                      <div style={{ marginTop: '8px' }}>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            if (identifier) setStatusTrackingEmail(identifier.trim());
+                            setShowStatusModal(true);
+                          }}
+                          style={{
+                            background: 'none',
+                            border: 'none',
+                            padding: 0,
+                            color: '#b45309',
+                            fontWeight: 700,
+                            fontSize: '0.82rem',
+                            textDecoration: 'underline',
+                            cursor: 'pointer',
+                          }}
+                        >
+                          Track Application Approval Status →
+                        </button>
+                      </div>
+                    )}
+                  </div>
                 </div>
                 <button
                   type="button"
                   className="login-error-close"
-                  onClick={() => setErrorMessage('')}
+                  onClick={() => {
+                    setErrorMessage('');
+                    setErrorVariant('error');
+                  }}
                   title="Dismiss error"
                   aria-label="Dismiss"
                 >
