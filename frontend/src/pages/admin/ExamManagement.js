@@ -619,7 +619,7 @@ export default function ExamManagement() {
                     style={{ background: 'var(--sf, #ffffff)' }}
                   />
                   <p style={{ margin: '6px 0 0', fontSize: '0.74rem', color: 'var(--mu, #667085)', lineHeight: 1.4 }}>
-                    💡 Updating the schedule reflects instantly on all candidate dashboards without resetting question responses.
+                    Note: Updating the schedule reflects immediately on candidate dashboards without resetting question responses.
                   </p>
                 </div>
 

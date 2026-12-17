@@ -148,7 +148,7 @@ export default function QuestionDetail() {
           </p>
           <button
             type="button"
-            className="ec-btn ec-btn-primary"
+            className="ec-btn primary"
             onClick={() => navigate(`/admin/exams/${id}/questions`)}
           >
             <ArrowLeft size={16} /> Back to Questions
@@ -178,7 +178,7 @@ export default function QuestionDetail() {
         <div className="ec-header-actions">
           <button
             type="button"
-            className="ec-btn ec-btn-secondary"
+            className="ec-btn secondary"
             onClick={() => navigate(`/admin/exams/${id}/questions`)}
           >
             <ArrowLeft size={16} />

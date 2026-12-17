@@ -1,5 +1,5 @@
 // src/components/admin/AdminLayout.js — Nexify Examina · College Admin Layout Shell
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import AdminSidebar from './AdminSidebar';
@@ -15,6 +15,7 @@ export default function AdminLayout() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
+  const searchInputRef = useRef(null);
 
   // ── Theme State Management (Default Clean Enterprise Light) ─
   useEffect(() => {
@@ -51,10 +52,25 @@ export default function AdminLayout() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // ── Escape Key Listener for Mobile Drawer ───────────────────
+  // ── Keyboard Shortcuts (Escape drawer + `/` search focus) ───
   useEffect(() => {
     const handleKeyDown = (e) => {
-      if (e.key === 'Escape') setMobileOpen(false);
+      if (e.key === 'Escape') {
+        setMobileOpen(false);
+        if (document.activeElement === searchInputRef.current) {
+          searchInputRef.current?.blur();
+        }
+      }
+      if (
+        e.key === '/' &&
+        !e.metaKey &&
+        !e.ctrlKey &&
+        !e.altKey &&
+        !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)
+      ) {
+        e.preventDefault();
+        searchInputRef.current?.focus();
+      }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
@@ -88,13 +104,29 @@ export default function AdminLayout() {
 
   const handleSearchSubmit = (e) => {
     e.preventDefault();
-    const q = searchQuery.trim();
+    const q = searchQuery.trim().toLowerCase();
     if (!q) return;
-    if (q.toLowerCase().includes('exam') || q.toLowerCase().includes('test')) {
+    if (q.includes('monitor') || q.includes('live') || q.includes('proctor') || q.includes('cam')) {
+      navigate('/admin/monitoring');
+    } else if (q.includes('result') || q.includes('grade') || q.includes('score') || q.includes('eval')) {
+      navigate('/admin/results');
+    } else if (q.includes('ai') || q.includes('question')) {
+      navigate('/admin/ai-questions');
+    } else if (q.includes('create') || q.includes('schedule')) {
+      navigate('/admin/exams/create');
+    } else if (q.includes('setting') || q.includes('rule') || q.includes('policy')) {
+      navigate('/admin/settings');
+    } else if (q.includes('plan') || q.includes('sub') || q.includes('license') || q.includes('quota')) {
+      navigate('/admin/subscription');
+    } else if (q.includes('support') || q.includes('help') || q.includes('ticket')) {
+      navigate('/admin/support');
+    } else if (q.includes('exam') || q.includes('test')) {
       navigate('/admin/exams');
     } else {
       navigate('/admin/students');
     }
+    setSearchQuery('');
+    searchInputRef.current?.blur();
   };
 
   return (
@@ -116,7 +148,9 @@ export default function AdminLayout() {
             </button>
 
             <div className="crumb">
-              {breadcrumb.group} / <b>{breadcrumb.page}</b>
+              <span>{breadcrumb.group}</span>
+              <span className="crumb-sep" aria-hidden="true">›</span>
+              <b>{breadcrumb.page}</b>
             </div>
 
             <div className="sp"></div>
@@ -124,14 +158,26 @@ export default function AdminLayout() {
             <form onSubmit={handleSearchSubmit} style={{ margin: 0, padding: 0 }}>
               <label className="search">
                 <NexifyIcon name="search" />
-                <input 
-                  placeholder="Search candidates or exams" 
-                  aria-label="Search"
+                <input
+                  ref={searchInputRef}
+                  placeholder="Jump to exams, candidates, monitor..."
+                  aria-label="Quick navigation search"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                 />
+                <kbd title="Press / to search">/</kbd>
               </label>
             </form>
+
+            <button
+              type="button"
+              className="top-cta"
+              onClick={() => navigate('/admin/exams/create')}
+              title="Create new examination schedule"
+            >
+              <NexifyIcon name="plus" size={16} />
+              <span>Schedule Exam</span>
+            </button>
 
             {/* Dark / Light Mode Toggle */}
             <button
@@ -145,7 +191,7 @@ export default function AdminLayout() {
             </button>
 
             <button
-              className="ib"
+              className="ib ib-alerts"
               aria-label="Live monitoring alerts"
               onClick={() => navigate('/admin/monitoring')}
               title="Open Live Proctoring Cockpit"
@@ -153,13 +199,17 @@ export default function AdminLayout() {
               <NexifyIcon name="bell" />
             </button>
 
-            <div
-              className="me"
+            <button
+              type="button"
+              className="me-pill"
               onClick={() => navigate('/admin/settings')}
               title={`Administrator: ${collegeName}`}
             >
-              {initials}
-            </div>
+              <span className="me">{initials}</span>
+              <span className="me-meta">
+                <b>Admin</b>
+              </span>
+            </button>
           </header>
 
           <main className="admin-page-outlet">

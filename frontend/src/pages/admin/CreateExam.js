@@ -532,7 +532,7 @@ export default function CreateExam() {
         const formattedScheduled = formatIST(details.dateTime, 'full');
         const formattedNow = formatIST(now, 'full');
         const confirmed = window.confirm(
-          `⚠️ TIME CHECK WARNING:\n\n` +
+          `TIME CHECK WARNING:\n\n` +
           `The scheduled exam start time is in the PAST:\n` +
           `• Scheduled Time: ${formattedScheduled}\n` +
           `• Current Time:   ${formattedNow}\n\n` +
@@ -682,19 +682,19 @@ export default function CreateExam() {
                       <button type="button" onClick={() => setQuickSchedule('tomorrow')} style={{ padding: '3px 8px', fontSize: '0.73rem', background: '#f1f5f9', border: '1px solid #cbd5e1', borderRadius: 6, cursor: 'pointer', fontWeight: 600 }}>Tomorrow 10 AM</button>
                     </div>
                     {details.dateTime && (
-                      <div style={{ fontSize: '0.76rem', color: '#0369a1', background: '#f0f9ff', padding: '5px 8px', borderRadius: 6, marginBottom: 12, border: '1px solid #bae6fd' }}>
-                        📅 <strong>Scheduled:</strong> {formatIST(details.dateTime, 'full')}
+                      <div style={{ fontSize: '0.76rem', color: 'var(--c1, #1d4ed8)', background: 'var(--prs, #eff6ff)', padding: '6px 10px', borderRadius: 6, marginBottom: 12, border: '1px solid rgba(29, 78, 216, 0.25)' }}>
+                        <strong>Scheduled:</strong> {formatIST(details.dateTime, 'full')}
                       </div>
                     )}
                     {details.dateTime && new Date(details.dateTime) < new Date(Date.now() - 5 * 60000) && (
                       <div style={{ fontSize: '0.78rem', color: '#b91c1c', background: '#fef2f2', padding: '8px 12px', borderRadius: 6, marginBottom: 12, border: '1px solid #f87171', fontWeight: 600 }}>
-                        🚨 <strong>Warning: Selected time is in the PAST!</strong><br />
+                        <strong>Warning: Selected time is in the PAST.</strong><br />
                         Did you select AM instead of PM? This exam will immediately expire upon creation unless you set a future time.
                       </div>
                     )}
                     {details.dateTime && new Date(details.dateTime).getFullYear() > new Date().getFullYear() + 1 && (
                       <div style={{ fontSize: '0.76rem', color: '#b91c1c', background: '#fef2f2', padding: '6px 8px', borderRadius: 6, marginBottom: 12, border: '1px solid #fecaca', fontWeight: 600 }}>
-                        ⚠️ Warning: Year {new Date(details.dateTime).getFullYear()} is {new Date(details.dateTime).getFullYear() - new Date().getFullYear()} year(s) in the future! Please check if this is intended.
+                        Warning: Year {new Date(details.dateTime).getFullYear()} is {new Date(details.dateTime).getFullYear() - new Date().getFullYear()} year(s) in the future. Please confirm if this is intended.
                       </div>
                     )}
                   </div>

@@ -105,8 +105,9 @@
 }
 
 .gb-metric-card:hover {
-  border-color: var(--bd2, #d5dae5);
-  box-shadow: 0 4px 12px rgba(16, 24, 40, 0.06);
+  transform: translateY(-2px);
+  border-color: var(--bd2, #cbd5e1);
+  box-shadow: var(--shh, 0 8px 20px -6px rgba(11, 19, 41, 0.1));
 }
 
 .gb-metric-icon {
@@ -117,23 +118,23 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  background: var(--wash, rgba(37, 99, 235, 0.08));
-  color: var(--c1, #2563eb);
+  background: var(--prs, #eff6ff);
+  color: var(--c1, #1d4ed8);
 }
 
 .gb-metric-icon.good {
-  background: var(--goods, #e1f4ec);
-  color: var(--good, #0f8a68);
+  background: var(--goods, #ecfdf5);
+  color: var(--good, #047857);
 }
 
 .gb-metric-icon.gold {
-  background: var(--golds, #f7f0e0);
-  color: var(--gold, #a9863f);
+  background: var(--golds, #e0f2fe);
+  color: var(--gold, #0284c7);
 }
 
 .gb-metric-icon.bad {
-  background: var(--bads, #fdebe1);
-  color: var(--bad, #c2410c);
+  background: var(--bads, #fef2f2);
+  color: var(--bad, #dc2626);
 }
 
 .gb-metric-content {
@@ -280,11 +281,13 @@
 
 .gb-table-wrapper {
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   width: 100%;
 }
 
 .gb-table {
   width: 100%;
+  min-width: 820px;
   border-collapse: collapse;
   text-align: left;
   font-size: 0.88rem;

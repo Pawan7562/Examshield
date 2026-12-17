@@ -165,7 +165,7 @@ export default function Dashboard() {
               <NexifyIcon name="users" />
               <span>Enrolled candidates</span>
             </span>
-            <span className="tr">↗ 12%</span>
+            <span className="tr">Roster</span>
           </div>
           <div className="num">
             <AnimatedNumber value={stats?.totalStudents ?? 0} />
@@ -183,7 +183,7 @@ export default function Dashboard() {
               <NexifyIcon name="file" />
               <span>Examinations set up</span>
             </span>
-            <span className="tr">↗ 8%</span>
+            <span className="tr">{upcomingExams?.length ?? 0} in queue</span>
           </div>
           <div className="num">
             <AnimatedNumber value={stats?.totalExams ?? 0} />
@@ -201,7 +201,7 @@ export default function Dashboard() {
               <NexifyIcon name="trophy" />
               <span>Completed submissions</span>
             </span>
-            <span className="tr">↗ 15%</span>
+            <span className="tr">Evaluated</span>
           </div>
           <div className="num">
             <AnimatedNumber value={stats?.totalResults ?? 0} />
@@ -223,7 +223,7 @@ export default function Dashboard() {
               <NexifyIcon name="shield" />
               <span>Integrity rating</span>
             </span>
-            <span className="tr">↗ 4%</span>
+            <span className="tr">Proctor Core</span>
           </div>
           <div className="num">
             <AnimatedNumber value={stats?.successRate ?? 100} suffix="%" />
@@ -237,20 +237,25 @@ export default function Dashboard() {
 
       {/* ── Two Column Analytics & Integrity Panels ────────────────── */}
       <section className="cols">
-        {/* Left: Interactive Candidate Activity Chart */}
-        <CandidateActivityChart />
+        {/* Left: Real-Data Assessment Throughput Chart */}
+        <CandidateActivityChart
+          stats={stats}
+          upcomingExams={upcomingExams}
+          loading={loading}
+          onCreateExam={() => navigate('/admin/exams/create')}
+        />
 
-        {/* Right: Proctoring Integrity & Audit Breakdown (v6 Editorial Design) */}
+        {/* Right: Proctoring Integrity & Audit Breakdown */}
         <article className="card pad rise proctoring-integrity-card" style={{ '--d': 3 }}>
           <div className="pi-header">
             <h2 className="pi-title">Proctoring integrity</h2>
-            <p className="pi-subtitle">Latest audit summary</p>
+            <p className="pi-subtitle">Real-time compliance posture</p>
           </div>
 
           <div className="pi-hero-stat">
             <span className="pi-hero-num">{stats?.successRate ?? 100}%</span>
             <span className="pi-hero-trend">
-              <span className="pi-trend-arrow">↗</span> 4% this term
+              <NexifyIcon name="shield" size={14} /> AI Enforcement Active
             </span>
           </div>
 
@@ -364,6 +369,57 @@ export default function Dashboard() {
             <NexifyIcon name="arrow" />
           </span>
         </button>
+
+        <button
+          className="card hub rise"
+          style={{ '--d': 8 }}
+          onClick={() => navigate('/admin/monitoring')}
+        >
+          <div className="ico">
+            <NexifyIcon name="radio" />
+          </div>
+          <div>
+            <b>Live surveillance</b>
+            <small>Stream candidate cameras, audio spikes &amp; warnings</small>
+          </div>
+          <span className="go">
+            <NexifyIcon name="arrow" />
+          </span>
+        </button>
+
+        <button
+          className="card hub rise"
+          style={{ '--d': 9 }}
+          onClick={() => navigate('/admin/results')}
+        >
+          <div className="ico">
+            <NexifyIcon name="trophy" />
+          </div>
+          <div>
+            <b>Gradebook &amp; audits</b>
+            <small>Manual evaluation, re-scoring &amp; certified exports</small>
+          </div>
+          <span className="go">
+            <NexifyIcon name="arrow" />
+          </span>
+        </button>
+
+        <button
+          className="card hub rise"
+          style={{ '--d': 10 }}
+          onClick={() => navigate('/admin/settings')}
+        >
+          <div className="ico">
+            <NexifyIcon name="cog" />
+          </div>
+          <div>
+            <b>Proctoring &amp; college rules</b>
+            <small>Lockdown presets, college profile &amp; security credentials</small>
+          </div>
+          <span className="go">
+            <NexifyIcon name="arrow" />
+          </span>
+        </button>
       </section>
 
       {/* ── Scheduled & Active Examination Queue ───────────────────── */}
@@ -385,7 +441,19 @@ export default function Dashboard() {
             <span>Status</span>
           </div>
 
-          {upcomingExams && upcomingExams.length > 0 ? (
+          {loading && !upcomingExams ? (
+            <div>
+              {[0, 1, 2].map((idx) => (
+                <div key={idx} className="sk-row">
+                  <div className="sk-bar" style={{ width: '34%' }} />
+                  <div className="sk-bar" style={{ width: '20%' }} />
+                  <div className="sk-bar" style={{ width: '16%' }} />
+                  <div className="sk-bar" style={{ width: '14%' }} />
+                  <div className="sk-bar" style={{ width: '10%' }} />
+                </div>
+              ))}
+            </div>
+          ) : upcomingExams && upcomingExams.length > 0 ? (
             upcomingExams.map((exam) => {
               const isEnded = isExamEnded(exam);
               const isLive = isExamStartable(exam) && !isEnded;

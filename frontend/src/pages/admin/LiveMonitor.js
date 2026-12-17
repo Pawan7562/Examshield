@@ -569,7 +569,7 @@ export default function LiveMonitor() {
       if (soundEnabled) {
         playAlertChime(v.severity);
       }
-      toast.error(`⚠️ Security Flag: ${v.type?.replace(/_/g, ' ')} (${v.studentName || 'Candidate'})`, {
+      toast.error(`Security Flag: ${v.type?.replace(/_/g, ' ')} (${v.studentName || 'Candidate'})`, {
         duration: 4000,
         position: 'top-right'
       });
@@ -990,9 +990,9 @@ export default function LiveMonitor() {
   if (loading && examsList.length === 0) {
     return (
       <div className="live-cockpit-root" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '60vh' }}>
-        <div style={{ textAlign: 'center', color: '#94a3b8' }}>
+        <div style={{ textAlign: 'center', color: 'var(--mu, #475569)' }}>
           <div className="admin-loading-spinner" style={{ margin: '0 auto 16px' }} />
-          <h3 style={{ color: '#fff', margin: '0 0 6px', fontSize: '1.1rem' }}>Initializing Proctoring Cluster...</h3>
+          <h3 style={{ color: 'var(--tx, #0f172a)', margin: '0 0 6px', fontSize: '1.1rem', fontWeight: 700 }}>Initializing Proctoring Cluster...</h3>
           <p style={{ margin: 0, fontSize: '0.84rem' }}>Connecting to live telemetry streams and WebSocket rooms</p>
         </div>
       </div>
@@ -1013,11 +1013,11 @@ export default function LiveMonitor() {
           <div className="cockpit-title-meta">
             <h1>
               Live Proctoring Cockpit
-              <span className="cockpit-live-pill">● LIVE SURVEILLANCE</span>
+              <span className="cockpit-live-pill">LIVE SURVEILLANCE</span>
             </h1>
             <p>
               {examData?.title || examData?.name || 'Institutional Examination Center'} •{' '}
-              <span style={{ color: connected ? '#34d399' : '#f87171' }}>
+              <span style={{ color: connected ? 'var(--good, #047857)' : 'var(--bad, #dc2626)', fontWeight: 600 }}>
                 {connected ? `Socket Online (${pingMs}ms latency)` : 'Reconnecting to proctoring cluster...'}
               </span>
             </p>
@@ -1037,7 +1037,7 @@ export default function LiveMonitor() {
               ) : (
                 examsList.map((exam) => (
                   <option key={exam.id} value={exam.id}>
-                    {exam.isLive ? '🔴 ' : '📄 '}
+                    {exam.isLive ? '[LIVE] ' : ''}
                     {exam.title} ({exam.stats?.activeStudents || 0} active)
                   </option>
                 ))
@@ -1060,13 +1060,11 @@ export default function LiveMonitor() {
             className={`cockpit-btn cockpit-btn-outline ${soundEnabled ? 'active' : ''}`}
             onClick={() => {
               setSoundEnabled(!soundEnabled);
-              toast(soundEnabled ? 'Security audio alarm muted' : 'Security audio alarm armed', {
-                icon: soundEnabled ? '🔇' : '🔔'
-              });
+              toast(soundEnabled ? 'Security audio alarm muted' : 'Security audio alarm armed');
             }}
             title={soundEnabled ? 'Mute Audio Alarm' : 'Enable Audio Alarm'}
           >
-            {soundEnabled ? <Volume2 size={16} color="#38bdf8" /> : <VolumeX size={16} color="#94a3b8" />}
+            {soundEnabled ? <Volume2 size={16} color="var(--c1, #1d4ed8)" /> : <VolumeX size={16} color="var(--mu, #64748b)" />}
             <span>{soundEnabled ? 'Alarm On' : 'Alarm Muted'}</span>
           </button>
 
@@ -1208,7 +1206,7 @@ export default function LiveMonitor() {
             <div className="proctor-quad-header">
               <div className="proctor-quad-title-wrap">
                 <h3 className="proctor-quad-title">
-                  <Radio size={18} color="#38bdf8" />
+                  <Radio size={18} color="var(--c1, #1d4ed8)" />
                   <span>On-Demand Live Video Feeds</span>
                 </h3>
                 <span className="proctor-stream-limit-pill">
@@ -1261,9 +1259,9 @@ export default function LiveMonitor() {
               </div>
             </div>
 
-            <div style={{ fontSize: '0.75rem', color: '#94a3b8', margin: '-4px 0 12px' }}>
+            <div style={{ fontSize: '0.78rem', color: 'var(--mu, #475569)', margin: '-4px 0 12px' }}>
               Select any candidate below to stream their webcam on-demand. Feeds will display in{' '}
-              <strong style={{ color: '#38bdf8' }}>Screen {selectedScreenIndex + 1}</strong> (maximum 4 screens active simultaneously).
+              <strong style={{ color: 'var(--c1, #1d4ed8)' }}>Screen {selectedScreenIndex + 1}</strong> (maximum 4 screens active simultaneously).
             </div>
 
             <div className="proctor-quad-grid">
@@ -1425,15 +1423,15 @@ export default function LiveMonitor() {
           {/* ─── CANDIDATE ROSTER & BACKGROUND SURVEILLANCE ─── */}
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 14, flexWrap: 'wrap', gap: 10 }}>
             <div>
-              <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 800, color: '#f8fafc', display: 'flex', alignItems: 'center', gap: 8 }}>
-                <Users size={16} color="#38bdf8" />
+              <h3 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 700, color: 'var(--tx, #0f172a)', display: 'flex', alignItems: 'center', gap: 8 }}>
+                <Users size={16} color="var(--c1, #1d4ed8)" />
                 <span>Candidate Surveillance Roster ({filteredCandidates.length})</span>
               </h3>
-              <p style={{ margin: '3px 0 0', fontSize: '0.76rem', color: '#94a3b8' }}>
+              <p style={{ margin: '3px 0 0', fontSize: '0.78rem', color: 'var(--mu, #475569)' }}>
                 All candidates maintain local AI monitoring. Click "Watch Live" to initiate streaming in an open tile.
               </p>
             </div>
-            <span style={{ fontSize: '0.76rem', color: '#64748b' }}>
+            <span style={{ fontSize: '0.78rem', color: 'var(--mu, #475569)', fontWeight: 600 }}>
               Page {currentPage} of {totalPages}
             </span>
           </div>
@@ -1684,7 +1682,7 @@ export default function LiveMonitor() {
               {/* Roster Pagination Controls */}
               {filteredCandidates.length > itemsPerPage && (
                 <div className="roster-pagination-bar">
-                  <span style={{ fontSize: '0.8rem', color: '#94a3b8' }}>
+                  <span style={{ fontSize: '0.8rem', color: 'var(--mu, #475569)' }}>
                     Showing {(currentPage - 1) * itemsPerPage + 1}–{Math.min(currentPage * itemsPerPage, filteredCandidates.length)} of {filteredCandidates.length} Candidates
                   </span>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
@@ -1696,7 +1694,7 @@ export default function LiveMonitor() {
                     >
                       <ChevronLeft size={14} /> Prev
                     </button>
-                    <span style={{ fontSize: '0.8rem', color: '#cbd5e1', fontWeight: 700, padding: '0 8px' }}>
+                    <span style={{ fontSize: '0.8rem', color: 'var(--tx, #0f172a)', fontWeight: 700, padding: '0 8px' }}>
                       Page {currentPage} of {totalPages}
                     </span>
                     <button
@@ -1718,10 +1716,10 @@ export default function LiveMonitor() {
         <aside className="cockpit-incident-ticker-panel">
           <div className="ticker-header">
             <div className="ticker-header-title">
-              <ShieldAlert size={16} color="#ef4444" />
+              <ShieldAlert size={16} color="var(--bad, #dc2626)" />
               <span>Incident Stream</span>
             </div>
-            <span style={{ fontSize: '0.72rem', color: '#94a3b8' }}>{violations.length} events</span>
+            <span style={{ fontSize: '0.74rem', color: 'var(--mu, #475569)', fontWeight: 600 }}>{violations.length} events</span>
           </div>
 
           <div className="ticker-feed-list">
@@ -1773,11 +1771,11 @@ export default function LiveMonitor() {
               </button>
             </div>
 
-            <p style={{ margin: '0 0 12px', fontSize: '0.84rem', color: '#94a3b8' }}>
-              Candidate: <strong style={{ color: '#fff' }}>{warnModal.student.name}</strong> ({warnModal.student.studentId})
+            <p style={{ margin: '0 0 12px', fontSize: '0.86rem', color: 'var(--mu, #475569)' }}>
+              Candidate: <strong style={{ color: 'var(--tx, #0f172a)' }}>{warnModal.student.name}</strong> ({warnModal.student.studentId})
             </p>
 
-            <div style={{ fontSize: '0.76rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>
+            <div style={{ fontSize: '0.76rem', fontWeight: 700, color: 'var(--mu, #475569)', textTransform: 'uppercase' }}>
               Quick Preset Warnings:
             </div>
             <div className="cockpit-presets-row">
@@ -1790,7 +1788,7 @@ export default function LiveMonitor() {
                   }))
                 }
               >
-                👀 "Look directly into your camera"
+                &ldquo;Look directly into your camera&rdquo;
               </button>
               <button
                 className="cockpit-preset-chip"
@@ -1801,7 +1799,7 @@ export default function LiveMonitor() {
                   }))
                 }
               >
-                🪟 "Tab switch detected — Strike logged"
+                &ldquo;Tab switch detected — Strike logged&rdquo;
               </button>
               <button
                 className="cockpit-preset-chip"
@@ -1812,7 +1810,7 @@ export default function LiveMonitor() {
                   }))
                 }
               >
-                🎙️ "Silence required — Voice detected"
+                &ldquo;Silence required — Voice detected&rdquo;
               </button>
             </div>
 
@@ -1861,12 +1859,12 @@ export default function LiveMonitor() {
               </button>
             </div>
 
-            <p style={{ margin: '0 0 12px', fontSize: '0.84rem', color: '#cbd5e1' }}>
+            <p style={{ margin: '0 0 12px', fontSize: '0.86rem', color: 'var(--mu, #475569)' }}>
               Are you sure you want to immediately terminate the session for{' '}
-              <strong style={{ color: '#fff' }}>{terminateModal.student.name}</strong>? Their exam window will lock immediately.
+              <strong style={{ color: 'var(--tx, #0f172a)' }}>{terminateModal.student.name}</strong>? Their exam window will lock immediately.
             </p>
 
-            <div style={{ fontSize: '0.76rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>
+            <div style={{ fontSize: '0.76rem', fontWeight: 700, color: 'var(--mu, #475569)', textTransform: 'uppercase' }}>
               Grounds for Disqualification:
             </div>
             <div className="cockpit-presets-row">
@@ -1879,7 +1877,7 @@ export default function LiveMonitor() {
                   }))
                 }
               >
-                📱 Auxiliary phone/device cheating
+                Auxiliary phone / unauthorized device cheating
               </button>
               <button
                 className="cockpit-preset-chip"
@@ -1890,7 +1888,7 @@ export default function LiveMonitor() {
                   }))
                 }
               >
-                👥 Impersonation or multiple persons in room
+                Impersonation or multiple persons in room
               </button>
               <button
                 className="cockpit-preset-chip"
@@ -1901,7 +1899,7 @@ export default function LiveMonitor() {
                   }))
                 }
               >
-                🚫 Repeated window violations after warnings
+                Repeated window violations after warnings
               </button>
             </div>
 
@@ -1939,7 +1937,7 @@ export default function LiveMonitor() {
           <div className="cockpit-modal-card">
             <div className="cockpit-modal-header">
               <h3 className="cockpit-modal-title">
-                <Megaphone size={20} color="#38bdf8" />
+                <Megaphone size={20} color="var(--c1, #1d4ed8)" />
                 Exam-Wide Broadcast Announcement
               </h3>
               <button
@@ -1950,12 +1948,12 @@ export default function LiveMonitor() {
               </button>
             </div>
 
-            <p style={{ margin: '0 0 12px', fontSize: '0.84rem', color: '#94a3b8' }}>
+            <p style={{ margin: '0 0 12px', fontSize: '0.86rem', color: 'var(--mu, #475569)' }}>
               This announcement will flash prominently across the screen of every candidate taking{' '}
-              <strong style={{ color: '#fff' }}>{examData?.title || 'this examination'}</strong>.
+              <strong style={{ color: 'var(--tx, #0f172a)' }}>{examData?.title || 'this examination'}</strong>.
             </p>
 
-            <div style={{ fontSize: '0.76rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase' }}>
+            <div style={{ fontSize: '0.76rem', fontWeight: 700, color: 'var(--mu, #475569)', textTransform: 'uppercase' }}>
               Quick Announcement Presets:
             </div>
             <div className="cockpit-presets-row">
@@ -1968,7 +1966,7 @@ export default function LiveMonitor() {
                   }))
                 }
               >
-                ⏳ "10 Minutes Remaining"
+                &ldquo;10 Minutes Remaining — Review all answers&rdquo;
               </button>
               <button
                 className="cockpit-preset-chip"
@@ -1979,7 +1977,7 @@ export default function LiveMonitor() {
                   }))
                 }
               >
-                📹 "Please align webcams properly"
+                &ldquo;Ensure direct alignment within webcam view&rdquo;
               </button>
             </div>
 
@@ -2017,7 +2015,7 @@ export default function LiveMonitor() {
           <div className="cockpit-modal-card" style={{ maxWidth: 560 }}>
             <div className="cockpit-modal-header">
               <h3 className="cockpit-modal-title">
-                <Eye size={20} color="#38bdf8" />
+                <Eye size={20} color="var(--c1, #1d4ed8)" />
                 Candidate Security Telemetry
               </h3>
               <button
@@ -2107,19 +2105,21 @@ export default function LiveMonitor() {
                   <div
                     key={v.id || i}
                     style={{
-                      background: '#172033',
-                      padding: '8px 10px',
-                      borderRadius: 6,
-                      fontSize: '0.76rem',
+                      background: 'var(--bads, #fef2f2)',
+                      border: '1px solid rgba(220, 38, 38, 0.2)',
+                      padding: '8px 12px',
+                      borderRadius: 8,
+                      fontSize: '0.78rem',
                       display: 'flex',
                       justifyContent: 'space-between',
                       alignItems: 'center',
+                      gap: 8
                     }}
                   >
-                    <span style={{ color: '#f87171', fontWeight: 600 }}>
-                      ⚠️ {v.type?.replace(/_/g, ' ')}: {v.message}
+                    <span style={{ color: 'var(--bad, #dc2626)', fontWeight: 600 }}>
+                      {v.type?.replace(/_/g, ' ')}: {v.message}
                     </span>
-                    <span style={{ color: '#64748b', fontSize: '0.7rem' }}>
+                    <span style={{ color: 'var(--mu, #64748b)', fontSize: '0.72rem', flexShrink: 0 }}>
                       {v.created_at ? new Date(v.created_at).toLocaleTimeString() : ''}
                     </span>
                   </div>
@@ -2173,7 +2173,7 @@ export default function LiveMonitor() {
           <div className="cockpit-modal-card" style={{ maxWidth: 540 }} onClick={e => e.stopPropagation()}>
             <div className="cockpit-modal-header">
               <h3 className="cockpit-modal-title">
-                <Plus size={20} color="#38bdf8" />
+                <Plus size={20} color="var(--c1, #1d4ed8)" />
                 Assign Candidate to Screen {assignModal.targetSlotIndex + 1}
               </h3>
               <button
@@ -2185,9 +2185,9 @@ export default function LiveMonitor() {
               </button>
             </div>
 
-            <p style={{ margin: '0 0 12px', fontSize: '0.82rem', color: '#94a3b8' }}>
+            <p style={{ margin: '0 0 12px', fontSize: '0.84rem', color: 'var(--mu, #475569)' }}>
               Select a candidate from the roster below to stream their live webcam into{' '}
-              <strong style={{ color: '#38bdf8' }}>Screen {assignModal.targetSlotIndex + 1}</strong>.
+              <strong style={{ color: 'var(--c1, #1d4ed8)' }}>Screen {assignModal.targetSlotIndex + 1}</strong>.
             </p>
 
             <div className="cockpit-search-wrap" style={{ marginBottom: 14 }}>
@@ -2305,7 +2305,7 @@ export default function LiveMonitor() {
           <div className="cockpit-modal-card" style={{ maxWidth: 760, padding: 22 }} onClick={e => e.stopPropagation()}>
             <div className="cockpit-modal-header">
               <h3 className="cockpit-modal-title">
-                <Maximize2 size={20} color="#38bdf8" />
+                <Maximize2 size={20} color="var(--c1, #1d4ed8)" />
                 Screen {enlargedSlot.slotIndex + 1}: {enlargedSlot.studentName}
               </h3>
               <button
@@ -2343,9 +2343,9 @@ export default function LiveMonitor() {
             </div>
 
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 10 }}>
-              <div style={{ fontSize: '0.8rem', color: '#94a3b8' }}>
-                Roll No: <strong style={{ color: '#fff' }}>{enlargedSlot.student?.studentId || enlargedSlot.studentId}</strong> •{' '}
-                Audio Decibels: <strong style={{ color: '#38bdf8' }}>{audioLevels[enlargedSlot.studentId] || 0} dB</strong>
+              <div style={{ fontSize: '0.84rem', color: 'var(--mu, #475569)' }}>
+                Roll No: <strong style={{ color: 'var(--tx, #0f172a)' }}>{enlargedSlot.student?.studentId || enlargedSlot.studentId}</strong> •{' '}
+                Audio Decibels: <strong style={{ color: 'var(--c1, #1d4ed8)' }}>{audioLevels[enlargedSlot.studentId] || 0} dB</strong>
               </div>
 
               <div style={{ display: 'flex', gap: 8 }}>

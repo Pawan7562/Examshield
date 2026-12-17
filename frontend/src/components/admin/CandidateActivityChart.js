@@ -1,26 +1,12 @@
-import React, { useState, useRef, useEffect, useCallback } from 'react';
-
-const D = {
-  7: [
-    [42, 18], [58, 26], [51, 31], [74, 40], [69, 47], [88, 52], [96, 61]
-  ],
-  30: [
-    [30, 12], [44, 20], [38, 18], [52, 28], [61, 30], [55, 36], 
-    [72, 41], [66, 38], [81, 50], [78, 47], [92, 58], [98, 63]
-  ],
-  90: [
-    [20, 8], [34, 15], [41, 19], [38, 24], [55, 30], [62, 41], 
-    [58, 38], [74, 52], [80, 55], [91, 66], [88, 64], [104, 78]
-  ]
-};
+import React, { useState, useRef, useCallback, useMemo } from 'react';
+import { formatIST, isExamEnded, isExamStartable } from '../../utils/timezone';
+import { NexifyIcon } from './NexifyIcons';
 
 const W = 640;
-const H = 250;
-const L = 34;
-const B = 28;
-const T = 10;
-const MAX_VAL = 120;
-const LABELS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+const H = 240;
+const L = 40;
+const B = 32;
+const T = 14;
 
 const curve = (pts) =>
   pts.reduce((a, p, i, r) => {
@@ -30,61 +16,100 @@ const curve = (pts) =>
     return a + ` C${q[0] + c} ${q[1]} ${p[0] - c} ${p[1]} ${p[0]} ${p[1]}`;
   }, '');
 
-export default function CandidateActivityChart() {
-  const [range, setRange] = useState(7);
+export default function CandidateActivityChart({
+  stats,
+  upcomingExams = [],
+  loading = false,
+  onCreateExam
+}) {
+  const [filterMode, setFilterMode] = useState('all'); // 'all' | 'upcoming' | 'completed'
   const [tipState, setTipState] = useState({ visible: false, text: '', left: 0, top: 0 });
   const [cursorState, setCursorState] = useState({ visible: false, x: 0, y1: 0, y2: 0 });
-  const [pathKey, setPathKey] = useState(0);
-
   const svgRef = useRef(null);
-  const data = D[range];
+
+  const seriesData = useMemo(() => {
+    const list = Array.isArray(upcomingExams) ? [...upcomingExams] : [];
+    const filtered = list.filter((exam) => {
+      const ended = isExamEnded(exam) || exam.status === 'completed';
+      if (filterMode === 'upcoming') return !ended;
+      if (filterMode === 'completed') return ended;
+      return true;
+    });
+
+    const ordered = filtered
+      .sort((a, b) => new Date(a.date_time || 0) - new Date(b.date_time || 0))
+      .slice(-10);
+
+    if (ordered.length === 1) {
+      const e = ordered[0];
+      const count = Number(e.student_count ?? stats?.totalStudents ?? 0);
+      const dur = Number(e.duration ?? 60);
+      return [
+        { label: 'Baseline', title: 'Pre-Schedule Baseline', count: 0, duration: 0 },
+        {
+          label: e.date_time ? formatIST(e.date_time, 'shortDate') || 'Exam 1' : 'Exam 1',
+          title: e.title || e.name || 'Scheduled Assessment',
+          count,
+          duration: dur,
+          isLive: isExamStartable(e) && !isExamEnded(e)
+        }
+      ];
+    }
+
+    return ordered.map((e, idx) => ({
+      label: e.date_time ? (e.title || e.name || `E${idx + 1}`).slice(0, 10) : `Exam ${idx + 1}`,
+      title: e.title || e.name || `Examination ${idx + 1}`,
+      count: Number(e.student_count ?? stats?.totalStudents ?? 0),
+      duration: Number(e.duration ?? 60),
+      isLive: isExamStartable(e) && !isExamEnded(e)
+    }));
+  }, [upcomingExams, filterMode, stats]);
+
+  const maxVal = useMemo(() => {
+    if (!seriesData.length) return 100;
+    const rawMax = Math.max(
+      ...seriesData.map((d) => Math.max(d.count, d.duration)),
+      20
+    );
+    return Math.ceil(rawMax / 20) * 20;
+  }, [seriesData]);
 
   const getX = useCallback(
-    (i) => L + (i * (W - L - 8)) / (data.length - 1),
-    [data.length]
-  );
-  const getY = useCallback(
-    (v) => T + (H - T - B) * (1 - v / MAX_VAL),
-    []
+    (i) => (seriesData.length <= 1 ? L : L + (i * (W - L - 16)) / (seriesData.length - 1)),
+    [seriesData.length]
   );
 
-  useEffect(() => {
-    setPathKey((k) => k + 1);
-    setTipState({ visible: false, text: '', left: 0, top: 0 });
-    setCursorState({ visible: false, x: 0, y1: 0, y2: 0 });
-  }, [range]);
+  const getY = useCallback(
+    (v) => T + (H - T - B) * (1 - v / maxVal),
+    [maxVal]
+  );
 
   const handlePointerMove = (e) => {
     const svg = svgRef.current;
-    if (!svg) return;
+    if (!svg || seriesData.length === 0) return;
     const rc = svg.getBoundingClientRect();
     const clientX = e.touches ? e.touches[0].clientX : e.clientX;
     const px = ((clientX - rc.left) / rc.width) * W;
 
     const idx = Math.max(
       0,
-      Math.min(data.length - 1, Math.round(((px - L) / (W - L - 8)) * (data.length - 1)))
+      Math.min(
+        seriesData.length - 1,
+        Math.round(((px - L) / Math.max(1, W - L - 16)) * (seriesData.length - 1))
+      )
     );
 
+    const item = seriesData[idx];
     const xVal = getX(idx);
-    const yValA = getY(data[idx][0]);
-    const yValB = getY(data[idx][1]);
+    const yValA = getY(item.count);
+    const yValB = getY(item.duration);
 
-    const labelText = range === 7 ? LABELS[idx] : `Day ${idx + 1}`;
-    const text = `${labelText}: ${data[idx][0]} enrolled, ${data[idx][1]} submitted`;
-
-    setCursorState({
-      visible: true,
-      x: xVal,
-      y1: yValA,
-      y2: yValB
-    });
-
+    setCursorState({ visible: true, x: xVal, y1: yValA, y2: yValB });
     setTipState({
       visible: true,
-      text,
+      text: `${item.title}: ${item.count} candidates · ${item.duration}m`,
       left: (xVal / W) * rc.width,
-      top: (yValA / H) * rc.height
+      top: Math.max(24, (Math.min(yValA, yValB) / H) * rc.height)
     });
   };
 
@@ -93,205 +118,220 @@ export default function CandidateActivityChart() {
     setCursorState((s) => ({ ...s, visible: false }));
   };
 
-  const ptsA = data.map((v, i) => [getX(i), getY(v[0])]);
-  const ptsB = data.map((v, i) => [getX(i), getY(v[1])]);
+  const ptsA = seriesData.map((d, i) => [getX(i), getY(d.count)]);
+  const ptsB = seriesData.map((d, i) => [getX(i), getY(d.duration)]);
   const baseY = getY(0);
 
-  const pathA = curve(ptsA);
-  const pathB = curve(ptsB);
-  const areaA = `${pathA} L${ptsA[ptsA.length - 1][0]} ${baseY} L${ptsA[0][0]} ${baseY}Z`;
+  const pathA = ptsA.length ? curve(ptsA) : '';
+  const pathB = ptsB.length ? curve(ptsB) : '';
+  const areaA = ptsA.length
+    ? `${pathA} L${ptsA[ptsA.length - 1][0]} ${baseY} L${ptsA[0][0]} ${baseY}Z`
+    : '';
+
+  const yTicks = [0, Math.round(maxVal * 0.33), Math.round(maxVal * 0.66), maxVal];
 
   return (
     <article className="card pad rise" style={{ '--d': 2 }}>
       <div className="ph">
         <div>
-          <h2>Candidate activity</h2>
-          <p>Enrollments and submissions over time</p>
+          <h2>Examination throughput &amp; schedule</h2>
+          <p>Assigned candidates and session durations across recent assessments</p>
         </div>
         <div className="seg" id="seg">
           <button
-            className={range === 7 ? 'on' : ''}
-            onClick={() => setRange(7)}
+            type="button"
+            className={filterMode === 'all' ? 'on' : ''}
+            onClick={() => setFilterMode('all')}
           >
-            7 days
+            All ({upcomingExams?.length ?? 0})
           </button>
           <button
-            className={range === 30 ? 'on' : ''}
-            onClick={() => setRange(30)}
+            type="button"
+            className={filterMode === 'upcoming' ? 'on' : ''}
+            onClick={() => setFilterMode('upcoming')}
           >
-            30 days
+            Upcoming
           </button>
           <button
-            className={range === 90 ? 'on' : ''}
-            onClick={() => setRange(90)}
+            type="button"
+            className={filterMode === 'completed' ? 'on' : ''}
+            onClick={() => setFilterMode('completed')}
           >
-            90 days
+            Completed
           </button>
         </div>
       </div>
 
-      <div className="lg">
-        <span>
-          <i style={{ background: 'var(--c1)' }}></i>Enrollments
-        </span>
-        <span>
-          <i style={{ background: 'var(--gold)' }}></i>Submissions
-        </span>
-      </div>
+      {seriesData.length > 0 ? (
+        <>
+          <div className="lg">
+            <span>
+              <i style={{ background: 'var(--c1)' }}></i>Assigned Candidates
+            </span>
+            <span>
+              <i style={{ background: 'var(--gold)' }}></i>Duration (mins)
+            </span>
+          </div>
 
-      <div className="cw">
-        <svg
-          id="chart"
-          ref={svgRef}
-          viewBox={`0 0 ${W} ${H}`}
-          role="img"
-          aria-label="Candidate activity chart"
-          onMouseMove={handlePointerMove}
-          onTouchMove={handlePointerMove}
-          onMouseLeave={handlePointerLeave}
-          onTouchEnd={handlePointerLeave}
-        >
-          <defs>
-            <linearGradient id="ga" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stopColor="var(--c1)" stopOpacity="0.16" />
-              <stop offset="1" stopColor="var(--c1)" stopOpacity="0" />
-            </linearGradient>
-          </defs>
+          <div className="cw">
+            <svg
+              id="chart"
+              ref={svgRef}
+              viewBox={`0 0 ${W} ${H}`}
+              role="img"
+              aria-label="Examination activity and duration chart"
+              onMouseMove={handlePointerMove}
+              onTouchMove={handlePointerMove}
+              onMouseLeave={handlePointerLeave}
+              onTouchEnd={handlePointerLeave}
+            >
+              <defs>
+                <linearGradient id="ga" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stopColor="var(--c1)" stopOpacity="0.18" />
+                  <stop offset="1" stopColor="var(--c1)" stopOpacity="0" />
+                </linearGradient>
+              </defs>
 
-          {/* Grid lines and horizontal values */}
-          {[0, 40, 80, 120].map((v) => (
-            <g key={v}>
-              <line
-                x1={L}
-                x2={W}
-                y1={getY(v)}
-                y2={getY(v)}
-                stroke="var(--bd)"
-                strokeDasharray="2 5"
+              {yTicks.map((v) => (
+                <g key={v}>
+                  <line
+                    x1={L}
+                    x2={W - 8}
+                    y1={getY(v)}
+                    y2={getY(v)}
+                    stroke="var(--bd)"
+                    strokeDasharray="2 5"
+                  />
+                  <text x="4" y={getY(v) + 4} fill="var(--mu)" fontSize="11">
+                    {v}
+                  </text>
+                </g>
+              ))}
+
+              {seriesData.map((d, i) => {
+                if (seriesData.length <= 6 || i % Math.ceil(seriesData.length / 5) === 0) {
+                  return (
+                    <text
+                      key={i}
+                      x={getX(i)}
+                      y={H - 8}
+                      fill="var(--mu)"
+                      fontSize="10.5"
+                      textAnchor="middle"
+                    >
+                      {d.label}
+                    </text>
+                  );
+                }
+                return null;
+              })}
+
+              <path d={areaA} fill="url(#ga)" />
+
+              <path
+                d={pathA}
+                fill="none"
+                stroke="var(--c1)"
+                strokeWidth="2.4"
+                strokeLinecap="round"
+                pathLength="1"
+                strokeDasharray="1"
+                strokeDashoffset="1"
+                style={{ animation: 'draw 1s cubic-bezier(0.22, 0.61, 0.36, 1) forwards' }}
               />
-              <text
-                x="0"
-                y={getY(v) + 4}
-                fill="var(--mu)"
-                fontSize="11"
-              >
-                {v}
-              </text>
-            </g>
-          ))}
 
-          {/* X axis labels */}
-          {data.map((_, i) => {
-            if (data.length <= 7 || i % Math.ceil(data.length / 6) === 0) {
-              const label = range === 7 ? LABELS[i] : i + 1;
-              return (
-                <text
-                  key={i}
-                  x={getX(i)}
-                  y={H - 6}
-                  fill="var(--mu)"
-                  fontSize="11"
-                  textAnchor="middle"
-                >
-                  {label}
-                </text>
-              );
-            }
-            return null;
-          })}
+              <path
+                d={pathB}
+                fill="none"
+                stroke="var(--gold)"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeDasharray="5 4"
+              />
 
-          {/* Area Gradient */}
-          <path
-            key={`area-a-${pathKey}`}
-            d={areaA}
-            fill="url(#ga)"
-            style={{
-              transition: 'opacity 1s 0.3s ease'
-            }}
-          />
+              {ptsA.map((pt, i) => (
+                <circle
+                  key={`pt-a-${i}`}
+                  cx={pt[0]}
+                  cy={pt[1]}
+                  r="3.5"
+                  fill="var(--sf)"
+                  stroke="var(--c1)"
+                  strokeWidth="2"
+                />
+              ))}
 
-          {/* Enrollments (Blue Curve) */}
-          <path
-            key={`path-a-${pathKey}`}
-            d={pathA}
-            fill="none"
-            stroke="var(--c1)"
-            strokeWidth="2.4"
-            strokeLinecap="round"
-            pathLength="1"
-            strokeDasharray="1"
-            strokeDashoffset="1"
-            style={{
-              animation: 'draw 1.2s cubic-bezier(0.22, 0.61, 0.36, 1) forwards'
-            }}
-          />
+              <line
+                y1={T}
+                y2={H - B}
+                x1={cursorState.x}
+                x2={cursorState.x}
+                stroke="var(--mu)"
+                strokeDasharray="3 4"
+                opacity={cursorState.visible ? 1 : 0}
+                style={{ transition: 'opacity 0.15s' }}
+              />
 
-          {/* Submissions (Gold Curve) */}
-          <path
-            key={`path-b-${pathKey}`}
-            d={pathB}
-            fill="none"
-            stroke="var(--gold)"
-            strokeWidth="2.4"
-            strokeLinecap="round"
-            pathLength="1"
-            strokeDasharray="1"
-            strokeDashoffset="1"
-            style={{
-              animation: 'draw 1.2s cubic-bezier(0.22, 0.61, 0.36, 1) forwards'
-            }}
-          />
+              <circle
+                cx={cursorState.x}
+                cy={cursorState.y1}
+                r="5"
+                fill="var(--sf)"
+                stroke="var(--c1)"
+                strokeWidth="2.4"
+                opacity={cursorState.visible ? 1 : 0}
+              />
 
-          {/* Interactive cursor line */}
-          <line
-            y1={T}
-            y2={H - B}
-            x1={cursorState.x}
-            x2={cursorState.x}
-            stroke="var(--mu)"
-            strokeDasharray="3 4"
-            opacity={cursorState.visible ? 1 : 0}
-            style={{ transition: 'opacity 0.15s' }}
-          />
+              <circle
+                cx={cursorState.x}
+                cy={cursorState.y2}
+                r="5"
+                fill="var(--sf)"
+                stroke="var(--gold)"
+                strokeWidth="2.4"
+                opacity={cursorState.visible ? 1 : 0}
+              />
+            </svg>
 
-          {/* Data point dot for Enrollments (A) */}
-          <circle
-            cx={cursorState.x}
-            cy={cursorState.y1}
-            r="5"
-            fill="var(--sf)"
-            stroke="var(--c1)"
-            strokeWidth="2.4"
-            opacity={cursorState.visible ? 1 : 0}
-            style={{ transition: 'opacity 0.15s' }}
-          />
-
-          {/* Data point dot for Submissions (B) */}
-          <circle
-            cx={cursorState.x}
-            cy={cursorState.y2}
-            r="5"
-            fill="var(--sf)"
-            stroke="var(--gold)"
-            strokeWidth="2.4"
-            opacity={cursorState.visible ? 1 : 0}
-            style={{ transition: 'opacity 0.15s' }}
-          />
-        </svg>
-
-        {/* Clean Executive Tooltip matching prototype */}
+            <div
+              className="tip"
+              id="tip"
+              style={{
+                left: `${tipState.left}px`,
+                top: `${tipState.top}px`,
+                opacity: tipState.visible ? 1 : 0
+              }}
+            >
+              {tipState.text}
+            </div>
+          </div>
+        </>
+      ) : (
         <div
-          className="tip"
-          id="tip"
           style={{
-            left: `${tipState.left}px`,
-            top: `${tipState.top}px`,
-            opacity: tipState.visible ? 1 : 0
+            marginTop: '18px',
+            padding: '44px 20px',
+            borderRadius: '12px',
+            background: 'var(--s2)',
+            border: '1px dashed var(--bd2)',
+            textAlign: 'center'
           }}
         >
-          {tipState.text}
+          <p style={{ margin: '0 0 14px', fontSize: '13.5px', color: 'var(--mu)' }}>
+            {loading
+              ? 'Loading institutional assessment telemetry...'
+              : filterMode === 'all'
+              ? `Ready with ${stats?.totalStudents ?? 0} enrolled candidate(s) and ${stats?.totalResults ?? 0} graded script(s). Schedule an exam to populate timeline curves.`
+              : `No ${filterMode} examinations recorded in this view.`}
+          </p>
+          {!loading && onCreateExam && filterMode === 'all' && (
+            <button type="button" className="btn pri" onClick={onCreateExam}>
+              <NexifyIcon name="plus" />
+              <span>Schedule Examination</span>
+            </button>
+          )}
         </div>
-      </div>
+      )}
     </article>
   );
 }

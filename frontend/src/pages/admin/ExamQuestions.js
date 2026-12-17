@@ -173,7 +173,7 @@ export default function ExamQuestions() {
         <div className="ec-header-actions">
           <button
             type="button"
-            className="ec-btn ec-btn-secondary"
+            className="ec-btn secondary"
             onClick={() => navigate('/admin/exams')}
           >
             <ArrowLeft size={16} />
@@ -181,7 +181,7 @@ export default function ExamQuestions() {
           </button>
           <button
             type="button"
-            className="ec-btn ec-btn-primary"
+            className="ec-btn primary"
             onClick={() => navigate('/admin/ai-questions')}
           >
             <Sparkles size={16} />
@@ -216,7 +216,7 @@ export default function ExamQuestions() {
             </p>
             <button
               type="button"
-              className="ec-btn ec-btn-primary"
+              className="ec-btn primary"
               onClick={() => navigate('/admin/ai-questions')}
             >
               <Sparkles size={16} />

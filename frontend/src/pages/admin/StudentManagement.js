@@ -516,7 +516,7 @@ export default function StudentManagement() {
       const failedCount = payload.failed ?? payload.errors?.length ?? 0;
 
       if (createdCount > 0) {
-        toast.success(`🎉 ${createdCount} candidate(s) enrolled! ${emailsCount} credentials email(s) dispatched.`);
+        toast.success(`${createdCount} candidate(s) enrolled and ${emailsCount} credentials email(s) dispatched.`);
       } else {
         toast.error(res.data?.message || 'No new candidates were added.');
       }
@@ -1174,7 +1174,7 @@ export default function StudentManagement() {
         </div>
 
         <div style={{ padding: '12px 14px', borderRadius: '10px', background: 'var(--s2, #f8f9fc)', border: '1px solid var(--bd, #e6e9f0)', fontSize: '0.82rem', color: 'var(--mu, #667085)', lineHeight: 1.5 }}>
-          💡 <strong>Delivery Note:</strong> Credentials were dispatched to <strong>{credentialFallback?.email}</strong>. If not visible in the Primary Inbox, advise the candidate to check Spam or deliver directly.
+          <strong>Delivery Note:</strong> Credentials were dispatched to <strong>{credentialFallback?.email}</strong>. If not visible in the Primary Inbox, advise the candidate to check Spam or share directly.
         </div>
 
         <div className="cr-modal-footer">
