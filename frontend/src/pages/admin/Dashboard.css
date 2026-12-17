@@ -1,7 +1,7 @@
 /* ==========================================================================
    DASHBOARD.CSS — INSTITUTIONAL COLLEGE ADMIN EXECUTIVE COMMAND CENTER
    Enterprise SaaS Standard (Linear, Vercel, Stripe Dashboard aesthetic)
-   Palette: Obsidian Navy (#0b1329), Cobalt Blue (#0a74da), Emerald (#10b981),
+   Palette: Obsidian Navy (#0b1329), Cobalt Blue (#1d4ed8), Emerald (#10b981),
             Slate Background (#f8fafc), Surface White (#ffffff)
    ========================================================================== */
 
@@ -48,7 +48,7 @@
   right: -60px;
   width: 320px;
   height: 320px;
-  background: radial-gradient(circle, rgba(10, 116, 218, 0.35) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(29, 78, 216, 0.35) 0%, transparent 70%);
   pointer-events: none;
   filter: blur(40px);
 }
@@ -95,13 +95,13 @@
 }
 
 .admin-hero-badge-blue {
-  background: rgba(10, 116, 218, 0.18);
-  border-color: rgba(10, 116, 218, 0.4);
+  background: rgba(29, 78, 216, 0.18);
+  border-color: rgba(29, 78, 216, 0.4);
   color: #60a5fa;
 }
 
 .admin-hero-title {
-  font-family: 'Space Grotesk', -apple-system, sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif;
   font-size: 1.85rem;
   font-weight: 800;
   color: #ffffff;
@@ -146,14 +146,14 @@
 }
 
 .admin-hero-btn.primary {
-  background: linear-gradient(135deg, #0a74da 0%, #0656a3 100%);
+  background: linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 100%);
   color: #ffffff;
-  box-shadow: 0 6px 18px rgba(10, 116, 218, 0.35);
+  box-shadow: 0 6px 18px rgba(29, 78, 216, 0.35);
 }
 
 .admin-hero-btn.primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 24px rgba(10, 116, 218, 0.45);
+  box-shadow: 0 10px 24px rgba(29, 78, 216, 0.45);
 }
 
 .admin-hero-btn.glass {
@@ -231,7 +231,7 @@
 }
 
 .admin-live-cockpit-name {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
   font-size: 1.25rem;
   font-weight: 800;
   margin: 2px 0 0;
@@ -283,7 +283,7 @@
   left: 0;
   right: 0;
   height: 4px;
-  background: var(--stat-accent, #0a74da);
+  background: var(--stat-accent, #1d4ed8);
   border-radius: 18px 18px 0 0;
 }
 
@@ -328,7 +328,7 @@
 }
 
 .admin-stat-v2-value {
-  font-family: 'Space Grotesk', -apple-system, sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif;
   font-size: 2.1rem;
   font-weight: 800;
   color: #0f172a;
@@ -377,8 +377,8 @@
   width: 38px;
   height: 38px;
   border-radius: 10px;
-  background: rgba(10, 116, 218, 0.1);
-  color: #0a74da;
+  background: rgba(29, 78, 216, 0.1);
+  color: #1d4ed8;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -456,7 +456,7 @@
 }
 
 .admin-queue-title {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
   font-size: 1.25rem;
   font-weight: 800;
   color: #0f172a;
@@ -508,9 +508,9 @@
 }
 
 .admin-queue-filter-btn.active {
-  background: #0a74da;
+  background: #1d4ed8;
   color: #ffffff;
-  border-color: #0a74da;
+  border-color: #1d4ed8;
 }
 
 .admin-queue-list {
@@ -535,8 +535,8 @@
 
 .admin-exam-item-v2:hover {
   transform: translateY(-2px);
-  border-color: #0a74da;
-  box-shadow: 0 8px 24px rgba(10, 116, 218, 0.08);
+  border-color: #1d4ed8;
+  box-shadow: 0 8px 24px rgba(29, 78, 216, 0.08);
 }
 
 .admin-exam-v2-main {
@@ -574,7 +574,7 @@
 }
 
 .admin-exam-v2-title {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
   font-size: 1.05rem;
   font-weight: 800;
   color: #0f172a;
@@ -597,7 +597,7 @@
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.74rem;
   font-weight: 700;
-  color: #0a74da;
+  color: #1d4ed8;
   background: #eff6ff;
   border: 1px solid #bfdbfe;
   padding: 2px 8px;
@@ -669,7 +669,7 @@
 }
 
 .admin-side-title {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
   font-size: 1.1rem;
   font-weight: 800;
   color: #0f172a;
@@ -702,9 +702,9 @@
 
 .admin-hub-tile:hover {
   background: #ffffff;
-  border-color: #0a74da;
+  border-color: #1d4ed8;
   transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(10, 116, 218, 0.08);
+  box-shadow: 0 6px 18px rgba(29, 78, 216, 0.08);
 }
 
 .admin-hub-icon-box {
@@ -724,7 +724,7 @@
 }
 
 .admin-hub-name {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
   font-size: 0.92rem;
   font-weight: 800;
   color: #0f172a;
@@ -746,7 +746,7 @@
 }
 
 .admin-hub-tile:hover .admin-hub-arrow {
-  color: #0a74da;
+  color: #1d4ed8;
   transform: translateX(4px);
 }
 

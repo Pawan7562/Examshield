@@ -1,7 +1,7 @@
 /* ==========================================================================
    CREATE EXAM WIZARD — EXAMSHIELD COLLEGE ADMIN
    Enterprise multi-step examination builder
-   Theme: Obsidian Navy (#0b1329), Cobalt (#0a74da), Clean Slate (#f8fafc)
+   Theme: Obsidian Navy (#0b1329), Cobalt (#1d4ed8), Clean Slate (#f8fafc)
    ========================================================================== */
 
 .admin-create-exam-container {
@@ -22,7 +22,7 @@
 }
 
 .admin-page-title {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
   font-size: 1.6rem;
   font-weight: 800;
   color: #0b1329;
@@ -68,7 +68,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
   font-size: 0.92rem;
   font-weight: 800;
   color: #64748b;
@@ -80,10 +80,10 @@
 }
 
 .admin-step-circle.active {
-  background: #0a74da;
-  border-color: #0a74da;
+  background: #1d4ed8;
+  border-color: #1d4ed8;
   color: #ffffff;
-  box-shadow: 0 0 0 4px rgba(10, 116, 218, 0.15);
+  box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.15);
 }
 
 .admin-step-circle.completed {
@@ -134,7 +134,7 @@
 }
 
 .admin-step-title {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
   font-size: 1.25rem;
   font-weight: 800;
   color: #0b1329;
@@ -195,8 +195,8 @@
 .admin-form-input:focus {
   outline: none;
   background: #ffffff;
-  border-color: #0a74da;
-  box-shadow: 0 0 0 3px rgba(10, 116, 218, 0.12);
+  border-color: #1d4ed8;
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
 }
 
 textarea.admin-form-input {
@@ -254,7 +254,7 @@ textarea.admin-form-input {
 .admin-questions-count {
   font-size: 0.86rem;
   font-weight: 600;
-  color: #0a74da;
+  color: #1d4ed8;
   margin: 0;
 }
 
@@ -275,7 +275,7 @@ textarea.admin-form-input {
 
 .admin-empty-questions h3 {
   margin: 12px 0 6px;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
   color: #0f172a;
 }
 
@@ -305,7 +305,7 @@ textarea.admin-form-input {
 .admin-students-count {
   font-size: 0.86rem;
   font-weight: 700;
-  color: #0a74da;
+  color: #1d4ed8;
   margin: 0;
   display: inline-flex;
   align-items: center;
@@ -400,10 +400,10 @@ textarea.admin-form-input {
 }
 
 .admin-dept-filter-pill.active {
-  background: #0a74da;
-  border-color: #0a74da;
+  background: #1d4ed8;
+  border-color: #1d4ed8;
   color: #ffffff;
-  box-shadow: 0 2px 8px rgba(10, 116, 218, 0.25);
+  box-shadow: 0 2px 8px rgba(29, 78, 216, 0.25);
 }
 
 .admin-dept-pill-count {
@@ -475,8 +475,8 @@ textarea.admin-form-input {
 
 .admin-dept-select-dropdown:focus {
   outline: none;
-  border-color: #0a74da;
-  box-shadow: 0 0 0 3px rgba(10, 116, 218, 0.12);
+  border-color: #1d4ed8;
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
 }
 
 .admin-student-search-box {
@@ -510,8 +510,8 @@ textarea.admin-form-input {
 .admin-student-search-input:focus {
   outline: none;
   background: #ffffff;
-  border-color: #0a74da;
-  box-shadow: 0 0 0 3px rgba(10, 116, 218, 0.12);
+  border-color: #1d4ed8;
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
 }
 
 .admin-search-clear-btn {
@@ -638,7 +638,7 @@ textarea.admin-form-input {
 .admin-student-checkbox {
   width: 18px;
   height: 18px;
-  accent-color: #0a74da;
+  accent-color: #1d4ed8;
   cursor: pointer;
   flex-shrink: 0;
 }
@@ -647,12 +647,12 @@ textarea.admin-form-input {
   width: 38px;
   height: 38px;
   border-radius: 10px;
-  background: linear-gradient(135deg, #0a74da, #3b82f6);
+  background: linear-gradient(135deg, #1d4ed8, #3b82f6);
   color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
   font-weight: 800;
   font-size: 0.85rem;
   flex-shrink: 0;
@@ -758,9 +758,9 @@ textarea.admin-form-input {
 }
 
 .admin-empty-action-btn.primary {
-  background: #0a74da;
+  background: #1d4ed8;
   color: #ffffff;
-  border-color: #0a74da;
+  border-color: #1d4ed8;
 }
 
 .admin-empty-action-btn.primary:hover {
@@ -787,7 +787,7 @@ textarea.admin-form-input {
 }
 
 .admin-review-hero-title {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
   font-size: 1.35rem;
   font-weight: 800;
   color: #ffffff;
@@ -816,7 +816,7 @@ textarea.admin-form-input {
 }
 
 .admin-review-pill.type {
-  background: rgba(10, 116, 218, 0.35);
+  background: rgba(29, 78, 216, 0.35);
   color: #60a5fa;
   border: 1px solid rgba(96, 165, 250, 0.3);
 }
@@ -869,11 +869,11 @@ textarea.admin-form-input {
 }
 
 .admin-review-label svg {
-  color: #0a74da;
+  color: #1d4ed8;
 }
 
 .admin-review-value {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
   font-size: 1.1rem;
   font-weight: 800;
   color: #0f172a;
@@ -921,9 +921,9 @@ textarea.admin-form-input {
 }
 
 .admin-btn-primary {
-  background: #0a74da;
+  background: #1d4ed8;
   color: #ffffff;
-  box-shadow: 0 2px 8px rgba(10, 116, 218, 0.25);
+  box-shadow: 0 2px 8px rgba(29, 78, 216, 0.25);
 }
 
 .admin-btn-primary:hover:not(:disabled) {
@@ -1045,8 +1045,8 @@ textarea.admin-form-input {
   border-radius: 20px;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  background: rgba(10, 116, 218, 0.1);
-  color: #0a74da;
+  background: rgba(29, 78, 216, 0.1);
+  color: #1d4ed8;
 }
 
 .admin-monitoring-grid {
@@ -1077,8 +1077,8 @@ textarea.admin-form-input {
 
 .admin-monitoring-item.active {
   background: #ffffff;
-  border-color: #0a74da;
-  box-shadow: 0 0 0 1px #0a74da, 0 4px 12px rgba(10, 116, 218, 0.08);
+  border-color: #1d4ed8;
+  box-shadow: 0 0 0 1px #1d4ed8, 0 4px 12px rgba(29, 78, 216, 0.08);
 }
 
 .admin-monitoring-icon-wrap {
@@ -1095,8 +1095,8 @@ textarea.admin-form-input {
 }
 
 .admin-monitoring-item.active .admin-monitoring-icon-wrap {
-  background: rgba(10, 116, 218, 0.12);
-  color: #0a74da;
+  background: rgba(29, 78, 216, 0.12);
+  color: #1d4ed8;
 }
 
 .admin-monitoring-info {
@@ -1161,7 +1161,7 @@ textarea.admin-form-input {
 }
 
 .admin-switch input:checked + .admin-switch-slider {
-  background-color: #0a74da;
+  background-color: #1d4ed8;
 }
 
 .admin-switch input:checked + .admin-switch-slider:before {
@@ -1185,7 +1185,7 @@ textarea.admin-form-input {
 
 .admin-question-card.has-answer {
   border-color: #93c5fd;
-  box-shadow: 0 4px 20px -2px rgba(10, 116, 218, 0.08);
+  box-shadow: 0 4px 20px -2px rgba(29, 78, 216, 0.08);
 }
 
 .admin-question-header {
@@ -1204,13 +1204,13 @@ textarea.admin-form-input {
 }
 
 .admin-question-number {
-  background: linear-gradient(135deg, #0a74da 0%, #0656a3 100%);
+  background: linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 100%);
   color: #ffffff;
   border-radius: 8px;
   padding: 5px 12px;
   font-size: 0.85rem;
   font-weight: 800;
-  box-shadow: 0 2px 6px rgba(10, 116, 218, 0.25);
+  box-shadow: 0 2px 6px rgba(29, 78, 216, 0.25);
 }
 
 .admin-question-type {
@@ -1298,8 +1298,8 @@ textarea.admin-form-input {
 
 .admin-option-input:focus-within {
   background: #ffffff;
-  border-color: #0a74da;
-  box-shadow: 0 0 0 3px rgba(10, 116, 218, 0.12);
+  border-color: #1d4ed8;
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
 }
 
 .admin-option-input.correct {
@@ -1311,7 +1311,7 @@ textarea.admin-form-input {
 .admin-option-label {
   font-size: 0.85rem;
   font-weight: 800;
-  color: #0a74da;
+  color: #1d4ed8;
   flex-shrink: 0;
 }
 
@@ -1461,7 +1461,7 @@ textarea.admin-form-input {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
   font-size: 0.85rem;
   font-weight: 800;
   color: #ffffff;
@@ -1730,7 +1730,7 @@ textarea.admin-form-input {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
   font-size: 0.95rem;
   font-weight: 800;
   color: #ffffff;
@@ -1778,4 +1778,75 @@ textarea.admin-form-input {
   .admin-review-sections-grid {
     grid-template-columns: 1fr;
   }
+}
+
+
+/* ── NEXIFY DARK MODE OVERRIDES FOR CREATE EXAM WIZARD ─────────────────── */
+[data-theme="dark"] .admin-steps-indicator,
+[data-theme="dark"] .admin-step-content,
+[data-theme="dark"] .admin-monitoring-card,
+[data-theme="dark"] .admin-review-item,
+[data-theme="dark"] .admin-question-card {
+  background: var(--sf, #0f172a);
+  border-color: var(--bd, #1e293b);
+  color: var(--tx, #f8fafc);
+}
+
+[data-theme="dark"] .admin-page-title,
+[data-theme="dark"] .admin-step-title,
+[data-theme="dark"] .admin-step-label.active,
+[data-theme="dark"] .admin-monitoring-title,
+[data-theme="dark"] .admin-monitoring-item-title,
+[data-theme="dark"] .admin-student-name,
+[data-theme="dark"] .admin-review-value,
+[data-theme="dark"] .admin-empty-title {
+  color: var(--tx, #f8fafc);
+}
+
+[data-theme="dark"] .admin-page-subtitle,
+[data-theme="dark"] .admin-step-label,
+[data-theme="dark"] .admin-monitoring-subtitle,
+[data-theme="dark"] .admin-monitoring-item-desc,
+[data-theme="dark"] .admin-student-meta,
+[data-theme="dark"] .admin-review-label,
+[data-theme="dark"] .admin-dept-filter-heading {
+  color: var(--mu, #94a3b8);
+}
+
+[data-theme="dark"] .admin-step-circle,
+[data-theme="dark"] .admin-dept-filter-card,
+[data-theme="dark"] .admin-monitoring-item,
+[data-theme="dark"] .admin-student-item,
+[data-theme="dark"] .admin-dept-active-banner {
+  background: var(--s2, #162033);
+  border-color: var(--bd, #1e293b);
+  color: var(--tx, #e2e8f0);
+}
+
+[data-theme="dark"] .admin-dept-filter-pill,
+[data-theme="dark"] .admin-empty-action-btn {
+  background: var(--sf, #0f172a);
+  border-color: var(--bd2, #334155);
+  color: var(--tx, #e2e8f0);
+}
+
+[data-theme="dark"] .admin-dept-filter-pill.active,
+[data-theme="dark"] .admin-empty-action-btn.primary {
+  background: var(--c1, #2563eb);
+  border-color: var(--c1, #2563eb);
+  color: #ffffff;
+}
+
+[data-theme="dark"] .admin-dept-select-dropdown,
+[data-theme="dark"] .admin-student-search-input,
+[data-theme="dark"] .admin-form-input {
+  background: var(--s2, #162033);
+  border-color: var(--bd, #1e293b);
+  color: var(--tx, #f8fafc);
+}
+
+[data-theme="dark"] .admin-student-item.selected,
+[data-theme="dark"] .admin-monitoring-item.active {
+  background: rgba(37, 99, 235, 0.14);
+  border-color: rgba(96, 165, 250, 0.45);
 }

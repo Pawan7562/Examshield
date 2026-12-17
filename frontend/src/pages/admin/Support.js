@@ -218,7 +218,7 @@ export default function Support() {
         <div className="sh-metric-card">
           <div className="sh-metric-top">
             <span className="sh-metric-label">Total Tickets</span>
-            <MessageSquare size={16} color="#0a74da" />
+            <MessageSquare size={16} color="#1d4ed8" />
           </div>
           <div className="sh-metric-val">{stats.total || tickets.length}</div>
           <div className="sh-metric-desc">Lifetime institutional inquiries</div>
@@ -307,7 +307,7 @@ export default function Support() {
                   <tr>
                     <td colSpan={7} style={{ textAlign: 'center', padding: '48px 20px' }}>
                       <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px' }}>
-                        <LifeBuoy size={42} color="#0a74da" />
+                        <LifeBuoy size={42} color="#1d4ed8" />
                         <h4 style={{ margin: 0, fontSize: '1.1rem', color: 'var(--tx, #0f172a)' }}>No Active Support Inquiries</h4>
                         <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--mu, #64748b)', maxWidth: 420 }}>
                           Your institution currently has zero open tickets. Need technical setup assistance or exam guidance?
@@ -477,7 +477,7 @@ export default function Support() {
           <div className="sh-modal-dialog" onClick={e => e.stopPropagation()}>
             <div className="sh-modal-head">
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <MessageSquare size={20} color="#0a74da" />
+                <MessageSquare size={20} color="#1d4ed8" />
                 <h3 className="sh-modal-title">Create Institutional Support Ticket</h3>
               </div>
               <button
@@ -659,7 +659,7 @@ export default function Support() {
                 </div>
               ) : (
                 <div style={{ background: 'var(--s2, #f1f5f9)', borderRadius: '10px', padding: '14px', fontSize: '0.85rem', color: 'var(--mu, #64748b)', display: 'flex', alignItems: 'center', gap: 8 }}>
-                  <Clock size={16} color="#0a74da" />
+                  <Clock size={16} color="#1d4ed8" />
                   <span>Ticket received and assigned to on-call examination engineering team.</span>
                 </div>
               )}

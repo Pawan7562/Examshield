@@ -6,7 +6,7 @@
 .prc-container {
   min-height: calc(100vh - 120px);
   color: var(--tx, #0f172a);
-  font-family: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   padding: 8px 12px 64px;
   box-sizing: border-box;
 }
@@ -36,21 +36,21 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--c1, #0a74da);
+  color: var(--c1, #1d4ed8);
 }
 
 .prc-eyebrow-dot {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--c1, #0a74da);
-  box-shadow: 0 0 8px var(--c1, #0a74da);
+  background: var(--c1, #1d4ed8);
+  box-shadow: 0 0 8px var(--c1, #1d4ed8);
 }
 
 .prc-title {
-  font-family: 'Newsreader', Georgia, serif;
-  font-size: clamp(2rem, 2.7vw, 2.5rem);
-  font-weight: 500;
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(1.65rem, 2.2vw, 2.05rem);
+  font-weight: 700;
   color: var(--tx, #0f172a);
   line-height: 1.15;
   letter-spacing: -0.025em;
@@ -78,7 +78,7 @@
   justify-content: center;
   gap: 8px;
   padding: 10px 18px;
-  font-family: 'Hanken Grotesk', sans-serif;
+  font-family: 'Inter', sans-serif;
   font-size: 0.88rem;
   font-weight: 600;
   border-radius: 10px;
@@ -89,15 +89,15 @@
 }
 
 .prc-btn-primary {
-  background: var(--c1, #0a74da);
+  background: var(--c1, #1d4ed8);
   color: #ffffff;
-  box-shadow: 0 2px 8px rgba(10, 116, 218, 0.25);
+  box-shadow: 0 2px 8px rgba(29, 78, 216, 0.25);
 }
 
 .prc-btn-primary:hover {
-  background: #0861b5;
+  background: #1e40af;
   transform: translateY(-1px);
-  box-shadow: 0 4px 14px rgba(10, 116, 218, 0.35);
+  box-shadow: 0 4px 14px rgba(29, 78, 216, 0.35);
 }
 
 .prc-btn-secondary {
@@ -108,8 +108,8 @@
 
 .prc-btn-secondary:hover {
   background: var(--s2, #f8fafc);
-  border-color: var(--c1, #0a74da);
-  color: var(--c1, #0a74da);
+  border-color: var(--c1, #1d4ed8);
+  color: var(--c1, #1d4ed8);
 }
 
 [data-theme="dark"] .prc-btn-secondary {
@@ -167,7 +167,7 @@
   border: none;
   background: transparent;
   color: var(--mu, #64748b);
-  font-family: 'Hanken Grotesk', sans-serif;
+  font-family: 'Inter', sans-serif;
   font-size: 0.88rem;
   font-weight: 500;
   cursor: pointer;
@@ -188,8 +188,8 @@
 }
 
 .prc-nav-item.active {
-  background: rgba(10, 116, 218, 0.08);
-  color: var(--c1, #0a74da);
+  background: rgba(29, 78, 216, 0.08);
+  color: var(--c1, #1d4ed8);
   font-weight: 700;
 }
 
@@ -206,7 +206,7 @@
   bottom: 6px;
   width: 3px;
   border-radius: 0 4px 4px 0;
-  background: var(--c1, #0a74da);
+  background: var(--c1, #1d4ed8);
 }
 
 [data-theme="dark"] .prc-nav-item.active::before {
@@ -219,7 +219,7 @@
   font-weight: 700;
   padding: 2px 7px;
   border-radius: 999px;
-  background: var(--c1, #0a74da);
+  background: var(--c1, #1d4ed8);
   color: #ffffff;
 }
 
@@ -277,8 +277,8 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  background: rgba(10, 116, 218, 0.08);
-  color: var(--c1, #0a74da);
+  background: rgba(29, 78, 216, 0.08);
+  color: var(--c1, #1d4ed8);
 }
 
 [data-theme="dark"] .prc-panel-icon {
@@ -287,7 +287,7 @@
 }
 
 .prc-panel-title {
-  font-family: 'Newsreader', Georgia, serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 1.6rem;
   font-weight: 500;
   color: var(--tx, #0f172a);
@@ -330,15 +330,15 @@
 }
 
 .prc-preset-card:hover {
-  border-color: var(--c1, #0a74da);
+  border-color: var(--c1, #1d4ed8);
   transform: translateY(-2px);
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.04);
 }
 
 .prc-preset-card.active {
-  border-color: var(--c1, #0a74da);
-  background: linear-gradient(180deg, var(--sf, #ffffff) 0%, rgba(10, 116, 218, 0.04) 100%);
-  box-shadow: 0 4px 18px rgba(10, 116, 218, 0.12);
+  border-color: var(--c1, #1d4ed8);
+  background: linear-gradient(180deg, var(--sf, #ffffff) 0%, rgba(29, 78, 216, 0.04) 100%);
+  box-shadow: 0 4px 18px rgba(29, 78, 216, 0.12);
 }
 
 [data-theme="dark"] .prc-preset-card {
@@ -358,7 +358,7 @@
 }
 
 .prc-preset-name {
-  font-family: 'Newsreader', Georgia, serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 1.15rem;
   font-weight: 600;
   color: var(--tx, #0f172a);
@@ -378,8 +378,8 @@
 }
 
 .prc-preset-badge.standard {
-  background: rgba(10, 116, 218, 0.12);
-  color: #0a74da;
+  background: rgba(29, 78, 216, 0.12);
+  color: #1d4ed8;
 }
 
 .prc-preset-badge.relaxed {
@@ -399,7 +399,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  font-family: 'Newsreader', Georgia, serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 1.25rem;
   font-weight: 500;
   color: var(--tx, #0f172a);
@@ -426,7 +426,7 @@
 
 .prc-toggle-row:hover {
   background: var(--s2, #f8fafc);
-  border-color: rgba(10, 116, 218, 0.3);
+  border-color: rgba(29, 78, 216, 0.3);
 }
 
 [data-theme="dark"] .prc-toggle-row {
@@ -497,7 +497,7 @@
 }
 
 input:checked + .prc-slider {
-  background-color: var(--c1, #0a74da);
+  background-color: var(--c1, #1d4ed8);
 }
 
 [data-theme="dark"] input:checked + .prc-slider {
@@ -544,16 +544,16 @@ input:checked + .prc-slider:before {
 }
 
 .prc-param-val {
-  font-family: 'Newsreader', Georgia, serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 1.3rem;
   font-weight: 600;
-  color: var(--c1, #0a74da);
+  color: var(--c1, #1d4ed8);
   font-variant-numeric: tabular-nums;
 }
 
 .prc-range-slider {
   width: 100%;
-  accent-color: var(--c1, #0a74da);
+  accent-color: var(--c1, #1d4ed8);
   cursor: pointer;
 }
 
@@ -591,7 +591,7 @@ input:checked + .prc-slider:before {
   border: 1px solid var(--bd, #e2e8f0);
   background: var(--sf, #ffffff);
   color: var(--tx, #0f172a);
-  font-family: 'Hanken Grotesk', sans-serif;
+  font-family: 'Inter', sans-serif;
   font-size: 0.9rem;
   box-sizing: border-box;
   transition: all 0.18s ease;
@@ -601,8 +601,8 @@ input:checked + .prc-slider:before {
 .prc-select:focus,
 .prc-textarea:focus {
   outline: none;
-  border-color: var(--c1, #0a74da);
-  box-shadow: 0 0 0 3px rgba(10, 116, 218, 0.12);
+  border-color: var(--c1, #1d4ed8);
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
 }
 
 [data-theme="dark"] .prc-input,
@@ -629,8 +629,8 @@ input:checked + .prc-slider:before {
   gap: 24px;
   padding: 24px;
   border-radius: 16px;
-  background: linear-gradient(135deg, rgba(10, 116, 218, 0.05) 0%, rgba(99, 102, 241, 0.05) 100%);
-  border: 1px solid rgba(10, 116, 218, 0.18);
+  background: linear-gradient(135deg, rgba(29, 78, 216, 0.05) 0%, rgba(99, 102, 241, 0.05) 100%);
+  border: 1px solid rgba(29, 78, 216, 0.18);
   margin-bottom: 26px;
   flex-wrap: wrap;
 }
@@ -639,14 +639,14 @@ input:checked + .prc-slider:before {
   width: 76px;
   height: 76px;
   border-radius: 16px;
-  background: linear-gradient(135deg, #0a74da, #0656a3);
+  background: linear-gradient(135deg, #1d4ed8, #1e3a8a);
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 1.8rem;
   font-weight: 800;
   color: white;
-  box-shadow: 0 8px 22px rgba(10, 116, 218, 0.28);
+  box-shadow: 0 8px 22px rgba(29, 78, 216, 0.28);
   flex-shrink: 0;
 }
 
@@ -657,7 +657,7 @@ input:checked + .prc-slider:before {
 }
 
 .prc-college-name {
-  font-family: 'Newsreader', Georgia, serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 1.5rem;
   font-weight: 600;
   color: var(--tx, #0f172a);

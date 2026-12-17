@@ -6,7 +6,7 @@
 .qs-container {
   min-height: calc(100vh - 120px);
   color: var(--tx, #101828);
-  font-family: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   padding: 8px 4px 56px;
   box-sizing: border-box;
 }
@@ -47,9 +47,9 @@
 }
 
 .qs-title {
-  font-family: 'Newsreader', Georgia, serif;
-  font-size: clamp(1.85rem, 2.6vw, 2.4rem);
-  font-weight: 600;
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(1.65rem, 2.2vw, 2.05rem);
+  font-weight: 700;
   color: var(--tx, #101828);
   line-height: 1.15;
   letter-spacing: -0.02em;
@@ -151,7 +151,7 @@
 }
 
 .qs-metric-value {
-  font-family: 'Newsreader', Georgia, serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 1.65rem;
   font-weight: 700;
   color: var(--tx, #101828);
@@ -169,7 +169,7 @@
 }
 
 .qs-section-heading {
-  font-family: 'Newsreader', Georgia, serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 1.28rem;
   font-weight: 600;
   color: var(--tx, #101828);
@@ -435,7 +435,7 @@
 }
 
 .qs-question-title {
-  font-family: 'Newsreader', Georgia, serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 1.25rem;
   font-weight: 600;
   color: var(--tx, #101828);
@@ -559,7 +559,7 @@
 }
 
 .qs-modal-title {
-  font-family: 'Newsreader', Georgia, serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 1.45rem;
   font-weight: 600;
   color: var(--tx, #101828);

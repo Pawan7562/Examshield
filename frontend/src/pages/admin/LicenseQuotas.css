@@ -6,7 +6,7 @@
 .lq-container {
   min-height: calc(100vh - 120px);
   color: var(--tx, #0f172a);
-  font-family: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   padding: 8px 12px 64px;
   box-sizing: border-box;
 }
@@ -36,21 +36,21 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--c1, #0a74da);
+  color: var(--c1, #1d4ed8);
 }
 
 .lq-eyebrow-dot {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--c1, #0a74da);
-  box-shadow: 0 0 8px var(--c1, #0a74da);
+  background: var(--c1, #1d4ed8);
+  box-shadow: 0 0 8px var(--c1, #1d4ed8);
 }
 
 .lq-title {
-  font-family: 'Newsreader', Georgia, serif;
-  font-size: clamp(2rem, 2.7vw, 2.5rem);
-  font-weight: 500;
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(1.65rem, 2.2vw, 2.05rem);
+  font-weight: 700;
   color: var(--tx, #0f172a);
   line-height: 1.15;
   letter-spacing: -0.025em;
@@ -78,7 +78,7 @@
   justify-content: center;
   gap: 8px;
   padding: 10px 18px;
-  font-family: 'Hanken Grotesk', sans-serif;
+  font-family: 'Inter', sans-serif;
   font-size: 0.88rem;
   font-weight: 600;
   border-radius: 10px;
@@ -89,15 +89,15 @@
 }
 
 .lq-btn-primary {
-  background: var(--c1, #0a74da);
+  background: var(--c1, #1d4ed8);
   color: #ffffff;
-  box-shadow: 0 2px 8px rgba(10, 116, 218, 0.25);
+  box-shadow: 0 2px 8px rgba(29, 78, 216, 0.25);
 }
 
 .lq-btn-primary:hover {
-  background: #0861b5;
+  background: #1e40af;
   transform: translateY(-1px);
-  box-shadow: 0 4px 14px rgba(10, 116, 218, 0.35);
+  box-shadow: 0 4px 14px rgba(29, 78, 216, 0.35);
 }
 
 .lq-btn-secondary {
@@ -108,8 +108,8 @@
 
 .lq-btn-secondary:hover {
   background: var(--s2, #f8fafc);
-  border-color: var(--c1, #0a74da);
-  color: var(--c1, #0a74da);
+  border-color: var(--c1, #1d4ed8);
+  color: var(--c1, #1d4ed8);
   transform: translateY(-1px);
 }
 
@@ -158,7 +158,7 @@
 }
 
 .lq-metric-card:hover {
-  border-color: var(--c1, #0a74da);
+  border-color: var(--c1, #1d4ed8);
   transform: translateY(-2px);
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
 }
@@ -204,7 +204,7 @@
 }
 
 .lq-metric-val {
-  font-family: 'Newsreader', Georgia, serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 2.1rem;
   font-weight: 500;
   line-height: 1;
@@ -248,7 +248,7 @@
 }
 
 .lq-metric-link {
-  color: var(--c1, #0a74da);
+  color: var(--c1, #1d4ed8);
   font-weight: 600;
   text-decoration: none;
 }
@@ -331,7 +331,7 @@
 }
 
 .lq-hero-tier-name {
-  font-family: 'Newsreader', Georgia, serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 1.85rem;
   font-weight: 500;
   letter-spacing: -0.015em;
@@ -437,16 +437,16 @@
 }
 
 .lq-hero-price {
-  font-family: 'Newsreader', Georgia, serif;
-  font-size: 2.35rem;
-  font-weight: 500;
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
   letter-spacing: -0.02em;
   color: #ffffff;
   line-height: 1;
 }
 
 .lq-hero-cycle {
-  font-family: 'Hanken Grotesk', sans-serif;
+  font-family: 'Inter', sans-serif;
   font-size: 0.92rem;
   color: #94a3b8;
   font-weight: 500;
@@ -499,7 +499,7 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-family: 'Newsreader', Georgia, serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 1.65rem;
   font-weight: 500;
   color: var(--tx, #0f172a);
@@ -540,7 +540,7 @@
   background: transparent;
   padding: 8px 18px;
   border-radius: 999px;
-  font-family: 'Hanken Grotesk', sans-serif;
+  font-family: 'Inter', sans-serif;
   font-size: 0.88rem;
   font-weight: 600;
   color: var(--mu, #64748b);
@@ -609,8 +609,8 @@
 }
 
 .lq-plan-card.current {
-  border: 2px solid var(--c1, #0a74da);
-  background: linear-gradient(180deg, var(--sf, #ffffff) 0%, rgba(10, 116, 218, 0.02) 100%);
+  border: 2px solid var(--c1, #1d4ed8);
+  background: linear-gradient(180deg, var(--sf, #ffffff) 0%, rgba(29, 78, 216, 0.02) 100%);
 }
 
 .lq-plan-card.popular {
@@ -645,7 +645,7 @@
 }
 
 .lq-plan-name {
-  font-family: 'Newsreader', Georgia, serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 1.5rem;
   font-weight: 500;
   color: var(--tx, #0f172a);
@@ -682,7 +682,7 @@
 }
 
 .lq-plan-num {
-  font-family: 'Newsreader', Georgia, serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 2.3rem;
   font-weight: 500;
   color: var(--tx, #0f172a);
@@ -808,7 +808,7 @@
 .lq-matrix-table th {
   padding: 16px 20px;
   background: var(--s2, #f8fafc);
-  font-family: 'Hanken Grotesk', sans-serif;
+  font-family: 'Inter', sans-serif;
   font-weight: 700;
   color: var(--tx, #0f172a);
   border-bottom: 1px solid var(--bd, #e2e8f0);
@@ -830,7 +830,7 @@
 }
 
 .lq-matrix-table tr:hover td {
-  background: rgba(10, 116, 218, 0.02);
+  background: rgba(29, 78, 216, 0.02);
 }
 
 /* ── Enterprise University Banner ────────────────────────────── */
@@ -871,7 +871,7 @@
 }
 
 .lq-enterprise-info h3 {
-  font-family: 'Newsreader', Georgia, serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 1.65rem;
   font-weight: 500;
   letter-spacing: -0.015em;
@@ -894,7 +894,7 @@
   border: none;
   padding: 13px 24px;
   border-radius: 12px;
-  font-family: 'Hanken Grotesk', sans-serif;
+  font-family: 'Inter', sans-serif;
   font-size: 0.92rem;
   font-weight: 700;
   display: inline-flex;
@@ -927,7 +927,7 @@
 }
 
 .lq-faq-item.open {
-  border-color: var(--c1, #0a74da);
+  border-color: var(--c1, #1d4ed8);
 }
 
 .lq-faq-trigger {
@@ -938,7 +938,7 @@
   padding: 16px 20px;
   background: transparent;
   border: none;
-  font-family: 'Hanken Grotesk', sans-serif;
+  font-family: 'Inter', sans-serif;
   font-size: 0.95rem;
   font-weight: 600;
   color: var(--tx, #0f172a);
@@ -987,7 +987,7 @@
 }
 
 .lq-security-content h3 {
-  font-family: 'Newsreader', Georgia, serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 1.25rem;
   font-weight: 500;
   color: var(--tx, #0f172a);
@@ -1052,7 +1052,7 @@
 }
 
 .lq-modal-title {
-  font-family: 'Newsreader', Georgia, serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 1.45rem;
   font-weight: 500;
   color: var(--tx, #0f172a);
@@ -1110,7 +1110,7 @@
   border: 1px solid var(--bd, #e2e8f0);
   background: var(--sf, #ffffff);
   color: var(--tx, #0f172a);
-  font-family: 'Hanken Grotesk', sans-serif;
+  font-family: 'Inter', sans-serif;
   font-size: 0.9rem;
   box-sizing: border-box;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
@@ -1120,8 +1120,8 @@
 .lq-select:focus,
 .lq-textarea:focus {
   outline: none;
-  border-color: var(--c1, #0a74da);
-  box-shadow: 0 0 0 3px rgba(10, 116, 218, 0.12);
+  border-color: var(--c1, #1d4ed8);
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
 }
 
 .lq-modal-foot {
@@ -1138,7 +1138,7 @@
 }
 
 .lq-cert-frame {
-  border: 4px double #0a74da;
+  border: 4px double #1d4ed8;
   padding: 28px;
   background: #fcfbf9;
   border-radius: 12px;
@@ -1153,7 +1153,7 @@
 
 .lq-cert-header {
   text-align: center;
-  border-bottom: 2px solid rgba(10, 116, 218, 0.2);
+  border-bottom: 2px solid rgba(29, 78, 216, 0.2);
   padding-bottom: 16px;
   margin-bottom: 20px;
 }
@@ -1162,11 +1162,11 @@
   font-size: 0.72rem;
   letter-spacing: 0.12em;
   font-weight: 800;
-  color: #0a74da;
+  color: #1d4ed8;
 }
 
 .lq-cert-title {
-  font-family: 'Newsreader', Georgia, serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 1.8rem;
   font-weight: 600;
   margin: 6px 0 2px 0;
@@ -1217,7 +1217,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-top: 1px dashed rgba(10, 116, 218, 0.3);
+  border-top: 1px dashed rgba(29, 78, 216, 0.3);
   padding-top: 16px;
 }
 
@@ -1227,7 +1227,7 @@
   gap: 8px;
   font-size: 0.72rem;
   font-weight: 800;
-  color: #0a74da;
+  color: #1d4ed8;
   letter-spacing: 0.08em;
 }
 

@@ -753,7 +753,7 @@ export default function CreateExam() {
                     className="admin-checkbox"
                   />
                   <label htmlFor="proctored" className="admin-checkbox-label" style={{ fontWeight: 700, fontSize: '0.95rem', color: '#0f172a' }}>
-                    <Shield size={18} color="#0a74da" />
+                    <Shield size={18} color="#1d4ed8" />
                     Enable Dedicated AI Proctoring & Live Monitoring
                   </label>
                 </div>
@@ -764,7 +764,7 @@ export default function CreateExam() {
                     <div className="admin-monitoring-header">
                       <div>
                         <div className="admin-monitoring-title">
-                          <Shield size={18} color="#0a74da" />
+                          <Shield size={18} color="#1d4ed8" />
                           <span>Custom Exam Monitoring Features</span>
                         </div>
                         <div className="admin-monitoring-subtitle">
@@ -1196,7 +1196,7 @@ export default function CreateExam() {
               <div className="admin-students-header">
                 <div className="admin-students-info">
                   <h2 className="admin-step-title">
-                    <Users size={22} color="#0a74da" /> Assign Students
+                    <Users size={22} color="#1d4ed8" /> Assign Students
                   </h2>
                   <p className="admin-students-count">
                     <span>{selectedStudents.length} of {allStudents.length} Students Selected</span>
@@ -1467,7 +1467,7 @@ export default function CreateExam() {
               {/* Monitoring Feature Breakdown */}
               <div style={{ background: '#ffffff', border: '1.5px solid #e2e8f0', borderRadius: '12px', padding: '18px 22px', marginBottom: 16 }}>
                 <div style={{ fontSize: '0.8rem', fontWeight: 800, color: '#0f172a', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: 10, display: 'flex', alignItems: 'center', gap: 8 }}>
-                  <Shield size={16} color="#0a74da" />
+                  <Shield size={16} color="#1d4ed8" />
                   <span>Configured Exam Monitoring Policies</span>
                 </div>
                 {details.isProctored ? (

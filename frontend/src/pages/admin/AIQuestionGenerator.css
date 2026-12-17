@@ -1,6 +1,6 @@
 /* ==========================================================================
    AI QUESTION GENERATOR & INTELLIGENCE STUDIO — EXAMSHIELD ENTERPRISE
-   Theme: Obsidian Navy (#0b1329), Cobalt (#0a74da), Slate Canvas (#f8fafc)
+   Theme: Obsidian Navy (#0b1329), Cobalt (#1d4ed8), Slate Canvas (#f8fafc)
    ========================================================================== */
 
 .admin-ai-generator-page {
@@ -24,7 +24,7 @@
 }
 
 .admin-ai-title {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
   font-size: 1.15rem;
   font-weight: 800;
   color: #0b1329;
@@ -58,13 +58,13 @@
   background: #ffffff;
   border-color: #93c5fd;
   transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(10, 116, 218, 0.08);
+  box-shadow: 0 6px 16px rgba(29, 78, 216, 0.08);
 }
 
 .admin-ai-mode-btn.active {
   background: #f0f7ff;
-  border-color: #0a74da;
-  box-shadow: 0 6px 20px rgba(10, 116, 218, 0.12);
+  border-color: #1d4ed8;
+  box-shadow: 0 6px 20px rgba(29, 78, 216, 0.12);
 }
 
 .admin-ai-mode-name {
@@ -75,7 +75,7 @@
 }
 
 .admin-ai-mode-btn.active .admin-ai-mode-name {
-  color: #0a74da;
+  color: #1d4ed8;
 }
 
 .admin-ai-mode-desc {
@@ -132,8 +132,8 @@
 .admin-ai-input:focus,
 .admin-ai-select:focus {
   outline: none;
-  border-color: #0a74da;
-  box-shadow: 0 0 0 3px rgba(10, 116, 218, 0.15);
+  border-color: #1d4ed8;
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.15);
 }
 
 /* ── DIFFICULTY SELECTOR ─────────────────────────────────── */
@@ -233,7 +233,7 @@
 .admin-ai-generate-btn {
   height: 48px;
   padding: 0 28px;
-  background: linear-gradient(135deg, #0a74da 0%, #0656a3 100%);
+  background: linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 100%);
   color: #ffffff;
   border: none;
   border-radius: 12px;
@@ -244,13 +244,13 @@
   justify-content: center;
   gap: 10px;
   cursor: pointer;
-  box-shadow: 0 4px 14px rgba(10, 116, 218, 0.25);
+  box-shadow: 0 4px 14px rgba(29, 78, 216, 0.25);
   transition: all 0.2s ease;
 }
 
 .admin-ai-generate-btn:hover:not(:disabled) {
   transform: translateY(-2px);
-  box-shadow: 0 8px 22px rgba(10, 116, 218, 0.35);
+  box-shadow: 0 8px 22px rgba(29, 78, 216, 0.35);
 }
 
 .admin-ai-generate-btn:disabled {
@@ -279,7 +279,7 @@
 }
 
 .admin-ai-stats-title {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
   font-size: 0.98rem;
   font-weight: 800;
   color: #0b1329;
@@ -327,7 +327,7 @@
 }
 
 .admin-ai-stat-value {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
   font-size: 1.45rem;
   font-weight: 800;
   color: #0b1329;
@@ -335,7 +335,7 @@
 }
 
 .admin-ai-stat-item.highlight .admin-ai-stat-value {
-  color: #0a74da;
+  color: #1d4ed8;
 }
 
 .admin-ai-stat-item.warning .admin-ai-stat-value {
@@ -371,7 +371,7 @@
 }
 
 .admin-ai-questions-title {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
   font-size: 1.25rem;
   font-weight: 800;
   color: #0b1329;
@@ -412,7 +412,7 @@
 
 .admin-ai-search-input:focus {
   outline: none;
-  border-color: #0a74da;
+  border-color: #1d4ed8;
 }
 
 .admin-ai-filter-select {
@@ -428,7 +428,7 @@
 
 .admin-ai-filter-select:focus {
   outline: none;
-  border-color: #0a74da;
+  border-color: #1d4ed8;
 }
 
 .admin-ai-selection-actions {
@@ -476,15 +476,15 @@
 .admin-ai-save-btn:hover:not(:disabled),
 .admin-ai-export-btn:hover:not(:disabled) {
   background: #f8fafc;
-  border-color: #0a74da;
-  color: #0a74da;
+  border-color: #1d4ed8;
+  color: #1d4ed8;
 }
 
 .admin-ai-add-btn {
   height: 36px;
   padding: 0 16px;
-  background: #0a74da;
-  border: 1.5px solid #0a74da;
+  background: #1d4ed8;
+  border: 1.5px solid #1d4ed8;
   border-radius: 8px;
   font-size: 0.82rem;
   font-weight: 700;
@@ -493,13 +493,13 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  box-shadow: 0 2px 8px rgba(10, 116, 218, 0.25);
+  box-shadow: 0 2px 8px rgba(29, 78, 216, 0.25);
   transition: all 0.15s ease;
 }
 
 .admin-ai-add-btn:hover:not(:disabled) {
-  background: #0861b5;
-  border-color: #0861b5;
+  background: #1e40af;
+  border-color: #1e40af;
   transform: translateY(-1px);
 }
 
@@ -521,7 +521,7 @@
 .admin-ai-question-card {
   background: #ffffff;
   border: 1.5px solid #e2e8f0;
-  border-left: 4px solid #0a74da;
+  border-left: 4px solid #1d4ed8;
   border-radius: 16px;
   padding: 22px 24px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
@@ -537,7 +537,7 @@
 .admin-ai-question-card.is-selected {
   background: #f8fbff;
   border-color: #93c5fd;
-  box-shadow: 0 6px 20px rgba(10, 116, 218, 0.08);
+  box-shadow: 0 6px 20px rgba(29, 78, 216, 0.08);
 }
 
 .admin-ai-question-header {
@@ -559,7 +559,7 @@
 .admin-ai-question-checkbox {
   width: 19px;
   height: 19px;
-  accent-color: #0a74da;
+  accent-color: #1d4ed8;
   cursor: pointer;
   margin-top: 3px;
   flex-shrink: 0;
@@ -578,7 +578,7 @@
 }
 
 .admin-ai-question-title {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
   font-size: 1.15rem;
   font-weight: 800;
   color: #0f172a;
@@ -655,8 +655,8 @@
 
 .admin-ai-preview-btn:hover {
   background: #f0f7ff;
-  border-color: #0a74da;
-  color: #0a74da;
+  border-color: #1d4ed8;
+  color: #1d4ed8;
 }
 
 .admin-ai-question-content {
@@ -689,7 +689,7 @@
 }
 
 .admin-ai-chip code {
-  color: #0a74da;
+  color: #1d4ed8;
   font-family: 'JetBrains Mono', monospace;
   font-weight: 700;
 }
@@ -729,7 +729,7 @@
 }
 
 .admin-ai-exam-config-title {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
   font-size: 1.05rem;
   font-weight: 800;
   color: #0b1329;
@@ -778,8 +778,8 @@
 .admin-ai-exam-select:focus,
 .admin-ai-exam-textarea:focus {
   outline: none;
-  border-color: #0a74da;
-  box-shadow: 0 0 0 3px rgba(10, 116, 218, 0.12);
+  border-color: #1d4ed8;
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
 }
 
 .admin-ai-student-selection {
@@ -810,7 +810,7 @@
 .admin-ai-student-toggle-btn {
   background: none;
   border: none;
-  color: #0a74da;
+  color: #1d4ed8;
   font-size: 0.82rem;
   font-weight: 700;
   cursor: pointer;
@@ -843,7 +843,7 @@
 }
 
 .admin-ai-student-checkbox {
-  accent-color: #0a74da;
+  accent-color: #1d4ed8;
   width: 17px;
   height: 17px;
   cursor: pointer;
@@ -895,7 +895,7 @@
 }
 
 .admin-ai-full-mode-title {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
   font-size: 1.15rem;
   font-weight: 800;
   color: #ffffff;
@@ -915,7 +915,7 @@
 }
 
 .full-deploy-btn {
-  background: linear-gradient(135deg, #0a74da 0%, #0099ff 100%) !important;
+  background: linear-gradient(135deg, #1d4ed8 0%, #0099ff 100%) !important;
   box-shadow: 0 4px 16px rgba(0, 153, 255, 0.35) !important;
   padding: 0 32px !important;
   font-size: 1rem !important;
@@ -963,7 +963,7 @@
 }
 
 .premium-header-title h3 {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
   font-size: 1.35rem;
   font-weight: 800;
   color: #0b1329;
@@ -1017,7 +1017,7 @@
 }
 
 .premium-complexity-row code {
-  color: #0a74da;
+  color: #1d4ed8;
   font-family: 'JetBrains Mono', monospace;
   font-weight: 700;
 }
@@ -1073,8 +1073,8 @@
 }
 
 .admin-ai-modal-tab-btn.active {
-  color: #0a74da;
-  border-bottom-color: #0a74da;
+  color: #1d4ed8;
+  border-bottom-color: #1d4ed8;
   background: #ffffff;
 }
 
@@ -1118,7 +1118,7 @@
 
 .admin-ai-save-header h3 {
   margin: 0;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
   font-size: 1.15rem;
   font-weight: 800;
   color: #0b1329;
@@ -1155,7 +1155,7 @@
 
 .admin-ai-save-input:focus {
   outline: none;
-  border-color: #0a74da;
+  border-color: #1d4ed8;
 }
 
 .admin-ai-save-stats {
@@ -1179,7 +1179,7 @@
 }
 
 .admin-ai-collections-title {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
   font-size: 1.1rem;
   font-weight: 800;
   color: #0b1329;

@@ -150,7 +150,7 @@
 }
 
 .admin-brand-title {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
   font-weight: 800;
   font-size: 1.12rem;
   letter-spacing: -0.01em;
@@ -239,9 +239,9 @@
   width: 38px;
   height: 38px;
   border-radius: 10px;
-  background: linear-gradient(135deg, #0a74da 0%, #0656a3 100%);
+  background: linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 100%);
   color: #ffffff;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
   font-weight: 800;
   font-size: 0.95rem;
   display: flex;
@@ -336,7 +336,7 @@
 }
 
 .admin-nav-link.active {
-  background: linear-gradient(135deg, rgba(10, 116, 218, 0.22) 0%, rgba(10, 116, 218, 0.1) 100%);
+  background: linear-gradient(135deg, rgba(29, 78, 216, 0.22) 0%, rgba(29, 78, 216, 0.1) 100%);
   color: #38bdf8;
   font-weight: 700;
   border-left: 3px solid #38bdf8;
@@ -355,7 +355,7 @@
   font-weight: 800;
   padding: 2px 7px;
   border-radius: 6px;
-  background: #0a74da;
+  background: #1d4ed8;
   color: #ffffff;
   letter-spacing: 0.04em;
 }
@@ -416,7 +416,7 @@
 .admin-header-content h1,
 .admin-page-title,
 .admin-welcome-content h1 {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
   font-size: 1.65rem;
   font-weight: 800;
   color: #0f172a;
@@ -461,13 +461,13 @@
 }
 
 .admin-btn-primary {
-  background: linear-gradient(135deg, #0a74da 0%, #0656a3 100%);
+  background: linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 100%);
   color: #ffffff;
-  box-shadow: 0 4px 14px rgba(10, 116, 218, 0.25);
+  box-shadow: 0 4px 14px rgba(29, 78, 216, 0.25);
 }
 
 .admin-btn-primary:hover:not(:disabled) {
-  box-shadow: 0 6px 18px rgba(10, 116, 218, 0.35);
+  box-shadow: 0 6px 18px rgba(29, 78, 216, 0.35);
 }
 
 .admin-btn-secondary {
@@ -601,8 +601,8 @@
 
 .admin-search-input:focus-within {
   background: #ffffff;
-  border-color: #0a74da;
-  box-shadow: 0 0 0 3px rgba(10, 116, 218, 0.1);
+  border-color: #1d4ed8;
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.1);
 }
 
 .admin-search-input svg {
@@ -663,9 +663,9 @@
 }
 
 .admin-filter-pill.active {
-  background: #0a74da;
+  background: #1d4ed8;
   color: #ffffff;
-  border-color: #0a74da;
+  border-color: #1d4ed8;
 }
 
 /* ── KPI STATS GRID ───────────────────────────────────────── */
@@ -743,7 +743,7 @@
 }
 
 .admin-stat-value {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
   font-size: 1.85rem;
   font-weight: 800;
   color: #0f172a;
@@ -771,7 +771,7 @@
 }
 
 .admin-section-title {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
   font-size: 1.22rem;
   font-weight: 800;
   color: #0f172a;
@@ -807,8 +807,8 @@
 
 .admin-action-card:hover {
   transform: translateY(-2px);
-  border-color: #0a74da;
-  box-shadow: 0 8px 24px rgba(10, 116, 218, 0.08);
+  border-color: #1d4ed8;
+  box-shadow: 0 8px 24px rgba(29, 78, 216, 0.08);
 }
 
 .admin-action-icon {
@@ -828,7 +828,7 @@
 }
 
 .admin-action-content h3 {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
   font-size: 1rem;
   font-weight: 800;
   color: #0f172a;
@@ -850,7 +850,7 @@
 }
 
 .admin-action-card:hover .admin-action-arrow {
-  color: #0a74da;
+  color: #1d4ed8;
   transform: translateX(4px);
 }
 
@@ -876,7 +876,7 @@
 }
 
 .admin-card-title {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
   font-size: 1.25rem;
   font-weight: 800;
   color: #0f172a;
@@ -889,7 +889,7 @@
 .admin-view-all-btn {
   background: transparent;
   border: none;
-  color: #0a74da;
+  color: #1d4ed8;
   font-size: 0.84rem;
   font-weight: 700;
   display: inline-flex;
@@ -900,7 +900,7 @@
 }
 
 .admin-view-all-btn:hover {
-  color: #0656a3;
+  color: #1e3a8a;
   text-decoration: underline;
 }
 
@@ -941,7 +941,7 @@
 }
 
 .admin-exam-title {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
   font-size: 1.12rem;
   font-weight: 800;
   color: #0f172a;
@@ -1049,7 +1049,7 @@
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.8rem;
   font-weight: 700;
-  color: #0a74da;
+  color: #1d4ed8;
 }
 
 .admin-student-name {
@@ -1101,7 +1101,7 @@
 }
 
 .admin-grade-badge {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
   font-weight: 800;
   padding: 3px 8px;
   border-radius: 6px;
@@ -1135,8 +1135,8 @@
 
 .admin-pagination-btn:hover:not(:disabled) {
   background: #f8fafc;
-  border-color: #0a74da;
-  color: #0a74da;
+  border-color: #1d4ed8;
+  color: #1d4ed8;
 }
 
 .admin-pagination-btn:disabled {
@@ -1167,9 +1167,9 @@
 }
 
 .admin-pagination-number.active {
-  background: #0a74da;
+  background: #1d4ed8;
   color: #ffffff;
-  border-color: #0a74da;
+  border-color: #1d4ed8;
 }
 
 /* ── CREATE EXAM WIZARD & STEPS ───────────────────────────── */
@@ -1204,7 +1204,7 @@
   background: #f1f5f9;
   border: 2px solid #cbd5e1;
   color: #64748b;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
   font-weight: 800;
   font-size: 0.9rem;
   display: flex;
@@ -1216,9 +1216,9 @@
 
 .admin-step-circle.active {
   background: #eff6ff;
-  border-color: #0a74da;
-  color: #0a74da;
-  box-shadow: 0 0 0 4px rgba(10, 116, 218, 0.15);
+  border-color: #1d4ed8;
+  color: #1d4ed8;
+  box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.15);
 }
 
 .admin-step-circle.completed {
@@ -1254,7 +1254,7 @@
 }
 
 .admin-step-title {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
   font-size: 1.3rem;
   font-weight: 800;
   color: #0f172a;
@@ -1289,10 +1289,10 @@
 }
 
 .admin-question-number {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
   font-weight: 800;
   font-size: 1rem;
-  color: #0a74da;
+  color: #1d4ed8;
 }
 
 .admin-question-type {
@@ -1440,7 +1440,7 @@
 }
 
 .admin-usage-value {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
   font-size: 1.5rem;
   font-weight: 800;
   color: #0f172a;
@@ -1520,8 +1520,8 @@ select.admin-form-input {
 
 .admin-form-input:focus {
   background: #ffffff;
-  border-color: #0a74da;
-  box-shadow: 0 0 0 3px rgba(10, 116, 218, 0.12);
+  border-color: #1d4ed8;
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
 }
 
 .admin-form-input.error {
@@ -1600,7 +1600,7 @@ select.admin-form-input {
 }
 
 .admin-modal-title {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
   font-size: 1.25rem;
   font-weight: 800;
   color: #0f172a;
@@ -1644,7 +1644,7 @@ select.admin-form-input {
 }
 
 .admin-empty-state h3 {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
   font-size: 1.15rem;
   font-weight: 800;
   color: #0f172a;
@@ -1669,7 +1669,94 @@ select.admin-form-input {
   width: 44px;
   height: 44px;
   border: 3px solid #e2e8f0;
-  border-top-color: #0a74da;
+  border-top-color: #1d4ed8;
   border-radius: 50%;
   animation: admin-spin 0.8s linear infinite;
+}
+
+
+/* ── NEXIFY DARK MODE OVERRIDES FOR SHARED MODAL & TABLE PRIMITIVES ─────── */
+[data-theme="dark"] .admin-page-header,
+[data-theme="dark"] .admin-welcome-section,
+[data-theme="dark"] .admin-content-card,
+[data-theme="dark"] .admin-stat-card,
+[data-theme="dark"] .admin-action-card,
+[data-theme="dark"] .admin-exam-card,
+[data-theme="dark"] .admin-modal,
+[data-theme="dark"] .admin-step-content,
+[data-theme="dark"] .admin-steps-indicator {
+  background: var(--sf, #0f172a);
+  border-color: var(--bd, #1e293b);
+  color: var(--tx, #f8fafc);
+}
+
+[data-theme="dark"] .admin-modal-header {
+  background: var(--s2, #162033);
+  border-color: var(--bd, #1e293b);
+}
+
+[data-theme="dark"] .admin-header-content h1,
+[data-theme="dark"] .admin-page-title,
+[data-theme="dark"] .admin-modal-title,
+[data-theme="dark"] .admin-card-title,
+[data-theme="dark"] .admin-stat-value,
+[data-theme="dark"] .admin-exam-title,
+[data-theme="dark"] .admin-student-name,
+[data-theme="dark"] .admin-empty-state h3 {
+  color: var(--tx, #f8fafc);
+}
+
+[data-theme="dark"] .admin-header-content p,
+[data-theme="dark"] .admin-page-subtitle,
+[data-theme="dark"] .admin-stat-label,
+[data-theme="dark"] .admin-stat-sub,
+[data-theme="dark"] .admin-student-email,
+[data-theme="dark"] .admin-empty-state p {
+  color: var(--mu, #94a3b8);
+}
+
+[data-theme="dark"] .admin-btn-secondary,
+[data-theme="dark"] .admin-btn-ghost {
+  background: var(--s2, #162033);
+  border-color: var(--bd2, #334155);
+  color: var(--tx, #f8fafc);
+}
+
+[data-theme="dark"] .admin-form-input,
+[data-theme="dark"] .admin-search-input {
+  background: var(--s2, #162033);
+  border-color: var(--bd, #1e293b);
+  color: var(--tx, #f8fafc);
+}
+
+[data-theme="dark"] .admin-form-input:focus,
+[data-theme="dark"] .admin-search-input:focus-within {
+  background: var(--sf, #0f172a);
+  border-color: var(--c1, #60a5fa);
+}
+
+[data-theme="dark"] .admin-search-input input {
+  color: var(--tx, #f8fafc);
+}
+
+[data-theme="dark"] .admin-form-label {
+  color: var(--tx, #e2e8f0);
+}
+
+[data-theme="dark"] .admin-table th,
+[data-theme="dark"] .admin-data-table th {
+  background: var(--s2, #162033);
+  color: var(--mu, #94a3b8);
+  border-color: var(--bd, #1e293b);
+}
+
+[data-theme="dark"] .admin-table td,
+[data-theme="dark"] .admin-data-table td {
+  border-color: var(--bd, #1e293b);
+  color: var(--tx, #e2e8f0);
+}
+
+[data-theme="dark"] .admin-table tr:hover td,
+[data-theme="dark"] .admin-data-table tr:hover td {
+  background: var(--s2, #162033);
 }

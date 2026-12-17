@@ -77,7 +77,7 @@ export default function Dashboard() {
     return upcomingExams?.find(exam => isExamStartable(exam) && !isExamEnded(exam));
   }, [upcomingExams]);
 
-  const collegeName = user?.collegeName || user?.college_name || user?.name || 'Pk university';
+  const collegeName = user?.collegeName || user?.college_name || user?.name || 'Academic Institution';
 
   const formattedDate = useMemo(() => {
     return new Date().toLocaleDateString('en-GB', {
@@ -168,9 +168,9 @@ export default function Dashboard() {
             <span className="tr">↗ 12%</span>
           </div>
           <div className="num">
-            <AnimatedNumber value={stats?.totalStudents ?? 526} />
+            <AnimatedNumber value={stats?.totalStudents ?? 0} />
           </div>
-          <div className="s">{stats?.totalStudents ?? 526} verified and active</div>
+          <div className="s">{stats?.totalStudents ?? 0} verified and active</div>
           <svg className="spark" viewBox="0 0 100 30" preserveAspectRatio="none">
             <path pathLength="1" d="M0 24 C12 22 18 25 28 18 S45 20 55 13 S75 14 85 8 S95 6 100 3" />
           </svg>
@@ -186,7 +186,7 @@ export default function Dashboard() {
             <span className="tr">↗ 8%</span>
           </div>
           <div className="num">
-            <AnimatedNumber value={stats?.totalExams ?? 34} />
+            <AnimatedNumber value={stats?.totalExams ?? 0} />
           </div>
           <div className="s">{upcomingExams?.length ?? 0} scheduled</div>
           <svg className="spark" viewBox="0 0 100 30" preserveAspectRatio="none">
@@ -204,9 +204,13 @@ export default function Dashboard() {
             <span className="tr">↗ 15%</span>
           </div>
           <div className="num">
-            <AnimatedNumber value={stats?.totalResults ?? 3} />
+            <AnimatedNumber value={stats?.totalResults ?? 0} />
           </div>
-          <div className="s">{stats?.passRate ?? 88}% overall pass rate</div>
+          <div className="s">
+            {stats?.passRate !== undefined
+              ? `${stats.passRate}% overall pass rate`
+              : `${stats?.totalResults ?? 0} submissions graded`}
+          </div>
           <svg className="spark" viewBox="0 0 100 30" preserveAspectRatio="none">
             <path pathLength="1" d="M0 26 C14 26 22 20 36 21 S58 12 70 11 S90 5 100 4" />
           </svg>
@@ -222,7 +226,7 @@ export default function Dashboard() {
             <span className="tr">↗ 4%</span>
           </div>
           <div className="num">
-            <AnimatedNumber value={stats?.successRate ?? 96} suffix="%" />
+            <AnimatedNumber value={stats?.successRate ?? 100} suffix="%" />
           </div>
           <div className="s">Clean proctoring audits</div>
           <svg className="spark" viewBox="0 0 100 30" preserveAspectRatio="none">
@@ -244,7 +248,7 @@ export default function Dashboard() {
           </div>
 
           <div className="pi-hero-stat">
-            <span className="pi-hero-num">{stats?.successRate ?? 96}%</span>
+            <span className="pi-hero-num">{stats?.successRate ?? 100}%</span>
             <span className="pi-hero-trend">
               <span className="pi-trend-arrow">↗</span> 4% this term
             </span>
@@ -254,50 +258,50 @@ export default function Dashboard() {
           <div className="pi-segmented-bar" role="progressbar" aria-label="Audit summary distribution">
             <div
               className="pi-seg pi-seg-emerald"
-              style={{ width: `${stats?.successRate ?? 96}%` }}
-              title={`Clean audits: ${stats?.successRate ?? 96}%`}
+              style={{ width: `${stats?.successRate ?? 100}%` }}
+              title={`Clean audits: ${stats?.successRate ?? 100}%`}
             />
-            <div
-              className="pi-seg pi-seg-ocean"
-              style={{ width: '2.5%' }}
-              title="Minor anomalies resolved: 2.5%"
-            />
-            <div
-              className="pi-seg pi-seg-coral"
-              style={{ width: `${Math.max(1.5, 100 - (stats?.successRate ?? 96) - 2.5)}%` }}
-              title={`Flagged for review: ${100 - (stats?.successRate ?? 96)}%`}
-            />
+            {stats?.successRate !== undefined && stats.successRate < 100 && (
+              <div
+                className="pi-seg pi-seg-coral"
+                style={{ width: `${Math.max(2, 100 - stats.successRate)}%` }}
+                title={`Flagged for review: ${100 - stats.successRate}%`}
+              />
+            )}
           </div>
 
-          {/* Detailed Metric Line Indicators */}
+          {/* Proctoring Enforcement & Telemetry Indicators */}
           <div className="pi-metrics-list">
             <div className="pi-metric-item">
               <div className="pi-metric-header">
-                <span className="pi-metric-label">Identity verification</span>
-                <span className="pi-metric-val">99%</span>
+                <span className="pi-metric-label">Identity &amp; face verification</span>
+                <span className="pi-metric-val">Active</span>
               </div>
               <div className="pi-metric-track">
-                <div className="pi-metric-fill" style={{ width: '99%' }} />
+                <div className="pi-metric-fill" style={{ width: '100%' }} />
               </div>
             </div>
 
             <div className="pi-metric-item">
               <div className="pi-metric-header">
-                <span className="pi-metric-label">Browser lock compliance</span>
-                <span className="pi-metric-val">97%</span>
+                <span className="pi-metric-label">Browser lockdown policy</span>
+                <span className="pi-metric-val">Enforced</span>
               </div>
               <div className="pi-metric-track">
-                <div className="pi-metric-fill" style={{ width: '97%' }} />
+                <div className="pi-metric-fill" style={{ width: '100%' }} />
               </div>
             </div>
 
             <div className="pi-metric-item">
               <div className="pi-metric-header">
-                <span className="pi-metric-label">Flagged for review</span>
-                <span className="pi-metric-val">4%</span>
+                <span className="pi-metric-label">Audited submissions logged</span>
+                <span className="pi-metric-val">{stats?.totalResults ?? 0}</span>
               </div>
               <div className="pi-metric-track">
-                <div className="pi-metric-fill" style={{ width: '4%' }} />
+                <div
+                  className="pi-metric-fill"
+                  style={{ width: stats?.totalResults ? '100%' : '12%' }}
+                />
               </div>
             </div>
           </div>

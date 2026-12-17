@@ -804,7 +804,7 @@ export default function Results() {
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '12px' }}>
                 <div style={{ background: 'var(--sf, #ffffff)', border: '1px solid var(--bd, #e6e9f0)', borderRadius: '10px', padding: '14px', textAlign: 'center' }}>
                   <div style={{ fontSize: '0.74rem', color: 'var(--mu, #667085)', fontWeight: 700, textTransform: 'uppercase' }}>Marks Earned</div>
-                  <div style={{ fontFamily: 'Newsreader, serif', fontSize: '1.6rem', fontWeight: 700, color: 'var(--c1, #2563eb)', marginTop: '4px' }}>
+                  <div style={{ fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif", fontSize: '1.6rem', fontWeight: 700, color: 'var(--c1, #1d4ed8)', marginTop: '4px' }}>
                     {viewModal.result.marks_obtained !== undefined ? parseFloat(viewModal.result.marks_obtained).toFixed(2) : '0.00'}
                   </div>
                   <div style={{ fontSize: '0.76rem', color: 'var(--mu, #667085)' }}>Out of {viewModal.result.total_marks || 100}</div>
@@ -812,7 +812,7 @@ export default function Results() {
 
                 <div style={{ background: 'var(--sf, #ffffff)', border: '1px solid var(--bd, #e6e9f0)', borderRadius: '10px', padding: '14px', textAlign: 'center' }}>
                   <div style={{ fontSize: '0.74rem', color: 'var(--mu, #667085)', fontWeight: 700, textTransform: 'uppercase' }}>Percentage</div>
-                  <div style={{ fontFamily: 'Newsreader, serif', fontSize: '1.6rem', fontWeight: 700, color: 'var(--tx, #101828)', marginTop: '4px' }}>
+                  <div style={{ fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif", fontSize: '1.6rem', fontWeight: 700, color: 'var(--tx, #0f172a)', marginTop: '4px' }}>
                     {viewModal.result.percentage !== undefined ? parseFloat(viewModal.result.percentage).toFixed(2) : '0.00'}%
                   </div>
                   <div style={{ fontSize: '0.76rem', color: 'var(--mu, #667085)' }}>Pass mark: {viewModal.result.exam_passing_marks || '40'}%</div>

@@ -675,7 +675,7 @@ const Login = ({ role }) => {
           <div className="login-modal-card" onClick={(e) => e.stopPropagation()}>
             <div className="login-modal-header">
               <div className="login-modal-title">
-                <Building2 size={20} color="#0a74da" />
+                <Building2 size={20} color="#1d4ed8" />
                 <span>College Admin Password Reset</span>
               </div>
               <button
@@ -761,7 +761,7 @@ const Login = ({ role }) => {
                     <button
                       type="button"
                       onClick={() => setAdminForgotStep('reset')}
-                      style={{ background: 'none', border: 'none', color: '#0a74da', fontSize: '0.84rem', fontWeight: 600, cursor: 'pointer' }}
+                      style={{ background: 'none', border: 'none', color: '#1d4ed8', fontSize: '0.84rem', fontWeight: 600, cursor: 'pointer' }}
                     >
                       Already have a 6-digit code? Enter code →
                     </button>
@@ -888,7 +888,7 @@ const Login = ({ role }) => {
           <div className="login-modal-card" onClick={(e) => e.stopPropagation()}>
             <div className="login-modal-header">
               <div className="login-modal-title">
-                <GraduationCap size={22} color="#0a74da" />
+                <GraduationCap size={22} color="#1d4ed8" />
                 <span>Student Login &amp; Password Assistance</span>
               </div>
               <button

@@ -1,12 +1,6 @@
 /* ═══════════════════════════════════════════════════════════
-   Register.css — ExamShield Institutional Registration
-   Matching Landing Page & Login Theme:
-   --landing-yellow: #ffc61c;
-   --landing-yellow-deep: #0a74da;
-   --landing-text: #2d3138;
-   --landing-muted: #8a8f97;
-   --landing-card-bg: rgba(255, 255, 255, 0.94);
-   --landing-shadow: 0 16px 38px rgba(191, 156, 53, 0.16);
+   Register.css — Nexify Examina Institutional Registration
+   Unified Enterprise Theme: White / Slate / Obsidian Navy / Royal Cobalt
    ═══════════════════════════════════════════════════════════ */
 
 .register-page-section {
@@ -32,39 +26,38 @@
   align-items: center;
   gap: 8px;
   padding: 6px 16px;
-  background: rgba(255, 255, 255, 0.92);
-  border: 1px solid rgba(255, 184, 0, 0.38);
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
   border-radius: 999px;
   font-size: 0.78rem;
   font-weight: 700;
-  color: #8f6400;
+  color: #1d4ed8;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   margin-bottom: 16px;
-  backdrop-filter: blur(8px);
-  box-shadow: 0 4px 14px rgba(191, 156, 53, 0.1);
+  box-shadow: 0 2px 8px rgba(29, 78, 216, 0.08);
 }
 
 .register-eyebrow-pill svg {
-  color: #d97706;
+  color: #1d4ed8;
 }
 
 .register-page-title {
-  font-family: 'Newsreader', Georgia, serif;
-  font-size: clamp(2.2rem, 3.8vw, 3rem);
-  font-weight: 600;
-  color: var(--landing-text, #1f2430);
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-size: clamp(2rem, 3.6vw, 2.75rem);
+  font-weight: 800;
+  color: #0b1329;
   line-height: 1.15;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
   margin: 0 0 12px;
 }
 
 .register-page-title span {
-  color: #0a74da;
+  color: #1d4ed8;
 }
 
 .register-page-subtitle {
-  color: var(--landing-muted, #64748b);
+  color: #475569;
   font-size: 1rem;
   line-height: 1.6;
   margin: 0 auto;
@@ -88,12 +81,11 @@
 
 /* Left Column: Trust & Value Proposition Card */
 .register-value-card {
-  background: linear-gradient(175deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 250, 240, 0.92) 100%);
-  border: 1px solid rgba(255, 184, 0, 0.28);
+  background: linear-gradient(175deg, #ffffff 0%, #f8fafc 100%);
+  border: 1px solid #e2e8f0;
   border-radius: 24px;
   padding: 34px 28px;
-  box-shadow: 0 18px 40px rgba(191, 156, 53, 0.12);
-  backdrop-filter: blur(12px);
+  box-shadow: 0 18px 40px -12px rgba(11, 19, 41, 0.1);
   position: relative;
   overflow: hidden;
 }
@@ -105,7 +97,7 @@
   right: -50px;
   width: 140px;
   height: 140px;
-  background: radial-gradient(circle, rgba(255, 198, 28, 0.25), transparent 70%);
+  background: radial-gradient(circle, rgba(29, 78, 216, 0.12), transparent 70%);
   border-radius: 50%;
   pointer-events: none;
 }
@@ -115,22 +107,23 @@
   align-items: center;
   gap: 7px;
   padding: 5px 12px;
-  background: #f0fdf4;
-  border: 1px solid #bbf7d0;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
   border-radius: 8px;
   font-size: 0.75rem;
   font-weight: 700;
-  color: #166534;
+  color: #047857;
   text-transform: uppercase;
   letter-spacing: 0.04em;
   margin-bottom: 18px;
 }
 
 .register-value-title {
-  font-family: 'Newsreader', Georgia, serif;
-  font-size: 1.55rem;
-  font-weight: 600;
-  color: #1e293b;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #0b1329;
   line-height: 1.25;
   margin: 0 0 10px;
 }
@@ -159,12 +152,12 @@
   width: 36px;
   height: 36px;
   border-radius: 10px;
-  background: rgba(10, 116, 218, 0.08);
-  border: 1px solid rgba(10, 116, 218, 0.2);
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #0a74da;
+  color: #1d4ed8;
   flex-shrink: 0;
   margin-top: 2px;
 }
@@ -185,8 +178,8 @@
 
 /* Trial Guarantee Banner */
 .register-trial-guarantee {
-  background: #ffffff;
-  border: 1px dashed rgba(255, 184, 0, 0.5);
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
   border-radius: 14px;
   padding: 14px 18px;
   display: flex;
@@ -196,31 +189,30 @@
 }
 
 .register-trial-icon {
-  color: #d97706;
+  color: #1d4ed8;
   flex-shrink: 0;
 }
 
 .register-trial-text h5 {
   font-size: 0.85rem;
   font-weight: 700;
-  color: #92400e;
+  color: #0b1329;
   margin: 0 0 2px;
 }
 
 .register-trial-text p {
   font-size: 0.78rem;
-  color: #78350f;
+  color: #475569;
   margin: 0;
 }
 
 /* Right Column: Registration Card */
 .register-card {
-  background: var(--landing-card-bg, rgba(255, 255, 255, 0.96));
-  border: 1px solid rgba(255, 184, 0, 0.28);
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
   border-radius: 24px;
   padding: 34px 34px 30px;
-  box-shadow: var(--landing-shadow, 0 18px 42px rgba(191, 156, 53, 0.16));
-  backdrop-filter: blur(14px);
+  box-shadow: 0 20px 44px -14px rgba(11, 19, 41, 0.12), 0 4px 12px rgba(11, 19, 41, 0.04);
   position: relative;
 }
 
@@ -268,10 +260,10 @@
 }
 
 .register-step-item.active .register-step-circle {
-  background: #0a74da;
-  border-color: #0a74da;
+  background: #1d4ed8;
+  border-color: #1d4ed8;
   color: #ffffff;
-  box-shadow: 0 4px 14px rgba(10, 116, 218, 0.35);
+  box-shadow: 0 4px 14px rgba(29, 78, 216, 0.3);
 }
 
 .register-step-item.completed .register-step-circle {
@@ -300,7 +292,7 @@
 }
 
 .register-step-item.active .register-step-name {
-  color: #0a74da;
+  color: #1d4ed8;
 }
 
 .register-step-connector {
@@ -481,13 +473,13 @@
 
 .register-input:focus {
   outline: none;
-  border-color: #0a74da;
+  border-color: #1d4ed8;
   box-shadow: 0 0 0 3px rgba(10, 116, 218, 0.14);
 }
 
 .register-input:focus + .register-input-icon,
 .register-input:focus ~ .register-input-icon {
-  color: #0a74da;
+  color: #1d4ed8;
 }
 
 .register-input-toggle {
@@ -569,7 +561,7 @@
 .register-terms-checkbox {
   width: 16px;
   height: 16px;
-  accent-color: #0a74da;
+  accent-color: #1d4ed8;
   margin-top: 2px;
   border-radius: 4px;
   cursor: pointer;
@@ -607,7 +599,7 @@
 .register-btn-primary {
   flex: 1;
   height: 48px;
-  background: linear-gradient(135deg, #0a74da 0%, #0656a3 100%);
+  background: linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 100%);
   border: none;
   border-radius: 12px;
   font-size: 0.95rem;
@@ -646,7 +638,7 @@
 }
 
 .register-card-meta a {
-  color: #0a74da;
+  color: #1d4ed8;
   font-weight: 700;
   text-decoration: none;
 }
@@ -676,5 +668,5 @@
 }
 
 .register-meta-student-pill svg {
-  color: #0a74da;
+  color: #1d4ed8;
 }

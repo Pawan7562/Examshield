@@ -7,7 +7,7 @@
   width: 100%;
   max-width: 1360px;
   margin: 0 auto;
-  font-family: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   color: var(--tx, #0f172a);
   padding: 8px 12px 64px;
 }
@@ -31,7 +31,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: var(--c1, #0a74da);
+  color: var(--c1, #1d4ed8);
   font-size: 0.82rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -40,9 +40,9 @@
 }
 
 .admin-page-title {
-  font-family: 'Newsreader', Georgia, serif;
-  font-size: 2.35rem;
-  font-weight: 500;
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
   letter-spacing: -0.025em;
   color: var(--tx, #0f172a);
   margin: 0 0 8px 0;
@@ -154,7 +154,7 @@
 }
 
 .admin-current-plan-name span:first-child {
-  font-family: 'Newsreader', Georgia, serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 1.85rem;
   font-weight: 500;
   letter-spacing: -0.015em;
@@ -264,7 +264,7 @@
 }
 
 .admin-plan-price {
-  font-family: 'Newsreader', Georgia, serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 2.4rem;
   font-weight: 500;
   letter-spacing: -0.02em;
@@ -273,7 +273,7 @@
 }
 
 .admin-price-period {
-  font-family: 'Hanken Grotesk', sans-serif;
+  font-family: 'Inter', sans-serif;
   font-size: 0.95rem;
   color: #94a3b8;
   font-weight: 500;
@@ -319,7 +319,7 @@
 }
 
 .admin-quota-card:hover {
-  border-color: var(--c1, #0a74da);
+  border-color: var(--c1, #1d4ed8);
   transform: translateY(-2px);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
 }
@@ -346,7 +346,7 @@
 .admin-quota-percent {
   font-size: 0.82rem;
   font-weight: 700;
-  color: var(--c1, #0a74da);
+  color: var(--c1, #1d4ed8);
   font-variant-numeric: tabular-nums;
 }
 
@@ -357,7 +357,7 @@
 }
 
 .admin-quota-current {
-  font-family: 'Newsreader', Georgia, serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 2.1rem;
   font-weight: 500;
   color: var(--tx, #0f172a);
@@ -402,7 +402,7 @@
 }
 
 .admin-quota-link {
-  color: var(--c1, #0a74da);
+  color: var(--c1, #1d4ed8);
   font-weight: 600;
   text-decoration: none;
   transition: color 0.15s ease;
@@ -439,7 +439,7 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-family: 'Newsreader', Georgia, serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 1.6rem;
   font-weight: 500;
   color: var(--tx, #0f172a);
@@ -494,7 +494,7 @@
   background: transparent;
   padding: 8px 18px;
   border-radius: 999px;
-  font-family: 'Hanken Grotesk', sans-serif;
+  font-family: 'Inter', sans-serif;
   font-size: 0.88rem;
   font-weight: 600;
   color: var(--mu, #64748b);
@@ -558,8 +558,8 @@
 }
 
 .admin-plan-card.current {
-  border: 2px solid var(--c1, #0a74da);
-  background: linear-gradient(180deg, var(--sf, #ffffff) 0%, rgba(10, 116, 218, 0.02) 100%);
+  border: 2px solid var(--c1, #1d4ed8);
+  background: linear-gradient(180deg, var(--sf, #ffffff) 0%, rgba(29, 78, 216, 0.02) 100%);
 }
 
 .admin-plan-card.popular {
@@ -594,7 +594,7 @@
 }
 
 .admin-plan-name {
-  font-family: 'Newsreader', Georgia, serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 1.5rem;
   font-weight: 500;
   color: var(--tx, #0f172a);
@@ -631,7 +631,7 @@
 }
 
 .admin-plan-card .admin-plan-price {
-  font-family: 'Newsreader', Georgia, serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 2.3rem;
   font-weight: 500;
   color: var(--tx, #0f172a);
@@ -762,7 +762,7 @@
 .admin-matrix-table th {
   padding: 16px 20px;
   background: var(--s2, #f8fafc);
-  font-family: 'Hanken Grotesk', sans-serif;
+  font-family: 'Inter', sans-serif;
   font-weight: 700;
   color: var(--tx, #0f172a);
   border-bottom: 1px solid var(--bd, #e2e8f0);
@@ -784,7 +784,7 @@
 }
 
 .admin-matrix-table tr:hover td {
-  background: rgba(10, 116, 218, 0.02);
+  background: rgba(29, 78, 216, 0.02);
 }
 
 /* ── ENTERPRISE CUSTOM VOLUME BANNER ─────────────────────── */
@@ -825,7 +825,7 @@
 }
 
 .enterprise-banner-content h3 {
-  font-family: 'Newsreader', Georgia, serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 1.65rem;
   font-weight: 500;
   letter-spacing: -0.015em;
@@ -848,7 +848,7 @@
   border: none;
   padding: 13px 24px;
   border-radius: 12px;
-  font-family: 'Hanken Grotesk', sans-serif;
+  font-family: 'Inter', sans-serif;
   font-size: 0.92rem;
   font-weight: 700;
   display: inline-flex;
@@ -881,7 +881,7 @@
 }
 
 .admin-faq-item.open {
-  border-color: var(--c1, #0a74da);
+  border-color: var(--c1, #1d4ed8);
 }
 
 .admin-faq-question {
@@ -892,7 +892,7 @@
   padding: 16px 20px;
   background: transparent;
   border: none;
-  font-family: 'Hanken Grotesk', sans-serif;
+  font-family: 'Inter', sans-serif;
   font-size: 0.95rem;
   font-weight: 600;
   color: var(--tx, #0f172a);
@@ -941,7 +941,7 @@
 }
 
 .admin-payment-content h3 {
-  font-family: 'Newsreader', Georgia, serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 1.25rem;
   font-weight: 500;
   color: var(--tx, #0f172a);
@@ -1006,7 +1006,7 @@
 }
 
 .admin-modal-title {
-  font-family: 'Newsreader', Georgia, serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 1.45rem;
   font-weight: 500;
   color: var(--tx, #0f172a);
@@ -1071,7 +1071,7 @@
   border: 1px solid var(--bd, #e2e8f0);
   background: var(--sf, #ffffff);
   color: var(--tx, #0f172a);
-  font-family: 'Hanken Grotesk', sans-serif;
+  font-family: 'Inter', sans-serif;
   font-size: 0.9rem;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
@@ -1080,8 +1080,8 @@
 .admin-form-select:focus,
 .admin-form-textarea:focus {
   outline: none;
-  border-color: var(--c1, #0a74da);
-  box-shadow: 0 0 0 3px rgba(10, 116, 218, 0.12);
+  border-color: var(--c1, #1d4ed8);
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
 }
 
 .admin-modal-actions {
@@ -1098,7 +1098,7 @@
 }
 
 .certificate-frame {
-  border: 4px double #0a74da;
+  border: 4px double #1d4ed8;
   padding: 28px;
   background: #fcfbf9;
   border-radius: 12px;
@@ -1113,7 +1113,7 @@
 
 .certificate-header {
   text-align: center;
-  border-bottom: 2px solid rgba(10, 116, 218, 0.2);
+  border-bottom: 2px solid rgba(29, 78, 216, 0.2);
   padding-bottom: 16px;
   margin-bottom: 20px;
 }
@@ -1122,11 +1122,11 @@
   font-size: 0.72rem;
   letter-spacing: 0.12em;
   font-weight: 800;
-  color: #0a74da;
+  color: #1d4ed8;
 }
 
 .cert-title {
-  font-family: 'Newsreader', Georgia, serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 1.8rem;
   font-weight: 600;
   margin: 6px 0 2px 0;
@@ -1177,7 +1177,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-top: 1px dashed rgba(10, 116, 218, 0.3);
+  border-top: 1px dashed rgba(29, 78, 216, 0.3);
   padding-top: 16px;
 }
 
@@ -1187,7 +1187,7 @@
   gap: 8px;
   font-size: 0.72rem;
   font-weight: 800;
-  color: #0a74da;
+  color: #1d4ed8;
   letter-spacing: 0.08em;
 }
 

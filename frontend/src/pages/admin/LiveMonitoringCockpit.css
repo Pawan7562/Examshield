@@ -7,7 +7,7 @@
   min-height: calc(100vh - 120px);
   background: var(--sf);
   color: var(--tx);
-  font-family: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   margin: 0 0 32px;
   padding: 28px 32px 56px;
   border-radius: var(--rad, 16px);
@@ -91,7 +91,7 @@
 
 .cockpit-title-meta h1 {
   margin: 0;
-  font-family: 'Newsreader', Georgia, serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 1.6rem;
   font-weight: 500;
   letter-spacing: -0.02em;
@@ -103,7 +103,7 @@
 }
 
 .cockpit-live-pill {
-  font-family: 'Hanken Grotesk', -apple-system, sans-serif;
+  font-family: 'Inter', -apple-system, sans-serif;
   font-size: 0.68rem;
   font-weight: 800;
   text-transform: uppercase;
@@ -123,7 +123,7 @@
 
 .cockpit-title-meta p {
   margin: 4px 0 0;
-  font-family: 'Hanken Grotesk', -apple-system, sans-serif;
+  font-family: 'Inter', -apple-system, sans-serif;
   font-size: 0.84rem;
   color: var(--mu);
 }
@@ -144,7 +144,7 @@
   background: var(--s2);
   border: 1px solid var(--bd);
   color: var(--tx);
-  font-family: 'Hanken Grotesk', -apple-system, sans-serif;
+  font-family: 'Inter', -apple-system, sans-serif;
   font-size: 0.84rem;
   font-weight: 600;
   padding: 8px 34px 8px 14px;
@@ -172,7 +172,7 @@
   gap: 7px;
   padding: 8px 14px;
   border-radius: 9px;
-  font-family: 'Hanken Grotesk', -apple-system, sans-serif;
+  font-family: 'Inter', -apple-system, sans-serif;
   font-size: 0.82rem;
   font-weight: 600;
   cursor: pointer;
@@ -282,7 +282,7 @@
 }
 
 .cockpit-kpi-value {
-  font-family: 'Newsreader', Georgia, serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 1.7rem;
   font-weight: 500;
   color: var(--tx);
@@ -292,7 +292,7 @@
 }
 
 .cockpit-kpi-label {
-  font-family: 'Hanken Grotesk', -apple-system, sans-serif;
+  font-family: 'Inter', -apple-system, sans-serif;
   font-size: 0.72rem;
   font-weight: 600;
   color: var(--mu);
@@ -328,7 +328,7 @@
   color: var(--mu);
   padding: 6px 13px;
   border-radius: 99px;
-  font-family: 'Hanken Grotesk', -apple-system, sans-serif;
+  font-family: 'Inter', -apple-system, sans-serif;
   font-size: 0.78rem;
   font-weight: 600;
   cursor: pointer;
@@ -389,7 +389,7 @@
   color: var(--tx);
   padding: 7px 12px 7px 34px;
   border-radius: 8px;
-  font-family: 'Hanken Grotesk', -apple-system, sans-serif;
+  font-family: 'Inter', -apple-system, sans-serif;
   font-size: 0.82rem;
   outline: none;
   box-sizing: border-box;
@@ -672,7 +672,7 @@
   flex: 1;
   padding: 6px 8px;
   border-radius: 6px;
-  font-family: 'Hanken Grotesk', -apple-system, sans-serif;
+  font-family: 'Inter', -apple-system, sans-serif;
   font-size: 0.74rem;
   font-weight: 600;
   cursor: pointer;
@@ -745,7 +745,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  font-family: 'Newsreader', Georgia, serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 0.98rem;
   font-weight: 600;
   color: var(--tx);
@@ -904,7 +904,7 @@
 
 .cockpit-modal-title {
   margin: 0;
-  font-family: 'Newsreader', Georgia, serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 1.25rem;
   font-weight: 600;
   color: var(--tx);
@@ -942,7 +942,7 @@
   color: var(--tx);
   padding: 9px 13px;
   border-radius: 8px;
-  font-family: 'Hanken Grotesk', -apple-system, sans-serif;
+  font-family: 'Inter', -apple-system, sans-serif;
   font-size: 0.78rem;
   font-weight: 600;
   cursor: pointer;
@@ -964,7 +964,7 @@
   border-radius: 8px;
   color: var(--tx);
   padding: 10px 13px;
-  font-family: 'Hanken Grotesk', -apple-system, sans-serif;
+  font-family: 'Inter', -apple-system, sans-serif;
   font-size: 0.84rem;
   resize: vertical;
   outline: none;
@@ -1001,7 +1001,7 @@
 
 .cockpit-empty-banner h3 {
   margin: 0;
-  font-family: 'Newsreader', Georgia, serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 1.25rem;
   font-weight: 500;
   color: var(--tx);
@@ -1043,7 +1043,7 @@
 
 .proctor-quad-title {
   margin: 0;
-  font-family: 'Newsreader', Georgia, serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 1.15rem;
   font-weight: 500;
   color: var(--tx);
@@ -1056,7 +1056,7 @@
   background: var(--prs, rgba(37, 99, 235, 0.12));
   border: 1px solid var(--c1, #2563eb);
   color: var(--c1, #2563eb);
-  font-family: 'Hanken Grotesk', -apple-system, sans-serif;
+  font-family: 'Inter', -apple-system, sans-serif;
   font-size: 0.74rem;
   font-weight: 700;
   padding: 3px 10px;

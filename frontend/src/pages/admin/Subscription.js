@@ -42,10 +42,10 @@ const planConfig = {
     badge: 'Departmental'
   },
   standard: { 
-    color: '#0a74da', 
+    color: '#1d4ed8', 
     bg: 'rgba(10, 116, 218, 0.1)', 
     icon: Star,
-    gradient: 'linear-gradient(135deg, #0a74da 0%, #0656a3 100%)',
+    gradient: 'linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 100%)',
     badge: 'Institutional Growth'
   },
   premium: { 
@@ -364,7 +364,7 @@ export default function Subscription() {
         order_id: orderId,
         name: 'Nexify Examina Enterprise',
         description: `${planDetails.name} Institutional License (${billingCycle.toUpperCase()})`,
-        theme: { color: '#0a74da' },
+        theme: { color: '#1d4ed8' },
         handler: async (response) => {
           try {
             await subscriptionAPI.verifyPayment({ 
@@ -529,10 +529,10 @@ export default function Subscription() {
         <div className="lq-metric-card">
           <div className="lq-metric-top">
             <span className="lq-metric-label">
-              <Users size={14} color="#0a74da" />
+              <Users size={14} color="#1d4ed8" />
               Candidate Seats
             </span>
-            <span style={{ fontSize: '0.82rem', fontWeight: 700, color: '#0a74da' }}>
+            <span style={{ fontSize: '0.82rem', fontWeight: 700, color: '#1d4ed8' }}>
               {isUnlimitedStudents ? 'Unlimited' : `${studentPercent}%`}
             </span>
           </div>
@@ -547,7 +547,7 @@ export default function Subscription() {
               className="lq-metric-fill" 
               style={{ 
                 width: `${studentPercent}%`,
-                background: studentPercent > 90 ? '#ef4444' : studentPercent > 70 ? '#f59e0b' : '#0a74da'
+                background: studentPercent > 90 ? '#ef4444' : studentPercent > 70 ? '#f59e0b' : '#1d4ed8'
               }} 
             />
           </div>
@@ -627,7 +627,7 @@ export default function Subscription() {
             <div className="lq-hero-title-row">
               <div 
                 className="lq-hero-plan-icon" 
-                style={{ background: planConfig[subscription.plan]?.gradient || '#0a74da' }}
+                style={{ background: planConfig[subscription.plan]?.gradient || '#1d4ed8' }}
               >
                 {React.createElement(planConfig[subscription.plan]?.icon || ShieldCheck, { size: 24 })}
               </div>
@@ -693,7 +693,7 @@ export default function Subscription() {
         <div className="lq-card-head">
           <div>
             <h2 className="lq-card-title">
-              <Rocket size={22} color="#0a74da" />
+              <Rocket size={22} color="#1d4ed8" />
               Scale Institutional Capacity & Licensing
             </h2>
             <p className="lq-card-desc">
@@ -839,7 +839,7 @@ export default function Subscription() {
         <div className="lq-card-head" style={{ marginBottom: '20px' }}>
           <div>
             <h2 className="lq-card-title">
-              <Cpu size={22} color="#0a74da" />
+              <Cpu size={22} color="#1d4ed8" />
               Institutional Capability Matrix
             </h2>
             <p className="lq-card-desc">
@@ -862,13 +862,13 @@ export default function Subscription() {
               <tr>
                 <td><strong>Enrolled Candidate Capacity</strong></td>
                 <td style={{ textAlign: 'center' }}>50 Candidates</td>
-                <td style={{ textAlign: 'center', fontWeight: 700, color: '#0a74da' }}>200 Candidates</td>
+                <td style={{ textAlign: 'center', fontWeight: 700, color: '#1d4ed8' }}>200 Candidates</td>
                 <td style={{ textAlign: 'center', fontWeight: 800, color: '#f59e0b' }}>Unlimited Seats</td>
               </tr>
               <tr>
                 <td><strong>Monthly Examination Slots</strong></td>
                 <td style={{ textAlign: 'center' }}>10 Slots / Mo</td>
-                <td style={{ textAlign: 'center', fontWeight: 700, color: '#0a74da' }}>50 Slots / Mo</td>
+                <td style={{ textAlign: 'center', fontWeight: 700, color: '#1d4ed8' }}>50 Slots / Mo</td>
                 <td style={{ textAlign: 'center', fontWeight: 800, color: '#f59e0b' }}>Unlimited Slots</td>
               </tr>
               <tr>
@@ -940,7 +940,7 @@ export default function Subscription() {
         <div className="lq-card-head" style={{ marginBottom: '20px' }}>
           <div>
             <h2 className="lq-card-title">
-              <HelpCircle size={22} color="#0a74da" />
+              <HelpCircle size={22} color="#1d4ed8" />
               Institutional Licensing & Quota FAQs
             </h2>
             <p className="lq-card-desc">Common questions regarding quota expansion, billing cycles, and university audits</p>
@@ -996,7 +996,7 @@ export default function Subscription() {
           <div className="lq-modal-dialog" onClick={(e) => e.stopPropagation()}>
             <div className="lq-modal-head">
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <Building size={20} color="#0a74da" />
+                <Building size={20} color="#1d4ed8" />
                 <h3 className="lq-modal-title">Request Custom Institutional Quote</h3>
               </div>
               <button 
@@ -1142,7 +1142,7 @@ export default function Subscription() {
                     </div>
                     <div className="lq-cert-item">
                       <span className="lq-cert-lbl">Subscription Tier:</span>
-                      <span className="lq-cert-val" style={{ textTransform: 'uppercase', fontWeight: 800, color: '#0a74da' }}>
+                      <span className="lq-cert-val" style={{ textTransform: 'uppercase', fontWeight: 800, color: '#1d4ed8' }}>
                         {subscription?.plan || 'Standard'} Tier
                       </span>
                     </div>
@@ -1169,7 +1169,7 @@ export default function Subscription() {
 
                 <div className="lq-cert-footer">
                   <div className="lq-cert-seal">
-                    <ShieldCheck size={36} color="#0a74da" />
+                    <ShieldCheck size={36} color="#1d4ed8" />
                     <span>DIGITALLY VERIFIED</span>
                   </div>
                   <div className="lq-cert-meta">

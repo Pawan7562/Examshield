@@ -28,9 +28,9 @@ const SOURCES = [
 ];
 
 const DIFFICULTIES = [
-  { value: 'easy',   label: 'Easy',   color: 'var(--good, #0f8a68)', icon: '🟢', description: 'Single DS / algorithm' },
-  { value: 'medium', label: 'Medium', color: 'var(--gold, #a9863f)', icon: '🟡', description: '2–3 combined techniques' },
-  { value: 'hard',   label: 'Hard',   color: 'var(--bad, #c2410c)',  icon: '🔴', description: 'Complex algorithms & graphs' },
+  { value: 'easy',   label: 'Easy',   color: 'var(--good, #047857)', description: 'Single DS / algorithm' },
+  { value: 'medium', label: 'Medium', color: '#d97706',              description: '2–3 combined techniques' },
+  { value: 'hard',   label: 'Hard',   color: 'var(--bad, #dc2626)',  description: 'Complex algorithms & graphs' },
 ];
 
 const SUGGESTED_TOPICS = [
@@ -315,7 +315,7 @@ export default function AIQuestionGenerator() {
     setSelectedQuestions([]);
     setGenerationStats(null);
 
-    const toastId = toast.loading(`🤖 Synthesizing ${questionCount} ${difficulty} problems on "${topic}"…`, { duration: 120000 });
+    const toastId = toast.loading(`Synthesizing ${questionCount} ${difficulty} problems on "${topic}"...`, { duration: 120000 });
 
     try {
       const response = await adminAPI.generateAIQuestions({
@@ -365,11 +365,11 @@ export default function AIQuestionGenerator() {
 
       toast.dismiss(toastId);
       if (meta.fallbacks > 0 && meta.aiGenerated === 0) {
-        toast('📋 Synthesized using high-yield blueprints (configure Gemini API key for frontier models)', { icon: 'ℹ️', duration: 6000 });
+        toast('Synthesized using verified problem blueprints (configure Gemini API key for custom synthesis)', { duration: 6000 });
       } else if (meta.fallbacks > 0) {
-        toast.success(`✅ ${meta.aiGenerated} AI-generated + ${meta.fallbacks} verified blueprint problems`);
+        toast.success(`${meta.aiGenerated} AI-generated + ${meta.fallbacks} verified blueprint problems`);
       } else {
-        toast.success(`✅ ${qs.length} problems synthesized by AI Studio!`);
+        toast.success(`${qs.length} problems synthesized by AI Studio`);
       }
 
       setExpandedConfig(false);
@@ -654,7 +654,16 @@ export default function AIQuestionGenerator() {
                       onClick={() => setDifficulty(d.value)}
                       style={{ color: difficulty === d.value ? d.color : undefined }}
                     >
-                      <span style={{ fontSize: '1rem' }}>{d.icon}</span>
+                      <span
+                        style={{
+                          width: 9,
+                          height: 9,
+                          borderRadius: '50%',
+                          background: d.color,
+                          display: 'inline-block',
+                          flexShrink: 0
+                        }}
+                      />
                       <span>{d.label}</span>
                     </button>
                   ))}

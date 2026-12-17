@@ -1,8 +1,21 @@
-// src/pages/admin/QuestionDetail.js
-import React, { useEffect, useState } from 'react';
+// src/pages/admin/QuestionDetail.js — Enterprise Question Inspector
+import React, { useCallback, useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { adminAPI } from '../../services/api';
 import toast from 'react-hot-toast';
+import {
+  ArrowLeft,
+  Award,
+  CheckCircle2,
+  Clock,
+  Code2,
+  FileText,
+  HelpCircle,
+  Layers,
+  Loader2,
+  Terminal
+} from 'lucide-react';
+import { adminAPI } from '../../services/api';
+import './ExamCenter.css';
 
 export default function QuestionDetail() {
   const { id, questionId } = useParams();
@@ -10,18 +23,18 @@ export default function QuestionDetail() {
   const [question, setQuestion] = useState(null);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    fetchQuestion();
-  }, [id, questionId]);
-
-  const fetchQuestion = async () => {
+  const fetchQuestion = useCallback(async () => {
     try {
       setLoading(true);
-      // Get all questions for the exam and find the specific one
       const response = await adminAPI.getExamQuestions(id);
-      const questions = response?.questions || response?.data?.questions || (Array.isArray(response) ? response : []);
-      const foundQuestion = questions.find(q => q.id === questionId);
-      
+      const raw = response?.data || response;
+      const questions =
+        raw?.questions ||
+        response?.questions ||
+        (Array.isArray(raw) ? raw : []) ||
+        (Array.isArray(raw?.data) ? raw.data : []);
+      const foundQuestion = (questions || []).find((q) => String(q.id) === String(questionId));
+
       if (foundQuestion) {
         setQuestion(foundQuestion);
       } else {
@@ -29,165 +42,296 @@ export default function QuestionDetail() {
         navigate(`/admin/exams/${id}/questions`);
       }
     } catch (error) {
-      toast.error('Failed to load question');
       console.error('Load question error:', error);
+      toast.error('Failed to load question details');
       navigate(`/admin/exams/${id}/questions`);
     } finally {
       setLoading(false);
     }
-  };
+  }, [id, questionId, navigate]);
 
-  const renderOptions = (question) => {
-    if (!question.options) return null;
-    
+  useEffect(() => {
+    fetchQuestion();
+  }, [fetchQuestion]);
+
+  const renderOptions = (q) => {
+    if (!q.options) return null;
+
     try {
-      const options = typeof question.options === 'string' 
-        ? JSON.parse(question.options) 
-        : question.options;
-      
-      return options.map((opt, index) => (
-        <div key={opt.id || index} style={{ 
-          fontSize: 14, 
-          padding: '10px 15px', 
-          borderRadius: 8, 
-          background: question.correct_answer === (opt.id || index) ? 'rgba(34,197,94,0.1)' : 'rgba(255,255,255,0.05)', 
-          color: question.correct_answer === (opt.id || index) ? '#22c55e' : '#e2e8f0', 
-          border: `1px solid ${question.correct_answer === (opt.id || index) ? 'rgba(34,197,94,0.3)' : 'rgba(255,255,255,0.1)'}`,
-          marginBottom: 8
-        }}>
-          <strong>{(opt.id || String.fromCharCode(65 + index)).toUpperCase()}.</strong> {opt.text} {question.correct_answer === (opt.id || index) && '✓'}
+      const options = typeof q.options === 'string' ? JSON.parse(q.options) : q.options;
+      if (!Array.isArray(options) || options.length === 0) return null;
+
+      return (
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 12, marginTop: 18 }}>
+          {options.map((opt, index) => {
+            const optText = typeof opt === 'object' && opt !== null ? (opt.text || opt.label || '') : String(opt);
+            const optLetter = (opt?.id ? String(opt.id) : String.fromCharCode(65 + index)).toUpperCase();
+            const correctStr = String(q.correct_answer ?? '').trim();
+            const isCorrect =
+              correctStr.toUpperCase() === optLetter ||
+              correctStr === String(index) ||
+              (optText && correctStr.toLowerCase() === optText.trim().toLowerCase());
+
+            return (
+              <div
+                key={opt?.id || index}
+                style={{
+                  padding: '12px 16px',
+                  borderRadius: 10,
+                  background: isCorrect ? 'var(--goods, #ecfdf5)' : 'var(--s2, #f1f5f9)',
+                  border: `1.5px solid ${isCorrect ? 'var(--good, #047857)' : 'var(--bd, #e2e8f0)'}`,
+                  color: isCorrect ? 'var(--good, #047857)' : 'var(--tx, #0f172a)',
+                  fontWeight: isCorrect ? 700 : 500,
+                  fontSize: '0.9rem',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: 10
+                }}
+              >
+                <span>
+                  <strong style={{ marginRight: 6 }}>{optLetter}.</strong>
+                  {optText}
+                </span>
+                {isCorrect && <CheckCircle2 size={17} style={{ flexShrink: 0 }} />}
+              </div>
+            );
+          })}
         </div>
-      ));
+      );
     } catch (error) {
       console.error('Error parsing options:', error);
-      return <div style={{ color: '#ef4444', fontSize: 14 }}>Error loading options</div>;
+      return (
+        <div style={{ color: 'var(--bad, #dc2626)', fontSize: '0.88rem', marginTop: 12 }}>
+          Unable to parse question options format.
+        </div>
+      );
     }
   };
 
   if (loading) {
     return (
-      <div style={{ textAlign: 'center', padding: 40, color: '#4a5568' }}>
-        <div style={{ fontSize: 24, marginBottom: 8 }}>⏳</div>
-        <div>Loading question...</div>
+      <div className="ec-container">
+        <div
+          style={{
+            background: 'var(--sf, #ffffff)',
+            border: '1px solid var(--bd, #e2e8f0)',
+            borderRadius: 16,
+            padding: '72px 24px',
+            textAlign: 'center',
+            color: 'var(--mu, #475569)'
+          }}
+        >
+          <Loader2 size={28} className="spin" style={{ margin: '0 auto 12px', display: 'block', color: 'var(--c1, #1d4ed8)' }} />
+          <div style={{ fontWeight: 600 }}>Loading question inspector...</div>
+        </div>
       </div>
     );
   }
 
   if (!question) {
     return (
-      <div style={{ textAlign: 'center', padding: 40, color: '#4a5568' }}>
-        <div style={{ fontSize: 32, marginBottom: 8 }}>❓</div>
-        <p>No Question Found</p>
+      <div className="ec-container">
+        <div
+          style={{
+            background: 'var(--sf, #ffffff)',
+            border: '1px solid var(--bd, #e2e8f0)',
+            borderRadius: 16,
+            padding: '64px 24px',
+            textAlign: 'center'
+          }}
+        >
+          <HelpCircle size={38} style={{ color: 'var(--mu, #64748b)', margin: '0 auto 12px', display: 'block' }} />
+          <h2 style={{ margin: '0 0 8px', color: 'var(--tx, #0f172a)' }}>Question Not Found</h2>
+          <p style={{ margin: '0 auto 18px', color: 'var(--mu, #475569)' }}>
+            This item is unavailable or was removed from the assessment repository.
+          </p>
+          <button
+            type="button"
+            className="ec-btn ec-btn-primary"
+            onClick={() => navigate(`/admin/exams/${id}/questions`)}
+          >
+            <ArrowLeft size={16} /> Back to Questions
+          </button>
+        </div>
       </div>
     );
   }
 
-  return (
-    <div>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 24 }}>
-        <h1 style={{ fontSize: 20, fontWeight: 700, color: '#e2e8f0' }}>Question Details</h1>
-        <button
-          onClick={() => navigate(`/admin/exams/${id}/questions`)}
-          style={{
-            background: 'rgba(59, 130, 246, 0.1)',
-            border: '1px solid rgba(59, 130, 246, 0.3)',
-            color: '#3b82f6',
-            padding: '8px 16px',
-            borderRadius: '6px',
-            fontSize: '14px',
-            cursor: 'pointer',
-            transition: 'all 0.2s ease'
-          }}
-          onMouseOver={(e) => {
-            e.target.style.background = 'rgba(59, 130, 246, 0.2)';
-            e.target.style.borderColor = 'rgba(59, 130, 246, 0.4)';
-          }}
-          onMouseOut={(e) => {
-            e.target.style.background = 'rgba(59, 130, 246, 0.1)';
-            e.target.style.borderColor = 'rgba(59, 130, 246, 0.3)';
-          }}
-        >
-          ← Back to Questions
-        </button>
-      </div>
+  const qType = (question.type || 'mcq').toLowerCase();
 
-      <div style={{ 
-        background: 'rgba(255,255,255,0.02)', 
-        border: '1px solid rgba(255,255,255,0.06)', 
-        borderRadius: 12, 
-        padding: '24px',
-        marginBottom: 20
-      }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 16 }}>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-            <span style={{ 
-              fontSize: 12, 
-              fontWeight: 700, 
-              color: question.type === 'mcq' ? '#0a74da' : question.type === 'subjective' ? '#8b5cf6' : question.type === 'coding' ? '#06b6d4' : '#10b981' 
-            }}>
-              {question.type?.toUpperCase()} · {question.marks || 1} marks
-            </span>
-            <span style={{ fontSize: 11, color: '#4a5568' }}>
-              Question ID: {question.id}
-            </span>
+  return (
+    <div className="ec-container">
+      {/* Header */}
+      <div className="ec-header">
+        <div className="ec-header-left">
+          <div className="ec-eyebrow">
+            <span className="ec-eyebrow-dot" />
+            <span>Assessment Repository Item</span>
           </div>
+          <h1 className="ec-title">Question Inspector</h1>
+          <p className="ec-subtitle">
+            <span>Reference ID: #{String(question.id).slice(0, 8)}</span>
+          </p>
         </div>
 
-        <div style={{ 
-          fontSize: 16, 
-          color: '#e2e8f0', 
-          lineHeight: 1.6, 
-          marginBottom: 20,
-          padding: '16px',
-          background: 'rgba(255,255,255,0.03)',
-          borderRadius: 8,
-          border: '1px solid rgba(255,255,255,0.05)'
-        }}>
+        <div className="ec-header-actions">
+          <button
+            type="button"
+            className="ec-btn ec-btn-secondary"
+            onClick={() => navigate(`/admin/exams/${id}/questions`)}
+          >
+            <ArrowLeft size={16} />
+            <span>Back to Questions</span>
+          </button>
+        </div>
+      </div>
+
+      {/* Main Inspector Card */}
+      <div
+        style={{
+          background: 'var(--sf, #ffffff)',
+          border: '1px solid var(--bd, #e2e8f0)',
+          borderRadius: 16,
+          padding: 28,
+          boxShadow: 'var(--sh)'
+        }}
+      >
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap', marginBottom: 18 }}>
+          <span
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 6,
+              padding: '4px 10px',
+              borderRadius: 8,
+              fontSize: '0.76rem',
+              fontWeight: 700,
+              textTransform: 'uppercase',
+              background: 'var(--prs, #eff6ff)',
+              color: 'var(--c1, #1d4ed8)'
+            }}
+          >
+            {qType === 'coding' ? <Code2 size={13} /> : qType === 'subjective' ? <FileText size={13} /> : <HelpCircle size={13} />}
+            {qType}
+          </span>
+
+          <span
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 5,
+              padding: '4px 10px',
+              borderRadius: 8,
+              fontSize: '0.78rem',
+              fontWeight: 600,
+              background: 'var(--s2, #f1f5f9)',
+              color: 'var(--tx, #0f172a)'
+            }}
+          >
+            <Award size={13} style={{ color: 'var(--c1, #1d4ed8)' }} />
+            {question.marks || 1} {question.marks === 1 ? 'Mark' : 'Marks'}
+          </span>
+
+          {question.time_limit && (
+            <span
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 5,
+                padding: '4px 10px',
+                borderRadius: 8,
+                fontSize: '0.78rem',
+                fontWeight: 600,
+                background: 'var(--s2, #f1f5f9)',
+                color: 'var(--mu, #475569)'
+              }}
+            >
+              <Clock size={13} />
+              {question.time_limit}s limit
+            </span>
+          )}
+        </div>
+
+        {/* Question Prompt */}
+        <div
+          style={{
+            padding: '18px 20px',
+            borderRadius: 12,
+            background: 'var(--s2, #f8fafc)',
+            border: '1px solid var(--bd, #e2e8f0)',
+            color: 'var(--tx, #0f172a)',
+            fontSize: '1.02rem',
+            lineHeight: 1.65,
+            fontWeight: 500
+          }}
+        >
           {question.question_text}
         </div>
 
+        {/* Options */}
         {renderOptions(question)}
 
+        {/* Code Template */}
         {question.code_template && (
-          <div style={{ marginTop: 20 }}>
-            <div style={{ fontSize: 14, color: '#8b5cf6', marginBottom: 8, fontWeight: 600 }}>Code Template:</div>
-            <pre style={{ 
-              background: 'rgba(0,0,0,0.4)', 
-              padding: 16, 
-              borderRadius: 8, 
-              fontSize: 13, 
-              color: '#e2e8f0', 
-              overflow: 'auto',
-              maxHeight: '300px',
-              border: '1px solid rgba(255,255,255,0.1)'
-            }}>
+          <div style={{ marginTop: 22 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: '0.78rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em', color: 'var(--c1, #1d4ed8)', marginBottom: 8 }}>
+              <Terminal size={14} /> Starter Code Template
+            </div>
+            <pre
+              style={{
+                margin: 0,
+                background: '#0b1329',
+                color: '#e2e8f0',
+                padding: '16px 18px',
+                borderRadius: 12,
+                fontSize: '0.86rem',
+                lineHeight: 1.6,
+                overflow: 'auto',
+                maxHeight: 320,
+                fontFamily: "'JetBrains Mono', ui-monospace, monospace",
+                border: '1px solid rgba(255, 255, 255, 0.1)'
+              }}
+            >
               {question.code_template}
             </pre>
           </div>
         )}
 
-        <div style={{ marginTop: 20, padding: '16px', background: 'rgba(255,255,255,0.02)', borderRadius: 8 }}>
-          <div style={{ fontSize: 12, color: '#6b7280', marginBottom: 8 }}>Question Metadata:</div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 12 }}>
-            <div>
-              <span style={{ fontSize: 11, color: '#6b7280' }}>Type:</span>
-              <div style={{ fontSize: 13, color: '#e2e8f0', fontWeight: 500 }}>{question.type?.toUpperCase()}</div>
-            </div>
-            <div>
-              <span style={{ fontSize: 11, color: '#6b7280' }}>Marks:</span>
-              <div style={{ fontSize: 13, color: '#e2e8f0', fontWeight: 500 }}>{question.marks || 1}</div>
-            </div>
-            <div>
-              <span style={{ fontSize: 11, color: '#6b7280' }}>Order:</span>
-              <div style={{ fontSize: 13, color: '#e2e8f0', fontWeight: 500 }}>{question.order_index || 0}</div>
-            </div>
-            {question.time_limit && (
-              <div>
-                <span style={{ fontSize: 11, color: '#6b7280' }}>Time Limit:</span>
-                <div style={{ fontSize: 13, color: '#e2e8f0', fontWeight: 500 }}>{question.time_limit}s</div>
-              </div>
-            )}
+        {/* Metadata Footer Grid */}
+        <div
+          style={{
+            marginTop: 24,
+            paddingTop: 20,
+            borderTop: '1px solid var(--bd, #e2e8f0)',
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
+            gap: 14
+          }}
+        >
+          <div style={{ padding: '12px 14px', borderRadius: 10, background: 'var(--s2, #f8fafc)', border: '1px solid var(--bd, #e2e8f0)' }}>
+            <div style={{ fontSize: '0.74rem', fontWeight: 600, color: 'var(--mu, #64748b)', textTransform: 'uppercase', marginBottom: 4 }}>Question Type</div>
+            <div style={{ fontSize: '0.92rem', fontWeight: 700, color: 'var(--tx, #0f172a)' }}>{qType.toUpperCase()}</div>
           </div>
+
+          <div style={{ padding: '12px 14px', borderRadius: 10, background: 'var(--s2, #f8fafc)', border: '1px solid var(--bd, #e2e8f0)' }}>
+            <div style={{ fontSize: '0.74rem', fontWeight: 600, color: 'var(--mu, #64748b)', textTransform: 'uppercase', marginBottom: 4 }}>Weightage</div>
+            <div style={{ fontSize: '0.92rem', fontWeight: 700, color: 'var(--tx, #0f172a)' }}>{question.marks || 1} Marks</div>
+          </div>
+
+          <div style={{ padding: '12px 14px', borderRadius: 10, background: 'var(--s2, #f8fafc)', border: '1px solid var(--bd, #e2e8f0)' }}>
+            <div style={{ fontSize: '0.74rem', fontWeight: 600, color: 'var(--mu, #64748b)', textTransform: 'uppercase', marginBottom: 4 }}>Sequence Index</div>
+            <div style={{ fontSize: '0.92rem', fontWeight: 700, color: 'var(--tx, #0f172a)', display: 'flex', alignItems: 'center', gap: 5 }}>
+              <Layers size={14} style={{ color: 'var(--c1)' }} /> #{question.order_index ?? 1}
+            </div>
+          </div>
+
+          {question.time_limit && (
+            <div style={{ padding: '12px 14px', borderRadius: 10, background: 'var(--s2, #f8fafc)', border: '1px solid var(--bd, #e2e8f0)' }}>
+              <div style={{ fontSize: '0.74rem', fontWeight: 600, color: 'var(--mu, #64748b)', textTransform: 'uppercase', marginBottom: 4 }}>Time Limit</div>
+              <div style={{ fontSize: '0.92rem', fontWeight: 700, color: 'var(--tx, #0f172a)' }}>{question.time_limit} seconds</div>
+            </div>
+          )}
         </div>
       </div>
     </div>

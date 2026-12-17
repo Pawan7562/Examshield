@@ -60,7 +60,7 @@ export default function AdminSidebar({ mobileOpen, setMobileOpen }) {
     navigate('/admin/login');
   };
 
-  const collegeName = user?.collegeName || user?.college_name || user?.name || 'Pk university';
+  const collegeName = user?.collegeName || user?.college_name || user?.name || 'Academic Institution';
   const tierName = (user?.subscriptionPlan || 'Standard').charAt(0).toUpperCase() + (user?.subscriptionPlan || 'standard').slice(1);
   const initials = collegeName
     .split(' ')
@@ -68,7 +68,7 @@ export default function AdminSidebar({ mobileOpen, setMobileOpen }) {
     .map(w => w[0])
     .join('')
     .slice(0, 2)
-    .toUpperCase() || 'PK';
+    .toUpperCase() || 'IA';
 
   return (
     <>

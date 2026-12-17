@@ -272,7 +272,7 @@ export default function AdminResetPassword() {
               </button>
 
               <div style={{ textAlign: 'center', marginTop: '16px' }}>
-                <Link to="/login?role=admin" style={{ fontSize: '0.85rem', color: '#0a74da', textDecoration: 'none', fontWeight: 600 }}>
+                <Link to="/login?role=admin" style={{ fontSize: '0.85rem', color: '#1d4ed8', textDecoration: 'none', fontWeight: 600 }}>
                   ← Back to College Admin Login
                 </Link>
               </div>

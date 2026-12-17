@@ -328,8 +328,8 @@ export default function Settings() {
                   </div>
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <Sparkles size={16} color="#0a74da" />
-                  <span style={{ fontSize: '0.82rem', fontWeight: 700, color: '#0a74da' }}>
+                  <Sparkles size={16} color="#1d4ed8" />
+                  <span style={{ fontSize: '0.82rem', fontWeight: 700, color: '#1d4ed8' }}>
                     Active Preset: {proctoringRules.preset.toUpperCase()}
                   </span>
                 </div>
@@ -379,7 +379,7 @@ export default function Settings() {
 
               {/* 1. Biometric Video & Vision Tracking */}
               <h3 className="prc-section-title">
-                <Video size={18} color="#0a74da" />
+                <Video size={18} color="#1d4ed8" />
                 Live Vision & Biometric Tracking
               </h3>
 
@@ -467,7 +467,7 @@ export default function Settings() {
 
               {/* 2. Audio & Ambient Speech AI */}
               <h3 className="prc-section-title">
-                <Mic size={18} color="#0a74da" />
+                <Mic size={18} color="#1d4ed8" />
                 Audio & Acoustic Environment Analysis
               </h3>
 
@@ -503,7 +503,7 @@ export default function Settings() {
 
               {/* 3. Browser & Screen Lockdown */}
               <h3 className="prc-section-title">
-                <Monitor size={18} color="#0a74da" />
+                <Monitor size={18} color="#1d4ed8" />
                 Browser & Operating System Lockdown
               </h3>
 
@@ -569,7 +569,7 @@ export default function Settings() {
 
               {/* 4. Automated Forensic Evidence Capture */}
               <h3 className="prc-section-title">
-                <Cpu size={18} color="#0a74da" />
+                <Cpu size={18} color="#1d4ed8" />
                 Evidence Capture & Proctor Alerts
               </h3>
 
