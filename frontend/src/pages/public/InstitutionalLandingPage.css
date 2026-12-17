@@ -63,14 +63,14 @@
   font-size: clamp(32px, 5vw, 52px);
   font-weight: 800;
   line-height: 1.18;
-  color: #f8fafc;
+  color: var(--es-text-primary, #f8fafc);
   margin: 0 0 20px;
   letter-spacing: -0.02em;
 }
 
 .inst-hero-subtitle {
   font-size: clamp(16px, 2vw, 20px);
-  color: #94a3b8;
+  color: var(--es-text-secondary, #94a3b8);
   line-height: 1.6;
   margin: 0 auto 32px;
   max-width: 780px;
@@ -431,4 +431,49 @@
   border-color: rgba(16, 185, 129, 0.3);
   color: #10b981;
   transform: translateY(-1px);
+}
+
+/* Light Mode Support for Institutional Pages & BookDemo */
+[data-theme="light"] .inst-page-container {
+  color: #0f172a;
+}
+
+[data-theme="light"] .btn-secondary-action {
+  background: #f1f5f9;
+  border-color: rgba(15, 23, 42, 0.16);
+  color: #0f172a;
+}
+
+[data-theme="light"] .inst-target-audience,
+[data-theme="light"] .inst-metrics-bar,
+[data-theme="light"] .inst-feature-item,
+[data-theme="light"] .inst-use-cases-box,
+[data-theme="light"] .faq-accordion-item,
+[data-theme="light"] .solution-pill-link {
+  background: #f8fafc;
+  border-color: rgba(15, 23, 42, 0.1);
+}
+
+[data-theme="light"] .use-case-card {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.08);
+}
+
+[data-theme="light"] .inst-target-audience strong,
+[data-theme="light"] .inst-metric-card .metric-label,
+[data-theme="light"] .section-heading,
+[data-theme="light"] .feature-details h3,
+[data-theme="light"] .inst-use-cases-box h3,
+[data-theme="light"] .use-case-title,
+[data-theme="light"] .faq-question-btn,
+[data-theme="light"] .inst-related-solutions h3 {
+  color: #0f172a;
+}
+
+[data-theme="light"] .section-desc,
+[data-theme="light"] .feature-details p,
+[data-theme="light"] .use-case-card p,
+[data-theme="light"] .faq-answer-panel,
+[data-theme="light"] .solution-pill-link {
+  color: #475569;
 }

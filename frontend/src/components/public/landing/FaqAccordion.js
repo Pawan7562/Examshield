@@ -12,22 +12,20 @@ export default function FaqAccordion() {
   return (
     <section id="faq" className="es-section es-faq-section" aria-labelledby="faq-heading">
       <div className="es-container">
-        {/* Section Header */}
         <div className="es-section-header">
           <div className="es-section-eyebrow">
-            <HelpCircle size={15} aria-hidden="true" />
+            <HelpCircle size={14} aria-hidden="true" />
             <span>FREQUENTLY ASKED QUESTIONS</span>
           </div>
           <h2 id="faq-heading" className="es-section-title">
-            Everything you need to know about Nexify Examina
+            Answers for academic deans, faculty &amp; IT teams
           </h2>
           <p className="es-section-desc">
-            Common questions from academic deans, IT administrators, and testing coordinators.
+            Key technical, security, and operational questions answered clearly.
           </p>
         </div>
 
-        {/* Accessible Accordion List */}
-        <div className="es-faq-accordion-list" role="region" aria-label="Frequently asked questions list">
+        <div className="es-faq-accordion-list" role="region" aria-label="Frequently asked questions">
           {INSTITUTIONAL_FAQS.map((faq, index) => {
             const isOpen = openIndex === index;
             return (

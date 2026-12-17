@@ -7,7 +7,6 @@ import {
   User,
   GraduationCap,
   Building2,
-  Sparkles,
   ShieldCheck,
   Lock
 } from 'lucide-react';
@@ -29,19 +28,17 @@ export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
 
-  const isHome = location.pathname === '/';
-  const isLoginPage = location.pathname === '/login' || location.pathname === '/admin/login';
+  const isLoginPage = location.pathname === '/login' || location.pathname === '/admin/login' || location.pathname === '/student/login';
   const isRegisterPage = location.pathname === '/register' || location.pathname === '/admin/register';
 
   const dashboardPath = dashboardPathFor(user?.role);
   const studentPortalTarget = user?.role === 'student' ? '/student/dashboard' : PORTAL_LINKS.studentLogin;
 
-  // Track scroll position and scroll percentage for progress bar
   const handleScroll = useCallback(() => {
     const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
     const progress = totalHeight > 0 ? (window.scrollY / totalHeight) * 100 : 0;
     setScrollProgress(Math.min(100, Math.max(0, progress)));
-    setScrolled(window.scrollY > 16);
+    setScrolled(window.scrollY > 12);
   }, []);
 
   useEffect(() => {
@@ -49,7 +46,6 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, [handleScroll]);
 
-  // Lock body scroll on mobile drawer open
   useEffect(() => {
     if (mobileMenuOpen) {
       document.body.style.overflow = 'hidden';
@@ -61,29 +57,26 @@ export default function Navbar() {
     };
   }, [mobileMenuOpen]);
 
-  // Close mobile drawer on route change
   useEffect(() => {
     setMobileMenuOpen(false);
   }, [location.pathname]);
 
-  // Clean, focused desktop nav items (includes Features, How It Works, Institutions, About, Contact)
+  // Focused 5-item primary navigation (prevents desktop crowding on 1024px-1280px screens)
   const desktopNavItems = [
     { label: 'Features', to: '/features' },
     { label: 'How It Works', to: '/how-it-works' },
     { label: 'Pricing', to: '/pricing' },
     { label: 'Blog', to: '/blog' },
-    { label: 'About', to: '/about' },
     { label: 'Contact', to: '/contact' },
   ];
 
-  // Full mobile drawer items
   const allMobileNavItems = [
-    { label: 'Overview', to: '/' },
-    { label: 'Features', to: '/features' },
+    { label: 'Home', to: '/' },
+    { label: 'Features & AI Proctoring', to: '/features' },
     { label: 'How It Works', to: '/how-it-works' },
     { label: 'Pricing Plans', to: '/pricing' },
+    { label: 'Book Live Demo', to: '/book-demo' },
     { label: 'Knowledge Hub & Blog', to: '/blog' },
-    { label: 'Book Demo & Trial', to: '/book-demo' },
     { label: 'About Nexify Examina', to: '/about' },
     { label: 'Contact & Support', to: '/contact' },
   ];
@@ -94,7 +87,6 @@ export default function Navbar() {
         className={`es-navbar-header ${scrolled ? 'es-navbar-scrolled' : ''}`}
         role="banner"
       >
-        {/* Top Scroll Progress Indicator */}
         <div
           className="es-scroll-progress"
           style={{ width: `${scrollProgress}%` }}
@@ -102,116 +94,87 @@ export default function Navbar() {
         />
 
         <div className="es-container es-navbar-container">
-          {/* Brand Logo (Clean & Elegant) */}
+          {/* Brand Logo */}
           <Link to="/" className="es-navbar-brand" aria-label="Nexify Examina home page">
-            <img src={logoImg} alt="Nexify Examina Logo" className="es-brand-logo-img" />
+            <img src={logoImg} alt="Nexify Examina" className="es-brand-logo-img" />
             <span className="es-brand-name">
               Nexify <span className="es-brand-accent">Examina</span>
             </span>
           </Link>
 
-          {/* Centered Desktop Navigation Capsule (Strictly single-line, 5 items) */}
+          {/* Centered Clean Navigation Links */}
           <nav className="es-desktop-nav" aria-label="Main navigation">
             <ul className="es-nav-list" role="list">
               {desktopNavItems.map((item) => (
                 <li key={item.label} role="listitem">
-                  {item.href ? (
-                    <a href={item.href} className="es-nav-link">
-                      <span>{item.label}</span>
-                    </a>
-                  ) : (
-                    <NavLink
-                      to={item.to}
-                      className={({ isActive }) => `es-nav-link ${isActive ? 'active' : ''}`}
-                    >
-                      <span>{item.label}</span>
-                    </NavLink>
-                  )}
+                  <NavLink
+                    to={item.to}
+                    className={({ isActive }) => `es-nav-link ${isActive ? 'active' : ''}`}
+                  >
+                    {item.label}
+                  </NavLink>
                 </li>
               ))}
             </ul>
           </nav>
 
-          {/* Clean Action Group */}
+          {/* Action Group */}
           <div className="es-navbar-actions">
             {user ? (
               <Link
                 to={dashboardPath}
-                className="es-btn es-btn-lime es-btn-sm"
-                aria-label="Enter your dashboard"
+                className="es-btn es-btn-primary es-btn-sm"
+                aria-label="Open Dashboard"
               >
                 <User size={14} aria-hidden="true" />
-                <span>Console</span>
+                <span>Dashboard</span>
                 <ArrowRight size={13} aria-hidden="true" />
               </Link>
             ) : isLoginPage ? (
-              /* When on Login Page */
               <div className="es-cta-hierarchy-group">
-                <Link
-                  to={studentPortalTarget}
-                  className="es-cta-ghost"
-                  aria-label="Student Exam Room Portal"
-                >
+                <Link to={studentPortalTarget} className="es-nav-text-action">
                   <GraduationCap size={15} aria-hidden="true" />
-                  <span>Student Portal</span>
+                  <span>Student Login</span>
                 </Link>
-
-                <Link
-                  to={PORTAL_LINKS.registerInstitution}
-                  className="es-btn es-btn-lime es-btn-sm"
-                  aria-label="Register Institution"
-                >
-                  <Sparkles size={14} aria-hidden="true" />
-                  <span>Register College</span>
+                <Link to={PORTAL_LINKS.registerInstitution} className="es-btn es-btn-primary es-btn-sm">
+                  <span>Register Institution</span>
                   <ArrowRight size={13} aria-hidden="true" />
                 </Link>
               </div>
             ) : isRegisterPage ? (
-              /* When on Registration Page */
               <div className="es-cta-hierarchy-group">
-                <Link
-                  to={PORTAL_LINKS.collegeAdminLogin}
-                  className="es-cta-ghost"
-                  aria-label="Sign in to College Admin"
-                >
+                <Link to={PORTAL_LINKS.collegeAdminLogin} className="es-nav-text-action">
                   <Building2 size={15} aria-hidden="true" />
-                  <span>Sign In</span>
+                  <span>College Sign In</span>
                 </Link>
-
-                <Link
-                  to={PORTAL_LINKS.demoRequest}
-                  className="es-btn es-btn-lime es-btn-sm"
-                  aria-label="Book Demo"
-                >
+                <Link to={PORTAL_LINKS.demoRequest} className="es-btn es-btn-primary es-btn-sm">
                   <span>Book Demo</span>
                   <ArrowRight size={13} aria-hidden="true" />
                 </Link>
               </div>
             ) : (
-              /* Standard Landing & Public Pages (Clean 3-action hierarchy) */
               <div className="es-cta-hierarchy-group">
                 <Link
                   to={studentPortalTarget}
-                  className="es-cta-ghost"
-                  aria-label="Student Exam Room Portal"
+                  className="es-nav-text-action"
+                  aria-label="Student Exam Portal Sign In"
                 >
                   <GraduationCap size={15} aria-hidden="true" />
-                  <span>Student Portal</span>
+                  <span>Student Login</span>
                 </Link>
 
                 <Link
                   to={PORTAL_LINKS.collegeAdminLogin}
                   className="es-btn es-btn-secondary es-btn-sm"
-                  aria-label="College Admin Console sign in"
+                  aria-label="College Admin Console Sign In"
                 >
-                  <Building2 size={14} aria-hidden="true" />
-                  <span>College Admin</span>
+                  <span>College Login</span>
                 </Link>
 
                 <Link
                   to={PORTAL_LINKS.demoRequest}
-                  className="es-btn es-btn-lime es-btn-sm"
-                  aria-label="Book enterprise demo"
+                  className="es-btn es-btn-primary es-btn-sm"
+                  aria-label="Book an Institutional Demo"
                 >
                   <span>Book Demo</span>
                   <ArrowRight size={13} aria-hidden="true" />
@@ -219,10 +182,8 @@ export default function Navbar() {
               </div>
             )}
 
-            {/* Theme Toggle (At the far right) */}
             <ThemeToggle className="es-header-theme-toggle" />
 
-            {/* Mobile Hamburger Button */}
             <button
               type="button"
               className="es-mobile-toggle-btn"
@@ -236,7 +197,7 @@ export default function Navbar() {
         </div>
       </header>
 
-      {/* Mobile Slide-in Drawer with Backdrop */}
+      {/* Mobile Slide-In Navigation Drawer */}
       {mobileMenuOpen && (
         <div className="es-mobile-drawer-portal" role="dialog" aria-modal="true" aria-label="Mobile navigation">
           <div
@@ -247,7 +208,7 @@ export default function Navbar() {
           <div className="es-mobile-drawer">
             <div className="es-mobile-drawer-header">
               <Link to="/" className="es-navbar-brand" onClick={() => setMobileMenuOpen(false)}>
-                <img src={logoImg} alt="Nexify Examina Logo" className="es-brand-logo-img" />
+                <img src={logoImg} alt="Nexify Examina" className="es-brand-logo-img" />
                 <span className="es-brand-name">
                   Nexify <span className="es-brand-accent">Examina</span>
                 </span>
@@ -266,35 +227,25 @@ export default function Navbar() {
             </div>
 
             <nav className="es-mobile-drawer-nav" aria-label="Mobile menu navigation">
-              <div className="es-drawer-section-label">NAVIGATION</div>
+              <div className="es-drawer-section-label">PLATFORM</div>
               <ul className="es-mobile-nav-list" role="list">
                 {allMobileNavItems.map((item) => (
                   <li key={item.label} role="listitem">
-                    {item.href ? (
-                      <a
-                        href={item.href}
-                        className="es-mobile-nav-link"
-                        onClick={() => setMobileMenuOpen(false)}
-                      >
-                        {item.label}
-                      </a>
-                    ) : (
-                      <NavLink
-                        to={item.to}
-                        className={({ isActive }) =>
-                          `es-mobile-nav-link ${isActive ? 'active' : ''}`
-                        }
-                        onClick={() => setMobileMenuOpen(false)}
-                      >
-                        {item.label}
-                      </NavLink>
-                    )}
+                    <NavLink
+                      to={item.to}
+                      className={({ isActive }) =>
+                        `es-mobile-nav-link ${isActive ? 'active' : ''}`
+                      }
+                      onClick={() => setMobileMenuOpen(false)}
+                    >
+                      {item.label}
+                    </NavLink>
                   </li>
                 ))}
               </ul>
 
               <div className="es-drawer-section-label" style={{ marginTop: '24px' }}>
-                ACCESS PORTALS
+                PORTALS
               </div>
               <div className="es-mobile-portals-stack">
                 <Link
@@ -305,7 +256,7 @@ export default function Navbar() {
                   <GraduationCap size={18} className="es-portal-card-icon student" />
                   <div>
                     <strong>Student Exam Portal</strong>
-                    <span>Candidate check-in, system test &amp; active exam room</span>
+                    <span>Sign in via Roll No, ID, Email, or Exam Key</span>
                   </div>
                 </Link>
 
@@ -317,7 +268,7 @@ export default function Navbar() {
                   <Building2 size={18} className="es-portal-card-icon admin" />
                   <div>
                     <strong>College Admin Console</strong>
-                    <span>Deans, exam controllers, course schedules &amp; halls</span>
+                    <span>Manage exams, students, proctoring &amp; results</span>
                   </div>
                 </Link>
 
@@ -328,8 +279,8 @@ export default function Navbar() {
                 >
                   <ShieldCheck size={18} className="es-portal-card-icon register" />
                   <div>
-                    <strong>Register Your College</strong>
-                    <span>Start a multi-department trial in 15 minutes</span>
+                    <strong>Register Institution</strong>
+                    <span>Launch your college assessment portal</span>
                   </div>
                 </Link>
 
@@ -340,19 +291,19 @@ export default function Navbar() {
                 >
                   <Lock size={18} className="es-portal-card-icon super" />
                   <div>
-                    <strong>Super Admin Console</strong>
-                    <span>System governance &amp; tenant security audit</span>
+                    <strong>Super Admin</strong>
+                    <span>System governance &amp; tenant controls</span>
                   </div>
                 </Link>
 
                 <Link
                   to={PORTAL_LINKS.demoRequest}
-                  className="es-btn es-btn-lime es-btn-full"
-                  style={{ marginTop: '14px' }}
+                  className="es-btn es-btn-primary es-btn-full"
+                  style={{ marginTop: '12px' }}
                   onClick={() => setMobileMenuOpen(false)}
                 >
-                  <Sparkles size={16} aria-hidden="true" />
-                  <span>Book Enterprise Demo</span>
+                  <span>Book Institutional Demo</span>
+                  <ArrowRight size={16} aria-hidden="true" />
                 </Link>
               </div>
             </nav>

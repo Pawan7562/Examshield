@@ -1,5 +1,4 @@
 import React from 'react';
-import TopTicker from './landing/TopTicker';
 import Navbar from './landing/Navbar';
 import Footer from './landing/Footer';
 import ChatBot from '../common/ChatBot';
@@ -11,10 +10,7 @@ export default function PublicLayout({ children, className = '' }) {
   return (
     <ThemeProvider>
       <div className={`es-landing-wrapper public-theme exam-landing-theme ${className}`.trim()}>
-        {/* Unified Top Ticker */}
-        <TopTicker />
-
-        {/* Enhanced Navbar across all pages */}
+        {/* Unified Navbar across all pages */}
         <Navbar />
 
         {/* Main Content Area */}
@@ -22,10 +18,10 @@ export default function PublicLayout({ children, className = '' }) {
           {children}
         </main>
 
-        {/* Unified 5-Column Footer */}
+        {/* Clean Enterprise Footer */}
         <Footer />
 
-        {/* Brand Restyled ChatBot */}
+        {/* Brand AI Assistant */}
         <ChatBot />
       </div>
     </ThemeProvider>

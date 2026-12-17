@@ -1,25 +1,24 @@
 import React from 'react';
 import {
-  LockKeyhole,
   ShieldCheck,
   Laptop,
-  Users,
+  Server,
   CheckCircle2,
-  FileCheck
+  LockKeyhole
 } from 'lucide-react';
-import { SECURITY_PILLARS, ACCREDITATION_BADGES } from '../../../content/landingContent';
+import { SECURITY_PILLARS } from '../../../content/landingContent';
 
 const getSecurityIcon = (iconName) => {
   switch (iconName) {
-    case 'LockKeyhole':
-      return <LockKeyhole size={24} className="es-sec-icon" aria-hidden="true" />;
-    case 'ShieldCheck':
-      return <ShieldCheck size={24} className="es-sec-icon" aria-hidden="true" />;
     case 'Laptop':
-      return <Laptop size={24} className="es-sec-icon" aria-hidden="true" />;
-    case 'Users':
+      return <Laptop size={22} aria-hidden="true" />;
+    case 'Server':
+      return <Server size={22} aria-hidden="true" />;
+    case 'CheckCircle2':
+      return <CheckCircle2 size={22} aria-hidden="true" />;
+    case 'ShieldCheck':
     default:
-      return <Users size={24} className="es-sec-icon" aria-hidden="true" />;
+      return <ShieldCheck size={22} aria-hidden="true" />;
   }
 };
 
@@ -27,24 +26,22 @@ export default function SecurityCompliance() {
   return (
     <section id="security" className="es-section es-security-section" aria-labelledby="security-heading">
       <div className="es-container">
-        {/* Section Header */}
         <div className="es-section-header">
           <div className="es-section-eyebrow">
-            <LockKeyhole size={15} aria-hidden="true" />
-            <span>SECURITY &amp; COMPLIANCE</span>
+            <LockKeyhole size={14} aria-hidden="true" />
+            <span>SECURITY &amp; RELIABILITY ARCHITECTURE</span>
           </div>
           <h2 id="security-heading" className="es-section-title">
-            Enterprise data privacy without compromise
+            Engineered for institutional privacy &amp; peak load uptime
           </h2>
           <p className="es-section-desc">
-            Institutions trust Nexify Examina because academic integrity must never come at the expense of student safety, privacy rights, or system security.
+            Every layer from multi-tenant database isolation to zero-driver browser proctoring is built to protect student devices and college records.
           </p>
         </div>
 
-        {/* 4 Pillars Grid */}
-        <div className="es-security-grid" role="list">
+        <div className="es-security-grid-clean" role="list">
           {SECURITY_PILLARS.map((pillar) => (
-            <article key={pillar.id} className="es-security-card" role="listitem">
+            <article key={pillar.id} className="es-security-card-clean" role="listitem">
               <div className="es-sec-card-top">
                 <div className="es-sec-icon-box" aria-hidden="true">
                   {getSecurityIcon(pillar.iconName)}
@@ -55,22 +52,6 @@ export default function SecurityCompliance() {
               <p className="es-sec-desc">{pillar.description}</p>
             </article>
           ))}
-        </div>
-
-        {/* Accreditation & Compliance Badge Row */}
-        <div className="es-accreditation-banner">
-          <div className="es-accred-label">
-            <ShieldCheck size={18} className="es-accred-icon" aria-hidden="true" />
-            <span>ACCREDITATION &amp; COMPLIANCE STANDARDS:</span>
-          </div>
-          <div className="es-accred-badges-row" role="list">
-            {ACCREDITATION_BADGES.map((badge) => (
-              <span key={badge} className="es-accred-chip" role="listitem">
-                <CheckCircle2 size={13} className="es-chip-check" aria-hidden="true" />
-                <span>{badge}</span>
-              </span>
-            ))}
-          </div>
         </div>
       </div>
     </section>

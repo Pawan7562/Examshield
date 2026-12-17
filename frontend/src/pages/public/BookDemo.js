@@ -41,62 +41,62 @@ export default function BookDemo() {
         <div className="inst-grid-split" style={{ alignItems: 'center' }}>
           {/* Left Column: What's included in demo */}
           <div>
-            <h2 style={{ fontSize: '24px', fontWeight: '700', color: '#f8fafc', marginBottom: '20px' }}>
+            <h2 style={{ fontSize: '24px', fontWeight: '700', color: 'var(--es-text-primary)', marginBottom: '20px' }}>
               What You Will Experience During Your Session:
             </h2>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
               <div style={{ display: 'flex', gap: '16px', alignItems: 'flex-start' }}>
-                <div style={{ background: 'rgba(16, 185, 129, 0.1)', padding: '10px', borderRadius: '10px', color: '#10b981' }}>
+                <div style={{ background: 'var(--es-lime-subtle)', padding: '10px', borderRadius: '10px', color: 'var(--es-lime)' }}>
                   <Users size={22} />
                 </div>
                 <div>
-                  <h3 style={{ fontSize: '16px', fontWeight: '600', color: '#f1f5f9', margin: '0 0 4px' }}>
+                  <h3 style={{ fontSize: '16px', fontWeight: '600', color: 'var(--es-text-primary)', margin: '0 0 4px' }}>
                     Live 2,000+ Concurrent Student Exam Simulation
                   </h3>
-                  <p style={{ fontSize: '14px', color: '#94a3b8', margin: 0 }}>
+                  <p style={{ fontSize: '14px', color: 'var(--es-text-secondary)', margin: 0 }}>
                     Witness our 16-node cluster effortlessly process hundreds of simultaneous student logins and instant answer auto-saves without lag.
                   </p>
                 </div>
               </div>
 
               <div style={{ display: 'flex', gap: '16px', alignItems: 'flex-start' }}>
-                <div style={{ background: 'rgba(16, 185, 129, 0.1)', padding: '10px', borderRadius: '10px', color: '#10b981' }}>
+                <div style={{ background: 'var(--es-lime-subtle)', padding: '10px', borderRadius: '10px', color: 'var(--es-lime)' }}>
                   <Laptop size={22} />
                 </div>
                 <div>
-                  <h3 style={{ fontSize: '16px', fontWeight: '600', color: '#f1f5f9', margin: '0 0 4px' }}>
-                    Zero-Install Browser Lockdown & AI Invigilation
+                  <h3 style={{ fontSize: '16px', fontWeight: '600', color: 'var(--es-text-primary)', margin: '0 0 4px' }}>
+                    Zero-Install Browser Lockdown &amp; AI Invigilation
                   </h3>
-                  <p style={{ fontSize: '14px', color: '#94a3b8', margin: 0 }}>
+                  <p style={{ fontSize: '14px', color: 'var(--es-text-secondary)', margin: 0 }}>
                     See how students take exams inside Chrome or Edge with full-screen lockdown, tab-switch prevention, and real-time facial anomaly tracking.
                   </p>
                 </div>
               </div>
 
               <div style={{ display: 'flex', gap: '16px', alignItems: 'flex-start' }}>
-                <div style={{ background: 'rgba(16, 185, 129, 0.1)', padding: '10px', borderRadius: '10px', color: '#10b981' }}>
+                <div style={{ background: 'var(--es-lime-subtle)', padding: '10px', borderRadius: '10px', color: 'var(--es-lime)' }}>
                   <Award size={22} />
                 </div>
                 <div>
-                  <h3 style={{ fontSize: '16px', fontWeight: '600', color: '#f1f5f9', margin: '0 0 4px' }}>
+                  <h3 style={{ fontSize: '16px', fontWeight: '600', color: 'var(--es-text-primary)', margin: '0 0 4px' }}>
                     In-Browser Coding Compiler Practical Test
                   </h3>
-                  <p style={{ fontSize: '14px', color: '#94a3b8', margin: 0 }}>
+                  <p style={{ fontSize: '14px', color: 'var(--es-text-secondary)', margin: 0 }}>
                     Review Python, Java, C++, and JS programming tests with hidden test cases and automated grading tailored for your computer science department.
                   </p>
                 </div>
               </div>
 
               <div style={{ display: 'flex', gap: '16px', alignItems: 'flex-start' }}>
-                <div style={{ background: 'rgba(16, 185, 129, 0.1)', padding: '10px', borderRadius: '10px', color: '#10b981' }}>
+                <div style={{ background: 'var(--es-lime-subtle)', padding: '10px', borderRadius: '10px', color: 'var(--es-lime)' }}>
                   <Clock size={22} />
                 </div>
                 <div>
-                  <h3 style={{ fontSize: '16px', fontWeight: '600', color: '#f1f5f9', margin: '0 0 4px' }}>
+                  <h3 style={{ fontSize: '16px', fontWeight: '600', color: 'var(--es-text-primary)', margin: '0 0 4px' }}>
                     Immediate 14-Day Free Pilot Account
                   </h3>
-                  <p style={{ fontSize: '14px', color: '#94a3b8', margin: 0 }}>
+                  <p style={{ fontSize: '14px', color: 'var(--es-text-secondary)', margin: 0 }}>
                     Your faculties receive complete Super Admin and College Admin credentials to test real mock papers with your students before making any commitment.
                   </p>
                 </div>
