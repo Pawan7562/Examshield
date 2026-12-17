@@ -14,6 +14,7 @@ const { sendCollegeWelcome } = require('../services/emailService');
 const { getRedisClient } = require('../config/redis');
 const { sendErrorResponse } = require('../utils/errorSanitizer');
 const { getGovernanceSettings } = require('../services/platformSettingsService');
+const { createGatewayOrder, verifyGatewayPayment } = require('../services/razorpayService');
 
 /**
  * Generate JWT tokens
@@ -195,11 +196,306 @@ exports.collegeRegister = async (req, res) => {
     });
   } catch (error) {
     console.error('Registration error:', error);
-    res.status(500).json({ 
-      success: false, 
+    res.status(500).json({
+      success: false,
       message: 'Server error during registration',
-      error: error.message 
+      error: error.message
     });
+  }
+};
+
+/**
+ * POST /api/auth/college/register/order
+ * Pre-validate institutional email & create Razorpay order prior to account activation.
+ */
+exports.createCollegeRegistrationOrder = async (req, res) => {
+  try {
+    const { name, collegeName, email, plan, billingCycle = 'monthly' } = req.body;
+    const institutionName = (collegeName || name || '').trim();
+
+    if (!institutionName || !email || !plan) {
+      return res.status(400).json({
+        success: false,
+        message: 'Institution name, work email, and subscription plan selection are required.',
+      });
+    }
+
+    const normalizedEmail = normalizeEmail(email);
+    const existing = await pool.query(
+      'SELECT id FROM colleges WHERE LOWER(email) = LOWER($1) LIMIT 1',
+      [normalizedEmail]
+    );
+    if (existing.rows.length > 0) {
+      return res.status(409).json({
+        success: false,
+        message: 'An institution with this email address is already registered. Please sign in to upgrade your plan.',
+      });
+    }
+
+    const governance = await getGovernanceSettings();
+    if (governance.maintenance_mode) {
+      return res.status(403).json({
+        success: false,
+        code: 'MAINTENANCE_MODE',
+        maintenance: true,
+        message: governance.system_notice || 'Platform maintenance is currently underway. Institution onboarding is temporarily paused.',
+      });
+    }
+    if (governance.allow_college_self_registration === false) {
+      return res.status(403).json({
+        success: false,
+        code: 'SELF_REGISTRATION_DISABLED',
+        message: 'Public institution self-registration is currently disabled by Platform Governance.',
+      });
+    }
+
+    const orderData = await createGatewayOrder({
+      plan,
+      billingCycle,
+      receipt: `reg_${Date.now()}`,
+      notes: {
+        type: 'college_registration',
+        email: normalizedEmail,
+        institutionName: institutionName.slice(0, 60),
+      },
+      sandboxContext: {
+        type: 'college_registration',
+        email: normalizedEmail,
+      },
+    });
+
+    return res.json({
+      success: true,
+      data: orderData,
+    });
+  } catch (error) {
+    console.error('[AUTH] Create registration payment order error:', error);
+    return res.status(error.statusCode || 500).json({
+      success: false,
+      message: error.statusCode ? error.message : 'Unable to initiate payment checkout. Please try again.',
+    });
+  }
+};
+
+/**
+ * POST /api/auth/college/register/complete
+ * Verify Razorpay payment signature & create an immediately active college + subscription inside one transaction.
+ */
+exports.completeCollegePaidRegistration = async (req, res) => {
+  const client = await pool.connect();
+  let txnStarted = false;
+  try {
+    const {
+      name,
+      collegeName,
+      email,
+      password,
+      phone,
+      address,
+      website,
+      plan,
+      billingCycle = 'monthly',
+      razorpayOrderId,
+      razorpayPaymentId,
+      razorpaySignature,
+    } = req.body;
+
+    const institutionName = (collegeName || name || '').trim();
+    if (!institutionName || !email || !password || !plan) {
+      return res.status(400).json({
+        success: false,
+        message: 'Institution details, password, and plan selection are required.',
+      });
+    }
+    if (String(password).length < 8) {
+      return res.status(400).json({
+        success: false,
+        message: 'Password must be at least 8 characters long.',
+      });
+    }
+
+    const normalizedEmail = normalizeEmail(email);
+
+    const governance = await getGovernanceSettings();
+    if (governance.maintenance_mode) {
+      return res.status(403).json({
+        success: false,
+        code: 'MAINTENANCE_MODE',
+        maintenance: true,
+        message: governance.system_notice || 'Platform maintenance is currently underway. Institution onboarding is temporarily paused.',
+      });
+    }
+    if (governance.allow_college_self_registration === false) {
+      return res.status(403).json({
+        success: false,
+        code: 'SELF_REGISTRATION_DISABLED',
+        message: 'Public institution self-registration is currently disabled by Platform Governance.',
+      });
+    }
+
+    const existingPreCheck = await pool.query(
+      'SELECT id FROM colleges WHERE LOWER(email) = LOWER($1) LIMIT 1',
+      [normalizedEmail]
+    );
+    if (existingPreCheck.rows.length > 0) {
+      return res.status(409).json({
+        success: false,
+        message: 'An institution with this email address is already registered.',
+      });
+    }
+
+    // Verify gateway signature & order integrity before opening write transaction
+    const verification = await verifyGatewayPayment({
+      razorpayOrderId,
+      razorpayPaymentId,
+      razorpaySignature,
+      plan,
+      billingCycle,
+      expectedEmail: normalizedEmail,
+    });
+
+    const { planDetails, cycleKey, payableAmountINR } = verification.resolved;
+    const hashedPassword = await bcrypt.hash(password, 12);
+    const startDate = new Date();
+    const endDate = new Date(startDate);
+    endDate.setDate(endDate.getDate() + (planDetails.duration || 30));
+
+    await client.query('BEGIN');
+    txnStarted = true;
+
+    // Re-check inside transaction for race safety
+    const dupCollege = await client.query(
+      'SELECT id FROM colleges WHERE LOWER(email) = LOWER($1) LIMIT 1',
+      [normalizedEmail]
+    );
+    if (dupCollege.rows.length > 0) {
+      await client.query('ROLLBACK');
+      txnStarted = false;
+      return res.status(409).json({
+        success: false,
+        message: 'An institution with this email address is already registered.',
+      });
+    }
+
+    const dupPayment = await client.query(
+      'SELECT id FROM subscriptions WHERE payment_id = $1 LIMIT 1',
+      [verification.paymentId]
+    );
+    if (dupPayment.rows.length > 0) {
+      await client.query('ROLLBACK');
+      txnStarted = false;
+      return res.status(409).json({
+        success: false,
+        message: 'This payment transaction has already been redeemed.',
+      });
+    }
+
+    const insertCollege = await client.query(
+      `INSERT INTO colleges (
+        name, email, password, phone, address, website,
+        subscription_plan, subscription_expiry,
+        status, is_active, approved_at, is_email_verified,
+        created_at, updated_at
+      ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, 'approved', true, NOW(), false, NOW(), NOW())
+      RETURNING id, name, email, phone, website, subscription_plan, subscription_expiry, status, is_active`,
+      [
+        institutionName,
+        normalizedEmail,
+        hashedPassword,
+        phone ? phone.trim() : null,
+        address ? address.trim() : null,
+        website ? website.trim() : null,
+        planDetails.id,
+        endDate.toISOString(),
+      ]
+    );
+
+    const college = insertCollege.rows[0];
+
+    const insertSub = await client.query(
+      `INSERT INTO subscriptions (
+        college_id, plan, billing_cycle, start_date, end_date,
+        amount, currency, payment_id, payment_gateway, status,
+        max_students, max_exams, features, created_at, updated_at
+      ) VALUES ($1, $2, $3, $4, $5, $6, 'INR', $7, $8, 'active', $9, $10, $11, NOW(), NOW())
+      RETURNING *`,
+      [
+        college.id,
+        planDetails.id,
+        cycleKey,
+        startDate,
+        endDate,
+        payableAmountINR,
+        verification.paymentId,
+        verification.gateway,
+        planDetails.maxStudents,
+        planDetails.maxExams,
+        JSON.stringify(planDetails.features),
+      ]
+    );
+
+    await client.query(
+      `INSERT INTO audit_logs (actor_id, actor_type, action, resource_type, resource_id, details, ip_address, user_agent, created_at)
+       VALUES ($1, 'college_admin', 'COLLEGE_REGISTERED_WITH_PAYMENT', 'college', $2, $3, $4, $5, NOW())`,
+      [
+        college.id,
+        college.id,
+        JSON.stringify({
+          name: college.name,
+          email: college.email,
+          plan: planDetails.id,
+          billingCycle: cycleKey,
+          amount: payableAmountINR,
+          gateway: verification.gateway,
+          paymentId: verification.paymentId,
+        }),
+        req.ip || null,
+        req.headers?.['user-agent'] || null,
+      ]
+    );
+
+    await client.query('COMMIT');
+    txnStarted = false;
+
+    if (typeof sendCollegeWelcome === 'function') {
+      sendCollegeWelcome({
+        name: institutionName,
+        email: college.email,
+        collegeName: institutionName,
+      }).catch((e) => console.warn('[EMAIL] Paid registration welcome mail skipped:', e.message));
+    }
+
+    const tokens = generateTokens({ id: college.id, role: 'college_admin' });
+
+    return res.status(201).json({
+      success: true,
+      status: 'approved',
+      message: `${planDetails.name} activated! Your institutional console is ready.`,
+      data: {
+        user: {
+          id: college.id,
+          name: college.name,
+          email: college.email,
+          role: 'college_admin',
+          subscriptionPlan: college.subscription_plan,
+          subscriptionExpiry: college.subscription_expiry,
+          subscriptionExpired: false,
+        },
+        subscription: insertSub.rows[0],
+        ...tokens,
+      },
+    });
+  } catch (error) {
+    if (txnStarted) {
+      await client.query('ROLLBACK').catch(() => {});
+    }
+    console.error('[AUTH] Complete paid registration error:', error);
+    return res.status(error.statusCode || 500).json({
+      success: false,
+      message: error.statusCode ? error.message : 'Unable to complete paid registration. Please contact support.',
+    });
+  } finally {
+    client.release();
   }
 };
 

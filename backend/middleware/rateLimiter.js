@@ -167,6 +167,28 @@ const collegeRegisterLimiter = rateLimit({
 });
 
 /**
+ * Public Registration Payment Order Limiter
+ * Allows up to 20 checkout attempts per hour per IP so users can switch plans or retry checkout safely.
+ */
+const collegePaymentOrderLimiter = rateLimit({
+  windowMs: 60 * 60 * 1000,
+  max: 20,
+  standardHeaders: true,
+  legacyHeaders: false,
+  store: new ClusterRateLimitStore('rl:college_reg_order:'),
+  keyGenerator: (req) => getClientIp(req),
+  skip: (req) => req.method === 'OPTIONS',
+  handler: (req, res) => {
+    res.status(429).json({
+      success: false,
+      code: 'RATE_LIMIT_EXCEEDED',
+      message: 'Too many checkout sessions started. Please wait a moment before trying again.',
+      retryAfter: 3600
+    });
+  }
+});
+
+/**
  * Student Login Limiter
  * Account-level rate limiter: 15 attempts per 15 minutes per Student ID / Email.
  * Crucial: Prevents campus Wi-Fi NAT collision while completely blocking targeted brute-force.
@@ -311,6 +333,7 @@ module.exports = {
   superAdminLoginLimiter,
   collegeLoginLimiter,
   collegeRegisterLimiter,
+  collegePaymentOrderLimiter,
   studentLoginLimiter,
   passwordRecoveryLimiter,
   apiGeneralLimiter,

@@ -1,210 +1,15 @@
 // controllers/subscriptionController.js
-const Razorpay = require('razorpay');
 const bcrypt = require('bcryptjs');
 const { pool } = require('../config/database');
 const { supabase } = require('../config/supabase-clean');
 const { sendErrorResponse } = require('../utils/errorSanitizer');
-
-const PLANS = {
-  monthly: {
-    basic: {
-      id: 'basic',
-      name: 'Basic Quota',
-      tier: 'Departmental',
-      tagline: 'Ideal for single departments & basic classroom proctoring',
-      price: 999,
-      annualTotal: 999,
-      billingCycle: 'monthly',
-      periodLabel: '/ month',
-      originalPrice: null,
-      savingsLabel: null,
-      maxStudents: 50,
-      maxExams: 10,
-      duration: 30, // days
-      popular: false,
-      features: [
-        '50 Candidate Seats Quota',
-        '10 Assessment Slots / Month',
-        'Standard MCQ & Subjective Formats',
-        'Proctor Lockdown (Anti-Tab Switch & Fullscreen)',
-        'Basic Result Card & Gradebook Export',
-        'Standard Helpdesk Email Support'
-      ],
-      quotas: {
-        students: 50,
-        exams: 10,
-        proctoring: 'Standard Tab-Lock',
-        support: 'Email'
-      }
-    },
-    standard: {
-      id: 'standard',
-      name: 'Standard Quota',
-      tier: 'Institutional Growth',
-      tagline: 'Best for growing faculties, mid-size institutions & tech colleges',
-      price: 2999,
-      annualTotal: 2999,
-      billingCycle: 'monthly',
-      periodLabel: '/ month',
-      originalPrice: null,
-      savingsLabel: null,
-      maxStudents: 200,
-      maxExams: 50,
-      duration: 30,
-      popular: true,
-      features: [
-        '200 Candidate Seats Quota',
-        '50 Assessment Slots / Month',
-        'All Exam Types: MCQ, Coding & Subjective',
-        'Interactive Python/Java/C++ Code Sandbox',
-        'AI Proctoring Lite (Audio + Tab + Device Telemetry)',
-        'Live Active Proctor Room & Monitor Grid',
-        'Priority Technical Hotline Support (4h SLA)'
-      ],
-      quotas: {
-        students: 200,
-        exams: 50,
-        proctoring: 'AI Audio & Tab Monitor',
-        support: 'Priority Hotline'
-      }
-    },
-    premium: {
-      id: 'premium',
-      name: 'Premium Enterprise',
-      tier: 'University Accreditation',
-      tagline: 'For full university campuses, multi-department certifications & autonomous institutions',
-      price: 7999,
-      annualTotal: 7999,
-      billingCycle: 'monthly',
-      periodLabel: '/ month',
-      originalPrice: null,
-      savingsLabel: null,
-      maxStudents: null, // unlimited
-      maxExams: null,
-      duration: 30,
-      popular: false,
-      features: [
-        'Unlimited Candidate Enrollment Seats',
-        'Unlimited Monthly Assessment Slots',
-        'Deep AI Proctoring: Multi-face, Gaze, Voice & Secondary Cam',
-        'Real-time Plagiarism & Code Diff Detection',
-        'Custom College Subdomain & Institutional White-Labeling',
-        'Dedicated Technical Account Manager & 24/7 Priority Emergency Support',
-        'Direct REST API & LMS Webhook Integrations'
-      ],
-      quotas: {
-        students: 'Unlimited',
-        exams: 'Unlimited',
-        proctoring: 'Full Multi-Modal AI',
-        support: '24/7 Dedicated SLA'
-      }
-    }
-  },
-  annually: {
-    basic: {
-      id: 'basic',
-      name: 'Basic Quota',
-      tier: 'Departmental',
-      tagline: 'Ideal for single departments & basic classroom proctoring',
-      price: 799,
-      annualTotal: 9588,
-      billingCycle: 'annually',
-      periodLabel: '/ mo',
-      originalPrice: 999,
-      savingsLabel: 'Save 20%',
-      maxStudents: 50,
-      maxExams: 10,
-      duration: 365, // days
-      popular: false,
-      features: [
-        '50 Candidate Seats Quota',
-        '10 Assessment Slots / Month',
-        'Standard MCQ & Subjective Formats',
-        'Proctor Lockdown (Anti-Tab Switch & Fullscreen)',
-        'Basic Result Card & Gradebook Export',
-        'Standard Helpdesk Email Support',
-        '2 Months Free Included (Annual License)'
-      ],
-      quotas: {
-        students: 50,
-        exams: 10,
-        proctoring: 'Standard Tab-Lock',
-        support: 'Email'
-      }
-    },
-    standard: {
-      id: 'standard',
-      name: 'Standard Quota',
-      tier: 'Institutional Growth',
-      tagline: 'Best for growing faculties, mid-size institutions & tech colleges',
-      price: 2399,
-      annualTotal: 28788,
-      billingCycle: 'annually',
-      periodLabel: '/ mo',
-      originalPrice: 2999,
-      savingsLabel: 'Save 20%',
-      maxStudents: 200,
-      maxExams: 50,
-      duration: 365,
-      popular: true,
-      features: [
-        '200 Candidate Seats Quota',
-        '50 Assessment Slots / Month',
-        'All Exam Types: MCQ, Coding & Subjective',
-        'Interactive Python/Java/C++ Code Sandbox',
-        'AI Proctoring Lite (Audio + Tab + Device Telemetry)',
-        'Live Active Proctor Room & Monitor Grid',
-        'Priority Technical Hotline Support (4h SLA)',
-        '2 Months Free Included (Annual License)'
-      ],
-      quotas: {
-        students: 200,
-        exams: 50,
-        proctoring: 'AI Audio & Tab Monitor',
-        support: 'Priority Hotline'
-      }
-    },
-    premium: {
-      id: 'premium',
-      name: 'Premium Enterprise',
-      tier: 'University Accreditation',
-      tagline: 'For full university campuses, multi-department certifications & autonomous institutions',
-      price: 6399,
-      annualTotal: 76788,
-      billingCycle: 'annually',
-      periodLabel: '/ mo',
-      originalPrice: 7999,
-      savingsLabel: 'Save 20%',
-      maxStudents: null, // unlimited
-      maxExams: null,
-      duration: 365,
-      popular: false,
-      features: [
-        'Unlimited Candidate Enrollment Seats',
-        'Unlimited Monthly Assessment Slots',
-        'Deep AI Proctoring: Multi-face, Gaze, Voice & Secondary Cam',
-        'Real-time Plagiarism & Code Diff Detection',
-        'Custom College Subdomain & Institutional White-Labeling',
-        'Dedicated Technical Account Manager & 24/7 Priority Emergency Support',
-        'Direct REST API & LMS Webhook Integrations',
-        '2 Months Free Included (Annual License)'
-      ],
-      quotas: {
-        students: 'Unlimited',
-        exams: 'Unlimited',
-        proctoring: 'Full Multi-Modal AI',
-        support: '24/7 Dedicated SLA'
-      }
-    }
-  }
-};
-
-const getPlanDetails = (planKey) => {
-  const normalized = (planKey || 'basic').toLowerCase().trim();
-  const found = PLANS.monthly[normalized] || PLANS.annually[normalized];
-  if (found) return found;
-  return PLANS.monthly.basic;
-};
+const {
+  PLANS,
+  getPlanDetails,
+  createGatewayOrder,
+  verifyGatewayPayment,
+} = require('../services/razorpayService');
+// Plan pricing definitions live cleanly in services/razorpayService.js (single source of truth)
 
 /**
  * GET /api/subscriptions/plans
@@ -230,67 +35,25 @@ exports.createOrder = async (req, res) => {
     const { plan, billingCycle = 'monthly' } = req.body;
     const collegeId = req.user.id;
 
-    const cycleKey = billingCycle === 'annually' ? 'annually' : 'monthly';
-    const planGroup = PLANS[cycleKey] || PLANS.monthly;
-    const planDetails = planGroup[plan];
-
-    if (!planDetails) {
-      return res.status(400).json({ success: false, message: 'Invalid subscription plan selection.' });
-    }
-
-    const payableAmountINR = cycleKey === 'annually' ? planDetails.annualTotal : planDetails.price;
-    const amountInPaise = payableAmountINR * 100; // Razorpay expects paise
-
-    // Check if Razorpay keys are configured
-    const keyId = process.env.RAZORPAY_KEY_ID;
-    const keySecret = process.env.RAZORPAY_KEY_SECRET;
-
-    if (!keyId || !keySecret || keyId === 'your_razorpay_key_id') {
-      // Sandbox fallback mode for local testing without real Razorpay keys
-      const mockOrderId = `order_sim_${Date.now()}`;
-      return res.json({
-        success: true,
-        data: {
-          orderId: mockOrderId,
-          amount: amountInPaise,
-          currency: 'INR',
-          keyId: 'rzp_test_mock_sandbox',
-          plan,
-          billingCycle: cycleKey,
-          planDetails,
-          isSandbox: true,
-        },
-      });
-    }
-
-    const razorpay = new Razorpay({
-      key_id: keyId,
-      key_secret: keySecret,
-    });
-
-    const order = await razorpay.orders.create({
-      amount: amountInPaise,
-      currency: 'INR',
+    const orderData = await createGatewayOrder({
+      plan,
+      billingCycle,
       receipt: `sub_${collegeId.substring(0, 8)}_${Date.now()}`,
-      notes: { collegeId, plan, billingCycle: cycleKey },
+      notes: { collegeId, type: 'subscription_upgrade' },
+      sandboxContext: { collegeId, type: 'subscription_upgrade' },
     });
 
     res.json({
       success: true,
-      data: {
-        orderId: order.id,
-        amount: amountInPaise,
-        currency: 'INR',
-        keyId,
-        plan,
-        billingCycle: cycleKey,
-        planDetails,
-        isSandbox: false,
-      },
+      data: orderData,
     });
   } catch (error) {
     console.error('Create order error:', error);
-    res.status(500).json({ success: false, message: 'Failed to create order', error: error.message });
+    res.status(error.statusCode || 500).json({
+      success: false,
+      message: error.statusCode ? error.message : 'Failed to create order',
+      error: error.statusCode ? undefined : error.message,
+    });
   }
 };
 
@@ -300,42 +63,27 @@ exports.createOrder = async (req, res) => {
  */
 exports.verifyPayment = async (req, res) => {
   try {
-    const { 
-      razorpayOrderId, 
-      razorpayPaymentId, 
-      razorpaySignature, 
+    const {
+      razorpayOrderId,
+      razorpayPaymentId,
+      razorpaySignature,
       plan,
-      billingCycle = 'monthly'
+      billingCycle = 'monthly',
     } = req.body;
     const collegeId = req.user.id;
 
-    const cycleKey = billingCycle === 'annually' ? 'annually' : 'monthly';
-    const planGroup = PLANS[cycleKey] || PLANS.monthly;
-    const planDetails = planGroup[plan] || PLANS.monthly[plan];
+    const verification = await verifyGatewayPayment({
+      razorpayOrderId,
+      razorpayPaymentId,
+      razorpaySignature,
+      plan,
+      billingCycle,
+    });
 
-    if (!planDetails) {
-      return res.status(400).json({ success: false, message: 'Invalid subscription plan.' });
-    }
-
-    // Verify signature only if real keys are configured and not mock
-    const keySecret = process.env.RAZORPAY_KEY_SECRET;
-    if (keySecret && !razorpayOrderId?.startsWith('order_sim_')) {
-      const crypto = require('crypto');
-      const expectedSignature = crypto
-        .createHmac('sha256', keySecret)
-        .update(`${razorpayOrderId}|${razorpayPaymentId}`)
-        .digest('hex');
-
-      if (expectedSignature !== razorpaySignature) {
-        return res.status(400).json({ success: false, message: 'Payment signature verification failed.' });
-      }
-    }
-
+    const { planDetails, cycleKey, payableAmountINR } = verification.resolved;
     const startDate = new Date();
     const endDate = new Date();
     endDate.setDate(endDate.getDate() + (planDetails.duration || 30));
-
-    const finalAmount = cycleKey === 'annually' ? planDetails.annualTotal : planDetails.price;
 
     // 1. Expire existing subscriptions for this college
     await pool.query(
@@ -346,45 +94,67 @@ exports.verifyPayment = async (req, res) => {
     // 2. Insert new verified subscription directly into PostgreSQL
     const newSubRes = await pool.query(
       `INSERT INTO subscriptions 
-        (college_id, plan, start_date, end_date, amount, currency, payment_id, payment_gateway, status, max_students, max_exams, features, created_at, updated_at)
-       VALUES ($1, $2, $3, $4, $5, 'INR', $6, $7, 'active', $8, $9, $10, NOW(), NOW())
+        (college_id, plan, billing_cycle, start_date, end_date, amount, currency, payment_id, payment_gateway, status, max_students, max_exams, features, created_at, updated_at)
+       VALUES ($1, $2, $3, $4, $5, $6, 'INR', $7, $8, 'active', $9, $10, $11, NOW(), NOW())
        RETURNING *`,
       [
         collegeId,
-        plan,
+        planDetails.id,
+        cycleKey,
         startDate,
         endDate,
-        finalAmount,
-        razorpayPaymentId || `sim_pay_${Date.now()}`,
-        razorpayOrderId?.startsWith('order_sim_') ? 'sandbox_test' : 'razorpay',
+        payableAmountINR,
+        verification.paymentId,
+        verification.gateway,
         planDetails.maxStudents,
         planDetails.maxExams,
-        JSON.stringify(planDetails.features)
+        JSON.stringify(planDetails.features),
       ]
     );
 
     // 3. Update college row with active plan and expiration date
     await pool.query(
       `UPDATE colleges SET subscription_plan = $1, subscription_expiry = $2, updated_at = NOW() WHERE id = $3`,
-      [plan, endDate, collegeId]
+      [planDetails.id, endDate, collegeId]
     );
 
     // Invalidate in-memory cache for immediate fresh fetch
     subscriptionCache.delete(collegeId);
 
+    await logAudit({
+      actor_id: collegeId,
+      actor_type: 'college_admin',
+      action: 'SUBSCRIPTION_PAYMENT_VERIFIED',
+      resource_type: 'subscription',
+      resource_id: newSubRes.rows[0].id,
+      details: {
+        plan: planDetails.id,
+        billingCycle: cycleKey,
+        amount: payableAmountINR,
+        gateway: verification.gateway,
+        paymentId: verification.paymentId,
+      },
+      ip_address: req.ip,
+      user_agent: req.headers['user-agent'],
+    });
+
     res.json({
       success: true,
       message: `${planDetails.name} (${cycleKey.toUpperCase()}) successfully activated!`,
-      data: { 
-        plan, 
+      data: {
+        plan: planDetails.id,
         billingCycle: cycleKey,
         endDate,
-        subscription: newSubRes.rows[0]
+        subscription: newSubRes.rows[0],
       },
     });
   } catch (error) {
     console.error('Payment verification error:', error);
-    res.status(500).json({ success: false, message: 'Payment verification failed', error: error.message });
+    res.status(error.statusCode || 500).json({
+      success: false,
+      message: error.statusCode ? error.message : 'Payment verification failed',
+      error: error.statusCode ? undefined : error.message,
+    });
   }
 };
 

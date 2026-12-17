@@ -146,10 +146,10 @@ export default function PricingPage() {
                   </ul>
 
                   <Link
-                    to={tier.id === 'premium' ? PORTAL_LINKS.demoRequest : PORTAL_LINKS.registerInstitution}
+                    to={`/register?plan=${tier.id}&billing=${annual ? 'annually' : 'monthly'}`}
                     className={`es-btn es-btn-full es-btn-md ${tier.highlight ? 'es-btn-primary' : 'es-btn-secondary'}`}
                   >
-                    <span>{tier.ctaLabel}</span>
+                    <span>Get Started with {tier.name.split(' ')[0]}</span>
                     <ArrowRight size={15} aria-hidden="true" />
                   </Link>
                 </article>

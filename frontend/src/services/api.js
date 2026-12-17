@@ -285,6 +285,8 @@ api.delete = async (...args) => {
 export const authAPI = {
   superAdminLogin: (data) => api.post('/auth/super-admin/login', data),
   collegeRegister: (data) => api.post('/auth/college/register', data),
+  createRegistrationOrder: (data) => api.post('/auth/college/register/order', data),
+  completePaidRegistration: (data) => api.post('/auth/college/register/complete', data),
   checkApplicationStatus: (params) => api.get('/auth/college/application-status', { params }),
   collegeLogin: (data) => api.post('/auth/college/login', data),
   collegeForgotPassword: (data) => api.post('/auth/college/forgot-password', data),

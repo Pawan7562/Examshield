@@ -17,6 +17,8 @@ const DEFAULT_GOVERNANCE_SETTINGS = Object.freeze({
   tab_switch_limit: 3,
   default_trial_days: 14,
   system_notice: 'Nexify Examina cluster operating normally across all availability zones.',
+  razorpay_enabled: true,
+  razorpay_key_id: '',
 });
 
 let localCache = {
@@ -43,6 +45,40 @@ const clampInt = (val, min, max, fallback) => {
   return Math.min(max, Math.max(min, num));
 };
 
+const isPlaceholderKey = (val = '') => {
+  const trimmed = String(val || '').trim();
+  return !trimmed || trimmed === 'your_razorpay_key_id' || trimmed === 'your_razorpay_key_secret';
+};
+
+const resolveGatewayStatus = (src = {}) => {
+  const envKeyId = !isPlaceholderKey(process.env.RAZORPAY_KEY_ID) ? process.env.RAZORPAY_KEY_ID.trim() : '';
+  const envKeySecret = !isPlaceholderKey(process.env.RAZORPAY_KEY_SECRET) ? process.env.RAZORPAY_KEY_SECRET.trim() : '';
+  const dbKeyId = !isPlaceholderKey(src.razorpay_key_id) ? String(src.razorpay_key_id).trim() : '';
+  const dbKeySecret = !isPlaceholderKey(src.razorpay_key_secret) ? String(src.razorpay_key_secret).trim() : '';
+
+  const enabled = src.razorpay_enabled !== false;
+  const usingEnv = Boolean(envKeyId && envKeySecret);
+  const usingDb = !usingEnv && Boolean(dbKeyId && dbKeySecret);
+  const effectiveKeyId = usingEnv ? envKeyId : (usingDb ? dbKeyId : '');
+  const effectiveSecret = usingEnv ? envKeySecret : (usingDb ? dbKeySecret : '');
+
+  let mode = 'sandbox';
+  if (enabled && effectiveKeyId && effectiveSecret) {
+    mode = effectiveKeyId.startsWith('rzp_live_') ? 'live' : 'test';
+  }
+
+  return {
+    enabled,
+    keyId: effectiveKeyId,
+    keySecret: effectiveSecret,
+    dbKeyId,
+    hasDbSecret: Boolean(dbKeySecret),
+    hasSecret: Boolean(effectiveSecret),
+    source: usingEnv ? 'env' : (usingDb ? 'database' : 'sandbox'),
+    mode,
+  };
+};
+
 const extractGovernanceSettings = (rawValue, rowUpdatedAt = null) => {
   const src = parseJsonObject(rawValue);
   const strictness = ALLOWED_STRICTNESS.has(src.ai_proctoring_strictness)
@@ -52,6 +88,8 @@ const extractGovernanceSettings = (rawValue, rowUpdatedAt = null) => {
   const systemNotice = typeof src.system_notice === 'string'
     ? src.system_notice.trim().slice(0, 500)
     : DEFAULT_GOVERNANCE_SETTINGS.system_notice;
+
+  const gateway = resolveGatewayStatus(src);
 
   return {
     maintenance_mode: src.maintenance_mode === true,
@@ -76,12 +114,18 @@ const extractGovernanceSettings = (rawValue, rowUpdatedAt = null) => {
       DEFAULT_GOVERNANCE_SETTINGS.default_trial_days
     ),
     system_notice: systemNotice,
+    razorpay_enabled: gateway.enabled,
+    razorpay_key_id: gateway.source === 'env' ? gateway.keyId : gateway.dbKeyId,
+    razorpay_has_secret: gateway.hasSecret,
+    razorpay_mode: gateway.mode,
+    razorpay_source: gateway.source,
     updated_at: src.updated_at || (rowUpdatedAt ? new Date(rowUpdatedAt).toISOString() : new Date().toISOString()),
   };
 };
 
-const sanitizeGovernancePatch = (updates = {}, current = DEFAULT_GOVERNANCE_SETTINGS) => {
+const sanitizeGovernancePatch = (updates = {}, currentRaw = {}) => {
   const body = parseJsonObject(updates);
+  const current = extractGovernanceSettings(currentRaw);
   const patch = {};
 
   if (Object.prototype.hasOwnProperty.call(body, 'maintenance_mode')) {
@@ -123,13 +167,29 @@ const sanitizeGovernancePatch = (updates = {}, current = DEFAULT_GOVERNANCE_SETT
   if (Object.prototype.hasOwnProperty.call(body, 'system_notice') && typeof body.system_notice === 'string') {
     patch.system_notice = body.system_notice.trim().slice(0, 500);
   }
+  if (Object.prototype.hasOwnProperty.call(body, 'razorpay_enabled')) {
+    patch.razorpay_enabled = Boolean(body.razorpay_enabled);
+  }
+  if (Object.prototype.hasOwnProperty.call(body, 'razorpay_key_id') && typeof body.razorpay_key_id === 'string') {
+    const trimmed = body.razorpay_key_id.trim();
+    patch.razorpay_key_id = trimmed.slice(0, 120);
+  }
+  if (Object.prototype.hasOwnProperty.call(body, 'razorpay_key_secret') && typeof body.razorpay_key_secret === 'string') {
+    const trimmedSecret = body.razorpay_key_secret.trim();
+    // Preserve existing secret when admin leaves blank; clear explicitly if clear_razorpay_secret requested
+    if (trimmedSecret && !trimmedSecret.includes('••••')) {
+      patch.razorpay_key_secret = trimmedSecret.slice(0, 200);
+    }
+  }
+  if (body.clear_razorpay_secret === true) {
+    patch.razorpay_key_secret = '';
+  }
 
   return patch;
 };
 
 /**
- * Load governance settings from Redis -> PostgreSQL -> safe defaults.
- * Preserves non-governance payment/gateway keys in the JSONB row.
+ * Load sanitized governance settings (never exposes razorpay_key_secret).
  */
 const getGovernanceSettings = async ({ forceFresh = false } = {}) => {
   const redis = getRedisClient();
@@ -172,8 +232,22 @@ const getGovernanceSettings = async ({ forceFresh = false } = {}) => {
 };
 
 /**
- * Atomically merge governance updates into PostgreSQL platform_settings (`global_settings`)
- * while preserving unrelated gateway/payment keys (`phonepe_*`, `direct_upi_*`).
+ * Internal server-only lookup for Razorpay credentials (env first, then PostgreSQL DB).
+ */
+const getRazorpayRuntimeCredentials = async () => {
+  try {
+    const res = await pool.query(
+      'SELECT value FROM platform_settings WHERE key = $1 LIMIT 1',
+      [SETTINGS_KEY]
+    );
+    return resolveGatewayStatus(parseJsonObject(res.rows[0]?.value));
+  } catch (_) {
+    return resolveGatewayStatus({});
+  }
+};
+
+/**
+ * Atomically merge governance & Razorpay settings into PostgreSQL platform_settings (`global_settings`).
  */
 const updateGovernanceSettings = async (updates = {}) => {
   const client = await pool.connect();
@@ -186,10 +260,11 @@ const updateGovernanceSettings = async (updates = {}) => {
 
     const existingObj = parseJsonObject(existingRes.rows[0]?.value);
     const currentGovernance = extractGovernanceSettings(existingObj);
-    const patch = sanitizeGovernancePatch(updates, currentGovernance);
+    const patch = sanitizeGovernancePatch(updates, existingObj);
     const nowIso = new Date().toISOString();
 
-    const nextGovernance = {
+    const dbPayload = {
+      ...existingObj,
       maintenance_mode: currentGovernance.maintenance_mode,
       allow_college_self_registration: currentGovernance.allow_college_self_registration,
       ai_proctoring_strictness: currentGovernance.ai_proctoring_strictness,
@@ -197,33 +272,33 @@ const updateGovernanceSettings = async (updates = {}) => {
       tab_switch_limit: currentGovernance.tab_switch_limit,
       default_trial_days: currentGovernance.default_trial_days,
       system_notice: currentGovernance.system_notice,
+      razorpay_enabled: existingObj.razorpay_enabled !== false,
+      razorpay_key_id: existingObj.razorpay_key_id || '',
+      razorpay_key_secret: existingObj.razorpay_key_secret || '',
       ...patch,
       updated_at: nowIso,
-    };
-
-    const mergedDbValue = {
-      ...existingObj,
-      ...nextGovernance,
     };
 
     await client.query(
       `INSERT INTO platform_settings (key, value, updated_at)
        VALUES ($1, $2::jsonb, NOW())
        ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_at = NOW()`,
-      [SETTINGS_KEY, JSON.stringify(mergedDbValue)]
+      [SETTINGS_KEY, JSON.stringify(dbPayload)]
     );
 
     await client.query('COMMIT');
 
-    const finalSettings = extractGovernanceSettings(mergedDbValue, nowIso);
-    localCache = { value: finalSettings, expiresAt: Date.now() + LOCAL_FALLBACK_TTL_MS };
+    const safeSettings = extractGovernanceSettings(dbPayload, nowIso);
+    localCache = { value: safeSettings, expiresAt: Date.now() + LOCAL_FALLBACK_TTL_MS };
 
     const redis = getRedisClient();
     if (redis) {
-      await redis.set(REDIS_CACHE_KEY, JSON.stringify(finalSettings), { EX: REDIS_TTL_SECONDS }).catch(() => {});
+      await redis.set(REDIS_CACHE_KEY, JSON.stringify(safeSettings), { EX: REDIS_TTL_SECONDS }).catch(() => {});
     }
 
-    return { settings: finalSettings, updatedFields: Object.keys(patch) };
+    // Avoid storing raw secret names if needed; log updated keys safely without exposing secret value
+    const publicUpdatedFields = Object.keys(patch).map((k) => (k === 'razorpay_key_secret' ? 'razorpay_key_secret (masked)' : k));
+    return { settings: safeSettings, updatedFields: publicUpdatedFields };
   } catch (err) {
     await client.query('ROLLBACK').catch(() => {});
     throw err;
@@ -239,6 +314,8 @@ const getPublicPlatformStatus = async () => {
     allow_college_self_registration: s.allow_college_self_registration,
     default_trial_days: s.default_trial_days,
     system_notice: s.system_notice,
+    razorpay_enabled: s.razorpay_enabled,
+    payment_mode: s.razorpay_mode,
     updated_at: s.updated_at,
   };
 };
@@ -246,6 +323,7 @@ const getPublicPlatformStatus = async () => {
 module.exports = {
   DEFAULT_GOVERNANCE_SETTINGS,
   getGovernanceSettings,
+  getRazorpayRuntimeCredentials,
   updateGovernanceSettings,
   getPublicPlatformStatus,
 };

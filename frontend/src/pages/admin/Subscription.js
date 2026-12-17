@@ -1,6 +1,8 @@
 // src/pages/admin/Subscription.js — Institutional License & Capacity Quota System
 import React, { useEffect, useState } from 'react';
 import { subscriptionAPI } from '../../services/api';
+import { openRazorpayCheckout } from '../../utils/razorpay';
+import RazorpaySandboxModal from '../../components/common/RazorpaySandboxModal';
 import { formatIST } from '../../utils/timezone';
 import toast from 'react-hot-toast';
 import { 
@@ -284,6 +286,7 @@ export default function Subscription() {
   const [copiedKey, setCopiedKey] = useState(false);
   const [showQuoteModal, setShowQuoteModal] = useState(false);
   const [showInvoiceModal, setShowInvoiceModal] = useState(false);
+  const [sandboxOrder, setSandboxOrder] = useState(null);
   const [openFaq, setOpenFaq] = useState(null);
 
   // Quote form state
@@ -327,64 +330,65 @@ export default function Subscription() {
   const handleUpgrade = async (planKey) => {
     setUpgrading(planKey);
     try {
-      const orderRes = await subscriptionAPI.createOrder({ 
-        plan: planKey, 
-        billingCycle 
+      const orderRes = await subscriptionAPI.createOrder({
+        plan: planKey,
+        billingCycle,
       });
-      const { orderId, amount, keyId, planDetails, isSandbox } = orderRes.data;
+      const orderData = orderRes?.data || orderRes;
+      const { orderId, amount, keyId, planDetails, isSandbox } = orderData;
 
-      // Sandbox or development test mode:
-      if (isSandbox || !window.Razorpay) {
-        toast('Simulating institutional payment verification...', { icon: '💳' });
-        setTimeout(async () => {
-          try {
-            await subscriptionAPI.verifyPayment({ 
-              razorpayOrderId: orderId, 
-              razorpayPaymentId: `sim_pay_${Date.now()}`, 
-              razorpaySignature: 'simulated_sig', 
-              plan: planKey,
-              billingCycle
-            });
-            toast.success(`License upgraded to ${planDetails?.name || planKey}!`);
-            fetchSubscriptionData();
-          } catch (err) {
-            toast.error(err.message || 'Payment simulation failed');
-          } finally {
-            setUpgrading(null);
-          }
-        }, 1200);
+      // Sandbox Mode (when real Razorpay keys are not configured yet)
+      if (isSandbox) {
+        setSandboxOrder(orderData);
         return;
       }
 
-      // Live Razorpay Gateway
-      const rzp = new window.Razorpay({
-        key: keyId,
+      // Live / Test Razorpay Standard Checkout
+      const paymentResult = await openRazorpayCheckout({
+        keyId,
         amount,
         currency: 'INR',
-        order_id: orderId,
+        orderId,
         name: 'Nexify Examina Enterprise',
-        description: `${planDetails.name} Institutional License (${billingCycle.toUpperCase()})`,
-        theme: { color: '#1d4ed8' },
-        handler: async (response) => {
-          try {
-            await subscriptionAPI.verifyPayment({ 
-              ...response, 
-              plan: planKey, 
-              billingCycle,
-              razorpayOrderId: response.razorpay_order_id, 
-              razorpayPaymentId: response.razorpay_payment_id, 
-              razorpaySignature: response.razorpay_signature 
-            });
-            toast.success('Institutional capacity upgraded successfully!');
-            fetchSubscriptionData();
-          } catch (err) {
-            toast.error(err.message || 'Payment verification failed');
-          }
+        description: `${planDetails?.name || planKey} License (${billingCycle.toUpperCase()})`,
+        prefill: {
+          name: data?.college?.name || '',
+          email: data?.college?.email || '',
         },
+        notes: { plan: planKey, billingCycle },
       });
-      rzp.open();
+
+      await subscriptionAPI.verifyPayment({
+        ...paymentResult,
+        plan: planKey,
+        billingCycle,
+      });
+      toast.success(`Institutional license upgraded to ${planDetails?.name || planKey}!`);
+      fetchSubscriptionData();
     } catch (err) {
-      toast.error(err.message || 'Failed to initiate payment');
+      if (err?.cancelled) {
+        toast('Checkout cancelled. No charges were made.', { icon: 'ℹ️' });
+      } else {
+        toast.error(err?.message || 'Failed to complete payment');
+      }
+    } finally {
+      setUpgrading(null);
+    }
+  };
+
+  const handleSandboxUpgradeConfirm = async (paymentResult) => {
+    if (!sandboxOrder) return;
+    try {
+      await subscriptionAPI.verifyPayment({
+        ...paymentResult,
+        plan: sandboxOrder.plan,
+        billingCycle: sandboxOrder.billingCycle,
+      });
+      toast.success(`License upgraded to ${sandboxOrder.planDetails?.name || sandboxOrder.plan}!`);
+      setSandboxOrder(null);
+      fetchSubscriptionData();
+    } catch (err) {
+      toast.error(err?.message || 'Payment verification failed');
     } finally {
       setUpgrading(null);
     }
@@ -1203,6 +1207,17 @@ export default function Subscription() {
           </div>
         </div>
       )}
+      <RazorpaySandboxModal
+        isOpen={Boolean(sandboxOrder)}
+        order={sandboxOrder}
+        institutionName={data?.college?.name || 'Academic Institution'}
+        email={data?.college?.email || ''}
+        onConfirm={handleSandboxUpgradeConfirm}
+        onCancel={() => {
+          setSandboxOrder(null);
+          setUpgrading(null);
+        }}
+      />
     </div>
   );
 }

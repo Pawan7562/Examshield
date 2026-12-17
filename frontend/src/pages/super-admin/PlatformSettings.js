@@ -6,6 +6,7 @@ import {
   Cpu,
   Lock,
   Bell,
+  CreditCard,
 } from 'lucide-react';
 import { superAdminAPI } from '../../services/api';
 import toast from 'react-hot-toast';
@@ -22,14 +23,25 @@ export default function PlatformSettings() {
     tab_switch_limit: 3,
     default_trial_days: 14,
     system_notice: 'Nexify Examina cluster operating normally across all availability zones.',
+    razorpay_enabled: true,
+    razorpay_key_id: '',
+    razorpay_has_secret: false,
+    razorpay_mode: 'sandbox',
+    razorpay_source: 'sandbox',
   });
+  const [razorpaySecretInput, setRazorpaySecretInput] = useState('');
+  const [clearSecret, setClearSecret] = useState(false);
 
   const fetchSettings = async () => {
     setLoading(true);
     try {
       const res = await superAdminAPI.getSettings();
       const s = res?.settings || res?.data?.settings;
-      if (s) setSettings(s);
+      if (s) {
+        setSettings((prev) => ({ ...prev, ...s }));
+        setRazorpaySecretInput('');
+        setClearSecret(false);
+      }
     } catch (err) {
       console.error('Error fetching settings:', err);
       toast.error('Failed to load system settings');
@@ -46,9 +58,18 @@ export default function PlatformSettings() {
     e.preventDefault();
     setSaving(true);
     try {
-      const res = await superAdminAPI.updateSettings(settings);
+      const payload = {
+        ...settings,
+        ...(razorpaySecretInput.trim() ? { razorpay_key_secret: razorpaySecretInput.trim() } : {}),
+        ...(clearSecret ? { clear_razorpay_secret: true } : {}),
+      };
+      const res = await superAdminAPI.updateSettings(payload);
       const updated = res?.settings || res?.data?.settings;
-      if (updated) setSettings(updated);
+      if (updated) {
+        setSettings((prev) => ({ ...prev, ...updated }));
+      }
+      setRazorpaySecretInput('');
+      setClearSecret(false);
       toast.success(res?.message || res?.data?.message || 'Platform governance settings updated!');
     } catch (err) {
       console.error('Error saving settings:', err);
@@ -253,7 +274,115 @@ export default function PlatformSettings() {
             </div>
           </div>
 
-          {/* Card 3: System-Wide Operational Broadcast */}
+          {/* Card 3: Razorpay Payment Gateway Integration */}
+          <div className="sa-card sa-settings-span-2" style={{ padding: '24px' }}>
+            <div className="sa-card-header">
+              <div>
+                <h2 className="sa-card-title">
+                  <CreditCard size={18} style={{ color: 'var(--sa-c1)' }} />
+                  <span>Payment Gateway Integration (Razorpay)</span>
+                </h2>
+                <span className="sa-card-subtitle">
+                  Online checkout credentials for institutional registration and license upgrades
+                </span>
+              </div>
+              <span
+                className={`sa-badge ${
+                  settings.razorpay_mode === 'live'
+                    ? 'sa-badge-active'
+                    : settings.razorpay_mode === 'test'
+                    ? 'sa-badge-pending'
+                    : 'sa-plan-basic'
+                }`}
+              >
+                {settings.razorpay_mode === 'live'
+                  ? 'Live Payments Active'
+                  : settings.razorpay_mode === 'test'
+                  ? 'Razorpay Test Keys Active'
+                  : 'Sandbox Test Simulation'}
+              </span>
+            </div>
+
+            <div className="sa-switch-row" style={{ marginBottom: 16 }}>
+              <div>
+                <div style={{ fontWeight: 600, fontSize: '0.87rem', color: 'var(--sa-tx)' }}>
+                  Enable Online Registration &amp; Upgrade Checkout
+                </div>
+                <div style={{ fontSize: '0.76rem', color: 'var(--sa-mu)' }}>
+                  Allow institutions to pay online during registration for instant activation.
+                </div>
+              </div>
+              <label className="sa-switch">
+                <input
+                  type="checkbox"
+                  checked={settings.razorpay_enabled !== false}
+                  onChange={(e) => setSettings({ ...settings, razorpay_enabled: e.target.checked })}
+                />
+                <span className="sa-switch-slider" />
+              </label>
+            </div>
+
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '16px' }}>
+              <div className="sa-form-group">
+                <label className="sa-form-label">Razorpay Key ID (rzp_test_... or rzp_live_...)</label>
+                <input
+                  type="text"
+                  className="sa-form-input sa-mono"
+                  placeholder="rzp_test_xxxxxxxxxxxxxx"
+                  disabled={settings.razorpay_source === 'env'}
+                  value={settings.razorpay_key_id || ''}
+                  onChange={(e) => setSettings({ ...settings, razorpay_key_id: e.target.value })}
+                />
+                {settings.razorpay_source === 'env' && (
+                  <span style={{ fontSize: '0.73rem', color: 'var(--sa-good)', marginTop: 4 }}>
+                    Loaded cleanly from server environment variables (`RAZORPAY_KEY_ID`).
+                  </span>
+                )}
+              </div>
+
+              <div className="sa-form-group">
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <label className="sa-form-label">Razorpay Key Secret (Write-Only)</label>
+                  {settings.razorpay_has_secret && settings.razorpay_source === 'database' && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setClearSecret((prev) => !prev);
+                        setRazorpaySecretInput('');
+                      }}
+                      style={{
+                        background: 'none',
+                        border: 'none',
+                        color: clearSecret ? 'var(--sa-warn)' : 'var(--sa-bad)',
+                        fontSize: '0.73rem',
+                        fontWeight: 700,
+                        cursor: 'pointer',
+                        padding: 0,
+                      }}
+                    >
+                      {clearSecret ? 'Undo Clear Secret' : 'Clear Saved Secret'}
+                    </button>
+                  )}
+                </div>
+                <input
+                  type="password"
+                  className="sa-form-input sa-mono"
+                  disabled={settings.razorpay_source === 'env' || clearSecret}
+                  placeholder={
+                    clearSecret
+                      ? 'Secret will be cleared on Save'
+                      : settings.razorpay_has_secret
+                      ? 'Configured securely (leave blank to keep)'
+                      : 'Enter Razorpay Key Secret'
+                  }
+                  value={razorpaySecretInput}
+                  onChange={(e) => setRazorpaySecretInput(e.target.value)}
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Card 4: System-Wide Operational Broadcast */}
           <div className="sa-card sa-settings-span-2" style={{ padding: '24px' }}>
             <div className="sa-card-header">
               <div>

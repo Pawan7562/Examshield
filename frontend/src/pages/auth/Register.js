@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import React, { useState, useEffect, useMemo } from 'react';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import {
   Building2,
   User,
@@ -22,17 +22,43 @@ import {
   FileCheck,
   LockKeyhole,
   GraduationCap,
-  Clock
+  Clock,
+  CreditCard,
+  Zap
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
-import { authAPI } from '../../services/api';
+import { authAPI, subscriptionAPI } from '../../services/api';
+import { openRazorpayCheckout } from '../../utils/razorpay';
+import RazorpaySandboxModal from '../../components/common/RazorpaySandboxModal';
 import toast from 'react-hot-toast';
 import PublicLayout from '../../components/public/PublicLayout';
 import ApplicationStatusModal from '../../components/auth/ApplicationStatusModal';
 import { usePlatformStatus, AuthGovernanceNotice } from '../../components/common/PlatformLockGuard';
 import './Register.css';
 
+const REG_PLANS_FALLBACK = {
+  monthly: {
+    basic: { id: 'basic', name: 'Basic Quota', price: 999, annualTotal: 999, maxStudents: 50, maxExams: 10, duration: 30 },
+    standard: { id: 'standard', name: 'Standard Quota', price: 2999, annualTotal: 2999, maxStudents: 200, maxExams: 50, duration: 30, popular: true },
+    premium: { id: 'premium', name: 'Premium Enterprise', price: 7999, annualTotal: 7999, maxStudents: null, maxExams: null, duration: 30 },
+  },
+  annually: {
+    basic: { id: 'basic', name: 'Basic Quota', price: 799, annualTotal: 9588, maxStudents: 50, maxExams: 10, duration: 365 },
+    standard: { id: 'standard', name: 'Standard Quota', price: 2399, annualTotal: 28788, maxStudents: 200, maxExams: 50, duration: 365, popular: true },
+    premium: { id: 'premium', name: 'Premium Enterprise', price: 6399, annualTotal: 76788, maxStudents: null, maxExams: null, duration: 365 },
+  },
+};
+
 export default function Register() {
+  const location = useLocation();
+  const urlParams = useMemo(() => new URLSearchParams(location.search), [location.search]);
+  const initialPlanParam = urlParams.get('plan');
+  const initialBillingParam = urlParams.get('billing');
+  const validInitialPlan = ['basic', 'standard', 'premium'].includes((initialPlanParam || '').toLowerCase())
+    ? initialPlanParam.toLowerCase()
+    : 'standard';
+  const validInitialBilling = (initialBillingParam || '').toLowerCase() === 'annually' ? 'annually' : 'monthly';
+
   const [form, setForm] = useState({
     collegeName: '',
     name: '',
@@ -44,6 +70,12 @@ export default function Register() {
   });
 
   const [step, setStep] = useState(1);
+  const [activationMode, setActivationMode] = useState('paid'); // 'paid' | 'trial'
+  const [selectedPlan, setSelectedPlan] = useState(validInitialPlan);
+  const [billingCycle, setBillingCycle] = useState(validInitialBilling);
+  const [plansCatalog, setPlansCatalog] = useState(REG_PLANS_FALLBACK);
+  const [sandboxOrder, setSandboxOrder] = useState(null);
+
   const [showPassword, setShowPassword] = useState(false);
   const [agreeTerms, setAgreeTerms] = useState(true);
   const [loading, setLoading] = useState(false);
@@ -56,6 +88,30 @@ export default function Register() {
   const navigate = useNavigate();
   const { status: platformStatus, refreshStatus } = usePlatformStatus();
   const trialDays = platformStatus?.default_trial_days ?? 14;
+  const razorpayEnabled = platformStatus?.razorpay_enabled !== false;
+
+  useEffect(() => {
+    subscriptionAPI.getPlans()
+      .then((res) => {
+        const all = res?.data?.allPlans || res?.allPlans;
+        if (all?.monthly && all?.annually) {
+          setPlansCatalog(all);
+        }
+      })
+      .catch(() => {});
+  }, []);
+
+  useEffect(() => {
+    if (!razorpayEnabled && activationMode === 'paid') {
+      setActivationMode('trial');
+    }
+  }, [razorpayEnabled, activationMode]);
+
+  const currentCyclePlans = plansCatalog[billingCycle] || plansCatalog.monthly;
+  const activePlanObj = currentCyclePlans[selectedPlan] || currentCyclePlans.standard;
+  const payableAmountInr = billingCycle === 'annually'
+    ? (activePlanObj?.annualTotal || activePlanObj?.price || 28788)
+    : (activePlanObj?.price || 2999);
 
   const handleChange = (key) => (e) => {
     setForm((prev) => ({ ...prev, [key]: e.target.value }));
@@ -97,6 +153,56 @@ export default function Register() {
     setStep(2);
   };
 
+  const validateStep2 = () => {
+    if (!form.name.trim()) {
+      setErrorMessage('Please enter the administrator full name.');
+      return false;
+    }
+    if (!form.email.trim() || !form.email.includes('@')) {
+      setErrorMessage('Please enter a valid institutional email address.');
+      return false;
+    }
+    if (form.password.length < 8) {
+      setErrorMessage('Password must be at least 8 characters long.');
+      return false;
+    }
+    if (!agreeTerms) {
+      setErrorMessage('Please accept the Terms of Service & Privacy Policy to proceed.');
+      return false;
+    }
+    return true;
+  };
+
+  const handleNextToPlanStep = (e) => {
+    e.preventDefault();
+    setErrorMessage('');
+    if (!validateStep2()) return;
+    setStep(3);
+  };
+
+  const finalizePaidRegistration = async (paymentPayload) => {
+    const res = await authAPI.completePaidRegistration({
+      ...form,
+      plan: selectedPlan,
+      billingCycle,
+      ...paymentPayload,
+    });
+    const payloadData = res?.data || res;
+    const userObj = payloadData?.user;
+    const tokens = {
+      accessToken: payloadData?.accessToken,
+      refreshToken: payloadData?.refreshToken,
+    };
+
+    toast.success(res?.message || `${activePlanObj?.name || 'Plan'} activated! Welcome to Nexify Examina.`);
+    if (userObj && tokens.accessToken) {
+      login(userObj, tokens);
+      navigate('/admin/dashboard');
+    } else {
+      navigate('/admin/login');
+    }
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setErrorMessage('');
@@ -115,44 +221,90 @@ export default function Register() {
       return;
     }
 
-    if (!form.name.trim()) {
-      setErrorMessage('Please enter the administrator full name.');
+    if (!form.collegeName.trim()) {
+      setStep(1);
+      setErrorMessage('Please enter your college or institution name.');
       return;
     }
 
-    if (!form.email.trim() || !form.email.includes('@')) {
-      setErrorMessage('Please enter a valid institutional email address.');
+    if (!validateStep2()) {
+      setStep(2);
       return;
     }
 
-    if (form.password.length < 8) {
-      setErrorMessage('Password must be at least 8 characters long.');
-      return;
-    }
-
-    if (!agreeTerms) {
-      setErrorMessage(`Please accept the Terms of Service to activate your ${trialDays}-day free trial.`);
+    if (activationMode === 'trial') {
+      setLoading(true);
+      try {
+        const res = await authAPI.collegeRegister(form);
+        setSubmittedCollege({
+          collegeName: form.collegeName,
+          name: form.name,
+          email: form.email,
+        });
+        setSubmittedSuccess(true);
+        toast.success(res?.message || res?.data?.message || 'Registration submitted for Super Admin approval!');
+      } catch (err) {
+        const code = err.response?.data?.code || err?.code;
+        if (code === 'MAINTENANCE_MODE' || code === 'SELF_REGISTRATION_DISABLED') {
+          refreshStatus();
+        }
+        const msg = err.response?.data?.message || err.message || 'Registration failed. Please try again.';
+        setErrorMessage(msg);
+        toast.error(msg);
+      } finally {
+        setLoading(false);
+      }
       return;
     }
 
     setLoading(true);
     try {
-      const res = await authAPI.collegeRegister(form);
-      setSubmittedCollege({
+      const orderRes = await authAPI.createRegistrationOrder({
         collegeName: form.collegeName,
         name: form.name,
         email: form.email,
+        plan: selectedPlan,
+        billingCycle,
       });
-      setSubmittedSuccess(true);
-      toast.success(res.data?.message || 'Registration submitted for Super Admin approval!');
-    } catch (err) {
-      const code = err.response?.data?.code || err?.code;
-      if (code === 'MAINTENANCE_MODE' || code === 'SELF_REGISTRATION_DISABLED') {
-        refreshStatus();
+
+      const orderData = orderRes?.data || orderRes;
+      if (orderData?.isSandbox) {
+        setSandboxOrder(orderData);
+        return;
       }
-      const msg = err.response?.data?.message || err.message || 'Registration failed. Please try again.';
-      setErrorMessage(msg);
-      toast.error(msg);
+
+      const paymentPayload = await openRazorpayCheckout({
+        keyId: orderData.keyId,
+        amount: orderData.amount,
+        currency: orderData.currency || 'INR',
+        orderId: orderData.orderId,
+        name: 'Nexify Examina Enterprise',
+        description: `${orderData.planDetails?.name || selectedPlan} (${billingCycle.toUpperCase()})`,
+        prefill: {
+          name: form.name,
+          email: form.email,
+          contact: form.phone || '',
+        },
+        notes: {
+          collegeName: form.collegeName,
+          plan: selectedPlan,
+          billingCycle,
+        },
+      });
+
+      await finalizePaidRegistration(paymentPayload);
+    } catch (err) {
+      if (err?.cancelled) {
+        toast('Checkout cancelled. Account was not created.', { icon: 'ℹ️' });
+      } else {
+        const code = err.response?.data?.code || err?.code;
+        if (code === 'MAINTENANCE_MODE' || code === 'SELF_REGISTRATION_DISABLED') {
+          refreshStatus();
+        }
+        const msg = err?.response?.data?.message || err?.message || 'Online payment checkout failed. Please try again.';
+        setErrorMessage(msg);
+        toast.error(msg);
+      }
     } finally {
       setLoading(false);
     }
@@ -382,15 +534,38 @@ export default function Register() {
 
                     <button
                       type="button"
-                      className={`register-step-item ${step === 2 ? 'active' : ''}`}
+                      className={`register-step-item ${step === 2 ? 'active' : ''} ${step > 2 ? 'completed' : ''}`}
                       onClick={() => {
                         if (form.collegeName.trim()) setStep(2);
                       }}
                     >
-                      <div className="register-step-circle">2</div>
+                      <div className="register-step-circle">
+                        {step > 2 ? <CheckCircle2 size={18} /> : '2'}
+                      </div>
                       <div className="register-step-info">
                         <span className="register-step-num">Step 2</span>
-                        <span className="register-step-name">Admin Credentials</span>
+                        <span className="register-step-name">Admin Account</span>
+                      </div>
+                    </button>
+
+                    <div className="register-step-connector">
+                      <div
+                        className="register-step-connector-fill"
+                        style={{ width: step > 2 ? '100%' : '0%' }}
+                      />
+                    </div>
+
+                    <button
+                      type="button"
+                      className={`register-step-item ${step === 3 ? 'active' : ''}`}
+                      onClick={() => {
+                        if (form.collegeName.trim() && validateStep2()) setStep(3);
+                      }}
+                    >
+                      <div className="register-step-circle">3</div>
+                      <div className="register-step-info">
+                        <span className="register-step-num">Step 3</span>
+                        <span className="register-step-name">Plan &amp; Pay</span>
                       </div>
                     </button>
                   </div>
@@ -418,7 +593,17 @@ export default function Register() {
                   )}
 
                   {/* Registration Form */}
-                  <form onSubmit={step === 1 ? handleNextStep : handleSubmit} className="register-form" noValidate>
+                  <form
+                    onSubmit={
+                      step === 1
+                        ? handleNextStep
+                        : step === 2
+                        ? handleNextToPlanStep
+                        : handleSubmit
+                    }
+                    className="register-form"
+                    noValidate
+                  >
                     {step === 1 ? (
                       <>
                         <div className="register-field-group">
@@ -491,7 +676,7 @@ export default function Register() {
                           </button>
                         </div>
                       </>
-                    ) : (
+                    ) : step === 2 ? (
                       <>
                         <div className="register-field-row">
                           <div className="register-field-group">
@@ -626,24 +811,181 @@ export default function Register() {
                             <span>Back</span>
                           </button>
 
+                          <button type="submit" className="register-btn-primary">
+                            <span>Select Plan &amp; Checkout</span>
+                            <ArrowRight size={18} />
+                          </button>
+                        </div>
+                      </>
+                    ) : (
+                      <>
+                        {razorpayEnabled && (
+                          <div className="reg-mode-tabs" role="tablist" aria-label="Onboarding Activation Option">
+                            <button
+                              type="button"
+                              role="tab"
+                              aria-selected={activationMode === 'paid'}
+                              className={`reg-mode-tab ${activationMode === 'paid' ? 'active' : ''}`}
+                              onClick={() => setActivationMode('paid')}
+                            >
+                              <Zap size={15} />
+                              <span>Pay Online &amp; Activate</span>
+                            </button>
+                            <button
+                              type="button"
+                              role="tab"
+                              aria-selected={activationMode === 'trial'}
+                              className={`reg-mode-tab ${activationMode === 'trial' ? 'active' : ''}`}
+                              onClick={() => setActivationMode('trial')}
+                            >
+                              <Clock size={15} />
+                              <span>{trialDays}-Day Free Trial</span>
+                            </button>
+                          </div>
+                        )}
+
+                        {activationMode === 'paid' && razorpayEnabled ? (
+                          <>
+                            <div className="reg-billing-bar">
+                              <span style={{ fontSize: '0.82rem', fontWeight: 700, color: '#0b1329' }}>
+                                Choose Institutional License
+                              </span>
+                              <div className="reg-billing-toggle">
+                                <button
+                                  type="button"
+                                  className={`reg-billing-pill ${billingCycle === 'monthly' ? 'active' : ''}`}
+                                  onClick={() => setBillingCycle('monthly')}
+                                >
+                                  Monthly
+                                </button>
+                                <button
+                                  type="button"
+                                  className={`reg-billing-pill ${billingCycle === 'annually' ? 'active' : ''}`}
+                                  onClick={() => setBillingCycle('annually')}
+                                >
+                                  <span>Annual</span>
+                                  <span className="reg-save-chip">-20%</span>
+                                </button>
+                              </div>
+                            </div>
+
+                            <div className="reg-plan-list">
+                              {['basic', 'standard', 'premium'].map((planKey) => {
+                                const p = currentCyclePlans[planKey];
+                                if (!p) return null;
+                                const isSel = selectedPlan === planKey;
+                                const totalPay = billingCycle === 'annually' ? p.annualTotal : p.price;
+                                return (
+                                  <button
+                                    key={planKey}
+                                    type="button"
+                                    className={`reg-plan-card ${isSel ? 'selected' : ''}`}
+                                    onClick={() => setSelectedPlan(planKey)}
+                                  >
+                                    <div>
+                                      <div className="reg-plan-name-row">
+                                        <span className="reg-plan-name">{p.name}</span>
+                                        {p.popular && <span className="reg-plan-badge">Popular</span>}
+                                      </div>
+                                      <div className="reg-plan-quotas">
+                                        {p.maxStudents ? `${p.maxStudents} Students` : 'Unlimited Students'} ·{' '}
+                                        {p.maxExams ? `${p.maxExams} Exams/mo` : 'Unlimited Exams'}
+                                      </div>
+                                    </div>
+
+                                    <div className="reg-plan-price-col">
+                                      <div className="reg-plan-amount">&#8377;{totalPay.toLocaleString('en-IN')}</div>
+                                      <div className="reg-plan-period">
+                                        {billingCycle === 'annually'
+                                          ? `₹${p.price.toLocaleString('en-IN')}/mo · billed yearly`
+                                          : 'per 30 days'}
+                                      </div>
+                                    </div>
+                                  </button>
+                                );
+                              })}
+                            </div>
+
+                            <div className="reg-checkout-summary">
+                              <div className="reg-checkout-row">
+                                <span>Institution</span>
+                                <strong style={{ color: '#0b1329' }}>{form.collegeName}</strong>
+                              </div>
+                              <div className="reg-checkout-row">
+                                <span>Selected License</span>
+                                <strong>{activePlanObj?.name} ({billingCycle})</strong>
+                              </div>
+                              <div className="reg-checkout-row reg-checkout-total">
+                                <span>Total Payable Today</span>
+                                <span>&#8377;{payableAmountInr.toLocaleString('en-IN')}</span>
+                              </div>
+                            </div>
+                          </>
+                        ) : (
+                          <div
+                            style={{
+                              background: '#eff6ff',
+                              border: '1px solid #bfdbfe',
+                              borderRadius: '14px',
+                              padding: '16px',
+                              marginBottom: '12px',
+                            }}
+                          >
+                            <div style={{ fontWeight: 800, fontSize: '0.94rem', color: '#0b1329', marginBottom: '4px' }}>
+                              {trialDays}-Day Institutional Free Pilot
+                            </div>
+                            <p style={{ fontSize: '0.82rem', color: '#475569', lineHeight: 1.55, margin: 0 }}>
+                              No online payment required now. Your institutional request for{' '}
+                              <strong>{form.collegeName}</strong> will be queued for Super Admin approval before dashboard access is enabled.
+                            </p>
+                          </div>
+                        )}
+
+                        <div className="register-btn-row">
+                          <button
+                            type="button"
+                            className="register-btn-back"
+                            onClick={() => setStep(2)}
+                            disabled={loading}
+                          >
+                            <ArrowLeft size={16} />
+                            <span>Back</span>
+                          </button>
+
                           <button
                             type="submit"
                             className="register-btn-primary"
-                            disabled={loading}
+                            disabled={loading || platformStatus?.maintenance_mode || platformStatus?.allow_college_self_registration === false}
                           >
                             {loading ? (
                               <>
                                 <Loader2 size={18} className="animate-spin" />
-                                <span>Creating Account...</span>
+                                <span>
+                                  {activationMode === 'paid' && razorpayEnabled
+                                    ? 'Preparing Checkout...'
+                                    : 'Submitting Application...'}
+                                </span>
+                              </>
+                            ) : activationMode === 'paid' && razorpayEnabled ? (
+                              <>
+                                <CreditCard size={17} />
+                                <span>Pay &#8377;{payableAmountInr.toLocaleString('en-IN')} &amp; Activate</span>
                               </>
                             ) : (
                               <>
-                                <span>Complete Registration</span>
+                                <span>Submit Free Trial Request</span>
                                 <ArrowRight size={18} />
                               </>
                             )}
                           </button>
                         </div>
+
+                        {activationMode === 'paid' && razorpayEnabled && (
+                          <div className="reg-rzp-trust">
+                            <Lock size={12} />
+                            <span>UPI · Cards · NetBanking · Instant Activation via Razorpay</span>
+                          </div>
+                        )}
                       </>
                     )}
                   </form>
@@ -676,6 +1018,32 @@ export default function Register() {
         initialEmail={submittedCollege?.email || form.email}
         onProceedLogin={(approvedEmail) => {
           navigate(`/admin/login?email=${encodeURIComponent(approvedEmail)}`);
+        }}
+      />
+
+      {/* Sandbox Checkout Modal when live/test Razorpay API keys aren't set yet */}
+      <RazorpaySandboxModal
+        isOpen={Boolean(sandboxOrder)}
+        order={sandboxOrder}
+        institutionName={form.collegeName}
+        email={form.email}
+        onConfirm={async (paymentPayload) => {
+          setLoading(true);
+          try {
+            await finalizePaidRegistration(paymentPayload);
+            setSandboxOrder(null);
+          } catch (err) {
+            const msg = err?.response?.data?.message || err?.message || 'Verification failed';
+            setErrorMessage(msg);
+            toast.error(msg);
+          } finally {
+            setLoading(false);
+          }
+        }}
+        onCancel={() => {
+          setSandboxOrder(null);
+          setLoading(false);
+          toast('Payment cancelled. Account was not created.', { icon: 'ℹ️' });
         }}
       />
     </PublicLayout>
