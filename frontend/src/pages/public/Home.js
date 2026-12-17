@@ -8,13 +8,13 @@ import IntegrityFeatures from '../../components/public/landing/IntegrityFeatures
 import PlatformShowcase from '../../components/public/landing/PlatformShowcase';
 import WorkflowTimeline from '../../components/public/landing/WorkflowTimeline';
 import PricingPreview from '../../components/public/landing/PricingPreview';
-import SecurityCompliance from '../../components/public/landing/SecurityCompliance';
-import FaqAccordion from '../../components/public/landing/FaqAccordion';
+import SecurityAndFaq from '../../components/public/landing/SecurityAndFaq';
 import FinalCta from '../../components/public/landing/FinalCta';
 import Footer from '../../components/public/landing/Footer';
 import ChatBot from '../../components/common/ChatBot';
 import { ThemeProvider } from '../../context/ThemeContext';
 import './Home.css';
+import './HomeRefined.css';
 
 export default function Home() {
   const homeJsonLd = {
@@ -88,8 +88,7 @@ export default function Home() {
           <PricingPreview />
 
           {/* 8. Security Architecture & FAQs */}
-          <SecurityCompliance />
-          <FaqAccordion />
+          <SecurityAndFaq />
 
           {/* 9. Embedded Institutional Demo Request & CTA */}
           <FinalCta />

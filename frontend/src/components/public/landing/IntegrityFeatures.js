@@ -8,74 +8,92 @@ import {
   MonitorCheck,
   DatabaseZap,
   ArrowRight,
-  ShieldCheck
+  CheckCircle2,
 } from 'lucide-react';
 import { PROCTORING_LAYERS, PORTAL_LINKS } from '../../../content/landingContent';
 
-const getLayerIcon = (iconName) => {
+function getLayerIcon(iconName) {
   switch (iconName) {
     case 'ScanFace':
-      return <ScanFace size={22} aria-hidden="true" />;
+      return <ScanFace size={20} aria-hidden="true" />;
     case 'LockKeyhole':
-      return <LockKeyhole size={22} aria-hidden="true" />;
+      return <LockKeyhole size={20} aria-hidden="true" />;
     case 'ShieldAlert':
-      return <ShieldAlert size={22} aria-hidden="true" />;
+      return <ShieldAlert size={20} aria-hidden="true" />;
     case 'Mic':
-      return <Mic size={22} aria-hidden="true" />;
+      return <Mic size={20} aria-hidden="true" />;
     case 'MonitorCheck':
-      return <MonitorCheck size={22} aria-hidden="true" />;
+      return <MonitorCheck size={20} aria-hidden="true" />;
     case 'DatabaseZap':
+      return <DatabaseZap size={20} aria-hidden="true" />;
     default:
-      return <DatabaseZap size={22} aria-hidden="true" />;
+      return <ScanFace size={20} aria-hidden="true" />;
   }
-};
+}
 
 export default function IntegrityFeatures() {
   return (
-    <section id="integrity-layers" className="es-section es-features-section" aria-labelledby="engines-heading">
+    <section
+      id="integrity-layers"
+      className="es-section nx-editorial-section"
+      aria-labelledby="engines-heading"
+    >
       <div className="es-container">
-        <div className="es-section-header">
-          <div className="es-section-eyebrow">
-            <ShieldCheck size={14} aria-hidden="true" />
-            <span>SIX-LAYER EXAM SECURITY</span>
-          </div>
-          <h2 id="engines-heading" className="es-section-title">
-            Proctoring built for fairness, privacy &amp; browser speed
-          </h2>
-          <p className="es-section-desc">
-            Prevent cheating without forcing students to install heavy monitoring software. Every protection runs securely inside modern web standards.
-          </p>
-        </div>
+        <div className="nx-editorial-split">
+          {/* Sticky Editorial Summary Column */}
+          <div className="nx-editorial-sidebar">
+            <span className="nx-eyebrow-pill">6-LAYER AI PROCTORING & LOCKDOWN</span>
+            <h2 id="engines-heading" className="nx-section-title">
+              Defend exam credibility on any campus network
+            </h2>
+            <p className="nx-section-desc">
+              Real-time browser vision and kiosk lockdown execute directly on student devices via MediaPipe, keeping bandwidth low while giving proctors verified audit logs.
+            </p>
 
-        <div className="es-proctoring-grid" role="list">
-          {PROCTORING_LAYERS.map((layer) => (
-            <article key={layer.id} className="es-proctoring-card" role="listitem">
-              <div className="es-proc-top">
-                <div className="es-proc-icon-box">
+            <div className="nx-editorial-callout">
+              <div className="nx-callout-row">
+                <CheckCircle2 size={16} aria-hidden="true" />
+                <span>On-device face & gaze tracking with zero video lag</span>
+              </div>
+              <div className="nx-callout-row">
+                <CheckCircle2 size={16} aria-hidden="true" />
+                <span>Automated violation scoring and configurable auto-submit</span>
+              </div>
+              <div className="nx-callout-row">
+                <CheckCircle2 size={16} aria-hidden="true" />
+                <span>Zero desktop extensions or third-party installs needed</span>
+              </div>
+            </div>
+
+            <Link to={PORTAL_LINKS.features} className="es-btn es-btn-secondary es-btn-md">
+              Explore all proctoring capabilities <ArrowRight size={15} aria-hidden="true" />
+            </Link>
+          </div>
+
+          {/* Right Column: Clean 2x3 Borderless Feature Grid */}
+          <div className="nx-layers-list" role="list">
+            {PROCTORING_LAYERS.map((layer) => (
+              <article key={layer.id} className="nx-layer-item" role="listitem">
+                <div className="nx-layer-icon-box" aria-hidden="true">
                   {getLayerIcon(layer.iconName)}
                 </div>
-                <span className="es-proc-badge">{layer.badge}</span>
-              </div>
-
-              <h3 className="es-proc-title">{layer.title}</h3>
-              <p className="es-proc-desc">{layer.description}</p>
-
-              <div className="es-proc-tags" role="list">
-                {layer.tags.map((tag) => (
-                  <span key={tag} className="es-proc-tag-chip" role="listitem">
-                    {tag}
-                  </span>
-                ))}
-              </div>
-            </article>
-          ))}
-        </div>
-
-        <div className="es-section-action-center">
-          <Link to={PORTAL_LINKS.features} className="es-link-inline-cta">
-            <span>View complete security &amp; feature specifications</span>
-            <ArrowRight size={15} aria-hidden="true" />
-          </Link>
+                <div className="nx-layer-content">
+                  <div className="nx-layer-title-row">
+                    <h3>{layer.title}</h3>
+                    <span className="nx-layer-badge">{layer.badge}</span>
+                  </div>
+                  <p className="nx-layer-desc">{layer.description}</p>
+                  <div className="nx-layer-tags" role="list">
+                    {layer.tags.map((tag) => (
+                      <span key={tag} className="nx-layer-tag" role="listitem">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
       </div>
     </section>

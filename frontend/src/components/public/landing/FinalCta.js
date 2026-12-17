@@ -1,75 +1,77 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, CheckCircle2, Phone, Mail, Sparkles } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Phone, Mail, ShieldCheck } from 'lucide-react';
 import { useAuth } from '../../../context/AuthContext';
 import { BRAND_INFO, PORTAL_LINKS } from '../../../content/landingContent';
 import InstitutionalDemoForm from '../InstitutionalDemoForm';
 
 export default function FinalCta() {
   const { user } = useAuth();
+  const pricingTarget =
+    user && user.role === 'admin' ? '/admin/billing' : PORTAL_LINKS.pricing;
 
   return (
-    <section id="request-demo" className="es-section es-final-cta-section" aria-labelledby="final-cta-heading">
+    <section
+      id="request-demo"
+      className="es-section nx-navy-cta-section"
+      aria-labelledby="final-cta-heading"
+    >
       <div className="es-container">
-        <div className="es-conversion-grid">
-          {/* Left Side: Persuasive Enterprise Trial Info */}
-          <div className="es-conversion-copy">
-            <div className="es-section-eyebrow">
-              <Sparkles size={14} aria-hidden="true" />
-              <span>START YOUR INSTITUTIONAL PILOT</span>
-            </div>
+        <div className="nx-navy-cta-grid">
+          {/* Left Side — Executive Value Summary on Deep Navy */}
+          <div className="nx-navy-cta-copy">
+            <span className="nx-navy-eyebrow">
+              <ShieldCheck size={14} aria-hidden="true" /> INSTITUTIONAL ONBOARDING
+            </span>
 
-            <h2 id="final-cta-heading" className="es-conversion-title">
+            <h2 id="final-cta-heading" className="nx-navy-cta-title">
               Ready to modernize your campus examinations?
             </h2>
 
-            <p className="es-conversion-desc">
-              Launch a controlled mock test with your own faculty and students in under 48 hours. Get a guided technical walkthrough or register your institutional console immediately.
+            <p className="nx-navy-cta-desc">
+              Launch a full departmental pilot with live AI proctoring, automated objective &amp; coding evaluation, and dedicated admin workspace — configured in hours.
             </p>
 
-            <ul className="es-conversion-checklist" role="list">
+            <ul className="nx-navy-checks" role="list">
               <li>
-                <CheckCircle2 size={16} className="es-check-icon" aria-hidden="true" />
-                <span>Guided walkthrough tailored to your exam patterns</span>
+                <CheckCircle2 size={16} aria-hidden="true" />
+                <span>Includes live pilot walkthrough tailored to your exam rules</span>
               </li>
               <li>
-                <CheckCircle2 size={16} className="es-check-icon" aria-hidden="true" />
-                <span>Full access to MCQ, Coding IDE &amp; AI Proctoring controls</span>
+                <CheckCircle2 size={16} aria-hidden="true" />
+                <span>Full role-based Admin, Faculty &amp; Student portal demonstration</span>
               </li>
               <li>
-                <CheckCircle2 size={16} className="es-check-icon" aria-hidden="true" />
-                <span>Zero desktop software or browser extension setup</span>
+                <CheckCircle2 size={16} aria-hidden="true" />
+                <span>Direct campus deployment support via Phone &amp; Email</span>
               </li>
             </ul>
 
-            <div className="es-conversion-actions">
-              <Link
-                to={user ? '/admin/dashboard' : PORTAL_LINKS.registerInstitution}
-                className="es-btn es-btn-secondary es-btn-md"
-              >
-                <span>{user ? 'Open Console' : 'Register Institution Self-Serve'}</span>
-                <ArrowRight size={15} aria-hidden="true" />
+            <div className="nx-navy-actions">
+              <Link to={PORTAL_LINKS.registerInstitution} className="es-btn es-btn-primary es-btn-md">
+                Start Free Institution Account <ArrowRight size={15} aria-hidden="true" />
+              </Link>
+              <Link to={pricingTarget} className="nx-navy-outline-btn">
+                View INR Pricing Plans
               </Link>
             </div>
 
-            <div className="es-conversion-direct-contact">
-              <a href={`tel:${BRAND_INFO.phone}`} className="es-direct-link">
-                <Phone size={15} aria-hidden="true" />
-                <span>{BRAND_INFO.phone}</span>
+            <div className="nx-navy-direct-row">
+              <a href={`tel:${BRAND_INFO.phone}`} className="nx-navy-direct-link">
+                <Phone size={14} aria-hidden="true" /> {BRAND_INFO.phone}
               </a>
-              <a href={`mailto:${BRAND_INFO.email}`} className="es-direct-link">
-                <Mail size={15} aria-hidden="true" />
-                <span>{BRAND_INFO.email}</span>
+              <a href={`mailto:${BRAND_INFO.email}`} className="nx-navy-direct-link">
+                <Mail size={14} aria-hidden="true" /> {BRAND_INFO.email}
               </a>
             </div>
           </div>
 
-          {/* Right Side: Live Integrated Demo Request Form */}
-          <div className="es-conversion-form-wrap">
+          {/* Right Side — Clean Elevated White Card Wrapping Demo Form */}
+          <div className="nx-navy-form-card">
             <InstitutionalDemoForm
               sourcePage="/"
-              title="Schedule Your Campus Demo"
-              subtitle="Fill out your institutional details for a personalized pilot setup within 24 hours."
+              title="Schedule Your Live Campus Demo"
+              subtitle="Submit your institutional details. Our deployment team responds quickly via phone or email."
             />
           </div>
         </div>

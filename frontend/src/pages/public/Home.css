@@ -12,13 +12,28 @@
   --es-forest-800: #162238;
   --es-forest-750: #1e2d48;
 
-  /* Primary Trust & Proctoring Accent */
-  --es-lime: #10b981;
-  --es-lime-hover: #34d399;
-  --es-lime-active: #059669;
+  /* Primary Institutional Trust & Brand Accent (Royal Blue) */
+  --es-brand: #2563eb;
+  --es-brand-hover: #1d4ed8;
+  --es-brand-active: #1e40af;
+  --es-brand-subtle: rgba(37, 99, 235, 0.1);
+  --es-brand-glow: rgba(37, 99, 235, 0.24);
+  --es-navy: #0b1329;
+  --es-navy-mid: #0f172a;
+
+  /* Verified / Live Status Indicators ONLY (Restrained Emerald) */
+  --es-verified: #059669;
+  --es-verified-hover: #047857;
+  --es-verified-bg: #ecfdf5;
+  --es-verified-border: rgba(5, 150, 105, 0.24);
+
+  /* Legacy accent aliases remapped from neon green to Institutional Royal Blue */
+  --es-lime: #3b82f6;
+  --es-lime-hover: #2563eb;
+  --es-lime-active: #1d4ed8;
   --es-lime-dark-text: #ffffff;
-  --es-lime-glow: rgba(16, 185, 129, 0.28);
-  --es-lime-subtle: rgba(16, 185, 129, 0.12);
+  --es-lime-glow: rgba(37, 99, 235, 0.28);
+  --es-lime-subtle: rgba(59, 130, 246, 0.12);
 
   /* Telemetry Status Colors */
   --es-status-safe: #10b981;
@@ -79,14 +94,24 @@
   --es-text-primary: #0f172a;
   --es-text-secondary: #334155;
   --es-text-muted: #64748b;
-  --es-border-subtle: rgba(15, 23, 42, 0.09);
-  --es-border-strong: rgba(15, 23, 42, 0.16);
-  --es-border-highlight: rgba(5, 150, 105, 0.4);
-  --es-lime: #059669;
-  --es-lime-hover: #047857;
-  --es-lime-subtle: rgba(5, 150, 105, 0.09);
-  --es-shadow-card: 0 4px 20px -4px rgba(15, 23, 42, 0.07), 0 1px 3px rgba(15, 23, 42, 0.04);
-  --es-shadow-elevated: 0 24px 50px -12px rgba(15, 23, 42, 0.12), 0 4px 16px -4px rgba(15, 23, 42, 0.06);
+  --es-border-subtle: rgba(15, 23, 42, 0.08);
+  --es-border-strong: rgba(15, 23, 42, 0.15);
+  --es-border-highlight: rgba(37, 99, 235, 0.36);
+  --es-brand: #2563eb;
+  --es-brand-hover: #1d4ed8;
+  --es-brand-subtle: #eff6ff;
+  --es-brand-glow: rgba(37, 99, 235, 0.22);
+  --es-verified: #059669;
+  --es-verified-hover: #047857;
+  --es-verified-bg: #ecfdf5;
+  --es-verified-border: rgba(5, 150, 105, 0.22);
+  --es-lime: #2563eb;
+  --es-lime-hover: #1d4ed8;
+  --es-lime-active: #1e40af;
+  --es-lime-subtle: #eff6ff;
+  --es-lime-glow: rgba(37, 99, 235, 0.22);
+  --es-shadow-card: 0 4px 20px -4px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
+  --es-shadow-elevated: 0 24px 50px -12px rgba(15, 23, 42, 0.12), 0 4px 16px -4px rgba(15, 23, 42, 0.05);
 }
 
 /* ==========================================================================

@@ -470,6 +470,23 @@
   color: #0f172a;
 }
 
+[data-theme="light"] .inst-hero-badge,
+[data-theme="light"] .section-eyebrow {
+  background: #eff6ff;
+  border-color: rgba(37, 99, 235, 0.25);
+  color: #2563eb;
+}
+
+[data-theme="light"] .current-crumb,
+[data-theme="light"] .inst-metric-card .metric-val {
+  color: #2563eb;
+}
+
+[data-theme="light"] .btn-primary-action {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  box-shadow: 0 4px 16px rgba(37, 99, 235, 0.25);
+}
+
 [data-theme="light"] .section-desc,
 [data-theme="light"] .feature-details p,
 [data-theme="light"] .use-case-card p,

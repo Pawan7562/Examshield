@@ -555,5 +555,103 @@
 }
 
 .back-to-blog a:hover {
-  color: #10b981;
+  color: #2563eb;
+}
+
+/* Light Mode Support for Blog */
+[data-theme="light"] .blog-container,
+[data-theme="light"] .blog-post-container {
+  color: #334155;
+}
+
+[data-theme="light"] .blog-main-title,
+[data-theme="light"] .featured-post-card h2 a,
+[data-theme="light"] .card-title a,
+[data-theme="light"] .blog-cta-banner h3,
+[data-theme="light"] .post-title,
+[data-theme="light"] .author-name,
+[data-theme="light"] .post-body-typography h2,
+[data-theme="light"] .post-body-typography h3,
+[data-theme="light"] .post-body-typography strong,
+[data-theme="light"] .author-bio-card h4,
+[data-theme="light"] .post-cta-block h3,
+[data-theme="light"] .related-articles-section h3 {
+  color: #0f172a;
+}
+
+[data-theme="light"] .blog-eyebrow,
+[data-theme="light"] .featured-badge,
+[data-theme="light"] .post-cat-badge {
+  background: #eff6ff;
+  border-color: rgba(37, 99, 235, 0.25);
+  color: #2563eb;
+}
+
+[data-theme="light"] .card-category,
+[data-theme="light"] .card-arrow-link,
+[data-theme="light"] .read-more-link,
+[data-theme="light"] .featured-cat {
+  color: #2563eb;
+}
+
+[data-theme="light"] .read-more-btn {
+  background: #2563eb;
+}
+
+[data-theme="light"] .read-more-btn:hover {
+  background: #1d4ed8;
+}
+
+[data-theme="light"] .blog-search-box,
+[data-theme="light"] .category-pill,
+[data-theme="light"] .article-card,
+[data-theme="light"] .author-bio-card {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.1);
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+}
+
+[data-theme="light"] .blog-search-box input {
+  color: #0f172a;
+}
+
+[data-theme="light"] .category-pill {
+  color: #475569;
+}
+
+[data-theme="light"] .category-pill:hover,
+[data-theme="light"] .category-pill.active {
+  background: #eff6ff;
+  border-color: #2563eb;
+  color: #2563eb;
+}
+
+[data-theme="light"] .featured-post-card,
+[data-theme="light"] .blog-cta-banner,
+[data-theme="light"] .post-cta-block {
+  background: #f8fafc;
+  border-color: rgba(37, 99, 235, 0.2);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+}
+
+[data-theme="light"] .blog-main-subtitle,
+[data-theme="light"] .featured-post-card p,
+[data-theme="light"] .card-summary,
+[data-theme="light"] .blog-cta-banner p,
+[data-theme="light"] .post-lead,
+[data-theme="light"] .post-body-typography,
+[data-theme="light"] .author-bio-card p,
+[data-theme="light"] .post-cta-block p {
+  color: #475569;
+}
+
+[data-theme="light"] .post-body-typography code {
+  background: #f1f5f9;
+  border-color: #e2e8f0;
+  color: #1d4ed8;
+}
+
+[data-theme="light"] .post-author-bar,
+[data-theme="light"] .card-footer {
+  border-color: rgba(15, 23, 42, 0.08);
 }
