@@ -548,16 +548,11 @@ exports.requestCustomQuote = async (req, res) => {
 // SUPER ADMIN CONTROLLER & GOVERNANCE SUITE
 // =====================================================
 
-let platformSettings = {
-  maintenance_mode: false,
-  allow_college_self_registration: true,
-  ai_proctoring_strictness: 'medium',
-  face_detection_threshold: 85,
-  tab_switch_limit: 3,
-  default_trial_days: 14,
-  system_notice: 'ExamShield cluster operating normally across all availability zones.',
-  updated_at: new Date().toISOString(),
-};
+const {
+  getGovernanceSettings,
+  updateGovernanceSettings,
+  getPublicPlatformStatus,
+} = require('../services/platformSettingsService');
 
 const logAudit = async ({ actor_id, actor_type = 'super_admin', action, resource_type, resource_id, details, ip_address, user_agent }) => {
   try {
@@ -601,9 +596,12 @@ exports.getSuperAdminDashboard = async (req, res) => {
     const totalRevenue = parseFloat(revenueRes.rows[0]?.total || 0);
     const allTimeRevenue = parseFloat(subsRes.rows[0]?.all_time || 0);
 
-    const recentCollegesRes = await pool.query(
-      'SELECT id, name, email, subscription_plan, subscription_expiry, is_active, created_at FROM colleges ORDER BY created_at DESC LIMIT 10'
-    );
+    const [recentCollegesRes, platformSettings] = await Promise.all([
+      pool.query(
+        'SELECT id, name, email, subscription_plan, subscription_expiry, is_active, status, created_at FROM colleges ORDER BY created_at DESC LIMIT 10'
+      ),
+      getGovernanceSettings(),
+    ]);
 
     const planDistribution = {};
     colleges.forEach((c) => {
@@ -1240,33 +1238,39 @@ exports.getAuditLogs = async (req, res) => {
  */
 exports.getPlatformSettings = async (req, res) => {
   try {
+    const platformSettings = await getGovernanceSettings();
     res.json({ success: true, data: { settings: platformSettings } });
   } catch (error) {
     res.status(500).json({ success: false, message: 'Failed to fetch platform settings', error: error.message });
   }
 };
 
+exports.getPublicPlatformStatus = async (req, res) => {
+  try {
+    const status = await getPublicPlatformStatus();
+    res.json({ success: true, data: status });
+  } catch (error) {
+    res.status(500).json({ success: false, message: 'Failed to fetch platform status', error: error.message });
+  }
+};
+
 exports.updatePlatformSettings = async (req, res) => {
   try {
-    const updates = req.body;
-    platformSettings = {
-      ...platformSettings,
-      ...updates,
-      updated_at: new Date().toISOString(),
-    };
+    const updates = req.body || {};
+    const { settings: platformSettings, updatedFields } = await updateGovernanceSettings(updates);
 
     await logAudit({
       actor_id: req.user?.id,
       action: 'PLATFORM_SETTINGS_UPDATED',
       resource_type: 'system',
-      details: updates,
+      details: { updatedFields, ...platformSettings },
       ip_address: req.ip,
       user_agent: req.headers['user-agent'],
     });
 
     res.json({
       success: true,
-      message: 'Platform governance settings updated.',
+      message: 'Platform governance settings updated and propagated across cluster.',
       data: { settings: platformSettings },
     });
   } catch (error) {

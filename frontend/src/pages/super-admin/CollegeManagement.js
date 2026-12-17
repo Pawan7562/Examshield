@@ -308,15 +308,16 @@ export default function CollegeManagement() {
   const filteredColleges = colleges.filter((c) => {
     if (statusFilter === 'pending') return c.status === 'pending';
     if (statusFilter === 'rejected') return c.status === 'rejected';
-    if (statusFilter === 'active') return c.is_active === true && c.status !== 'pending';
-    if (statusFilter === 'suspended') return c.is_active === false && c.status !== 'pending';
+    if (statusFilter === 'active') return c.is_active === true && c.status !== 'pending' && c.status !== 'rejected';
+    if (statusFilter === 'suspended') return c.is_active === false && c.status !== 'pending' && c.status !== 'rejected';
     return true;
   });
 
   const totalCount = colleges.length;
   const pendingCount = colleges.filter((c) => c.status === 'pending').length;
-  const activeCount = colleges.filter((c) => c.is_active && c.status !== 'pending').length;
-  const suspendedCount = totalCount - activeCount - pendingCount;
+  const rejectedCount = colleges.filter((c) => c.status === 'rejected').length;
+  const activeCount = colleges.filter((c) => c.is_active === true && c.status !== 'pending' && c.status !== 'rejected').length;
+  const suspendedCount = colleges.filter((c) => c.is_active === false && c.status !== 'pending' && c.status !== 'rejected').length;
 
   return (
     <>
@@ -359,7 +360,11 @@ export default function CollegeManagement() {
 
       {/* ──── DIRECTORY EXECUTIVE STATS STRIP ──── */}
       <section className="sa-stats-grid sa-rise sa-d1">
-        <div className="sa-stat-card">
+        <div
+          className="sa-stat-card is-clickable"
+          onClick={() => setStatusFilter('all')}
+          title="Click to show all institutions"
+        >
           <div className="sa-stat-top">
             <div className="sa-metric-icon">
               <Building2 size={20} />
@@ -398,7 +403,11 @@ export default function CollegeManagement() {
           <div className="sa-stat-label">Pending Approval</div>
         </div>
 
-        <div className="sa-stat-card">
+        <div
+          className="sa-stat-card is-clickable"
+          onClick={() => setStatusFilter('active')}
+          title="Click to filter active licenses"
+        >
           <div className="sa-stat-top">
             <div className="sa-metric-icon good">
               <CheckCircle2 size={20} />
@@ -414,7 +423,11 @@ export default function CollegeManagement() {
           <div className="sa-stat-label">Active Licenses</div>
         </div>
 
-        <div className="sa-stat-card">
+        <div
+          className="sa-stat-card is-clickable"
+          onClick={() => setStatusFilter('suspended')}
+          title="Click to filter suspended tenants"
+        >
           <div className="sa-stat-top">
             <div className="sa-metric-icon bad">
               <XCircle size={20} />
@@ -476,6 +489,15 @@ export default function CollegeManagement() {
             >
               Suspended ({suspendedCount})
             </button>
+            {rejectedCount > 0 && (
+              <button
+                type="button"
+                className={`sa-filter-pill ${statusFilter === 'rejected' ? 'active' : ''}`}
+                onClick={() => setStatusFilter('rejected')}
+              >
+                Rejected ({rejectedCount})
+              </button>
+            )}
           </div>
         </div>
 

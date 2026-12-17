@@ -47,6 +47,8 @@ export default function PlatformSettings() {
     setSaving(true);
     try {
       const res = await superAdminAPI.updateSettings(settings);
+      const updated = res?.settings || res?.data?.settings;
+      if (updated) setSettings(updated);
       toast.success(res?.message || res?.data?.message || 'Platform governance settings updated!');
     } catch (err) {
       console.error('Error saving settings:', err);

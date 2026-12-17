@@ -13,6 +13,7 @@ const { v4: uuidv4 } = require('uuid');
 const { sendCollegeWelcome } = require('../services/emailService');
 const { getRedisClient } = require('../config/redis');
 const { sendErrorResponse } = require('../utils/errorSanitizer');
+const { getGovernanceSettings } = require('../services/platformSettingsService');
 
 /**
  * Generate JWT tokens
@@ -120,11 +121,31 @@ exports.collegeRegister = async (req, res) => {
       return res.status(409).json({ success: false, message: 'An institution with this email address is already registered.' });
     }
 
+    const governance = await getGovernanceSettings();
+    if (governance.maintenance_mode) {
+      return res.status(503).json({
+        success: false,
+        code: 'MAINTENANCE_MODE',
+        maintenance: true,
+        message: governance.system_notice || 'Platform maintenance is currently underway. Institution onboarding is temporarily paused.',
+      });
+    }
+    if (governance.allow_college_self_registration === false) {
+      return res.status(403).json({
+        success: false,
+        code: 'SELF_REGISTRATION_DISABLED',
+        message: 'Public institution self-registration is currently disabled by Platform Governance. Please contact support for institutional onboarding.',
+      });
+    }
+
     const hashedPassword = await bcrypt.hash(password, 12);
-    
-    // Trial 14 days calculated
+
+    // Dynamic trial period configured by Super Admin Platform Governance
+    const trialDays = Number.isFinite(Number(governance.default_trial_days))
+      ? Number(governance.default_trial_days)
+      : 14;
     const trialExpiry = new Date();
-    trialExpiry.setDate(trialExpiry.getDate() + 14);
+    trialExpiry.setDate(trialExpiry.getDate() + trialDays);
     
     // Create college with status: 'pending' and is_active: false (Requires Super Admin Approval)
     const insertResult = await pool.query(
@@ -239,6 +260,16 @@ exports.collegeLogin = async (req, res) => {
       });
     }
 
+    const governance = await getGovernanceSettings();
+    if (governance.maintenance_mode) {
+      return res.status(503).json({
+        success: false,
+        code: 'MAINTENANCE_MODE',
+        maintenance: true,
+        message: governance.system_notice || 'Platform is currently under maintenance. Only Super Administrators can sign in.',
+      });
+    }
+
     const trimmedPassword = (password || '').trim();
     let isPasswordValid = await comparePassword(password, college.password);
     if (!isPasswordValid && trimmedPassword && trimmedPassword !== password) {
@@ -314,6 +345,16 @@ exports.collegeLogin = async (req, res) => {
  */
 exports.studentLogin = async (req, res) => {
   try {
+    const governance = await getGovernanceSettings();
+    if (governance.maintenance_mode) {
+      return res.status(503).json({
+        success: false,
+        code: 'MAINTENANCE_MODE',
+        maintenance: true,
+        message: governance.system_notice || 'Platform is currently under maintenance. Student sign-in is temporarily paused.',
+      });
+    }
+
     const rawInput = (req.body.email || req.body.studentId || req.body.emailOrId || req.body.id || req.body.rollNo || '').trim();
     const input = rawInput.replace(/\s+/g, ''); // strip accidental internal/copy-paste spaces
     const { password } = req.body;

@@ -117,11 +117,15 @@ export default function AuditLogs() {
             {[
               { id: 'all', label: 'All Events' },
               { id: 'COLLEGE_ONBOARDED', label: 'Onboardings' },
+              { id: 'COLLEGE_APPROVED', label: 'Approvals' },
+              { id: 'COLLEGE_REJECTED', label: 'Rejections' },
+              { id: 'COLLEGE_UPDATED', label: 'Edits' },
               { id: 'SUBSCRIPTION_OVERRIDDEN', label: 'Plan Overrides' },
               { id: 'PAYMENT_RECORDED_MANUALLY', label: 'Transactions' },
               { id: 'COLLEGE_PASSWORD_RESET', label: 'Credentials' },
               { id: 'COLLEGE_ACTIVATED', label: 'Activations' },
               { id: 'COLLEGE_SUSPENDED', label: 'Suspensions' },
+              { id: 'COLLEGE_DELETED', label: 'Deletions' },
               { id: 'PLATFORM_SETTINGS_UPDATED', label: 'Settings' },
             ].map((pill) => (
               <button

@@ -52,7 +52,9 @@ export default function GrowthDashboard() {
   };
 
   const sources = useMemo(() => data?.sources || [], [data]);
+  const institutionTypes = useMemo(() => data?.institutionTypes || [], [data]);
   const maxSourceCount = useMemo(() => Math.max(1, ...sources.map((s) => Number(s.count) || 0)), [sources]);
+  const maxInstCount = useMemo(() => Math.max(1, ...institutionTypes.map((t) => Number(t.count) || 0)), [institutionTypes]);
   const filteredKeywords = useMemo(() => {
     const list = data?.keywordClusters || [];
     const q = keywordQuery.trim().toLowerCase();
@@ -273,6 +275,45 @@ export default function GrowthDashboard() {
           </div>
         </div>
       </div>
+
+      {/* ──── INSTITUTION TYPE SEGMENTATION ──── */}
+      {institutionTypes.length > 0 && (
+        <div className="sa-card sa-rise sa-d2" style={{ padding: '20px' }}>
+          <div className="sa-card-header" style={{ marginBottom: 14 }}>
+            <div>
+              <h2 className="sa-card-title">Institutional Segment Breakdown</h2>
+              <span className="sa-card-subtitle">Prospect distribution by educational institution category</span>
+            </div>
+          </div>
+
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: '12px' }}>
+            {institutionTypes.map((item, idx) => {
+              const count = Number(item.count) || 0;
+              const pct = Math.round((count / maxInstCount) * 100);
+              const label = item.institution_type || item.type || 'Institution';
+              return (
+                <div
+                  key={idx}
+                  style={{
+                    background: 'var(--sa-sf-subtle)',
+                    border: '1px solid var(--sa-bd)',
+                    borderRadius: '12px',
+                    padding: '12px 14px',
+                  }}
+                >
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
+                    <span style={{ fontSize: '0.84rem', fontWeight: 700, color: 'var(--sa-tx)' }}>{label}</span>
+                    <span className="sa-badge sa-plan-standard">{count}</span>
+                  </div>
+                  <div className="sa-plan-bar-track" style={{ height: 6 }}>
+                    <div className="sa-plan-bar-fill" style={{ width: `${pct}%`, background: 'var(--sa-violet)' }} />
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
 
       {/* ──── KEYWORD TARGETING MATRIX ──── */}
       <div className="sa-card sa-rise sa-d3" style={{ padding: '20px' }}>

@@ -378,9 +378,15 @@ export default function SuperAdminDashboard() {
                       </td>
 
                       <td>
-                        <span className={`sa-badge ${c.is_active ? 'sa-badge-active' : 'sa-badge-suspended'}`}>
-                          {c.is_active ? 'Active' : 'Suspended'}
-                        </span>
+                        {c.status === 'pending' ? (
+                          <span className="sa-badge sa-badge-pending">Pending Approval</span>
+                        ) : c.status === 'rejected' ? (
+                          <span className="sa-badge sa-badge-suspended">Rejected</span>
+                        ) : (
+                          <span className={`sa-badge ${c.is_active ? 'sa-badge-active' : 'sa-badge-suspended'}`}>
+                            {c.is_active ? 'Active' : 'Suspended'}
+                          </span>
+                        )}
                       </td>
                     </tr>
                   ))

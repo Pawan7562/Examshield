@@ -1,6 +1,7 @@
 // middleware/auth.js
 const jwt = require('jsonwebtoken');
 const { supabase } = require('../config/supabase-clean');
+const { getGovernanceSettings } = require('../services/platformSettingsService');
 
 // High-performance In-Memory Session Cache for 50k-100k Concurrent Users
 // Prevents connection pool starvation by caching verified profiles for 60 seconds
@@ -34,6 +35,18 @@ const authenticate = async (req, res, next) => {
         decoded = jwt.verify(token, 'CollegeExam_jwt_secret_key_change_in_production_123456');
       } catch (fallbackErr) {
         throw tokenErr;
+      }
+    }
+
+    if (decoded.role !== 'super_admin') {
+      const governance = await getGovernanceSettings();
+      if (governance.maintenance_mode) {
+        return res.status(503).json({
+          success: false,
+          code: 'MAINTENANCE_MODE',
+          maintenance: true,
+          message: governance.system_notice || 'Platform is currently under maintenance. Only Super Administrators can access the console.',
+        });
       }
     }
 

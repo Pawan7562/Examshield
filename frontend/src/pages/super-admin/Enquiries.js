@@ -12,6 +12,8 @@ import {
   FileText,
   Sparkles,
   CalendarClock,
+  ChevronLeft,
+  ChevronRight,
 } from 'lucide-react';
 import { superAdminAPI } from '../../services/api';
 import toast from 'react-hot-toast';
@@ -22,8 +24,18 @@ export default function Enquiries() {
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
-  const [page] = useState(1);
-  const [pagination, setPagination] = useState({ total: 0, totalPages: 1 });
+  const [page, setPage] = useState(1);
+  const [pagination, setPagination] = useState({ total: 0, page: 1, limit: 25, totalPages: 1 });
+
+  const handleStatusFilterChange = (nextStatus) => {
+    setPage(1);
+    setStatusFilter(nextStatus);
+  };
+
+  const handleSearchChange = (nextSearch) => {
+    setPage(1);
+    setSearch(nextSearch);
+  };
 
   // Modal State
   const [selectedEnquiry, setSelectedEnquiry] = useState(null);
@@ -41,11 +53,12 @@ export default function Enquiries() {
         limit: 25,
       });
 
-      const data = res.data?.data || res.data || res;
+      const data = Array.isArray(res?.data) ? res.data : (Array.isArray(res?.data?.data) ? res.data.data : (Array.isArray(res) ? res : null));
       if (Array.isArray(data)) {
         setEnquiries(data);
-        if (res.data?.pagination) {
-          setPagination(res.data.pagination);
+        const pag = res?.pagination || res?.data?.pagination;
+        if (pag) {
+          setPagination(pag);
         }
       } else {
         setEnquiries([]);
@@ -161,7 +174,7 @@ export default function Enquiries() {
 
         <div
           className="sa-stat-card is-clickable"
-          onClick={() => setStatusFilter('new')}
+          onClick={() => handleStatusFilterChange('new')}
           title="Filter new leads"
         >
           <div className="sa-stat-top">
@@ -181,7 +194,7 @@ export default function Enquiries() {
 
         <div
           className="sa-stat-card is-clickable"
-          onClick={() => setStatusFilter('demo_scheduled')}
+          onClick={() => handleStatusFilterChange('demo_scheduled')}
           title="Filter scheduled demos"
         >
           <div className="sa-stat-top">
@@ -201,7 +214,7 @@ export default function Enquiries() {
 
         <div
           className="sa-stat-card is-clickable"
-          onClick={() => setStatusFilter('converted')}
+          onClick={() => handleStatusFilterChange('converted')}
           title="Filter converted clients"
         >
           <div className="sa-stat-top">
@@ -230,7 +243,7 @@ export default function Enquiries() {
               className="sa-search-input"
               placeholder="Search by college, contact person, email, or phone..."
               value={search}
-              onChange={(e) => setSearch(e.target.value)}
+              onChange={(e) => handleSearchChange(e.target.value)}
             />
           </div>
 
@@ -238,7 +251,7 @@ export default function Enquiries() {
             <select
               className="sa-form-select"
               value={statusFilter}
-              onChange={(e) => setStatusFilter(e.target.value)}
+              onChange={(e) => handleStatusFilterChange(e.target.value)}
               aria-label="Filter leads by status"
             >
               <option value="all">All Pipeline Statuses</option>
@@ -376,6 +389,50 @@ export default function Enquiries() {
             </tbody>
           </table>
         </div>
+
+        {(pagination.total > 0 || page > 1) && (
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              flexWrap: 'wrap',
+              gap: '12px',
+              marginTop: '16px',
+              paddingTop: '14px',
+              borderTop: '1px solid var(--sa-bd)',
+            }}
+          >
+            <div style={{ fontSize: '0.8rem', color: 'var(--sa-mu)', fontWeight: 500 }}>
+              Showing page <strong style={{ color: 'var(--sa-tx)' }}>{pagination.page || page}</strong> of{' '}
+              <strong style={{ color: 'var(--sa-tx)' }}>{pagination.totalPages || 1}</strong> ·{' '}
+              <span>{pagination.total || enquiries.length} total inquiries</span>
+            </div>
+
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <button
+                type="button"
+                className="sa-action-btn sa-btn-secondary"
+                style={{ padding: '6px 12px', fontSize: '0.8rem' }}
+                disabled={loading || page <= 1}
+                onClick={() => setPage((p) => Math.max(1, p - 1))}
+              >
+                <ChevronLeft size={14} />
+                <span>Previous</span>
+              </button>
+              <button
+                type="button"
+                className="sa-action-btn sa-btn-secondary"
+                style={{ padding: '6px 12px', fontSize: '0.8rem' }}
+                disabled={loading || page >= (pagination.totalPages || 1)}
+                onClick={() => setPage((p) => Math.min(pagination.totalPages || 1, p + 1))}
+              >
+                <span>Next</span>
+                <ChevronRight size={14} />
+              </button>
+            </div>
+          </div>
+        )}
       </div>
 
       {/* ──── UPDATE LEAD MODAL ──── */}

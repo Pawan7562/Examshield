@@ -286,6 +286,9 @@ superAdmin.get('/growth-metrics', enquiryController.getGrowthMetrics);
 
 router.use('/super-admin', superAdmin);
 
+// Public platform status & governance banner
+router.get('/public/platform-status', subscriptionController.getPublicPlatformStatus);
+
 // Institutional Enquiries
 router.post('/public/enquiries', enquiryController.createEnquiry);
 router.post('/enquiries', enquiryController.createEnquiry);
