@@ -277,21 +277,10 @@ export default function HeroSection() {
 
               <div className="es-app-footer-bar">
                 <span>
-                  <LockKeyhole size={12} aria-hidden="true" /> Results remain sealed until College Admin publishes
+                  <LockKeyhole size={12} aria-hidden="true" /> Tamper-proof audit logs · Results sealed until Admin publishes
                 </span>
                 <strong>IST Cluster Sync</strong>
               </div>
-            </div>
-          </div>
-
-          {/* Floating Executive Assurance Badge matching modal aesthetic */}
-          <div className="es-hero-float-note">
-            <div className="es-float-icon-box" aria-hidden="true">
-              <ShieldCheck size={16} />
-            </div>
-            <div>
-              <strong>Tamper-Proof Audit Trail</strong>
-              <span>Timestamped alerts &amp; official scorecards</span>
             </div>
           </div>
         </div>

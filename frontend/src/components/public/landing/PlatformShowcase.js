@@ -27,7 +27,7 @@ const getTabIcon = (id) => {
 };
 
 export default function PlatformShowcase() {
-  const [activeTabId, setActiveTabId] = useState('invigilator');
+  const [activeTabId, setActiveTabId] = useState('admin');
   const [simNotice, setSimNotice] = useState('');
 
   const activeWorkspace =

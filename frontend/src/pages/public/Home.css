@@ -67,6 +67,8 @@ html[data-theme="light"],
 html[data-theme="light"] body {
   background-color: #ffffff;
   color: #0f172a;
+  overflow-x: hidden;
+  max-width: 100%;
 }
 
 .es-landing-wrapper {
@@ -75,8 +77,30 @@ html[data-theme="light"] body {
   font-family: var(--es-font-body);
   line-height: 1.5;
   min-height: 100vh;
-  overflow-x: clip;
+  max-width: 100%;
+  overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+}
+
+/* Prevent CSS Grid children with <pre> or long tokens from overflowing mobile viewports */
+.es-hero-copy,
+.es-hero-visual,
+.nx-kpi-item,
+.nx-segment-cell,
+.nx-split-left,
+.nx-split-right,
+.nx-editorial-sidebar,
+.nx-layers-list,
+.nx-layer-item,
+.es-showcase-copy,
+.es-showcase-visual,
+.nx-stepper-item,
+.es-pricing-card,
+.nx-sec-col,
+.nx-faq-col,
+.nx-navy-cta-copy,
+.nx-navy-form-card {
+  min-width: 0;
 }
 
 .es-landing-wrapper h1,
@@ -3150,6 +3174,28 @@ html[data-theme="light"] body {
 }
 
 @media (max-width: 640px) {
+  .es-hero-heading {
+    font-size: 2rem;
+  }
+  .es-btn-lg {
+    padding: 12px 16px;
+    font-size: 0.9rem;
+    white-space: normal;
+    text-align: center;
+  }
+  .es-trust-strip-chips {
+    gap: 10px 14px;
+  }
+  .es-showcase-tabs {
+    max-width: 100%;
+    width: 100%;
+  }
+  .es-showcase-tab-btn {
+    flex: 1 1 auto;
+    justify-content: center;
+    font-size: 0.8rem;
+    padding: 8px 10px;
+  }
   .nx-proof-band { padding: 48px 0; }
   .nx-kpi-strip,
   .nx-segments-matrix,
