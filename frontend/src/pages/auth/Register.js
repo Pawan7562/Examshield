@@ -29,6 +29,7 @@ import { authAPI } from '../../services/api';
 import toast from 'react-hot-toast';
 import PublicLayout from '../../components/public/PublicLayout';
 import ApplicationStatusModal from '../../components/auth/ApplicationStatusModal';
+import { usePlatformStatus, AuthGovernanceNotice } from '../../components/common/PlatformLockGuard';
 import './Register.css';
 
 export default function Register() {
@@ -53,6 +54,8 @@ export default function Register() {
 
   const { login } = useAuth();
   const navigate = useNavigate();
+  const { status: platformStatus, refreshStatus } = usePlatformStatus();
+  const trialDays = platformStatus?.default_trial_days ?? 14;
 
   const handleChange = (key) => (e) => {
     setForm((prev) => ({ ...prev, [key]: e.target.value }));
@@ -98,6 +101,20 @@ export default function Register() {
     e.preventDefault();
     setErrorMessage('');
 
+    if (platformStatus?.maintenance_mode) {
+      const msg = platformStatus.system_notice || 'Platform maintenance is active. Institution onboarding is temporarily paused.';
+      setErrorMessage(msg);
+      toast.error(msg);
+      return;
+    }
+
+    if (platformStatus?.allow_college_self_registration === false) {
+      const msg = 'Public institution self-registration is currently disabled by Platform Governance.';
+      setErrorMessage(msg);
+      toast.error(msg);
+      return;
+    }
+
     if (!form.name.trim()) {
       setErrorMessage('Please enter the administrator full name.');
       return;
@@ -114,7 +131,7 @@ export default function Register() {
     }
 
     if (!agreeTerms) {
-      setErrorMessage('Please accept the Terms of Service to activate your 14-day free trial.');
+      setErrorMessage(`Please accept the Terms of Service to activate your ${trialDays}-day free trial.`);
       return;
     }
 
@@ -129,6 +146,10 @@ export default function Register() {
       setSubmittedSuccess(true);
       toast.success(res.data?.message || 'Registration submitted for Super Admin approval!');
     } catch (err) {
+      const code = err.response?.data?.code || err?.code;
+      if (code === 'MAINTENANCE_MODE' || code === 'SELF_REGISTRATION_DISABLED') {
+        refreshStatus();
+      }
       const msg = err.response?.data?.message || err.message || 'Registration failed. Please try again.';
       setErrorMessage(msg);
       toast.error(msg);
@@ -145,7 +166,7 @@ export default function Register() {
           <div className="register-page-header">
             <div className="register-eyebrow-pill">
               <Sparkles size={14} aria-hidden="true" />
-              <span>14-Day Full-Access Free Trial • Instant Activation</span>
+              <span>{trialDays}-Day Full-Access Free Trial • Instant Activation</span>
             </div>
 
             <h1 id="register-heading" className="register-page-title">
@@ -218,7 +239,7 @@ export default function Register() {
                 <Sparkles size={20} className="register-trial-icon" />
                 <div className="register-trial-text">
                   <h5>No Credit Card Required</h5>
-                  <p>14 days of unrestricted access. Easily upgrade to a dedicated plan anytime.</p>
+                  <p>{trialDays} days of unrestricted access. Easily upgrade to a dedicated plan anytime.</p>
                 </div>
               </div>
             </div>
@@ -334,6 +355,8 @@ export default function Register() {
                 </div>
               ) : (
                 <>
+                  <AuthGovernanceNotice status={platformStatus} mode="register" />
+
                   {/* Stepper Tabs */}
                   <div className="register-stepper" role="navigation" aria-label="Registration steps">
                     <button
@@ -587,7 +610,7 @@ export default function Register() {
                           />
                           <span>
                             I agree to the <Link to="/contact" target="_blank">Terms of Service</Link> &amp;{' '}
-                            <Link to="/contact" target="_blank">Privacy Policy</Link>, and acknowledge the 14-day free trial.
+                            <Link to="/contact" target="_blank">Privacy Policy</Link>, and acknowledge the {trialDays}-day free trial.
                           </span>
                         </label>
 

@@ -21,6 +21,7 @@ import { authAPI, studentAPI } from '../../services/api';
 import toast from 'react-hot-toast';
 import PublicLayout from '../../components/public/PublicLayout';
 import ApplicationStatusModal from '../../components/auth/ApplicationStatusModal';
+import { usePlatformStatus, AuthGovernanceNotice } from '../../components/common/PlatformLockGuard';
 import './Login.css';
 
 const REMEMBER_KEY = 'examshield_saved_identifier';
@@ -30,6 +31,7 @@ const Login = ({ role }) => {
   const location = useLocation();
   const navigate = useNavigate();
   const { login } = useAuth();
+  const { status: platformStatus, refreshStatus } = usePlatformStatus();
 
   // Determine initial role: prop role > path check > saved role > default 'admin'
   const getInitialRole = () => {
@@ -322,6 +324,13 @@ const Login = ({ role }) => {
         return;
       }
 
+      if (resCode === 'MAINTENANCE_MODE' || err?.code === 'MAINTENANCE_MODE') {
+        refreshStatus();
+        setErrorMessage(rawMsg || 'Platform maintenance is currently active. Only Super Administrators can sign in.');
+        toast.error(rawMsg || 'Platform maintenance lock is currently active.');
+        return;
+      }
+
       let displayMsg = typeof rawMsg === 'string' ? rawMsg : 'Unable to sign in. Please verify your credentials.';
       const lowerMsg = typeof rawMsg === 'string' ? rawMsg.toLowerCase() : '';
       if (
@@ -406,6 +415,9 @@ const Login = ({ role }) => {
                 <span>Student Portal</span>
               </button>
             </div>
+
+            {/* Governance Maintenance Lock Notice */}
+            <AuthGovernanceNotice status={platformStatus} mode="login" />
 
             {/* Error Banner */}
             {errorMessage && (

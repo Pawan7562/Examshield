@@ -132,6 +132,20 @@ api.interceptors.response.use(
       toast.error('Your subscription has expired. Please contact support or renew.');
     }
 
+    if (error.response?.status === 403 && error.response.data?.code === 'MAINTENANCE_MODE') {
+      try {
+        const storedUser = JSON.parse(localStorage.getItem('user') || 'null');
+        if (!storedUser || storedUser.role !== 'super_admin') {
+          window.dispatchEvent(new CustomEvent('nexify-maintenance-lock', {
+            detail: {
+              maintenance_mode: true,
+              system_notice: error.response.data?.message || 'Platform is currently under scheduled maintenance.',
+            },
+          }));
+        }
+      } catch (_) {}
+    }
+
     if (!error.response) {
       return Promise.reject({
         success: false,
@@ -277,6 +291,10 @@ export const authAPI = {
   collegeResetPassword: (data) => api.post('/auth/college/reset-password', data),
   studentLogin: (data) => api.post('/auth/student/login', data),
   getMe: () => api.get('/auth/me'),
+};
+
+export const publicAPI = {
+  getPlatformStatus: () => api.get('/public/platform-status', { bypassCache: true }),
 };
 
 // Admin APIs

@@ -16,6 +16,8 @@ setInterval(() => {
   }
 }, 5 * 60 * 1000).unref();
 
+const DEFAULT_MAINTENANCE_SAFE_ROUTES = /\/(save-answer|save-answers-bulk|submit|run-code|submit-code|violations|code\/(run|submit|execute)|execute-code)(\/|\?|$)/i;
+
 /**
  * Verify JWT token and attach user to request
  */
@@ -39,14 +41,20 @@ const authenticate = async (req, res, next) => {
     }
 
     if (decoded.role !== 'super_admin') {
-      const governance = await getGovernanceSettings();
-      if (governance.maintenance_mode) {
-        return res.status(403).json({
-          success: false,
-          code: 'MAINTENANCE_MODE',
-          maintenance: true,
-          message: governance.system_notice || 'Platform is currently under maintenance. Only Super Administrators can access the console.',
-        });
+      const reqUrl = req.originalUrl || req.url || '';
+      const isOngoingExamAction =
+        decoded.role === 'student' && DEFAULT_MAINTENANCE_SAFE_ROUTES.test(reqUrl);
+
+      if (!isOngoingExamAction) {
+        const governance = await getGovernanceSettings();
+        if (governance.maintenance_mode) {
+          return res.status(403).json({
+            success: false,
+            code: 'MAINTENANCE_MODE',
+            maintenance: true,
+            message: governance.system_notice || 'Platform is currently under maintenance. Only Super Administrators can access the console.',
+          });
+        }
       }
     }
 

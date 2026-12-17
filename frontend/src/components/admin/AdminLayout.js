@@ -5,11 +5,13 @@ import { useAuth } from '../../context/AuthContext';
 import AdminSidebar from './AdminSidebar';
 import { NexifyIcon } from './NexifyIcons';
 import { SidebarProvider } from '../../context/SidebarContext';
+import { usePlatformStatus, OperationalBroadcastBar, MaintenanceLockOverlay } from '../common/PlatformLockGuard';
 import './NexifyDashboardTheme.css';
 import './AdminSidebar.css';
 
 export default function AdminLayout() {
-  const { user } = useAuth();
+  const { user, logout } = useAuth();
+  const { status: platformStatus, checking: statusChecking, refreshStatus } = usePlatformStatus({ pollMs: 60000 });
   const location = useLocation();
   const navigate = useNavigate();
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -137,6 +139,7 @@ export default function AdminLayout() {
 
         {/* Main Content & Top Bar */}
         <div className="main">
+          <OperationalBroadcastBar status={platformStatus} />
           <header className={`top ${isScrolled ? 'sc' : ''}`} id="top">
             <button 
               className="ib menu" 
@@ -223,6 +226,16 @@ export default function AdminLayout() {
           </main>
         </div>
       </div>
+
+      <MaintenanceLockOverlay
+        status={platformStatus}
+        checking={statusChecking}
+        onRecheck={refreshStatus}
+        onLogout={() => {
+          logout();
+          navigate('/login');
+        }}
+      />
     </SidebarProvider>
   );
 }
