@@ -298,7 +298,7 @@ export default function StudentResults() {
       {/* Instant Result by Key Card */}
       <div className="rs-lookup-card">
         <div className="rs-lookup-info">
-          <h3><Sparkles size={18} color="#38bdf8" /> Instant Certificate & Transcript Lookup</h3>
+          <h3><Sparkles size={17} color="#60a5fa" /> Instant Certificate & Transcript Lookup</h3>
           <p>Have an Exam Access Key? Retrieve and download your official evaluated score card in seconds.</p>
         </div>
         <div className="rs-lookup-form">
@@ -327,38 +327,38 @@ export default function StudentResults() {
             <div className="rs-stat-num">{stats.total}</div>
             <div className="rs-stat-lbl">Assessments Completed</div>
           </div>
-          <div style={{ width: '42px', height: '42px', borderRadius: '12px', background: 'var(--es-primary-50, #eff6ff)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#1d4ed8' }}>
-            <Trophy size={20} />
+          <div className="rs-stat-icon is-cobalt">
+            <Trophy size={19} />
           </div>
         </div>
 
         <div className="rs-stat-box">
           <div>
-            <div className="rs-stat-num" style={{ color: '#059669' }}>{stats.passed}</div>
+            <div className="rs-stat-num is-emerald">{stats.passed}</div>
             <div className="rs-stat-lbl">Passed & Cleared</div>
           </div>
-          <div style={{ width: '42px', height: '42px', borderRadius: '12px', background: 'var(--es-success-50, #ecfdf5)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#059669' }}>
-            <CheckCircle2 size={20} />
+          <div className="rs-stat-icon is-emerald">
+            <CheckCircle2 size={19} />
           </div>
         </div>
 
         <div className="rs-stat-box">
           <div>
-            <div className="rs-stat-num" style={{ color: '#1d4ed8' }}>{stats.averageScore}%</div>
+            <div className="rs-stat-num is-cobalt">{stats.averageScore}%</div>
             <div className="rs-stat-lbl">Overall Academic Average</div>
           </div>
-          <div style={{ width: '42px', height: '42px', borderRadius: '12px', background: 'var(--es-primary-50, #eff6ff)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#1d4ed8' }}>
-            <TrendingUp size={20} />
+          <div className="rs-stat-icon is-cobalt">
+            <TrendingUp size={19} />
           </div>
         </div>
 
         <div className="rs-stat-box">
           <div>
-            <div className="rs-stat-num" style={{ color: '#f59e0b' }}>{stats.pending}</div>
+            <div className="rs-stat-num is-amber">{stats.pending}</div>
             <div className="rs-stat-lbl">Pending Final Audit</div>
           </div>
-          <div style={{ width: '42px', height: '42px', borderRadius: '12px', background: '#fffbeb', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#f59e0b' }}>
-            <Clock size={20} />
+          <div className="rs-stat-icon is-amber">
+            <Clock size={19} />
           </div>
         </div>
       </div>
@@ -415,12 +415,12 @@ export default function StudentResults() {
               <div className="rs-tags-row">
                 <span className="rs-subject-pill">{result.subject || 'General'}</span>
                 {result.exam_code && (
-                  <span style={{ fontSize: '0.74rem', fontFamily: 'JetBrains Mono, monospace', background: '#f8fafc', border: '1px solid #e2e8f0', padding: '2px 8px', borderRadius: '6px', color: '#475569', fontWeight: 700 }}>
+                  <span className="rs-key-pill">
                     KEY: {result.exam_code}
                   </span>
                 )}
                 {result.is_published === false ? (
-                  <span className="rs-grade-badge" style={{ background: '#fef3c7', color: '#b45309', border: '1px solid #fde68a', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+                  <span className="rs-grade-badge rs-eval-pending-badge">
                     <Clock size={11} /> EVALUATION IN PROGRESS
                   </span>
                 ) : (
@@ -428,7 +428,7 @@ export default function StudentResults() {
                     GRADE {result.grade || 'A'}
                   </span>
                 )}
-                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '0.72rem', color: '#10b981', fontWeight: 700, background: '#ecfdf5', padding: '2px 8px', borderRadius: '6px' }}>
+                <span className="rs-proctor-badge">
                   <CheckCircle2 size={12} /> Proctoring Passed
                 </span>
               </div>
@@ -445,7 +445,7 @@ export default function StudentResults() {
                 <span>•</span>
                 <span>
                   {result.is_published === false ? (
-                    <em style={{ color: '#d97706' }}>Submitted · Official score review in progress</em>
+                    <em className="rs-pending-note">Submitted · Official score review in progress</em>
                   ) : (
                     <>Score: <strong>{result.marks_obtained || 0}</strong> / {result.total_marks || 100}</>
                   )}
@@ -457,10 +457,10 @@ export default function StudentResults() {
             <div className="rs-score-column">
               {result.is_published === false ? (
                 <>
-                  <div className="rs-score-val" style={{ color: '#d97706', fontSize: '1.25rem' }}>
+                  <div className="rs-score-val rs-pending-score">
                     Under Review
                   </div>
-                  <span className="rs-status-tag" style={{ background: '#fef3c7', color: '#b45309' }}>
+                  <span className="rs-status-tag tag-pending">
                     PENDING PUBLICATION
                   </span>
                 </>

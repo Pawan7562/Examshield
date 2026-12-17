@@ -168,11 +168,12 @@ const ChangePassword = () => {
       {/* Header Tabs */}
       <div style={{
         display: 'flex',
-        background: '#f1f5f9',
-        padding: '6px',
-        borderRadius: '12px',
-        gap: '6px',
-        marginBottom: '24px'
+        background: 'var(--es-surface-muted, #f1f5f9)',
+        border: '1px solid var(--es-border, #e2e8f0)',
+        padding: '5px',
+        borderRadius: '11px',
+        gap: '5px',
+        marginBottom: '22px'
       }}>
         <button
           type="button"
@@ -345,13 +346,13 @@ const ChangePassword = () => {
               disabled={loading || !formData.newPassword || formData.newPassword !== formData.confirmPassword}
               style={{
                 width: '100%',
-                padding: '12px 20px',
-                background: '#1d4ed8',
+                padding: '11px 20px',
+                background: 'var(--es-pr, #0b1329)',
                 color: '#ffffff',
                 border: 'none',
                 borderRadius: '10px',
-                fontWeight: 700,
-                fontSize: '0.94rem',
+                fontWeight: 600,
+                fontSize: '0.9rem',
                 cursor: 'pointer',
                 marginTop: '10px',
                 transition: 'all 0.2s',
@@ -365,7 +366,7 @@ const ChangePassword = () => {
       ) : (
         <div>
           <div className="change-password-header">
-            <div className="change-password-icon" style={{ background: 'linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%)' }}>
+            <div className="change-password-icon" style={{ background: 'linear-gradient(150deg, #0b1329 0%, #1d4ed8 100%)' }}>
               <Building2 className="w-6 h-6" />
             </div>
             <div className="change-password-title">
@@ -424,13 +425,13 @@ const ChangePassword = () => {
               disabled={requestLoading}
               style={{
                 width: '100%',
-                padding: '12px 20px',
-                background: '#1d4ed8',
+                padding: '11px 20px',
+                background: 'var(--es-pr, #0b1329)',
                 color: '#ffffff',
                 border: 'none',
                 borderRadius: '10px',
-                fontWeight: 700,
-                fontSize: '0.94rem',
+                fontWeight: 600,
+                fontSize: '0.9rem',
                 cursor: 'pointer',
                 display: 'flex',
                 alignItems: 'center',

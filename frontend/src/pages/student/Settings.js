@@ -276,7 +276,7 @@ export default function StudentSettings() {
               </div>
 
               {cameraError && (
-                <div style={{ background: '#fef2f2', border: '1px solid #fecaca', borderRadius: '10px', padding: '10px 14px', marginBottom: '16px', fontSize: '0.82rem', color: '#b91c1c' }}>
+                <div className="st-error-alert">
                   {cameraError}
                 </div>
               )}
@@ -288,7 +288,7 @@ export default function StudentSettings() {
                 </div>
                 <div className="st-spec-item">
                   <span className="st-spec-name"><CheckCircle2 size={14} /> Facial Detection Engine</span>
-                  <span className="st-spec-val" style={{ color: '#10b981' }}>MediaPipe Ready</span>
+                  <span className="st-spec-val is-ok">MediaPipe Ready</span>
                 </div>
               </div>
 
@@ -332,7 +332,7 @@ export default function StudentSettings() {
                   <div className="st-meter-fill" style={{ width: `${micActive ? micVolume : 0}%` }} />
                 </div>
 
-                <p style={{ margin: 0, fontSize: '0.76rem', color: '#64748b' }}>
+                <p style={{ margin: 0, fontSize: '0.76rem', color: 'var(--es-text-muted, #64748b)' }}>
                   {micActive 
                     ? 'Speak normally into your microphone. Keep background ambient sound below 35%.'
                     : 'Audio test verifies input capture for whisper and voice activity detection during proctoring.'}
@@ -340,7 +340,7 @@ export default function StudentSettings() {
               </div>
 
               {micError && (
-                <div style={{ background: '#fef2f2', border: '1px solid #fecaca', borderRadius: '10px', padding: '10px 14px', marginBottom: '16px', fontSize: '0.82rem', color: '#b91c1c' }}>
+                <div className="st-error-alert">
                   {micError}
                 </div>
               )}
@@ -348,7 +348,7 @@ export default function StudentSettings() {
               <div className="st-spec-list" style={{ marginBottom: '18px' }}>
                 <div className="st-spec-item">
                   <span className="st-spec-name"><Mic size={14} /> Acoustic Echo Cancellation</span>
-                  <span className="st-spec-val" style={{ color: '#10b981' }}>Supported</span>
+                  <span className="st-spec-val is-ok">Supported</span>
                 </div>
                 <div className="st-spec-item">
                   <span className="st-spec-name"><Volume2 size={14} /> Audio Noise Floor</span>
@@ -374,7 +374,7 @@ export default function StudentSettings() {
           <div className="st-env-card">
             <div className="st-env-info">
               <h3>
-                <Monitor size={22} color="#38bdf8" />
+                <Monitor size={20} color="#60a5fa" />
                 Workstation & Network Verification
               </h3>
               <p>
@@ -384,15 +384,15 @@ export default function StudentSettings() {
 
             <div className="st-env-badges">
               <div className="st-env-chip">
-                <Globe size={15} color="#38bdf8" />
+                <Globe size={15} color="#60a5fa" />
                 <span>{browserInfo}</span>
               </div>
               <div className="st-env-chip">
-                <Monitor size={15} color="#38bdf8" />
+                <Monitor size={15} color="#60a5fa" />
                 <span>Display: {screenRes}</span>
               </div>
               <div className="st-env-chip">
-                <Wifi size={15} color={networkPing && networkPing < 100 ? '#10b981' : '#f59e0b'} />
+                <Wifi size={15} color={networkPing && networkPing < 100 ? '#34d399' : '#fbbf24'} />
                 <span>Latency: {testingPing ? 'Pinging...' : `${networkPing || 32}ms Ultra-Low`}</span>
               </div>
               <button 

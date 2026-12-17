@@ -5,12 +5,12 @@ const ThemeContext = createContext({
   toggleTheme: () => {},
 });
 
-const STORAGE_KEY = 'nexify_public_theme_v2';
+const DEFAULT_STORAGE_KEY = 'nexify_public_theme_v2';
 
-export const ThemeProvider = ({ children }) => {
+export const ThemeProvider = ({ children, storageKey = DEFAULT_STORAGE_KEY }) => {
   const [theme, setTheme] = useState(() => {
     try {
-      const saved = localStorage.getItem(STORAGE_KEY);
+      const saved = localStorage.getItem(storageKey);
       if (saved === 'light' || saved === 'dark') return saved;
     } catch (e) {
       // Ignore storage restrictions
@@ -21,11 +21,11 @@ export const ThemeProvider = ({ children }) => {
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
     try {
-      localStorage.setItem(STORAGE_KEY, theme);
+      localStorage.setItem(storageKey, theme);
     } catch (e) {
       // Ignore
     }
-  }, [theme]);
+  }, [theme, storageKey]);
 
   const toggleTheme = () => {
     setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));

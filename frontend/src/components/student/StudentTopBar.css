@@ -42,7 +42,7 @@
   justify-content: center;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 767px) {
   .es-topbar-mobile-btn {
     display: inline-flex;
   }
@@ -88,16 +88,18 @@
 
 .es-search-trigger {
   width: 100%;
+  height: 36px;
   display: flex;
   align-items: center;
   gap: 10px;
-  background: var(--es-surface-subtle);
+  background: var(--es-surface);
   border: 1px solid var(--es-border);
-  border-radius: var(--es-radius-full);
-  padding: 7px 14px;
+  border-radius: 10px;
+  padding: 0 12px;
   font-size: var(--es-text-sm);
   color: var(--es-text-muted);
   cursor: pointer;
+  box-shadow: var(--es-shadow-xs);
   transition: all var(--es-transition-fast);
   text-align: left;
 }
@@ -106,7 +108,6 @@
   background: var(--es-surface);
   border-color: var(--es-border-strong);
   color: var(--es-text-secondary);
-  box-shadow: var(--es-shadow-xs);
 }
 
 .es-search-icon {
@@ -208,25 +209,26 @@
   }
 }
 
-/* Icon Buttons (Theme toggle, Notifications) */
+/* Icon Buttons (Theme toggle, Notifications) — Admin .ib parity */
 .es-icon-btn {
-  width: 34px;
-  height: 34px;
-  border-radius: var(--es-radius-sm);
-  background: transparent;
-  border: 1px solid transparent;
-  color: var(--es-text-secondary);
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--es-surface);
+  border: 1px solid var(--es-border);
+  color: var(--es-text-muted);
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   position: relative;
+  box-shadow: var(--es-shadow-xs);
   transition: all var(--es-transition-fast);
 }
 
 .es-icon-btn:hover {
   background: var(--es-surface-muted);
-  border-color: var(--es-border);
+  border-color: var(--es-border-strong);
   color: var(--es-text-primary);
 }
 
@@ -235,45 +237,64 @@
 }
 
 .es-theme-moon {
-  color: #8b5cf6;
+  color: var(--es-text-secondary);
 }
 
 .es-notif-badge {
   position: absolute;
-  top: 6px;
-  right: 6px;
+  top: 7px;
+  right: 7px;
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #3b82f6;
+  background: #1d4ed8;
   box-shadow: 0 0 0 2px var(--es-surface);
 }
 
-/* User Button */
+/* User Button — Admin .me-pill parity */
 .es-user-btn {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 6px;
-  background: transparent;
-  border: none;
+  gap: 8px;
+  background: var(--es-surface);
+  border: 1px solid var(--es-border);
+  box-shadow: var(--es-shadow-xs);
   cursor: pointer;
-  padding: 2px 4px;
+  padding: 3px 10px 3px 4px;
   border-radius: var(--es-radius-full);
+  transition: border-color 0.18s ease, transform 0.18s ease;
+}
+
+.es-user-btn:hover {
+  border-color: var(--es-border-strong);
 }
 
 .es-avatar-ring {
-  width: 32px;
-  height: 32px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+  background: linear-gradient(150deg, var(--es-pr), #1d4ed8);
   display: flex;
   align-items: center;
   justify-content: center;
   color: #ffffff;
-  font-size: 0.8125rem;
+  font-size: 0.75rem;
   font-weight: 700;
-  border: 2px solid var(--es-surface);
-  box-shadow: 0 0 0 1px var(--es-border-strong);
+}
+
+.es-user-label {
+  font-size: 0.79rem;
+  font-weight: 600;
+  color: var(--es-text-primary);
+}
+
+@media (max-width: 640px) {
+  .es-user-label {
+    display: none;
+  }
+  .es-user-btn {
+    padding: 3px;
+  }
 }
 
 .es-user-chevron {

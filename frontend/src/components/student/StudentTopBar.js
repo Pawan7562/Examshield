@@ -188,9 +188,7 @@ export default function StudentTopBar() {
         >
           <Search size={15} className="es-search-icon" aria-hidden="true" />
           <span className="es-search-placeholder">Search assessments, subjects, keys...</span>
-          <kbd className="es-search-kbd">
-            <span style={{ fontSize: '0.7rem' }}>⌘</span>K
-          </kbd>
+          <kbd className="es-search-kbd">/</kbd>
         </button>
       </div>
 
@@ -256,7 +254,7 @@ export default function StudentTopBar() {
                     }}
                   >
                     <div className="es-notif-icon">
-                      <ShieldCheck size={16} color="var(--es-success-600, #059669)" />
+                      <ShieldCheck size={16} color="var(--es-success-700, #047857)" />
                     </div>
                     <div className="es-notif-content">
                       <div className="es-notif-item-title">{n.title}</div>
@@ -283,7 +281,10 @@ export default function StudentTopBar() {
                 {user?.name ? user.name.charAt(0).toUpperCase() : 'S'}
               </span>
             </div>
-            <ChevronDown size={14} className="es-user-chevron" />
+            <span className="es-user-label">
+              {user?.name ? user.name.split(' ')[0] : 'Student'}
+            </span>
+            <ChevronDown size={13} className="es-user-chevron" />
           </button>
 
           {userMenuOpen && (

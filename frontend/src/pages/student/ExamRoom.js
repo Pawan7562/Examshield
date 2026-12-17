@@ -1777,27 +1777,27 @@ export default function ExamRoom() {
               width: 38,
               height: 38,
               borderRadius: 10,
-              background: 'linear-gradient(135deg, #0a74da 0%, #0656a3 100%)',
+              background: 'linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 100%)',
               color: '#ffffff',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              boxShadow: '0 4px 10px rgba(10, 116, 218, 0.25)'
+              boxShadow: '0 4px 10px rgba(29, 78, 216, 0.25)'
             }}>
               <img src={logoImg} alt="Nexify Examina Logo" style={{ width: 24, height: 24, objectFit: 'contain' }} />
             </div>
             <div>
-              <span style={{ fontSize: '0.98rem', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.02em', fontFamily: "'Space Grotesk', sans-serif" }}>
+              <span style={{ fontSize: '0.98rem', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.02em', fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif" }}>
                 Nexify Examina™
               </span>
-              <span style={{ fontSize: '0.68rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', background: '#eff6ff', color: '#0a74da', padding: '2px 7px', borderRadius: 6, marginLeft: 8 }}>
+              <span style={{ fontSize: '0.68rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', background: '#eff6ff', color: '#1d4ed8', padding: '2px 7px', borderRadius: 6, marginLeft: 8 }}>
                 Secure Gateway
               </span>
             </div>
           </div>
 
           <div style={{ fontSize: '0.78rem', color: '#64748b', display: 'flex', alignItems: 'center', gap: 6 }}>
-            <Lock size={14} color="#0a74da" />
+            <Lock size={14} color="#1d4ed8" />
             <span>256-Bit Encrypted Assessment Session</span>
           </div>
         </header>
@@ -1825,13 +1825,13 @@ export default function ExamRoom() {
                 width: 60,
                 height: 60,
                 borderRadius: 18,
-                background: 'linear-gradient(135deg, #0a74da 0%, #0656a3 100%)',
+                background: 'linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 100%)',
                 color: '#ffffff',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
                 margin: '0 auto 16px',
-                boxShadow: '0 8px 20px rgba(10, 116, 218, 0.28)'
+                boxShadow: '0 8px 20px rgba(29, 78, 216, 0.28)'
               }}>
                 <Lock size={28} />
               </div>
@@ -1859,7 +1859,7 @@ export default function ExamRoom() {
                   width: 38,
                   height: 38,
                   borderRadius: '50%',
-                  background: 'linear-gradient(135deg, #0a74da, #0656a3)',
+                  background: 'linear-gradient(135deg, #1d4ed8, #1e3a8a)',
                   color: '#fff',
                   display: 'flex',
                   alignItems: 'center',
@@ -1903,7 +1903,7 @@ export default function ExamRoom() {
               }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: '0.74rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em', color: '#475569' }}>
-                    <Clock size={14} color="#0a74da" />
+                    <Clock size={14} color="#1d4ed8" />
                     <span>Scheduled Assessment Window</span>
                   </div>
                   {isExamEnded(exam) ? (
@@ -1926,7 +1926,7 @@ export default function ExamRoom() {
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: '0.76rem', color: '#64748b' }}>
                   <span>Duration: <strong style={{ color: '#0f172a' }}>{exam.duration || 60} Minutes</strong></span>
-                  <span>Timezone: <strong style={{ color: '#0a74da' }}>Indian Standard Time (IST)</strong></span>
+                  <span>Timezone: <strong style={{ color: '#1d4ed8' }}>Indian Standard Time (IST)</strong></span>
                 </div>
               </div>
             )}
@@ -1947,7 +1947,7 @@ export default function ExamRoom() {
                   <span style={{
                     fontSize: '0.72rem',
                     fontWeight: 700,
-                    color: '#0a74da',
+                    color: '#1d4ed8',
                     background: '#eff6ff',
                     padding: '2px 8px',
                     borderRadius: 6,
@@ -1984,8 +1984,8 @@ export default function ExamRoom() {
                   transition: 'all 0.2s ease',
                 }}
                 onFocus={e => {
-                  e.target.style.borderColor = '#0a74da';
-                  e.target.style.boxShadow = '0 0 0 3px rgba(10, 116, 218, 0.15)';
+                  e.target.style.borderColor = '#1d4ed8';
+                  e.target.style.boxShadow = '0 0 0 3px rgba(29, 78, 216, 0.15)';
                 }}
                 onBlur={e => {
                   e.target.style.borderColor = '#cbd5e1';
@@ -2008,7 +2008,7 @@ export default function ExamRoom() {
                 height: 52,
                 background: isStartingExam || !examKey.trim()
                   ? '#cbd5e1'
-                  : 'linear-gradient(135deg, #0a74da 0%, #0656a3 100%)',
+                  : 'linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 100%)',
                 border: 'none',
                 borderRadius: 12,
                 color: '#ffffff',
@@ -2020,7 +2020,7 @@ export default function ExamRoom() {
                 alignItems: 'center',
                 justifyContent: 'center',
                 gap: 10,
-                boxShadow: examKey.trim() && !isStartingExam ? '0 6px 20px rgba(10, 116, 218, 0.3)' : 'none',
+                boxShadow: examKey.trim() && !isStartingExam ? '0 6px 20px rgba(29, 78, 216, 0.3)' : 'none',
                 transition: 'all 0.2s ease',
               }}
             >
@@ -2096,21 +2096,21 @@ export default function ExamRoom() {
               width: 42,
               height: 42,
               borderRadius: 12,
-              background: 'linear-gradient(135deg, #0a74da 0%, #0656a3 100%)',
+              background: 'linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 100%)',
               color: '#ffffff',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              boxShadow: '0 4px 14px rgba(10, 116, 218, 0.28)'
+              boxShadow: '0 4px 14px rgba(29, 78, 216, 0.28)'
             }}>
               <img src={logoImg} alt="Nexify Examina Logo" style={{ width: 26, height: 26, objectFit: 'contain' }} />
             </div>
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                <span style={{ fontSize: '1.02rem', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.02em', fontFamily: "'Space Grotesk', sans-serif" }}>
+                <span style={{ fontSize: '1.02rem', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.02em', fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif" }}>
                   Nexify Examina™ Enterprise
                 </span>
-                <span style={{ fontSize: '0.68rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', background: '#eff6ff', color: '#0a74da', padding: '2px 8px', borderRadius: 6, border: '1px solid #bfdbfe' }}>
+                <span style={{ fontSize: '0.68rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', background: '#eff6ff', color: '#1d4ed8', padding: '2px 8px', borderRadius: 6, border: '1px solid #bfdbfe' }}>
                   Proctoring Engine v4.2
                 </span>
               </div>
@@ -2127,8 +2127,8 @@ export default function ExamRoom() {
               <span>1. Student Verified</span>
             </div>
             <span style={{ color: '#cbd5e1', fontSize: '0.82rem' }}>→</span>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 7, fontSize: '0.78rem', fontWeight: 800, color: '#0a74da', background: '#eff6ff', padding: '5px 14px', borderRadius: 20, border: '1.5px solid #bfdbfe', boxShadow: '0 2px 6px rgba(10,116,218,0.1)' }}>
-              <span style={{ width: 7, height: 7, borderRadius: '50%', background: '#0a74da', animation: 'er-pulse 1.5s infinite' }} />
+            <div style={{ display: 'flex', alignItems: 'center', gap: 7, fontSize: '0.78rem', fontWeight: 800, color: '#1d4ed8', background: '#eff6ff', padding: '5px 14px', borderRadius: 20, border: '1.5px solid #bfdbfe', boxShadow: '0 2px 6px rgba(29, 78, 216,0.1)' }}>
+              <span style={{ width: 7, height: 7, borderRadius: '50%', background: '#1d4ed8', animation: 'er-pulse 1.5s infinite' }} />
               <span>2. Candidate Briefing</span>
             </div>
             <span style={{ color: '#cbd5e1', fontSize: '0.82rem' }}>→</span>
@@ -2144,7 +2144,7 @@ export default function ExamRoom() {
           {/* Candidate Profile Chip */}
           {user && (
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, background: '#f8fafc', border: '1.5px solid #e2e8f0', padding: '5px 16px 5px 6px', borderRadius: 30 }}>
-              <div style={{ width: 34, height: 34, borderRadius: '50%', background: 'linear-gradient(135deg, #0a74da, #0656a3)', color: '#ffffff', fontWeight: 800, fontSize: '0.88rem', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <div style={{ width: 34, height: 34, borderRadius: '50%', background: 'linear-gradient(135deg, #1d4ed8, #1e3a8a)', color: '#ffffff', fontWeight: 800, fontSize: '0.88rem', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                 {user.name ? user.name.charAt(0).toUpperCase() : 'S'}
               </div>
               <div style={{ textAlign: 'left' }}>
@@ -2176,14 +2176,14 @@ export default function ExamRoom() {
             {/* Ribbon Tags */}
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12, marginBottom: 16 }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-                <span style={{ fontSize: '0.74rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em', color: '#0a74da', background: '#eff6ff', padding: '3px 10px', borderRadius: 6, border: '1px solid #bfdbfe' }}>
+                <span style={{ fontSize: '0.74rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em', color: '#1d4ed8', background: '#eff6ff', padding: '3px 10px', borderRadius: 6, border: '1px solid #bfdbfe' }}>
                   {exam.subject || 'Academic & Professional Assessment'}
                 </span>
                 <span style={{ fontSize: '0.74rem', fontWeight: 700, color: '#475569', background: '#f1f5f9', padding: '3px 10px', borderRadius: 6, border: '1px solid #e2e8f0' }}>
                   {exam.type === 'mcq' ? 'Multiple Choice (MCQ)' : exam.type === 'coding' ? 'Programming & Coding Sandbox' : 'Comprehensive CBT Assessment'}
                 </span>
                 <span style={{ fontSize: '0.74rem', color: '#64748b', background: '#f8fafc', padding: '3px 10px', borderRadius: 6, border: '1px solid #e2e8f0', display: 'inline-flex', alignItems: 'center', gap: 5 }}>
-                  <Lock size={12} color="#0a74da" />
+                  <Lock size={12} color="#1d4ed8" />
                   <span>Key:</span>
                   <strong style={{ fontFamily: "'JetBrains Mono', monospace", color: '#0f172a' }}>{examKey || exam.exam_code || 'VERIFIED'}</strong>
                 </span>
@@ -2222,15 +2222,15 @@ export default function ExamRoom() {
             }}>
               {(exam.date_time || exam.dateTime) && (
                 <div style={{ background: '#f8fafc', border: '1.5px solid #bfdbfe', borderRadius: 12, padding: '14px 16px', display: 'flex', alignItems: 'center', gap: 12 }}>
-                  <div style={{ width: 40, height: 40, borderRadius: 10, background: '#eff6ff', color: '#0a74da', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                  <div style={{ width: 40, height: 40, borderRadius: 10, background: '#eff6ff', color: '#1d4ed8', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                     <Clock size={20} />
                   </div>
                   <div style={{ minWidth: 0, flex: 1 }}>
-                    <div style={{ fontSize: '0.72rem', color: '#0a74da', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em' }}>Scheduled Window</div>
+                    <div style={{ fontSize: '0.72rem', color: '#1d4ed8', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em' }}>Scheduled Window</div>
                     <div style={{ fontSize: '0.96rem', fontWeight: 800, color: '#0f172a', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                       {formatIST(exam.date_time || exam.dateTime, 'date')}
                     </div>
-                    <div style={{ fontSize: '0.7rem', color: '#0a74da', fontWeight: 700 }}>
+                    <div style={{ fontSize: '0.7rem', color: '#1d4ed8', fontWeight: 700 }}>
                       {formatIST(exam.date_time || exam.dateTime, 'time')} IST
                     </div>
                   </div>
@@ -2238,13 +2238,13 @@ export default function ExamRoom() {
               )}
 
               <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: 12, padding: '14px 16px', display: 'flex', alignItems: 'center', gap: 12 }}>
-                <div style={{ width: 40, height: 40, borderRadius: 10, background: '#eff6ff', color: '#0a74da', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                <div style={{ width: 40, height: 40, borderRadius: 10, background: '#eff6ff', color: '#1d4ed8', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                   <Clock size={20} />
                 </div>
                 <div>
                   <div style={{ fontSize: '0.72rem', color: '#64748b', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.04em' }}>Allocated Time</div>
                   <div style={{ fontSize: '1.15rem', fontWeight: 800, color: '#0f172a' }}>{durationMins} Minutes</div>
-                  <div style={{ fontSize: '0.7rem', color: '#0a74da', fontWeight: 600 }}>Server-Synchronized</div>
+                  <div style={{ fontSize: '0.7rem', color: '#1d4ed8', fontWeight: 600 }}>Server-Synchronized</div>
                 </div>
               </div>
 
@@ -2271,13 +2271,13 @@ export default function ExamRoom() {
               </div>
 
               <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: 12, padding: '14px 16px', display: 'flex', alignItems: 'center', gap: 12 }}>
-                <div style={{ width: 40, height: 40, borderRadius: 10, background: '#f5f3ff', color: '#7c3aed', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                <div style={{ width: 40, height: 40, borderRadius: 10, background: '#eff6ff', color: '#1d4ed8', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                   <Shield size={20} />
                 </div>
                 <div>
                   <div style={{ fontSize: '0.72rem', color: '#64748b', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.04em' }}>Proctoring Engine</div>
                   <div style={{ fontSize: '1.05rem', fontWeight: 800, color: '#0f172a' }}>Strict Level 3</div>
-                  <div style={{ fontSize: '0.7rem', color: '#7c3aed', fontWeight: 600 }}>AI + Screen + Audio</div>
+                  <div style={{ fontSize: '0.7rem', color: '#1d4ed8', fontWeight: 600 }}>AI + Screen + Audio</div>
                 </div>
               </div>
             </div>
@@ -2309,7 +2309,7 @@ export default function ExamRoom() {
                     borderRadius: 10,
                     border: 'none',
                     background: introTab === 'general' ? '#ffffff' : 'transparent',
-                    color: introTab === 'general' ? '#0a74da' : '#64748b',
+                    color: introTab === 'general' ? '#1d4ed8' : '#64748b',
                     fontSize: '0.86rem',
                     fontWeight: introTab === 'general' ? 800 : 600,
                     cursor: 'pointer',
@@ -2333,7 +2333,7 @@ export default function ExamRoom() {
                     borderRadius: 10,
                     border: 'none',
                     background: introTab === 'proctoring' ? '#ffffff' : 'transparent',
-                    color: introTab === 'proctoring' ? '#0a74da' : '#64748b',
+                    color: introTab === 'proctoring' ? '#1d4ed8' : '#64748b',
                     fontSize: '0.86rem',
                     fontWeight: introTab === 'proctoring' ? 800 : 600,
                     cursor: 'pointer',
@@ -2357,7 +2357,7 @@ export default function ExamRoom() {
                     borderRadius: 10,
                     border: 'none',
                     background: introTab === 'palette' ? '#ffffff' : 'transparent',
-                    color: introTab === 'palette' ? '#0a74da' : '#64748b',
+                    color: introTab === 'palette' ? '#1d4ed8' : '#64748b',
                     fontSize: '0.86rem',
                     fontWeight: introTab === 'palette' ? 800 : 600,
                     cursor: 'pointer',
@@ -2381,7 +2381,7 @@ export default function ExamRoom() {
                     borderRadius: 10,
                     border: 'none',
                     background: introTab === 'hardware' ? '#ffffff' : 'transparent',
-                    color: introTab === 'hardware' ? '#0a74da' : '#64748b',
+                    color: introTab === 'hardware' ? '#1d4ed8' : '#64748b',
                     fontSize: '0.86rem',
                     fontWeight: introTab === 'hardware' ? 800 : 600,
                     cursor: 'pointer',
@@ -2406,7 +2406,7 @@ export default function ExamRoom() {
                       borderRadius: 10,
                       border: 'none',
                       background: introTab === 'instructor' ? '#ffffff' : 'transparent',
-                      color: introTab === 'instructor' ? '#0a74da' : '#64748b',
+                      color: introTab === 'instructor' ? '#1d4ed8' : '#64748b',
                       fontSize: '0.86rem',
                       fontWeight: introTab === 'instructor' ? 800 : 600,
                       cursor: 'pointer',
@@ -2428,7 +2428,7 @@ export default function ExamRoom() {
                 {introTab === 'general' && (
                   <div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 16 }}>
-                      <div style={{ width: 34, height: 34, borderRadius: 8, background: '#eff6ff', color: '#0a74da', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                      <div style={{ width: 34, height: 34, borderRadius: 8, background: '#eff6ff', color: '#1d4ed8', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                         <BookOpen size={18} />
                       </div>
                       <div>
@@ -2443,7 +2443,7 @@ export default function ExamRoom() {
 
                     <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
                       <div style={{ display: 'flex', gap: 14, alignItems: 'flex-start', background: '#f8fafc', border: '1.5px solid #e2e8f0', borderRadius: 14, padding: '16px 18px' }}>
-                        <div style={{ width: 32, height: 32, borderRadius: 8, background: '#eff6ff', color: '#0a74da', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, marginTop: 2 }}>
+                        <div style={{ width: 32, height: 32, borderRadius: 8, background: '#eff6ff', color: '#1d4ed8', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, marginTop: 2 }}>
                           <Clock size={18} />
                         </div>
                         <div>
@@ -2471,7 +2471,7 @@ export default function ExamRoom() {
                       </div>
 
                       <div style={{ display: 'flex', gap: 14, alignItems: 'flex-start', background: '#f8fafc', border: '1.5px solid #e2e8f0', borderRadius: 14, padding: '16px 18px' }}>
-                        <div style={{ width: 32, height: 32, borderRadius: 8, background: '#f5f3ff', color: '#7c3aed', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, marginTop: 2 }}>
+                        <div style={{ width: 32, height: 32, borderRadius: 8, background: '#eff6ff', color: '#1d4ed8', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, marginTop: 2 }}>
                           <Code2 size={18} />
                         </div>
                         <div>
@@ -2539,7 +2539,7 @@ export default function ExamRoom() {
                     {/* 4 Guardrails Grid */}
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 14, marginBottom: 18 }}>
                       <div style={{ background: '#f8fafc', border: '1.5px solid #e2e8f0', borderRadius: 14, padding: '16px' }}>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: 8, color: '#0a74da', fontWeight: 700, fontSize: '0.88rem', marginBottom: 6 }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: 8, color: '#1d4ed8', fontWeight: 700, fontSize: '0.88rem', marginBottom: 6 }}>
                           <Monitor size={17} />
                           <span>Full-Screen Lockdown</span>
                         </div>
@@ -2559,7 +2559,7 @@ export default function ExamRoom() {
                       </div>
 
                       <div style={{ background: '#f8fafc', border: '1.5px solid #e2e8f0', borderRadius: 14, padding: '16px' }}>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: 8, color: '#7c3aed', fontWeight: 700, fontSize: '0.88rem', marginBottom: 6 }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: 8, color: '#1d4ed8', fontWeight: 700, fontSize: '0.88rem', marginBottom: 6 }}>
                           <Camera size={17} />
                           <span>Facial Biometrics</span>
                         </div>
@@ -2606,7 +2606,7 @@ export default function ExamRoom() {
                 {introTab === 'palette' && (
                   <div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 16 }}>
-                      <div style={{ width: 34, height: 34, borderRadius: 8, background: '#f5f3ff', color: '#7c3aed', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                      <div style={{ width: 34, height: 34, borderRadius: 8, background: '#eff6ff', color: '#1d4ed8', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                         <CheckCircle2 size={18} />
                       </div>
                       <div>
@@ -2650,7 +2650,7 @@ export default function ExamRoom() {
                       </div>
 
                       <div style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '12px 16px', background: '#eff6ff', borderRadius: 12, border: '1px solid #bfdbfe' }}>
-                        <span style={{ width: 18, height: 18, borderRadius: '50%', background: '#0a74da', flexShrink: 0, boxShadow: '0 2px 6px rgba(10,116,218,0.3)' }} />
+                        <span style={{ width: 18, height: 18, borderRadius: '50%', background: '#1d4ed8', flexShrink: 0, boxShadow: '0 2px 6px rgba(29, 78, 216,0.3)' }} />
                         <div>
                           <div style={{ fontSize: '0.86rem', fontWeight: 800, color: '#1e40af' }}>Current Question</div>
                           <div style={{ fontSize: '0.74rem', color: '#2563eb' }}>Currently active in viewport</div>
@@ -2661,7 +2661,7 @@ export default function ExamRoom() {
                     {/* Keyboard Shortcuts Reference */}
                     <div style={{ background: '#f8fafc', border: '1.5px solid #e2e8f0', borderRadius: 14, padding: '18px 20px' }}>
                       <div style={{ fontSize: '0.82rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.05em', color: '#334155', marginBottom: 12, display: 'flex', alignItems: 'center', gap: 6 }}>
-                        <Sparkles size={16} color="#0a74da" />
+                        <Sparkles size={16} color="#1d4ed8" />
                         <span>Interactive Keyboard Shortcuts (Industry Standard)</span>
                       </div>
                       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 10 }}>
@@ -2690,7 +2690,7 @@ export default function ExamRoom() {
                 {introTab === 'hardware' && (
                   <div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 16 }}>
-                      <div style={{ width: 34, height: 34, borderRadius: 8, background: '#eff6ff', color: '#0a74da', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                      <div style={{ width: 34, height: 34, borderRadius: 8, background: '#eff6ff', color: '#1d4ed8', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                         <Monitor size={18} />
                       </div>
                       <div>
@@ -2706,7 +2706,7 @@ export default function ExamRoom() {
                     <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '14px 18px', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: 12 }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                          <Monitor size={18} color="#0a74da" />
+                          <Monitor size={18} color="#1d4ed8" />
                           <div>
                             <div style={{ fontSize: '0.88rem', fontWeight: 700, color: '#0f172a' }}>Display &amp; Resolution</div>
                             <div style={{ fontSize: '0.76rem', color: '#64748b' }}>Minimum 1024×768 (1080p Full HD recommended)</div>
@@ -2717,29 +2717,29 @@ export default function ExamRoom() {
 
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '14px 18px', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: 12 }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                          <Camera size={18} color="#0a74da" />
+                          <Camera size={18} color="#1d4ed8" />
                           <div>
                             <div style={{ fontSize: '0.88rem', fontWeight: 700, color: '#0f172a' }}>Web Camera</div>
                             <div style={{ fontSize: '0.76rem', color: '#64748b' }}>Front-facing 720p/1080p webcam with clear view of candidate</div>
                           </div>
                         </div>
-                        <span style={{ fontSize: '0.74rem', fontWeight: 700, color: '#0a74da', background: '#eff6ff', padding: '3px 8px', borderRadius: 6 }}>Ready for Test</span>
+                        <span style={{ fontSize: '0.74rem', fontWeight: 700, color: '#1d4ed8', background: '#eff6ff', padding: '3px 8px', borderRadius: 6 }}>Ready for Test</span>
                       </div>
 
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '14px 18px', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: 12 }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                          <Mic size={18} color="#0a74da" />
+                          <Mic size={18} color="#1d4ed8" />
                           <div>
                             <div style={{ fontSize: '0.88rem', fontWeight: 700, color: '#0f172a' }}>Microphone Sensor</div>
                             <div style={{ fontSize: '0.76rem', color: '#64748b' }}>Built-in or external mic for continuous ambient acoustic capture</div>
                           </div>
                         </div>
-                        <span style={{ fontSize: '0.74rem', fontWeight: 700, color: '#0a74da', background: '#eff6ff', padding: '3px 8px', borderRadius: 6 }}>Ready for Test</span>
+                        <span style={{ fontSize: '0.74rem', fontWeight: 700, color: '#1d4ed8', background: '#eff6ff', padding: '3px 8px', borderRadius: 6 }}>Ready for Test</span>
                       </div>
 
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '14px 18px', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: 12 }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                          <Wifi size={18} color="#0a74da" />
+                          <Wifi size={18} color="#1d4ed8" />
                           <div>
                             <div style={{ fontSize: '0.88rem', fontWeight: 700, color: '#0f172a' }}>Network Connection</div>
                             <div style={{ fontSize: '0.76rem', color: '#64748b' }}>Stable internet (1.5 Mbps+ upload/download recommended)</div>
@@ -2808,7 +2808,7 @@ export default function ExamRoom() {
                   alignItems: 'center',
                   gap: 8
                 }}>
-                  <User size={16} color="#0a74da" />
+                  <User size={16} color="#1d4ed8" />
                   <span>Authenticated Candidate Dossier</span>
                 </div>
 
@@ -2817,14 +2817,14 @@ export default function ExamRoom() {
                     width: 52,
                     height: 52,
                     borderRadius: 16,
-                    background: 'linear-gradient(135deg, #0a74da 0%, #0656a3 100%)',
+                    background: 'linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 100%)',
                     color: '#ffffff',
                     fontSize: '1.35rem',
                     fontWeight: 800,
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    boxShadow: '0 4px 12px rgba(10, 116, 218, 0.25)',
+                    boxShadow: '0 4px 12px rgba(29, 78, 216, 0.25)',
                     flexShrink: 0
                   }}>
                     {user?.name ? user.name.charAt(0).toUpperCase() : 'C'}
@@ -2850,7 +2850,7 @@ export default function ExamRoom() {
                   </div>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.8rem' }}>
                     <span style={{ color: '#64748b' }}>Session Token</span>
-                    <span style={{ fontFamily: 'monospace', fontWeight: 700, color: '#0a74da' }}>#{examId?.slice(0, 8)?.toUpperCase() || 'CBT-LIVE'}</span>
+                    <span style={{ fontFamily: 'monospace', fontWeight: 700, color: '#1d4ed8' }}>#{examId?.slice(0, 8)?.toUpperCase() || 'CBT-LIVE'}</span>
                   </div>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.8rem' }}>
                     <span style={{ color: '#64748b' }}>Security Layer</span>
@@ -2867,21 +2867,21 @@ export default function ExamRoom() {
                 padding: '20px 22px'
               }}>
                 <div style={{ fontSize: '0.76rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em', color: '#475569', marginBottom: 12, display: 'flex', alignItems: 'center', gap: 6 }}>
-                  <Sparkles size={15} color="#0a74da" />
+                  <Sparkles size={15} color="#1d4ed8" />
                   <span>Mandatory Hardware Authorizations (Next)</span>
                 </div>
                 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: '0.82rem', color: '#334155' }}>
-                    <div style={{ width: 24, height: 24, borderRadius: 6, background: '#eff6ff', color: '#0a74da', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, fontWeight: 800 }}>1</div>
+                    <div style={{ width: 24, height: 24, borderRadius: 6, background: '#eff6ff', color: '#1d4ed8', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, fontWeight: 800 }}>1</div>
                     <span><strong>Entire Screen Share:</strong> Stream entire desktop monitor</span>
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: '0.82rem', color: '#334155' }}>
-                    <div style={{ width: 24, height: 24, borderRadius: 6, background: '#eff6ff', color: '#0a74da', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, fontWeight: 800 }}>2</div>
+                    <div style={{ width: 24, height: 24, borderRadius: 6, background: '#eff6ff', color: '#1d4ed8', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, fontWeight: 800 }}>2</div>
                     <span><strong>Microphone:</strong> Audio sensitivity &amp; ambient test</span>
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: '0.82rem', color: '#334155' }}>
-                    <div style={{ width: 24, height: 24, borderRadius: 6, background: '#eff6ff', color: '#0a74da', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, fontWeight: 800 }}>3</div>
+                    <div style={{ width: 24, height: 24, borderRadius: 6, background: '#eff6ff', color: '#1d4ed8', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, fontWeight: 800 }}>3</div>
                     <span><strong>Web Camera:</strong> Face position calibration guide</span>
                   </div>
                 </div>
@@ -2906,7 +2906,7 @@ export default function ExamRoom() {
                     width: '100%',
                     height: 54,
                     borderRadius: 14,
-                    background: 'linear-gradient(135deg, #0a74da 0%, #0656a3 100%)',
+                    background: 'linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 100%)',
                     border: 'none',
                     color: '#ffffff',
                     fontSize: '1.02rem',
@@ -2916,7 +2916,7 @@ export default function ExamRoom() {
                     alignItems: 'center',
                     justifyContent: 'center',
                     gap: 10,
-                    boxShadow: '0 6px 22px rgba(10, 116, 218, 0.32)',
+                    boxShadow: '0 6px 22px rgba(29, 78, 216, 0.32)',
                     transition: 'all 0.2s ease'
                   }}
                 >
@@ -3014,18 +3014,18 @@ export default function ExamRoom() {
               width: 40,
               height: 40,
               borderRadius: 12,
-              background: 'linear-gradient(135deg, #0a74da 0%, #0656a3 100%)',
+              background: 'linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 100%)',
               color: '#ffffff',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              boxShadow: '0 4px 12px rgba(10, 116, 218, 0.25)'
+              boxShadow: '0 4px 12px rgba(29, 78, 216, 0.25)'
             }}>
               <img src={logoImg} alt="Nexify Examina Logo" style={{ width: 24, height: 24, objectFit: 'contain' }} />
             </div>
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                <span style={{ fontSize: '0.96rem', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.02em', fontFamily: "'Space Grotesk', sans-serif" }}>
+                <span style={{ fontSize: '0.96rem', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.02em', fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif" }}>
                   Nexify Examina™
                 </span>
                 <span style={{ fontSize: '0.68rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', background: '#f1f5f9', color: '#475569', padding: '2px 7px', borderRadius: 6, border: '1px solid #e2e8f0' }}>
@@ -3067,7 +3067,7 @@ export default function ExamRoom() {
                       padding: '6px 14px',
                       borderRadius: 12,
                       border: isCurrent
-                        ? '1.5px solid #0a74da'
+                        ? '1.5px solid #1d4ed8'
                         : step.isDone
                         ? '1.5px solid #86efac'
                         : '1.5px solid #e2e8f0',
@@ -3077,7 +3077,7 @@ export default function ExamRoom() {
                         ? '#f0fdf4'
                         : '#ffffff',
                       color: isCurrent
-                        ? '#0a74da'
+                        ? '#1d4ed8'
                         : step.isDone
                         ? '#15803d'
                         : '#64748b',
@@ -3086,7 +3086,7 @@ export default function ExamRoom() {
                       cursor: 'pointer',
                       transition: 'all 0.15s ease',
                       whiteSpace: 'nowrap',
-                      boxShadow: isCurrent ? '0 2px 8px rgba(10, 116, 218, 0.15)' : 'none'
+                      boxShadow: isCurrent ? '0 2px 8px rgba(29, 78, 216, 0.15)' : 'none'
                     }}
                   >
                     <div style={{
@@ -3096,7 +3096,7 @@ export default function ExamRoom() {
                       background: step.isDone
                         ? '#16a34a'
                         : isCurrent
-                        ? '#0a74da'
+                        ? '#1d4ed8'
                         : '#f1f5f9',
                       color: step.isDone || isCurrent ? '#ffffff' : '#64748b',
                       display: 'flex',
@@ -3118,7 +3118,7 @@ export default function ExamRoom() {
           {/* Candidate Profile Chip */}
           {user && (
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, background: '#f8fafc', border: '1px solid #e2e8f0', padding: '4px 14px 4px 6px', borderRadius: 30 }}>
-              <div style={{ width: 32, height: 32, borderRadius: '50%', background: 'linear-gradient(135deg, #0a74da, #0656a3)', color: '#ffffff', fontWeight: 700, fontSize: '0.82rem', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <div style={{ width: 32, height: 32, borderRadius: '50%', background: 'linear-gradient(135deg, #1d4ed8, #1e3a8a)', color: '#ffffff', fontWeight: 700, fontSize: '0.82rem', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                 {user.name ? user.name.charAt(0).toUpperCase() : 'S'}
               </div>
               <div style={{ textAlign: 'left' }}>
@@ -3158,7 +3158,7 @@ export default function ExamRoom() {
           }}>
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 2 }}>
-                <span style={{ fontSize: '0.72rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: '#0a74da', background: '#eff6ff', padding: '2px 8px', borderRadius: 6, border: '1px solid #bfdbfe' }}>
+                <span style={{ fontSize: '0.72rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: '#1d4ed8', background: '#eff6ff', padding: '2px 8px', borderRadius: 6, border: '1px solid #bfdbfe' }}>
                   {exam.subject || 'Assessment'}
                 </span>
                 <span style={{ fontSize: '0.78rem', color: '#64748b' }}>
@@ -3180,7 +3180,7 @@ export default function ExamRoom() {
               borderRadius: 10,
               fontSize: '0.78rem',
               fontWeight: 700,
-              color: isDeviceCheckPassed ? '#15803d' : '#0a74da'
+              color: isDeviceCheckPassed ? '#15803d' : '#1d4ed8'
             }}>
               {isDeviceCheckPassed ? <CheckCircle2 size={16} /> : <Shield size={16} />}
               <span>{isDeviceCheckPassed ? 'All Permissions Verified' : `Step ${setupStep} of 4: Device Calibration`}</span>
@@ -3206,19 +3206,19 @@ export default function ExamRoom() {
                       width: 52,
                       height: 52,
                       borderRadius: 14,
-                      background: screenPerm === 'granted' ? 'linear-gradient(135deg, #10b981 0%, #059669 100%)' : 'linear-gradient(135deg, #0a74da 0%, #0656a3 100%)',
+                      background: screenPerm === 'granted' ? 'linear-gradient(135deg, #10b981 0%, #059669 100%)' : 'linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 100%)',
                       color: '#ffffff',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
                       flexShrink: 0,
-                      boxShadow: screenPerm === 'granted' ? '0 4px 14px rgba(16, 185, 129, 0.28)' : '0 4px 14px rgba(10, 116, 218, 0.28)'
+                      boxShadow: screenPerm === 'granted' ? '0 4px 14px rgba(16, 185, 129, 0.28)' : '0 4px 14px rgba(29, 78, 216, 0.28)'
                     }}>
                       <Monitor size={26} />
                     </div>
                     <div>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 2 }}>
-                        <span style={{ fontSize: '0.72rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em', color: '#0a74da', background: '#eff6ff', padding: '2px 8px', borderRadius: 6, border: '1px solid #bfdbfe' }}>
+                        <span style={{ fontSize: '0.72rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em', color: '#1d4ed8', background: '#eff6ff', padding: '2px 8px', borderRadius: 6, border: '1px solid #bfdbfe' }}>
                           Step 1 of 4 • Display Security
                         </span>
                         <span style={{ fontSize: '0.74rem', color: '#64748b' }}>SEC-DISP-01</span>
@@ -3242,7 +3242,7 @@ export default function ExamRoom() {
                         <span>Single Window Rejected</span>
                       </span>
                     ) : screenPerm === 'checking' ? (
-                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: '0.78rem', fontWeight: 700, color: '#0a74da', background: '#eff6ff', border: '1px solid #bfdbfe', padding: '6px 14px', borderRadius: 20 }}>
+                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: '0.78rem', fontWeight: 700, color: '#1d4ed8', background: '#eff6ff', border: '1px solid #bfdbfe', padding: '6px 14px', borderRadius: 20 }}>
                         <RefreshCw size={15} style={{ animation: 'spin 1s linear infinite' }} />
                         <span>Awaiting Selection...</span>
                       </span>
@@ -3340,7 +3340,7 @@ export default function ExamRoom() {
                           <div style={{ margin: 'auto 0', textAlign: 'center', padding: '0 10px' }}>
                             {/* Browser Dialog Mockup Tabs */}
                             <div style={{ background: '#1e293b', borderRadius: 8, padding: 6, display: 'flex', gap: 4, marginBottom: 12 }}>
-                              <div style={{ flex: 1, background: '#0a74da', color: '#ffffff', borderRadius: 6, padding: '5px 4px', fontSize: '0.66rem', fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 4, boxShadow: '0 2px 6px rgba(10, 116, 218, 0.4)' }}>
+                              <div style={{ flex: 1, background: '#1d4ed8', color: '#ffffff', borderRadius: 6, padding: '5px 4px', fontSize: '0.66rem', fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 4, boxShadow: '0 2px 6px rgba(29, 78, 216, 0.4)' }}>
                                 <Check size={10} />
                                 <span>Entire Screen</span>
                               </div>
@@ -3375,24 +3375,24 @@ export default function ExamRoom() {
                     {/* Security Directives Card */}
                     <div style={{ background: '#f8fafc', border: '1.5px solid #e2e8f0', borderRadius: 14, padding: '18px 20px' }}>
                       <div style={{ fontSize: '0.76rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em', color: '#475569', marginBottom: 12, display: 'flex', alignItems: 'center', gap: 6 }}>
-                        <Shield size={14} color="#0a74da" />
+                        <Shield size={14} color="#1d4ed8" />
                         <span>Examination Display Regulations</span>
                       </div>
                       <div style={{ display: 'flex', flexDirection: 'column', gap: 10, fontSize: '0.82rem', color: '#334155', lineHeight: 1.5 }}>
                         <div style={{ display: 'flex', alignItems: 'flex-start', gap: 8 }}>
-                          <div style={{ width: 18, height: 18, borderRadius: '50%', background: '#eff6ff', color: '#0a74da', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.7rem', fontWeight: 800, flexShrink: 0, marginTop: 1 }}>1</div>
+                          <div style={{ width: 18, height: 18, borderRadius: '50%', background: '#eff6ff', color: '#1d4ed8', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.7rem', fontWeight: 800, flexShrink: 0, marginTop: 1 }}>1</div>
                           <div>
                             <strong>Mandatory Entire Monitor Stream:</strong> Individual browser tabs or app windows will be detected and automatically rejected by our proctoring engine.
                           </div>
                         </div>
                         <div style={{ display: 'flex', alignItems: 'flex-start', gap: 8 }}>
-                          <div style={{ width: 18, height: 18, borderRadius: '50%', background: '#eff6ff', color: '#0a74da', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.7rem', fontWeight: 800, flexShrink: 0, marginTop: 1 }}>2</div>
+                          <div style={{ width: 18, height: 18, borderRadius: '50%', background: '#eff6ff', color: '#1d4ed8', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.7rem', fontWeight: 800, flexShrink: 0, marginTop: 1 }}>2</div>
                           <div>
                             <strong>Single Physical Display:</strong> Disconnect any external secondary monitors, projectors, or HDMI cables before entering.
                           </div>
                         </div>
                         <div style={{ display: 'flex', alignItems: 'flex-start', gap: 8 }}>
-                          <div style={{ width: 18, height: 18, borderRadius: '50%', background: '#eff6ff', color: '#0a74da', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.7rem', fontWeight: 800, flexShrink: 0, marginTop: 1 }}>3</div>
+                          <div style={{ width: 18, height: 18, borderRadius: '50%', background: '#eff6ff', color: '#1d4ed8', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.7rem', fontWeight: 800, flexShrink: 0, marginTop: 1 }}>3</div>
                           <div>
                             <strong>Continuous Auditing:</strong> Screen activity is encrypted and monitored for unauthorized tab switching or external application focus.
                           </div>
@@ -3418,7 +3418,7 @@ export default function ExamRoom() {
                               style={{
                                 padding: '12px 24px',
                                 borderRadius: 10,
-                                background: 'linear-gradient(135deg, #0a74da 0%, #0656a3 100%)',
+                                background: 'linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 100%)',
                                 border: 'none',
                                 color: '#fff',
                                 fontWeight: 700,
@@ -3427,7 +3427,7 @@ export default function ExamRoom() {
                                 display: 'inline-flex',
                                 alignItems: 'center',
                                 gap: 8,
-                                boxShadow: '0 4px 14px rgba(10, 116, 218, 0.28)'
+                                boxShadow: '0 4px 14px rgba(29, 78, 216, 0.28)'
                               }}
                             >
                               <span>Proceed to Step 2: Microphone Access</span>
@@ -3507,7 +3507,7 @@ export default function ExamRoom() {
                             style={{
                               padding: '12px 24px',
                               borderRadius: 10,
-                              background: '#0a74da',
+                              background: '#1d4ed8',
                               border: 'none',
                               color: '#fff',
                               fontWeight: 700,
@@ -3516,7 +3516,7 @@ export default function ExamRoom() {
                               display: 'inline-flex',
                               alignItems: 'center',
                               gap: 8,
-                              boxShadow: '0 4px 14px rgba(10, 116, 218, 0.28)'
+                              boxShadow: '0 4px 14px rgba(29, 78, 216, 0.28)'
                             }}
                           >
                             <ScreenShare size={18} />
@@ -3534,7 +3534,7 @@ export default function ExamRoom() {
                               width: '100%',
                               padding: '15px 28px',
                               borderRadius: 12,
-                              background: 'linear-gradient(135deg, #0a74da 0%, #0656a3 100%)',
+                              background: 'linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 100%)',
                               border: 'none',
                               color: '#fff',
                               fontWeight: 800,
@@ -3544,7 +3544,7 @@ export default function ExamRoom() {
                               alignItems: 'center',
                               justifyContent: 'center',
                               gap: 10,
-                              boxShadow: '0 6px 20px rgba(10, 116, 218, 0.32)'
+                              boxShadow: '0 6px 20px rgba(29, 78, 216, 0.32)'
                             }}
                           >
                             <ScreenShare size={20} />
@@ -3558,7 +3558,7 @@ export default function ExamRoom() {
 
                       {screenPerm === 'checking' && (
                         <div style={{ background: '#eff6ff', border: '1.5px solid #bfdbfe', borderRadius: 14, padding: '18px 20px', display: 'flex', alignItems: 'center', gap: 12 }}>
-                          <RefreshCw size={20} color="#0a74da" style={{ animation: 'spin 1s linear infinite', flexShrink: 0 }} />
+                          <RefreshCw size={20} color="#1d4ed8" style={{ animation: 'spin 1s linear infinite', flexShrink: 0 }} />
                           <div>
                             <div style={{ fontSize: '0.88rem', fontWeight: 700, color: '#1e40af' }}>
                               Awaiting Browser Screen Selection...
@@ -3585,19 +3585,19 @@ export default function ExamRoom() {
                       width: 52,
                       height: 52,
                       borderRadius: 14,
-                      background: micPerm === 'granted' ? 'linear-gradient(135deg, #10b981 0%, #059669 100%)' : 'linear-gradient(135deg, #0a74da 0%, #0656a3 100%)',
+                      background: micPerm === 'granted' ? 'linear-gradient(135deg, #10b981 0%, #059669 100%)' : 'linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 100%)',
                       color: '#ffffff',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
                       flexShrink: 0,
-                      boxShadow: micPerm === 'granted' ? '0 4px 14px rgba(16, 185, 129, 0.28)' : '0 4px 14px rgba(10, 116, 218, 0.28)'
+                      boxShadow: micPerm === 'granted' ? '0 4px 14px rgba(16, 185, 129, 0.28)' : '0 4px 14px rgba(29, 78, 216, 0.28)'
                     }}>
                       <Mic size={26} />
                     </div>
                     <div>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 2 }}>
-                        <span style={{ fontSize: '0.72rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em', color: '#0a74da', background: '#eff6ff', padding: '2px 8px', borderRadius: 6, border: '1px solid #bfdbfe' }}>
+                        <span style={{ fontSize: '0.72rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em', color: '#1d4ed8', background: '#eff6ff', padding: '2px 8px', borderRadius: 6, border: '1px solid #bfdbfe' }}>
                           Step 2 of 4 • Acoustic Sensor
                         </span>
                         <span style={{ fontSize: '0.74rem', color: '#64748b' }}>SEC-AUD-02</span>
@@ -3657,7 +3657,7 @@ export default function ExamRoom() {
                         style={{
                           padding: '14px 28px',
                           borderRadius: 12,
-                          background: 'linear-gradient(135deg, #0a74da 0%, #0656a3 100%)',
+                          background: 'linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 100%)',
                           border: 'none',
                           color: '#fff',
                           fontWeight: 700,
@@ -3666,7 +3666,7 @@ export default function ExamRoom() {
                           display: 'inline-flex',
                           alignItems: 'center',
                           gap: 10,
-                          boxShadow: '0 4px 14px rgba(10, 116, 218, 0.28)'
+                          boxShadow: '0 4px 14px rgba(29, 78, 216, 0.28)'
                         }}
                       >
                         {micPerm === 'checking' ? (
@@ -3760,7 +3760,7 @@ export default function ExamRoom() {
                           <button
                             type="button"
                             onClick={authorizeMicrophone}
-                            style={{ background: 'none', border: 'none', color: '#0a74da', fontSize: '0.78rem', fontWeight: 700, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 4 }}
+                            style={{ background: 'none', border: 'none', color: '#1d4ed8', fontSize: '0.78rem', fontWeight: 700, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 4 }}
                           >
                             <RefreshCw size={13} />
                             <span>Re-calibrate</span>
@@ -3776,7 +3776,7 @@ export default function ExamRoom() {
                           style={{
                             padding: '12px 24px',
                             borderRadius: 10,
-                            background: 'linear-gradient(135deg, #0a74da 0%, #0656a3 100%)',
+                            background: 'linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 100%)',
                             border: 'none',
                             color: '#fff',
                             fontWeight: 700,
@@ -3785,7 +3785,7 @@ export default function ExamRoom() {
                             display: 'inline-flex',
                             alignItems: 'center',
                             gap: 8,
-                            boxShadow: '0 4px 14px rgba(10, 116, 218, 0.28)'
+                            boxShadow: '0 4px 14px rgba(29, 78, 216, 0.28)'
                           }}
                         >
                           <span>Proceed to Step 3: Web Camera Access</span>
@@ -3835,19 +3835,19 @@ export default function ExamRoom() {
                       width: 52,
                       height: 52,
                       borderRadius: 14,
-                      background: cameraPerm === 'granted' ? 'linear-gradient(135deg, #10b981 0%, #059669 100%)' : 'linear-gradient(135deg, #0a74da 0%, #0656a3 100%)',
+                      background: cameraPerm === 'granted' ? 'linear-gradient(135deg, #10b981 0%, #059669 100%)' : 'linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 100%)',
                       color: '#ffffff',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
                       flexShrink: 0,
-                      boxShadow: cameraPerm === 'granted' ? '0 4px 14px rgba(16, 185, 129, 0.28)' : '0 4px 14px rgba(10, 116, 218, 0.28)'
+                      boxShadow: cameraPerm === 'granted' ? '0 4px 14px rgba(16, 185, 129, 0.28)' : '0 4px 14px rgba(29, 78, 216, 0.28)'
                     }}>
                       <Camera size={26} />
                     </div>
                     <div>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 2 }}>
-                        <span style={{ fontSize: '0.72rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em', color: '#0a74da', background: '#eff6ff', padding: '2px 8px', borderRadius: 6, border: '1px solid #bfdbfe' }}>
+                        <span style={{ fontSize: '0.72rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em', color: '#1d4ed8', background: '#eff6ff', padding: '2px 8px', borderRadius: 6, border: '1px solid #bfdbfe' }}>
                           Step 3 of 4 • Biometric Telemetry
                         </span>
                         <span style={{ fontSize: '0.74rem', color: '#64748b' }}>SEC-BIO-03</span>
@@ -4046,7 +4046,7 @@ export default function ExamRoom() {
                           style={{
                             padding: '14px 28px',
                             borderRadius: 12,
-                            background: 'linear-gradient(135deg, #0a74da 0%, #0656a3 100%)',
+                            background: 'linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 100%)',
                             border: 'none',
                             color: '#fff',
                             fontWeight: 700,
@@ -4055,7 +4055,7 @@ export default function ExamRoom() {
                             display: 'inline-flex',
                             alignItems: 'center',
                             gap: 10,
-                            boxShadow: '0 4px 14px rgba(10, 116, 218, 0.28)'
+                            boxShadow: '0 4px 14px rgba(29, 78, 216, 0.28)'
                           }}
                         >
                           {cameraPerm === 'checking' ? (
@@ -4101,7 +4101,7 @@ export default function ExamRoom() {
                             style={{
                               padding: '12px 24px',
                               borderRadius: 10,
-                              background: 'linear-gradient(135deg, #0a74da 0%, #0656a3 100%)',
+                              background: 'linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 100%)',
                               border: 'none',
                               color: '#fff',
                               fontWeight: 700,
@@ -4110,7 +4110,7 @@ export default function ExamRoom() {
                               display: 'inline-flex',
                               alignItems: 'center',
                               gap: 8,
-                              boxShadow: '0 4px 14px rgba(10, 116, 218, 0.28)'
+                              boxShadow: '0 4px 14px rgba(29, 78, 216, 0.28)'
                             }}
                           >
                             <span>Proceed to Step 4: Final Readiness Review</span>
@@ -4290,7 +4290,7 @@ export default function ExamRoom() {
                 {/* Candidate Assessment Passport Dossier */}
                 <div style={{ background: '#f8fafc', border: '1.5px solid #e2e8f0', borderRadius: 16, padding: '20px 22px', marginBottom: 20 }}>
                   <div style={{ fontSize: '0.76rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em', color: '#475569', marginBottom: 14, display: 'flex', alignItems: 'center', gap: 6 }}>
-                    <User size={15} color="#0a74da" />
+                    <User size={15} color="#1d4ed8" />
                     <span>Candidate Session Credentials &amp; Parameters</span>
                   </div>
 
@@ -4304,16 +4304,16 @@ export default function ExamRoom() {
                     <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: 10, padding: '12px 14px' }}>
                       <div style={{ fontSize: '0.7rem', color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.04em' }}>Assessment</div>
                       <div style={{ fontSize: '0.88rem', fontWeight: 800, color: '#0f172a', marginTop: 2, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{exam.title || 'Official Exam'}</div>
-                      <div style={{ fontSize: '0.72rem', color: '#0a74da', fontWeight: 600 }}>{exam.subject || 'Standard'}</div>
+                      <div style={{ fontSize: '0.72rem', color: '#1d4ed8', fontWeight: 600 }}>{exam.subject || 'Standard'}</div>
                     </div>
 
                     {(exam.date_time || exam.dateTime) && (
                       <div style={{ background: '#ffffff', border: '1.5px solid #bfdbfe', borderRadius: 10, padding: '12px 14px' }}>
-                        <div style={{ fontSize: '0.7rem', color: '#0a74da', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em' }}>Scheduled Timing</div>
+                        <div style={{ fontSize: '0.7rem', color: '#1d4ed8', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em' }}>Scheduled Timing</div>
                         <div style={{ fontSize: '0.88rem', fontWeight: 800, color: '#0f172a', marginTop: 2 }}>
                           {formatIST(exam.date_time || exam.dateTime, 'time')} IST
                         </div>
-                        <div style={{ fontSize: '0.72rem', color: '#0a74da', fontWeight: 600 }}>
+                        <div style={{ fontSize: '0.72rem', color: '#1d4ed8', fontWeight: 600 }}>
                           {formatIST(exam.date_time || exam.dateTime, 'date')}
                         </div>
                       </div>
@@ -4360,7 +4360,7 @@ export default function ExamRoom() {
                     <div style={{ fontSize: '0.84rem', color: agreedToTerms ? '#15803d' : '#64748b', lineHeight: 1.55 }}>
                       I solemnly certify that I am the verified candidate registered for this assessment. I affirm that I will uphold the highest standards of academic honesty, will not utilize unauthorized study aids, communication tools, secondary displays, or external assistance, and agree to automated telemetry recording and proctor auditing under institutional examination regulations.
                     </div>
-                    <div style={{ fontSize: '0.76rem', fontWeight: 700, color: agreedToTerms ? '#166534' : '#0a74da', marginTop: 8 }}>
+                    <div style={{ fontSize: '0.76rem', fontWeight: 700, color: agreedToTerms ? '#166534' : '#1d4ed8', marginTop: 8 }}>
                       {agreedToTerms ? '✓ Declaration acknowledged and accepted' : 'Click checkbox to sign the declaration'}
                     </div>
                   </div>
@@ -4380,7 +4380,7 @@ export default function ExamRoom() {
                         borderRadius: 14,
                         background: !agreedToTerms || !isDeviceCheckPassed || isStartingExam
                           ? '#cbd5e1'
-                          : 'linear-gradient(135deg, #0a74da 0%, #0656a3 100%)',
+                          : 'linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 100%)',
                         border: 'none',
                         color: '#ffffff',
                         fontSize: '1.02rem',
@@ -4390,7 +4390,7 @@ export default function ExamRoom() {
                         alignItems: 'center',
                         justifyContent: 'center',
                         gap: 10,
-                        boxShadow: agreedToTerms && isDeviceCheckPassed && !isStartingExam ? '0 6px 22px rgba(10, 116, 218, 0.35)' : 'none',
+                        boxShadow: agreedToTerms && isDeviceCheckPassed && !isStartingExam ? '0 6px 22px rgba(29, 78, 216, 0.35)' : 'none',
                         transition: 'all 0.2s ease'
                       }}
                     >
@@ -4519,7 +4519,7 @@ export default function ExamRoom() {
                   width: 36,
                   height: 36,
                   border: '3px solid #e2e8f0',
-                  borderTop: '3px solid #0a74da',
+                  borderTop: '3px solid #1d4ed8',
                   borderRadius: '50%',
                   animation: 'spin 1s linear infinite',
                   marginBottom: 12
@@ -4599,8 +4599,8 @@ export default function ExamRoom() {
                 height: 46,
                 fontSize: '0.95rem',
                 fontWeight: 700,
-                background: 'linear-gradient(135deg, #0a74da 0%, #0656a3 100%)',
-                boxShadow: '0 8px 20px rgba(10, 116, 218, 0.25)',
+                background: 'linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 100%)',
+                boxShadow: '0 8px 20px rgba(29, 78, 216, 0.25)',
                 cursor: 'pointer'
               }}
             >
@@ -4669,7 +4669,7 @@ export default function ExamRoom() {
               style={{
                 padding: '12px 24px',
                 borderRadius: 12,
-                background: '#0a74da',
+                background: '#1d4ed8',
                 color: '#fff',
                 border: 'none',
                 fontWeight: 700,
@@ -4678,7 +4678,7 @@ export default function ExamRoom() {
                 display: 'inline-flex',
                 alignItems: 'center',
                 gap: 8,
-                boxShadow: '0 4px 12px rgba(10, 116, 218, 0.25)'
+                boxShadow: '0 4px 12px rgba(29, 78, 216, 0.25)'
               }}
             >
               <RefreshCw size={16} />
@@ -4768,13 +4768,13 @@ export default function ExamRoom() {
               <div className="er-summary-grid">
                 <div className="er-summary-item">
                   <span className="er-summary-label">Questions Attempted</span>
-                  <span className="er-summary-value" style={{ color: '#0a74da' }}>
+                  <span className="er-summary-value" style={{ color: '#1d4ed8' }}>
                     {qAttempted} / {qTotal}
                   </span>
                 </div>
                 <div className="er-summary-item">
                   <span className="er-summary-label">Marks Awarded</span>
-                  <span className="er-summary-value" style={{ color: '#0a74da' }}>
+                  <span className="er-summary-value" style={{ color: '#1d4ed8' }}>
                     {result.score ?? 'Pending'} / {totalM}
                   </span>
                 </div>
@@ -4915,7 +4915,7 @@ export default function ExamRoom() {
                 width: '100%',
                 height: 48,
                 borderRadius: 12,
-                background: 'linear-gradient(135deg, #0a74da 0%, #0656a3 100%)',
+                background: 'linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 100%)',
                 border: 'none',
                 color: '#ffffff',
                 fontSize: '0.95rem',
@@ -4925,7 +4925,7 @@ export default function ExamRoom() {
                 alignItems: 'center',
                 justifyContent: 'center',
                 gap: 8,
-                boxShadow: '0 4px 14px rgba(10, 116, 218, 0.4)',
+                boxShadow: '0 4px 14px rgba(29, 78, 216, 0.4)',
                 marginTop: 8
               }}
             >
@@ -5462,7 +5462,7 @@ export default function ExamRoom() {
               boxShadow: '0 1px 3px rgba(0,0,0,0.03)'
             }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.82rem', fontWeight: 700, color: '#0f172a' }}>
-                <Shield size={16} color="#0a74da" />
+                <Shield size={16} color="#1d4ed8" />
                 <span>AI Proctoring Active</span>
               </div>
               <span style={{
@@ -5551,7 +5551,7 @@ export default function ExamRoom() {
         <div className="er-modal-backdrop">
           <div className="er-modal-card">
             <div className="er-modal-header">
-              <div className="er-modal-icon-wrap" style={{ background: '#eff6ff', color: '#0a74da' }}>
+              <div className="er-modal-icon-wrap" style={{ background: '#eff6ff', color: '#1d4ed8' }}>
                 <Send size={28} />
               </div>
               <h2 className="er-modal-title">Ready to Submit Examination?</h2>
@@ -5632,7 +5632,7 @@ export default function ExamRoom() {
               borderBottom: '1px solid #e2e8f0'
             }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                <HelpCircle size={22} color="#0a74da" />
+                <HelpCircle size={22} color="#1d4ed8" />
                 <h3 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 800, color: '#0f172a' }}>
                   Examination Instructions & Rules
                 </h3>

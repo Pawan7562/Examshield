@@ -1,24 +1,23 @@
 /* ═══════════════════════════════════════════════════════════
-   Profile.css — Professional Candidate Identity & Record
-   Institutional, high-trust Nexify Examina Proctoring Theme
+   Profile.css — Nexify Examina Academic Identity & Security
+   Architectural Light-First / Midnight Obsidian Dark System
    ═══════════════════════════════════════════════════════════ */
 
 .pf-container {
-  width: 100%;
   max-width: 1360px;
   margin: 0 auto;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  color: #0f172a;
+  font-family: var(--es-font-ui, 'Inter', sans-serif);
+  color: var(--es-text-primary);
+  animation: sdFadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Header Banner */
 .pf-header-banner {
-  background: #ffffff;
-  border: 1.5px solid #e2e8f0;
-  border-radius: 20px;
-  padding: 28px 32px;
-  margin-bottom: 24px;
-  box-shadow: 0 4px 16px -2px rgba(0, 0, 0, 0.05);
+  background: var(--es-surface);
+  border: 1px solid var(--es-border);
+  border-radius: 16px;
+  padding: 22px 26px;
+  margin-bottom: 22px;
+  box-shadow: var(--es-shadow-xs);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -27,355 +26,18 @@
 }
 
 .pf-header-left h1 {
-  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-  font-size: 1.6rem;
-  font-weight: 800;
-  color: #0f172a;
-  margin: 0 0 6px;
-  letter-spacing: -0.02em;
+  font-family: var(--es-font-display);
+  font-size: clamp(1.35rem, 2.2vw, 1.65rem);
+  font-weight: 700;
+  color: var(--es-text-primary);
+  margin: 0 0 5px;
+  letter-spacing: -0.025em;
 }
 
 .pf-header-left p {
-  font-size: 0.88rem;
-  color: #64748b;
+  font-size: 0.87rem;
+  color: var(--es-text-muted);
   margin: 0;
-}
-
-/* 2-Column Main Layout */
-.pf-layout-grid {
-  display: grid;
-  grid-template-columns: 380px 1fr;
-  gap: 24px;
-  align-items: start;
-}
-
-@media (max-width: 1024px) {
-  .pf-layout-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* Left Card: Candidate ID Passport */
-.pf-passport-card {
-  background: #ffffff;
-  border: 1.5px solid #e2e8f0;
-  border-radius: 20px;
-  overflow: hidden;
-  box-shadow: 0 4px 16px -2px rgba(0, 0, 0, 0.05);
-}
-
-.pf-passport-header {
-  background: linear-gradient(135deg, #0b1329 0%, #1e293b 100%);
-  padding: 32px 24px 44px;
-  text-align: center;
-  position: relative;
-  color: #ffffff;
-}
-
-.pf-passport-shield {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  padding: 4px 12px;
-  border-radius: 20px;
-  font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #38bdf8;
-  margin-bottom: 16px;
-}
-
-.pf-avatar-wrap {
-  width: 96px;
-  height: 96px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
-  color: #ffffff;
-  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-  font-size: 2.5rem;
-  font-weight: 800;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 0 auto;
-  border: 4px solid #ffffff;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
-  position: relative;
-}
-
-.pf-avatar-verified {
-  position: absolute;
-  bottom: 0;
-  right: 0;
-  width: 28px;
-  height: 28px;
-  background: #10b981;
-  color: #ffffff;
-  border-radius: 50%;
-  border: 3px solid #ffffff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.pf-passport-body {
-  padding: 24px;
-  background: #ffffff;
-  text-align: center;
-}
-
-.pf-candidate-name {
-  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-  font-size: 1.35rem;
-  font-weight: 800;
-  color: #0f172a;
-  margin: 0 0 4px;
-}
-
-.pf-candidate-id {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: #1d4ed8;
-  background: #eff6ff;
-  border: 1px solid #bfdbfe;
-  display: inline-block;
-  padding: 3px 10px;
-  border-radius: 6px;
-  margin-bottom: 12px;
-}
-
-.pf-institution-name {
-  font-size: 0.86rem;
-  color: #475569;
-  font-weight: 600;
-  margin: 0 0 18px;
-}
-
-/* Passport Credentials List */
-.pf-passport-list {
-  border-top: 1.5px solid #f1f5f9;
-  padding-top: 18px;
-  text-align: left;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.pf-passport-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 0.82rem;
-}
-
-.pf-passport-item span:first-child {
-  color: #64748b;
-  font-weight: 600;
-}
-
-.pf-passport-item span:last-child {
-  color: #0f172a;
-  font-weight: 700;
-}
-
-/* Telemetry Clearance Box */
-.pf-clearance-box {
-  margin-top: 20px;
-  background: #f0fdf4;
-  border: 1.5px solid #bbf7d0;
-  border-radius: 14px;
-  padding: 14px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  text-align: left;
-}
-
-.pf-clearance-box h5 {
-  margin: 0 0 2px;
-  font-size: 0.84rem;
-  font-weight: 800;
-  color: #166534;
-}
-
-.pf-clearance-box p {
-  margin: 0;
-  font-size: 0.74rem;
-  color: #15803d;
-}
-
-/* Right Section: Cards */
-.pf-right-column {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
-
-.pf-section-card {
-  background: #ffffff;
-  border: 1.5px solid #e2e8f0;
-  border-radius: 20px;
-  padding: 28px 30px;
-  box-shadow: 0 4px 16px -2px rgba(0, 0, 0, 0.05);
-}
-
-.pf-section-title {
-  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-  font-size: 1.15rem;
-  font-weight: 800;
-  color: #0f172a;
-  margin: 0 0 6px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.pf-section-subtitle {
-  font-size: 0.84rem;
-  color: #64748b;
-  margin: 0 0 24px;
-}
-
-/* Data Field Grid */
-.pf-fields-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
-}
-
-@media (max-width: 640px) {
-  .pf-fields-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-.pf-field-item {
-  background: #f8fafc;
-  border: 1.5px solid #e2e8f0;
-  border-radius: 14px;
-  padding: 16px 18px;
-  display: flex;
-  align-items: flex-start;
-  gap: 14px;
-  transition: all 0.2s ease;
-}
-
-.pf-field-item:hover {
-  border-color: #cbd5e1;
-  background: #ffffff;
-}
-
-.pf-field-icon {
-  width: 38px;
-  height: 38px;
-  border-radius: 10px;
-  background: #eff6ff;
-  color: #1d4ed8;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.pf-field-label {
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: #64748b;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  margin-bottom: 4px;
-}
-
-.pf-field-val {
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: #0f172a;
-  word-break: break-all;
-}
-
-/* Security Form */
-.pf-form-row {
-  margin-bottom: 20px;
-}
-
-.pf-input-label {
-  display: block;
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: #334155;
-  margin-bottom: 8px;
-}
-
-.pf-input-wrapper {
-  position: relative;
-  display: flex;
-  align-items: center;
-}
-
-.pf-input-field {
-  width: 100%;
-  height: 44px;
-  background: #f8fafc;
-  border: 1.5px solid #e2e8f0;
-  border-radius: 12px;
-  padding: 0 44px 0 16px;
-  font-size: 0.9rem;
-  color: #0f172a;
-  outline: none;
-  transition: all 0.2s ease;
-}
-
-.pf-input-field:focus {
-  background: #ffffff;
-  border-color: #1d4ed8;
-  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
-}
-
-.pf-input-toggle {
-  position: absolute;
-  right: 12px;
-  background: transparent;
-  border: none;
-  color: #94a3b8;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.pf-input-toggle:hover {
-  color: #475569;
-}
-
-.pf-btn-submit {
-  height: 44px;
-  padding: 0 24px;
-  background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
-  color: #ffffff;
-  border: none;
-  border-radius: 12px;
-  font-size: 0.88rem;
-  font-weight: 700;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  cursor: pointer;
-  box-shadow: 0 4px 14px rgba(29, 78, 216, 0.25);
-  transition: all 0.2s ease;
-}
-
-.pf-btn-submit:hover:not(:disabled) {
-  transform: translateY(-1px);
-  box-shadow: 0 6px 18px rgba(29, 78, 216, 0.35);
-}
-
-.pf-btn-submit:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
 }
 
 .pf-header-actions {
@@ -388,26 +50,27 @@
 .pf-sync-btn {
   height: 36px;
   padding: 0 14px;
-  border-radius: 10px;
-  border: 1px solid var(--es-border-strong, #cbd5e1);
-  background: var(--es-surface-subtle, #f8fafc);
-  color: var(--es-text-secondary, #334155);
+  border-radius: 9px;
+  border: 1px solid var(--es-border-strong);
+  background: var(--es-surface-subtle);
+  color: var(--es-text-secondary);
   font-size: 0.8rem;
-  font-weight: 700;
+  font-weight: 600;
   display: inline-flex;
   align-items: center;
   gap: 6px;
   cursor: pointer;
-  transition: all 0.18s ease;
+  transition: all 0.16s ease;
 }
 
 .pf-sync-btn:hover:not(:disabled) {
-  border-color: #1d4ed8;
-  color: #1d4ed8;
+  border-color: var(--es-primary-600);
+  color: var(--es-primary-600);
+  background: var(--es-primary-50);
 }
 
 .pf-sync-btn:disabled {
-  opacity: 0.6;
+  opacity: 0.55;
   cursor: not-allowed;
 }
 
@@ -415,86 +78,359 @@
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  background: #ecfdf5;
-  border: 1.5px solid #a7f3d0;
+  background: var(--es-success-50);
+  border: 1px solid var(--es-success-border);
   padding: 7px 14px;
-  border-radius: 10px;
+  border-radius: 9px;
   font-size: 0.8rem;
-  font-weight: 800;
-  color: #065f46;
+  font-weight: 700;
+  color: var(--es-success-700);
+}
+
+/* Split Layout */
+.pf-layout-grid {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 22px;
+  align-items: start;
+}
+
+@media (max-width: 1024px) {
+  .pf-layout-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Left Card: Candidate Architectural ID Passport */
+.pf-passport-card {
+  background: var(--es-surface);
+  border: 1px solid var(--es-border);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--es-shadow-xs);
+}
+
+.pf-passport-header {
+  background: radial-gradient(360px 180px at 50% -20px, var(--es-primary-50), transparent 70%), var(--es-surface-muted);
+  border-bottom: 1px solid var(--es-border);
+  padding: 26px 22px 24px;
+  text-align: center;
+  position: relative;
+}
+
+.pf-passport-shield {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--es-surface);
+  border: 1px solid var(--es-border);
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--es-primary-600);
+  margin-bottom: 16px;
+}
+
+.pf-avatar-wrap {
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  background: linear-gradient(150deg, var(--es-pr), #1d4ed8);
+  color: #ffffff;
+  font-family: var(--es-font-display);
+  font-size: 2.1rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+  border: 3px solid var(--es-surface);
+  box-shadow: 0 8px 20px -8px rgba(11, 19, 41, 0.35);
+  position: relative;
+}
+
+.pf-avatar-verified {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 24px;
+  height: 24px;
+  background: #047857;
+  color: #ffffff;
+  border-radius: 50%;
+  border: 2.5px solid var(--es-surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pf-passport-body {
+  padding: 22px;
+  background: var(--es-surface);
+  text-align: center;
+}
+
+.pf-candidate-name {
+  font-family: var(--es-font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--es-text-primary);
+  margin: 0 0 6px;
+}
+
+.pf-candidate-id {
+  font-family: var(--es-font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--es-primary-600);
+  background: var(--es-primary-50);
+  border: 1px solid var(--es-primary-200);
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+
+.pf-institution-name {
+  font-size: 0.84rem;
+  color: var(--es-text-muted);
+  font-weight: 500;
+  margin: 0 0 18px;
+}
+
+/* Passport Credentials List */
+.pf-passport-list {
+  border-top: 1px solid var(--es-border);
+  padding-top: 16px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.pf-passport-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.81rem;
+}
+
+.pf-passport-item span:first-child {
+  color: var(--es-text-muted);
+  font-weight: 500;
+}
+
+.pf-passport-item span:last-child {
+  color: var(--es-text-primary);
+  font-weight: 600;
+}
+
+/* Telemetry Clearance Box */
+.pf-clearance-box {
+  margin-top: 18px;
+  background: var(--es-success-50);
+  border: 1px solid var(--es-success-border);
+  border-radius: 12px;
+  padding: 13px 14px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  text-align: left;
+}
+
+.pf-clearance-box h5 {
+  margin: 0 0 2px;
+  font-size: 0.81rem;
+  font-weight: 700;
+  color: var(--es-success-700);
+}
+
+.pf-clearance-box p {
+  margin: 0;
+  font-size: 0.74rem;
+  color: var(--es-success-700);
+  opacity: 0.88;
+  line-height: 1.4;
+}
+
+/* Right Cards */
+.pf-right-column {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.pf-section-card {
+  background: var(--es-surface);
+  border: 1px solid var(--es-border);
+  border-radius: 16px;
+  padding: 24px 26px;
+  box-shadow: var(--es-shadow-xs);
+}
+
+.pf-section-title {
+  font-family: var(--es-font-display);
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--es-text-primary);
+  margin: 0 0 5px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.pf-section-subtitle {
+  font-size: 0.83rem;
+  color: var(--es-text-muted);
+  margin: 0 0 20px;
+}
+
+.pf-fields-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
 }
 
 .pf-pwd-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 16px;
-  margin-bottom: 24px;
+  gap: 14px;
+  margin-bottom: 20px;
 }
 
 @media (max-width: 640px) {
+  .pf-fields-grid,
   .pf-pwd-grid {
     grid-template-columns: 1fr;
   }
   .pf-header-banner {
-    padding: 20px;
+    padding: 18px;
   }
 }
 
-/* ── Dark Mode Overrides ── */
-[data-theme="dark"] .pf-header-banner,
-[data-theme="dark"] .pf-passport-card,
-[data-theme="dark"] .pf-section-card {
-  background: #0e172a;
-  border-color: rgba(255, 255, 255, 0.08);
+.pf-field-item {
+  background: var(--es-surface-subtle);
+  border: 1px solid var(--es-border);
+  border-radius: 12px;
+  padding: 13px 15px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: border-color 0.16s ease;
 }
 
-[data-theme="dark"] .pf-header-left h1,
-[data-theme="dark"] .pf-candidate-name,
-[data-theme="dark"] .pf-section-title,
-[data-theme="dark"] .pf-field-val,
-[data-theme="dark"] .pf-passport-item span:last-child,
-[data-theme="dark"] .pf-input-label {
-  color: #f8fafc;
+.pf-field-item:hover {
+  border-color: var(--es-border-strong);
 }
 
-[data-theme="dark"] .pf-header-left p,
-[data-theme="dark"] .pf-institution-name,
-[data-theme="dark"] .pf-section-subtitle,
-[data-theme="dark"] .pf-field-label,
-[data-theme="dark"] .pf-passport-item span:first-child {
-  color: #94a3b8;
+.pf-field-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--es-primary-50);
+  border: 1px solid var(--es-primary-200);
+  color: var(--es-primary-600);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
-[data-theme="dark"] .pf-field-item,
-[data-theme="dark"] .pf-input-field,
-[data-theme="dark"] .pf-sync-btn {
-  background: #141f36;
-  border-color: rgba(255, 255, 255, 0.1);
-  color: #e2e8f0;
+.pf-field-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--es-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 2px;
 }
 
-[data-theme="dark"] .pf-field-icon,
-[data-theme="dark"] .pf-candidate-id {
-  background: rgba(37, 99, 235, 0.16);
-  color: #93c5fd;
-  border-color: rgba(59, 130, 246, 0.25);
+.pf-field-val {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--es-text-primary);
+  word-break: break-word;
 }
 
-[data-theme="dark"] .pf-passport-item {
-  border-color: rgba(255, 255, 255, 0.08);
+/* Form Elements */
+.pf-form-row {
+  margin-bottom: 16px;
 }
 
-[data-theme="dark"] .pf-status-pill,
-[data-theme="dark"] .pf-clearance-box {
-  background: rgba(16, 185, 129, 0.12);
-  border-color: rgba(16, 185, 129, 0.25);
-  color: #6ee7b7;
+.pf-input-label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--es-text-secondary);
+  margin-bottom: 6px;
 }
 
-[data-theme="dark"] .pf-clearance-box h5 {
-  color: #a7f3d0;
+.pf-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
 }
 
-[data-theme="dark"] .pf-clearance-box p {
-  color: #6ee7b7;
+.pf-input-field {
+  width: 100%;
+  height: 42px;
+  padding: 0 42px 0 14px;
+  background: var(--es-surface-subtle);
+  border: 1px solid var(--es-border);
+  border-radius: 10px;
+  font-size: 0.88rem;
+  color: var(--es-text-primary);
+  outline: none;
+  transition: all 0.16s ease;
+}
+
+.pf-input-field:focus {
+  background: var(--es-surface);
+  border-color: var(--es-border-focus);
+  box-shadow: var(--es-shadow-focus);
+}
+
+.pf-input-toggle {
+  position: absolute;
+  right: 12px;
+  background: transparent;
+  border: none;
+  color: var(--es-text-faint);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pf-input-toggle:hover {
+  color: var(--es-text-primary);
+}
+
+.pf-btn-submit {
+  height: 40px;
+  padding: 0 20px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--es-pr) 88%, #fff), var(--es-pr));
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.pf-btn-submit:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px -6px var(--es-pr);
+}
+
+.pf-btn-submit:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
 }

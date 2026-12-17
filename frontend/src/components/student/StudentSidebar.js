@@ -85,6 +85,16 @@ export default function StudentSidebar() {
     closeMobileSidebar();
   };
 
+  const collegeName = user?.collegeName || user?.college_name || 'Partner Institution';
+  const studentIdentifier = user?.rollNo || user?.roll_no || user?.studentId || user?.student_id || 'Verified Candidate';
+  const collegeInitials = collegeName
+    .split(' ')
+    .filter(Boolean)
+    .map(w => w[0])
+    .join('')
+    .slice(0, 2)
+    .toUpperCase() || 'NE';
+
   return (
     <>
       {/* Mobile Backdrop Scrim */}
@@ -101,19 +111,15 @@ export default function StudentSidebar() {
         {/* Brand Header */}
         <div className="sidebar-header">
           <div className="sidebar-logo" onClick={() => navigate('/student/dashboard')} style={{ cursor: 'pointer' }}>
-            <div className="sidebar-logo-icon">
-              <img
-                src={logoImg}
-                alt="Nexify Examina Logo"
-                style={{ width: 22, height: 22, objectFit: 'contain' }}
-              />
-            </div>
+            <img
+              src={logoImg}
+              alt="Nexify Examina"
+              className="sidebar-brand-logo-img"
+            />
             {!isCollapsed && (
               <div className="sidebar-brand-text">
-                <span className="sidebar-brand-name">
-                  NEXIFY <span>EXAMINA</span>
-                </span>
-                <span className="sidebar-brand-badge">STUDENT</span>
+                <b className="sidebar-brand-name">Nexify Examina</b>
+                <small className="sidebar-brand-sub">Student portal</small>
               </div>
             )}
           </div>
@@ -124,18 +130,28 @@ export default function StudentSidebar() {
             title={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
             aria-label="Toggle sidebar width"
           >
-            {isCollapsed ? <ChevronRight size={18} /> : <ChevronLeft size={18} />}
+            {isCollapsed ? <ChevronRight size={16} /> : <ChevronLeft size={16} />}
           </button>
         </div>
 
-        {/* Proctoring Status Pill */}
+        {/* Institution & Proctoring Pill */}
         {!isCollapsed && (
-          <div className="sidebar-proctor-status">
+          <div className="sidebar-org-card" onClick={() => handleNav('/student/profile')}>
+            <i className="sidebar-org-monogram">{collegeInitials}</i>
+            <div className="sidebar-org-meta">
+              <b>{collegeName}</b>
+              <small>{studentIdentifier}</small>
+            </div>
+          </div>
+        )}
+
+        {!isCollapsed && (
+          <div className="sidebar-proctor-status" onClick={() => handleNav('/student/settings')}>
             <div className="proctor-status-indicator">
               <span className="proctor-status-dot" />
-              <span>AI Proctoring Ready</span>
+              <span>Proctor engine ready</span>
             </div>
-            <ShieldCheck size={15} color="#10b981" />
+            <ShieldCheck size={14} />
           </div>
         )}
 

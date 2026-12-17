@@ -182,13 +182,13 @@ export default function ExamList() {
             <span>Total Enrolled:</span>
             <span className="el-stat-num">{counts.total}</span>
           </div>
-          <div className="el-stat-chip" style={{ background: counts.live > 0 ? '#fef2f2' : undefined, borderColor: counts.live > 0 ? '#fecaca' : undefined }}>
-            <span style={{ color: counts.live > 0 ? '#dc2626' : undefined }}>Live Now:</span>
-            <span className="el-stat-num" style={{ color: counts.live > 0 ? '#dc2626' : undefined }}>{counts.live}</span>
+          <div className={`el-stat-chip ${counts.live > 0 ? 'is-live' : ''}`}>
+            <span>Live Now:</span>
+            <span className="el-stat-num">{counts.live}</span>
           </div>
-          <div className="el-stat-chip">
+          <div className="el-stat-chip is-done">
             <span>Completed:</span>
-            <span className="el-stat-num" style={{ color: '#10b981' }}>{counts.completed}</span>
+            <span className="el-stat-num">{counts.completed}</span>
           </div>
         </div>
       </div>

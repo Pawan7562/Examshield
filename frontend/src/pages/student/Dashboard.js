@@ -293,9 +293,9 @@ export default function StudentDashboard() {
               <p>
                 {liveExam.subject} · Scheduled for {formatIST(liveExam.date_time, 'time')} (IST) · {liveExam.duration} Minutes Duration
                 {(liveExam.exam_code || liveExam.exam_key) && (
-                  <strong style={{ marginLeft: 8, color: '#92400e' }}>
-                    [Key: {liveExam.exam_code || liveExam.exam_key}]
-                  </strong>
+                  <code className="sd-live-key-tag">
+                    Key: {liveExam.exam_code || liveExam.exam_key}
+                  </code>
                 )}
               </p>
             </div>
@@ -321,11 +321,11 @@ export default function StudentDashboard() {
             <span className="sd-stat-label">Assigned Exams</span>
             <span className="sd-stat-value">{totalExams}</span>
             <span className="sd-stat-subtext">
-              <BookOpen size={13} color="#1d4ed8" /> Registered modules
+              <BookOpen size={13} color="var(--es-primary-600, #1d4ed8)" /> Registered modules
             </span>
           </div>
           <div className="sd-stat-icon-wrap icon-blue">
-            <BookOpen size={24} />
+            <BookOpen size={20} />
           </div>
         </div>
 
@@ -335,11 +335,11 @@ export default function StudentDashboard() {
             <span className="sd-stat-label">Completed Tests</span>
             <span className="sd-stat-value">{completedExams}</span>
             <span className="sd-stat-subtext">
-              <CheckCircle2 size={13} color="#10b981" /> Submitted & graded
+              <CheckCircle2 size={13} color="var(--es-success-700, #047857)" /> Submitted & graded
             </span>
           </div>
           <div className="sd-stat-icon-wrap icon-green">
-            <Award size={24} />
+            <Award size={20} />
           </div>
         </div>
 
@@ -349,12 +349,12 @@ export default function StudentDashboard() {
             <span className="sd-stat-label">Academic Average</span>
             <span className="sd-stat-value">{averageScore}%</span>
             <span className="sd-stat-subtext">
-              <TrendingUp size={13} color="#8b5cf6" />
+              <TrendingUp size={13} color="var(--es-primary-600, #1d4ed8)" />
               {averageScore >= 75 ? 'Distinction Tier' : averageScore >= 50 ? 'First Class' : averageScore > 0 ? 'Passing' : 'Pending Evaluation'}
             </span>
           </div>
-          <div className="sd-stat-icon-wrap icon-purple">
-            <TrendingUp size={24} />
+          <div className="sd-stat-icon-wrap icon-slate">
+            <TrendingUp size={20} />
           </div>
         </div>
 
@@ -364,12 +364,12 @@ export default function StudentDashboard() {
             <span className="sd-stat-label">Success Rate</span>
             <span className="sd-stat-value">{passRate}%</span>
             <span className="sd-stat-subtext">
-              <Target size={13} color="#f59e0b" />
+              <Target size={13} color="var(--es-primary-600, #1d4ed8)" />
               {results.filter(r => r.status === 'pass' || (Number(r.percentage) >= 40)).length} passed papers
             </span>
           </div>
-          <div className="sd-stat-icon-wrap icon-amber">
-            <Target size={24} />
+          <div className="sd-stat-icon-wrap icon-cobalt">
+            <Target size={20} />
           </div>
         </div>
       </section>
@@ -487,7 +487,7 @@ export default function StudentDashboard() {
           <div className="sd-card">
             <div className="sd-card-header">
               <h2 className="sd-card-title">
-                <Trophy size={20} color="#8b5cf6" />
+                <Trophy size={19} color="var(--es-primary-600, #1d4ed8)" />
                 <span>Recent Results & Transcripts</span>
               </h2>
               <button
@@ -512,6 +512,7 @@ export default function StudentDashboard() {
               <div>
                 {results.slice(0, 3).map((resItem, idx) => {
                   const pct = Number(resItem.percentage) || 0;
+                  const isUnpublished = resItem.is_published === false;
                   const isPassed = resItem.status === 'pass' || pct >= 40;
 
                   return (
@@ -525,10 +526,10 @@ export default function StudentDashboard() {
                           <span className="sd-subject-tag">
                             {resItem.subject || 'Academic Result'}
                           </span>
-                          <span style={{ fontSize: '0.74rem', color: '#64748b' }}>
+                          <span style={{ fontSize: '0.74rem', color: 'var(--es-text-muted, #64748b)' }}>
                             {resItem.completed_at || resItem.submitted_at
                               ? formatDistanceToNow(new Date(resItem.completed_at || resItem.submitted_at)) + ' ago'
-                              : 'Graded Paper'}
+                              : isUnpublished ? 'Pending Release' : 'Graded Paper'}
                           </span>
                         </div>
                         <h4 className="sd-exam-title">
@@ -537,17 +538,28 @@ export default function StudentDashboard() {
                       </div>
 
                       <div className="sd-result-score-block">
-                        <span className="sd-score-num" style={{ color: isPassed ? '#10b981' : '#b45309' }}>
-                          {resItem.score !== undefined ? resItem.score : resItem.marks_obtained ?? '—'} / {resItem.total_marks || resItem.totalMarks || 100}
-                        </span>
-                        <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
-                          <span className={isPassed ? 'sd-badge-pass' : 'sd-badge-eval'}>
-                            {resItem.status === 'pending' ? 'Evaluating' : isPassed ? 'PASSED' : 'COMPLETED'}
-                          </span>
-                          <span style={{ fontSize: '0.75rem', fontWeight: 700, color: '#64748b' }}>
-                            ({pct}%)
-                          </span>
-                        </div>
+                        {isUnpublished ? (
+                          <>
+                            <span className="sd-score-num" style={{ color: 'var(--es-warning-700, #b45309)', fontSize: '0.88rem' }}>
+                              Locked
+                            </span>
+                            <span className="sd-badge-eval">Awaiting Release</span>
+                          </>
+                        ) : (
+                          <>
+                            <span className="sd-score-num" style={{ color: isPassed ? 'var(--es-success-700, #047857)' : 'var(--es-warning-700, #b45309)' }}>
+                              {resItem.score !== undefined ? resItem.score : resItem.marks_obtained ?? '—'} / {resItem.total_marks || resItem.totalMarks || 100}
+                            </span>
+                            <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
+                              <span className={isPassed ? 'sd-badge-pass' : 'sd-badge-eval'}>
+                                {resItem.status === 'pending' ? 'Evaluating' : isPassed ? 'PASSED' : 'COMPLETED'}
+                              </span>
+                              <span style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--es-text-muted, #64748b)' }}>
+                                ({pct}%)
+                              </span>
+                            </div>
+                          </>
+                        )}
                       </div>
                     </div>
                   );
