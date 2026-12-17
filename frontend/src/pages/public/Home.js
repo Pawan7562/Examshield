@@ -14,7 +14,6 @@ import Footer from '../../components/public/landing/Footer';
 import ChatBot from '../../components/common/ChatBot';
 import { ThemeProvider } from '../../context/ThemeContext';
 import './Home.css';
-import './HomeRefined.css';
 
 export default function Home() {
   const homeJsonLd = {

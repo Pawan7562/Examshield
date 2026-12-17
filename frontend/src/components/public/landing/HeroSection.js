@@ -4,17 +4,16 @@ import {
   ArrowRight,
   ShieldCheck,
   CheckCircle2,
-  LockKeyhole,
   Play,
   X,
   GraduationCap,
   Code2,
-  Monitor,
-  Mic,
+  LayoutDashboard,
+  Users,
+  FileCheck2,
+  Settings,
+  LockKeyhole,
   Eye,
-  Volume2,
-  Sparkles,
-  Wifi
 } from 'lucide-react';
 import { useAuth } from '../../../context/AuthContext';
 import { PORTAL_LINKS } from '../../../content/landingContent';
@@ -25,16 +24,47 @@ const dashboardPathFor = (role) => {
   return '/admin/dashboard';
 };
 
-const PREVIEW_CANDIDATES = [
-  { id: '2420512', initials: 'AS', name: 'Aarav Sharma', dept: 'CSE Sem 6', status: 'Face Verified', state: 'safe', audio: '18 dB' },
-  { id: '2420534', initials: 'PN', name: 'Priya Nair', dept: 'AIML Sem 4', status: 'Tab Guard Active', state: 'safe', audio: '21 dB' },
-  { id: '2420588', initials: 'RV', name: 'Rohan Verma', dept: 'ECE Sem 6', status: '1 Warning Issued', state: 'warn', audio: '39 dB' },
-  { id: '2420601', initials: 'AI', name: 'Ananya Iyer', dept: 'IT Sem 8', status: 'Code Sandbox Active', state: 'safe', audio: '16 dB' },
+const HERO_SESSION_ROWS = [
+  {
+    id: '2420512',
+    name: 'Aarav Sharma',
+    dept: 'B.Tech CSE · Sem 6',
+    mode: 'Fullscreen Proctored',
+    audio: '18 dB',
+    status: 'Verified',
+    tone: 'verified',
+  },
+  {
+    id: '2420534',
+    name: 'Priya Nair',
+    dept: 'B.Tech AI & ML',
+    mode: 'Python 3 Sandbox (8/8)',
+    audio: '21 dB',
+    status: 'Active IDE',
+    tone: 'blue',
+  },
+  {
+    id: '2420588',
+    name: 'Rohan Verma',
+    dept: 'ECE · Sem 6',
+    mode: 'Tab Switch Recorded',
+    audio: '34 dB',
+    status: '1 Warning',
+    tone: 'warn',
+  },
+  {
+    id: '2420601',
+    name: 'Ananya Iyer',
+    dept: 'IT · Sem 8',
+    mode: 'Descriptive Evaluation',
+    audio: '16 dB',
+    status: 'Auto-Saved',
+    tone: 'verified',
+  },
 ];
 
 export default function HeroSection() {
   const { user } = useAuth();
-  const [previewMode, setPreviewMode] = useState('monitor'); // 'monitor' | 'coding' | 'exam'
   const [isDemoOpen, setIsDemoOpen] = useState(false);
   const [demoVideoError, setDemoVideoError] = useState(false);
 
@@ -45,9 +75,9 @@ export default function HeroSection() {
 
   const dashboardPath = dashboardPathFor(user?.role);
   const primaryCtaTarget = user ? dashboardPath : PORTAL_LINKS.demoRequest;
-  const primaryCtaLabel = user ? 'Open Dashboard' : 'Book Institutional Demo';
+  const primaryCtaLabel = user ? 'Open Dashboard' : 'Request Institutional Demo';
   const secondaryCtaTarget = user ? PORTAL_LINKS.features : PORTAL_LINKS.registerInstitution;
-  const secondaryCtaLabel = user ? 'Explore Platform' : 'Register Institution';
+  const secondaryCtaLabel = user ? 'Explore Platform' : 'Start Free Institution';
   const studentTarget = user?.role === 'student' ? '/student/dashboard' : PORTAL_LINKS.studentLogin;
 
   const openDemoModal = () => setIsDemoOpen(true);
@@ -99,31 +129,28 @@ export default function HeroSection() {
 
   return (
     <section id="hero" className="es-hero-section" aria-labelledby="hero-heading">
-      <div className="es-hero-bg-grid" aria-hidden="true" />
+      <div className="es-hero-ambient" aria-hidden="true" />
       <div className="es-container es-hero-container">
-        {/* Left Column: Clear Positioning & Conversion Flow */}
+        {/* Left Column: Clear Positioning & Enterprise CTA */}
         <div className="es-hero-copy">
-          <div className="es-hero-eyebrow-wrapper">
-            <span className="es-hero-eyebrow">
-              <ShieldCheck size={14} className="es-eyebrow-icon" aria-hidden="true" />
-              <span>AI-Proctored Examination &amp; Coding Platform</span>
-            </span>
+          <div className="es-hero-badge">
+            <span className="es-hero-badge-dot" aria-hidden="true" />
+            <span>Institutional Examination &amp; AI Proctoring Suite</span>
           </div>
 
           <h1 id="hero-heading" className="es-hero-heading">
-            Run secure online exams{' '}
-            <span className="es-heading-highlight">with zero student setup.</span>
+            Online Examination Software{' '}
+            <span className="es-heading-accent">Built for Institutional Trust.</span>
           </h1>
 
           <p className="es-hero-description">
-            Conduct MCQs, subjective exams, and multi-language coding practicals directly inside any modern browser—backed by MediaPipe face detection, fullscreen kiosk lockdown, and live faculty invigilation.
+            Conduct university semester exams, school assessments, and coding practicals directly in any modern browser—with on-device MediaPipe face tracking, kiosk lockdown, and instant faculty transcripts.
           </p>
 
-          {/* Primary Action Buttons */}
-          <div className="es-hero-cta-group" role="group" aria-label="Hero primary actions">
+          <div className="es-hero-cta-group" role="group" aria-label="Primary calls to action">
             <Link to={primaryCtaTarget} className="es-btn es-btn-primary es-btn-lg">
               <span>{primaryCtaLabel}</span>
-              <ArrowRight size={17} aria-hidden="true" />
+              <ArrowRight size={16} aria-hidden="true" />
             </Link>
 
             <Link to={secondaryCtaTarget} className="es-btn es-btn-secondary es-btn-lg">
@@ -131,276 +158,167 @@ export default function HeroSection() {
             </Link>
           </div>
 
-          {/* Secondary Row: Student Portal Quick Access & Walkthrough */}
-          <div className="es-hero-utility-row">
-            <Link to={studentTarget} className="es-hero-student-link">
-              <GraduationCap size={16} aria-hidden="true" />
-              <span>Taking an exam? Enter Student Portal &rarr;</span>
+          <div className="es-hero-sub-actions">
+            <Link to={studentTarget} className="es-hero-inline-link">
+              <GraduationCap size={15} aria-hidden="true" />
+              <span>Taking an exam? Student Portal</span>
+              <ArrowRight size={13} aria-hidden="true" />
             </Link>
 
-            <span className="es-utility-divider" aria-hidden="true" />
+            <span className="es-inline-sep" aria-hidden="true" />
 
             <button
               ref={demoTriggerRef}
               type="button"
-              className="es-hero-demo-trigger"
+              className="es-hero-watch-btn"
               onClick={openDemoModal}
               aria-haspopup="dialog"
             >
-              <span className="es-demo-trigger-icon" aria-hidden="true">
-                <Play size={11} fill="currentColor" />
+              <span className="es-watch-circle" aria-hidden="true">
+                <Play size={10} fill="currentColor" />
               </span>
               <span>Watch 90s overview</span>
             </button>
           </div>
 
-          {/* Verified System Highlights Checklist */}
-          <div className="es-hero-outcomes-list" role="list" aria-label="Core capabilities">
-            <div className="es-outcome-item" role="listitem">
-              <CheckCircle2 size={16} className="es-outcome-icon" aria-hidden="true" />
-              <span>No desktop software or browser extensions required</span>
-            </div>
-            <div className="es-outcome-item" role="listitem">
-              <CheckCircle2 size={16} className="es-outcome-icon" aria-hidden="true" />
-              <span>Built-in C++, Python, Java &amp; JS compiler with hidden test cases</span>
-            </div>
-            <div className="es-outcome-item" role="listitem">
-              <CheckCircle2 size={16} className="es-outcome-icon" aria-hidden="true" />
-              <span>Tested for 2,000+ concurrent candidates with instant Redis auto-save</span>
-            </div>
-          </div>
+          <ul className="es-hero-checklist" role="list" aria-label="Core institutional advantages">
+            <li>
+              <CheckCircle2 size={15} aria-hidden="true" />
+              <span>Zero desktop downloads or extensions required</span>
+            </li>
+            <li>
+              <CheckCircle2 size={15} aria-hidden="true" />
+              <span>8+ language sandbox compiler with hidden test suites</span>
+            </li>
+            <li>
+              <CheckCircle2 size={15} aria-hidden="true" />
+              <span>Cluster-tested for 2,000+ simultaneous exam sessions</span>
+            </li>
+          </ul>
         </div>
 
-        {/* Right Column: Interactive Product UI Preview Window */}
-        <div className="es-hero-preview-column">
-          <div className="es-preview-window" role="region" aria-label="Nexify Examina interactive product preview">
-            {/* Browser Top Chrome */}
-            <div className="es-preview-chrome">
-              <div className="es-window-controls" aria-hidden="true">
-                <span className="es-win-dot red" />
-                <span className="es-win-dot yellow" />
-                <span className="es-win-dot green" />
+        {/* Right Column: Clean App Viewport Mirroring Nexify Examina Console */}
+        <div className="es-hero-visual">
+          <div className="es-app-shell" role="region" aria-label="Nexify Examina live invigilation console preview">
+            {/* Slim Navy App Navigation Rail matching portal UI */}
+            <div className="es-app-rail" aria-hidden="true">
+              <div className="es-rail-logo">NE</div>
+              <div className="es-rail-icons">
+                <span className="es-rail-btn active"><LayoutDashboard size={15} /></span>
+                <span className="es-rail-btn"><Eye size={15} /></span>
+                <span className="es-rail-btn"><Users size={15} /></span>
+                <span className="es-rail-btn"><FileCheck2 size={15} /></span>
               </div>
-
-              <div className="es-preview-url-bar">
-                <LockKeyhole size={11} aria-hidden="true" />
-                <span>
-                  exam.nexifyforge.in/
-                  {previewMode === 'monitor'
-                    ? 'admin/monitoring'
-                    : previewMode === 'coding'
-                    ? 'student/exam/coding'
-                    : 'student/exam/preflight'}
-                </span>
-              </div>
-
-              <div className="es-preview-live-pill">
-                <span className="es-live-session-beacon" aria-hidden="true" />
-                <span>LIVE</span>
+              <div className="es-rail-bottom">
+                <span className="es-rail-btn"><Settings size={15} /></span>
               </div>
             </div>
 
-            {/* Interactive Mode Switcher inside Product Card */}
-            <div className="es-preview-mode-bar" role="tablist" aria-label="Preview modes">
-              <button
-                type="button"
-                role="tab"
-                aria-selected={previewMode === 'monitor'}
-                className={`es-preview-tab ${previewMode === 'monitor' ? 'active' : ''}`}
-                onClick={() => setPreviewMode('monitor')}
-              >
-                <Monitor size={13} aria-hidden="true" />
-                <span>Invigilator Monitor</span>
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={previewMode === 'coding'}
-                className={`es-preview-tab ${previewMode === 'coding' ? 'active' : ''}`}
-                onClick={() => setPreviewMode('coding')}
-              >
-                <Code2 size={13} aria-hidden="true" />
-                <span>Coding Exam IDE</span>
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={previewMode === 'exam'}
-                className={`es-preview-tab ${previewMode === 'exam' ? 'active' : ''}`}
-                onClick={() => setPreviewMode('exam')}
-              >
-                <ShieldCheck size={13} aria-hidden="true" />
-                <span>Security Lock</span>
-              </button>
-            </div>
+            {/* Clean Light App Workspace */}
+            <div className="es-app-main">
+              <div className="es-app-topbar">
+                <div>
+                  <span className="es-app-crumb">CSE Department / Active Examination</span>
+                  <h2 className="es-app-title">CS-304 Data Structures &amp; Algorithms</h2>
+                </div>
+                <div className="es-app-status-group">
+                  <span className="es-status-pill verified">
+                    <span className="es-status-dot" aria-hidden="true" /> 142 Live
+                  </span>
+                  <span className="es-status-pill warn">1 Alert</span>
+                </div>
+              </div>
 
-            {/* Mode 1: Invigilator Monitoring Preview */}
-            {previewMode === 'monitor' && (
-              <div className="es-preview-body" role="tabpanel">
-                <div className="es-preview-top-bar">
-                  <div>
-                    <span className="es-preview-kicker">LIVE PROCTORING SESSION</span>
-                    <h2 className="es-preview-subtitle">B.Tech CSE Mid-Semester Assessment</h2>
-                  </div>
-                  <div className="es-preview-badges">
-                    <span className="es-pill-badge safe">142 Active</span>
-                    <span className="es-pill-badge warn">1 Flagged</span>
-                  </div>
+              {/* Clean Metric Cards */}
+              <div className="es-app-kpi-row">
+                <div className="es-app-kpi-box">
+                  <span>FACE PRESENCE AI</span>
+                  <strong>99.4%</strong>
+                  <small>On-device MediaPipe</small>
+                </div>
+                <div className="es-app-kpi-box">
+                  <span>KIOSK ENFORCEMENT</span>
+                  <strong>Strict</strong>
+                  <small>3-Strike tab lockdown</small>
+                </div>
+                <div className="es-app-kpi-box">
+                  <span>AUTO-SAVE LATENCY</span>
+                  <strong>18 ms</strong>
+                  <small>Redis write-behind</small>
+                </div>
+              </div>
+
+              {/* Clean Tabular Session Monitor */}
+              <div className="es-app-table-card">
+                <div className="es-app-table-head">
+                  <span>Candidate</span>
+                  <span>Session Telemetry</span>
+                  <span>Integrity</span>
                 </div>
 
-                <div className="es-preview-cand-grid">
-                  {PREVIEW_CANDIDATES.map((cand) => (
-                    <div key={cand.id} className={`es-preview-cand-card ${cand.state}`}>
-                      <div className="es-cand-card-head">
-                        <div className={`es-cand-avatar ${cand.state}`}>{cand.initials}</div>
-                        <div className="es-cand-meta">
-                          <strong>{cand.name}</strong>
-                          <span>{cand.id} · {cand.dept}</span>
-                        </div>
-                        <span className={`es-cand-dot ${cand.state}`} aria-hidden="true" />
+                <div className="es-app-table-body">
+                  {HERO_SESSION_ROWS.map((row) => (
+                    <div key={row.id} className="es-app-table-row">
+                      <div className="es-row-cand">
+                        <strong>{row.name}</strong>
+                        <span>{row.id} · {row.dept}</span>
                       </div>
-                      <div className="es-cand-status-bar">
-                        <span className={`es-cand-state-text ${cand.state}`}>{cand.status}</span>
-                        <span className="es-cand-audio">
-                          <Volume2 size={11} aria-hidden="true" /> {cand.audio}
-                        </span>
+                      <div className="es-row-mode">
+                        <span>{row.mode}</span>
+                        <small>{row.audio}</small>
+                      </div>
+                      <div className="es-row-status">
+                        <span className={`es-table-badge ${row.tone}`}>{row.status}</span>
                       </div>
                     </div>
                   ))}
                 </div>
-
-                <div className="es-preview-telemetry-strip">
-                  <div className="es-telemetry-item">
-                    <Eye size={13} className="es-tel-icon" aria-hidden="true" />
-                    <span>MediaPipe Face AI: Active</span>
-                  </div>
-                  <div className="es-telemetry-item">
-                    <LockKeyhole size={13} className="es-tel-icon" aria-hidden="true" />
-                    <span>Fullscreen Lock Enforced</span>
-                  </div>
-                  <div className="es-telemetry-item">
-                    <Wifi size={13} className="es-tel-icon" aria-hidden="true" />
-                    <span>Auto-Save Synced</span>
-                  </div>
-                </div>
               </div>
-            )}
 
-            {/* Mode 2: Coding IDE Preview */}
-            {previewMode === 'coding' && (
-              <div className="es-preview-body" role="tabpanel">
-                <div className="es-preview-top-bar">
-                  <div>
-                    <span className="es-preview-kicker">SANDBOXED COMPILER • PYTHON 3</span>
-                    <h2 className="es-preview-subtitle">Problem 2: Valid Parentheses Balanced Check</h2>
-                  </div>
-                  <span className="es-pill-badge safe">3 / 3 Passed</span>
-                </div>
-
-                <div className="es-preview-code-box">
-                  <pre className="es-preview-code-pre">
-                    <code>{`def isValid(s: str) -> bool:
-    stack = []
-    pairs = {')': '(', ']': '[', '}': '{'}
-    for ch in s:
-        if ch in pairs.values():
-            stack.append(ch)
-        elif not stack or stack.pop() != pairs[ch]:
-            return False
-    return not stack`}</code>
-                  </pre>
-                </div>
-
-                <div className="es-preview-testcases-row">
-                  <div className="es-tc-chip passed">
-                    <CheckCircle2 size={12} aria-hidden="true" />
-                    <span>Sample 1: 11ms</span>
-                  </div>
-                  <div className="es-tc-chip passed">
-                    <CheckCircle2 size={12} aria-hidden="true" />
-                    <span>Sample 2: 14ms</span>
-                  </div>
-                  <div className="es-tc-chip passed">
-                    <LockKeyhole size={12} aria-hidden="true" />
-                    <span>Hidden Cases: Passed</span>
-                  </div>
-                </div>
+              <div className="es-app-footer-bar">
+                <span>
+                  <LockKeyhole size={12} aria-hidden="true" /> Results remain sealed until College Admin publishes
+                </span>
+                <strong>IST Cluster Sync</strong>
               </div>
-            )}
-
-            {/* Mode 3: Browser Kiosk Security Check Preview */}
-            {previewMode === 'exam' && (
-              <div className="es-preview-body" role="tabpanel">
-                <div className="es-preview-top-bar">
-                  <div>
-                    <span className="es-preview-kicker">4-STEP CANDIDATE PREFLIGHT</span>
-                    <h2 className="es-preview-subtitle">Zero-Plugin Environment Readiness</h2>
-                  </div>
-                  <span className="es-pill-badge safe">Ready to Start</span>
-                </div>
-
-                <div className="es-preflight-checklist">
-                  <div className="es-pf-row passed">
-                    <div className="es-pf-left">
-                      <Eye size={15} aria-hidden="true" />
-                      <div>
-                        <strong>Webcam &amp; Face Presence Verified</strong>
-                        <span>Single candidate matched with lighting check</span>
-                      </div>
-                    </div>
-                    <span className="es-pf-badge">Passed</span>
-                  </div>
-                  <div className="es-pf-row passed">
-                    <div className="es-pf-left">
-                      <Mic size={15} aria-hidden="true" />
-                      <div>
-                        <strong>Microphone Acoustic Signal Active</strong>
-                        <span>Continuous background decibel monitoring ready</span>
-                      </div>
-                    </div>
-                    <span className="es-pf-badge">Passed</span>
-                  </div>
-                  <div className="es-pf-row passed">
-                    <div className="es-pf-left">
-                      <Monitor size={15} aria-hidden="true" />
-                      <div>
-                        <strong>Entire-Screen Share &amp; Kiosk Lock</strong>
-                        <span>Copy-paste disabled, 3-strike tab guard armed</span>
-                      </div>
-                    </div>
-                    <span className="es-pf-badge">Armed</span>
-                  </div>
-                </div>
-              </div>
-            )}
+            </div>
           </div>
-        </div>
-      </div>
 
-      {/* Grounded Technical Standards Strip */}
-      <div className="es-hero-trust-strip">
-        <div className="es-container">
-          <div className="es-trust-strip-row">
-            <span className="es-trust-strip-label">BUILT FOR INSTITUTIONAL RELIABILITY:</span>
-            <div className="es-trust-strip-chips" role="list">
-              <span className="es-trust-chip" role="listitem">
-                <CheckCircle2 size={13} aria-hidden="true" /> Chrome, Edge, Safari &amp; Firefox
-              </span>
-              <span className="es-trust-chip" role="listitem">
-                <ShieldCheck size={13} aria-hidden="true" /> MediaPipe On-Device Face AI
-              </span>
-              <span className="es-trust-chip" role="listitem">
-                <Code2 size={13} aria-hidden="true" /> C++ / Python / Java / JS Sandbox
-              </span>
-              <span className="es-trust-chip" role="listitem">
-                <Sparkles size={13} aria-hidden="true" /> AI Question Generator + CSV Import
-              </span>
+          {/* Floating Executive Assurance Badge matching modal aesthetic */}
+          <div className="es-hero-float-note">
+            <div className="es-float-icon-box" aria-hidden="true">
+              <ShieldCheck size={16} />
+            </div>
+            <div>
+              <strong>Tamper-Proof Audit Trail</strong>
+              <span>Timestamped alerts &amp; official scorecards</span>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Accessible 90s Overview Modal */}
+      {/* Crisp Standards Strip */}
+      <div className="es-hero-trust-strip">
+        <div className="es-container es-trust-strip-row">
+          <span className="es-trust-strip-label">ENGINEERED FOR CAMPUS RELIABILITY</span>
+          <div className="es-trust-strip-chips" role="list">
+            <span className="es-trust-chip" role="listitem">
+              <CheckCircle2 size={13} aria-hidden="true" /> Chrome, Edge, Safari &amp; Firefox
+            </span>
+            <span className="es-trust-chip" role="listitem">
+              <ShieldCheck size={13} aria-hidden="true" /> Client-Side MediaPipe Vision
+            </span>
+            <span className="es-trust-chip" role="listitem">
+              <Code2 size={13} aria-hidden="true" /> C++, Python, Java &amp; JS Sandbox
+            </span>
+            <span className="es-trust-chip" role="listitem">
+              <LockKeyhole size={13} aria-hidden="true" /> Redis + PostgreSQL Persistence
+            </span>
+          </div>
+        </div>
+      </div>
+
+      {/* 90s Walkthrough Modal */}
       {isDemoOpen && (
         <div
           className="es-demo-modal-backdrop"

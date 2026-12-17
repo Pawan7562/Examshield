@@ -8,10 +8,9 @@ import {
   GraduationCap,
   Building2,
   ShieldCheck,
-  Lock
+  Lock,
 } from 'lucide-react';
 import { useAuth } from '../../../context/AuthContext';
-import ThemeToggle from '../../ui/ThemeToggle';
 import logoImg from '../../../assets/logo-mark.png';
 import { PORTAL_LINKS } from '../../../content/landingContent';
 
@@ -26,19 +25,20 @@ export default function Navbar() {
   const location = useLocation();
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [scrollProgress, setScrollProgress] = useState(0);
 
-  const isLoginPage = location.pathname === '/login' || location.pathname === '/admin/login' || location.pathname === '/student/login';
-  const isRegisterPage = location.pathname === '/register' || location.pathname === '/admin/register';
+  const isLoginPage =
+    location.pathname === '/login' ||
+    location.pathname === '/admin/login' ||
+    location.pathname === '/student/login';
+  const isRegisterPage =
+    location.pathname === '/register' || location.pathname === '/admin/register';
 
   const dashboardPath = dashboardPathFor(user?.role);
-  const studentPortalTarget = user?.role === 'student' ? '/student/dashboard' : PORTAL_LINKS.studentLogin;
+  const studentPortalTarget =
+    user?.role === 'student' ? '/student/dashboard' : PORTAL_LINKS.studentLogin;
 
   const handleScroll = useCallback(() => {
-    const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const progress = totalHeight > 0 ? (window.scrollY / totalHeight) * 100 : 0;
-    setScrollProgress(Math.min(100, Math.max(0, progress)));
-    setScrolled(window.scrollY > 12);
+    setScrolled(window.scrollY > 8);
   }, []);
 
   useEffect(() => {
@@ -47,11 +47,7 @@ export default function Navbar() {
   }, [handleScroll]);
 
   useEffect(() => {
-    if (mobileMenuOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
+    document.body.style.overflow = mobileMenuOpen ? 'hidden' : '';
     return () => {
       document.body.style.overflow = '';
     };
@@ -61,23 +57,22 @@ export default function Navbar() {
     setMobileMenuOpen(false);
   }, [location.pathname]);
 
-  // Focused 5-item primary navigation (prevents desktop crowding on 1024px-1280px screens)
   const desktopNavItems = [
     { label: 'Features', to: '/features' },
+    { label: 'Solutions', to: '/college-examination-software' },
     { label: 'How It Works', to: '/how-it-works' },
     { label: 'Pricing', to: '/pricing' },
     { label: 'Blog', to: '/blog' },
-    { label: 'Contact', to: '/contact' },
   ];
 
   const allMobileNavItems = [
     { label: 'Home', to: '/' },
     { label: 'Features & AI Proctoring', to: '/features' },
+    { label: 'Solutions for Colleges', to: '/college-examination-software' },
     { label: 'How It Works', to: '/how-it-works' },
     { label: 'Pricing Plans', to: '/pricing' },
     { label: 'Book Live Demo', to: '/book-demo' },
     { label: 'Knowledge Hub & Blog', to: '/blog' },
-    { label: 'About Nexify Examina', to: '/about' },
     { label: 'Contact & Support', to: '/contact' },
   ];
 
@@ -87,14 +82,7 @@ export default function Navbar() {
         className={`es-navbar-header ${scrolled ? 'es-navbar-scrolled' : ''}`}
         role="banner"
       >
-        <div
-          className="es-scroll-progress"
-          style={{ width: `${scrollProgress}%` }}
-          aria-hidden="true"
-        />
-
         <div className="es-container es-navbar-container">
-          {/* Brand Logo */}
           <Link to="/" className="es-navbar-brand" aria-label="Nexify Examina home page">
             <img src={logoImg} alt="Nexify Examina" className="es-brand-logo-img" />
             <span className="es-brand-name">
@@ -102,7 +90,6 @@ export default function Navbar() {
             </span>
           </Link>
 
-          {/* Centered Clean Navigation Links */}
           <nav className="es-desktop-nav" aria-label="Main navigation">
             <ul className="es-nav-list" role="list">
               {desktopNavItems.map((item) => (
@@ -118,7 +105,6 @@ export default function Navbar() {
             </ul>
           </nav>
 
-          {/* Action Group */}
           <div className="es-navbar-actions">
             {user ? (
               <Link
@@ -160,7 +146,7 @@ export default function Navbar() {
                   aria-label="Student Exam Portal Sign In"
                 >
                   <GraduationCap size={15} aria-hidden="true" />
-                  <span>Student Login</span>
+                  <span>Student Portal</span>
                 </Link>
 
                 <Link
@@ -182,8 +168,6 @@ export default function Navbar() {
               </div>
             )}
 
-            <ThemeToggle className="es-header-theme-toggle" />
-
             <button
               type="button"
               className="es-mobile-toggle-btn"
@@ -191,13 +175,12 @@ export default function Navbar() {
               aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={mobileMenuOpen}
             >
-              {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
+              {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
             </button>
           </div>
         </div>
       </header>
 
-      {/* Mobile Slide-In Navigation Drawer */}
       {mobileMenuOpen && (
         <div className="es-mobile-drawer-portal" role="dialog" aria-modal="true" aria-label="Mobile navigation">
           <div
@@ -213,17 +196,14 @@ export default function Navbar() {
                   Nexify <span className="es-brand-accent">Examina</span>
                 </span>
               </Link>
-              <div className="es-drawer-header-actions">
-                <ThemeToggle />
-                <button
-                  type="button"
-                  className="es-drawer-close-btn"
-                  onClick={() => setMobileMenuOpen(false)}
-                  aria-label="Close menu"
-                >
-                  <X size={22} />
-                </button>
-              </div>
+              <button
+                type="button"
+                className="es-drawer-close-btn"
+                onClick={() => setMobileMenuOpen(false)}
+                aria-label="Close menu"
+              >
+                <X size={20} />
+              </button>
             </div>
 
             <nav className="es-mobile-drawer-nav" aria-label="Mobile menu navigation">

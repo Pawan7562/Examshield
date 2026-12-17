@@ -5,7 +5,7 @@ const ThemeContext = createContext({
   toggleTheme: () => {},
 });
 
-const STORAGE_KEY = 'nexify_public_theme';
+const STORAGE_KEY = 'nexify_public_theme_v2';
 
 export const ThemeProvider = ({ children }) => {
   const [theme, setTheme] = useState(() => {
