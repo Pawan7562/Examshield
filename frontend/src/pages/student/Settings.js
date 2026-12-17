@@ -8,7 +8,6 @@ import {
   Mic, 
   Wifi, 
   Monitor, 
-  Settings as SettingsIcon, 
   Lock, 
   CheckCircle2, 
   Volume2, 
@@ -189,27 +188,33 @@ export default function StudentSettings() {
 
   return (
     <div className="st-container">
-      {/* Header Banner */}
-      <div className="st-header-banner">
-        <div className="st-header-left">
-          <div className="st-eyebrow">
-            <SettingsIcon size={14} /> System Configuration
+      {/* Open Editorial Header */}
+      <header className="es-page-header es-rise">
+        <div>
+          <div className="es-eyebrow">
+            <span className="es-eyebrow-dot" />
+            <span>System Configuration</span>
           </div>
-          <h1>Proctoring Diagnostics & Settings</h1>
-          <p>Pre-flight hardware calibration, system compatibility verification, and candidate security options.</p>
+          <h1 className="es-page-title">Proctoring Diagnostics &amp; Settings</h1>
+          <p className="es-page-subtitle">
+            Pre-flight hardware calibration, system compatibility verification, and candidate security options.
+          </p>
         </div>
 
-        <button 
-          onClick={handleLogout}
-          className="st-btn-danger"
-          style={{ height: '40px', padding: '0 16px' }}
-        >
-          <LogOut size={16} /> Sign Out Candidate
-        </button>
-      </div>
+        <div className="es-page-actions">
+          <button
+            type="button"
+            onClick={handleLogout}
+            className="st-btn-danger"
+            style={{ height: '40px', padding: '0 16px' }}
+          >
+            <LogOut size={16} /> Sign Out Candidate
+          </button>
+        </div>
+      </header>
 
       {/* Tabs Bar */}
-      <div className="st-tabs-bar">
+      <div className="st-tabs-bar es-rise es-d1">
         <button
           onClick={() => setActiveTab('diagnostics')}
           className={`st-tab-btn ${activeTab === 'diagnostics' ? 'active' : ''}`}
@@ -267,7 +272,7 @@ export default function StudentSettings() {
                 )}
                 {!cameraActive && (
                   <div className="st-camera-placeholder">
-                    <Video size={40} color="#475569" />
+                    <Video size={40} style={{ color: 'var(--es-c1)' }} />
                     <p style={{ margin: 0, fontSize: '0.84rem' }}>
                       Click below to verify webcam feed, lighting, and AI facial frame compatibility.
                     </p>
@@ -323,7 +328,7 @@ export default function StudentSettings() {
                   <span style={{ fontWeight: 600, color: 'var(--es-text-secondary)', display: 'flex', alignItems: 'center', gap: '6px' }}>
                     <Volume2 size={15} /> Real-time Input Decibel Level
                   </span>
-                  <span style={{ fontWeight: 700, color: micVolume > 65 ? '#dc2626' : 'var(--es-text-primary)' }}>
+                  <span style={{ fontWeight: 700, color: micVolume > 65 ? 'var(--es-bad)' : 'var(--es-text-primary)' }}>
                     {micVolume}%
                   </span>
                 </div>
@@ -392,7 +397,7 @@ export default function StudentSettings() {
                 <span>Display: {screenRes}</span>
               </div>
               <div className="st-env-chip">
-                <Wifi size={14} color={networkPing && networkPing < 100 ? '#047857' : '#d97706'} />
+                <Wifi size={14} style={{ color: networkPing && networkPing < 100 ? 'var(--es-good)' : 'var(--es-warn)' }} />
                 <span>Latency: {testingPing ? 'Pinging...' : `${networkPing || 32}ms Ultra-Low`}</span>
               </div>
               <button 

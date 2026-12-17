@@ -1,5 +1,5 @@
-// src/pages/student/Dashboard.js — Professional Candidate Examination Cockpit
-import React, { useEffect, useState, useMemo } from 'react';
+// src/pages/student/Dashboard.js — Executive Candidate Examination Cockpit (v6 Admin Parity)
+import React, { useEffect, useState, useMemo, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { studentAPI } from '../../services/api';
@@ -27,9 +27,40 @@ import {
   Play,
   Copy,
   KeyRound,
-  FileCheck
+  FileCheck,
+  UserCheck,
+  Sliders
 } from 'lucide-react';
 import './Dashboard.css';
+
+function AnimatedNumber({ value, suffix = '', duration = 680 }) {
+  const target = Number(value) || 0;
+  const [display, setDisplay] = useState(0);
+  const rafRef = useRef(null);
+
+  useEffect(() => {
+    const start = performance.now();
+    const tick = (now) => {
+      const p = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      setDisplay(Math.round(target * eased));
+      if (p < 1) {
+        rafRef.current = requestAnimationFrame(tick);
+      }
+    };
+    rafRef.current = requestAnimationFrame(tick);
+    return () => {
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    };
+  }, [target, duration]);
+
+  return (
+    <>
+      {display}
+      {suffix}
+    </>
+  );
+}
 
 export default function StudentDashboard() {
   const { user } = useAuth();
@@ -52,7 +83,8 @@ export default function StudentDashboard() {
     mic: 'Checking...',
     fullscreen: 'Checking...',
     network: typeof navigator !== 'undefined' && navigator.onLine ? 'Online' : 'Offline',
-    allReady: true
+    allReady: true,
+    readinessScore: 100
   });
 
   // Detect real browser capabilities for Pre-Flight Readiness
@@ -93,12 +125,19 @@ export default function StudentDashboard() {
 
       if (active) {
         const netLabel = isOnline ? (rtt ? `Online (${rtt}ms)` : 'Online') : 'Offline';
+        let checksPassed = 0;
+        if (camStatus !== 'Blocked' && camStatus !== 'Not Detected' && camStatus !== 'Unavailable') checksPassed += 1;
+        if (micStatus !== 'Blocked' && micStatus !== 'Not Detected' && micStatus !== 'Unavailable') checksPassed += 1;
+        if (fullscreenOk) checksPassed += 1;
+        if (isOnline) checksPassed += 1;
+
         setHwStatus({
           camera: camStatus,
           mic: micStatus,
           fullscreen: fullscreenOk ? 'Supported' : 'Restricted',
           network: netLabel,
-          allReady: isOnline && fullscreenOk && camStatus !== 'Blocked' && micStatus !== 'Blocked'
+          allReady: isOnline && fullscreenOk && camStatus !== 'Blocked' && micStatus !== 'Blocked',
+          readinessScore: Math.round((checksPassed / 4) * 100)
         });
       }
     };
@@ -144,7 +183,7 @@ export default function StudentDashboard() {
     return () => { isMounted = false; };
   }, []);
 
-  // Filter exams that are active or scheduled in the future (exclude completed and time-expired)
+  // Filter exams that are active or scheduled in the future
   const upcomingExams = useMemo(() => {
     return exams.filter(e => {
       const isEnded = isExamEnded(e);
@@ -175,10 +214,12 @@ export default function StudentDashboard() {
     return Math.round((passed / results.length) * 100);
   }, [results]);
 
-  // Helper: check if a specific exam can be launched right now
-  const isStartable = (exam) => {
-    return isExamStartable(exam);
-  };
+  const completionRatio = useMemo(() => {
+    if (!totalExams) return completedExams > 0 ? 100 : 0;
+    return Math.min(100, Math.round((completedExams / totalExams) * 100));
+  }, [totalExams, completedExams]);
+
+  const isStartable = (exam) => isExamStartable(exam);
 
   // Quick Key Join handler
   const handleQuickJoin = (e) => {
@@ -190,7 +231,6 @@ export default function StudentDashboard() {
     }
     setJoiningKey(true);
 
-    // Look for a local match in assigned exams
     const matched = exams.find(ex =>
       (ex.exam_code && ex.exam_code.toUpperCase() === key) ||
       (ex.exam_key && ex.exam_key.toUpperCase() === key)
@@ -205,85 +245,101 @@ export default function StudentDashboard() {
       toast.success(`Exam identified: "${matched.title || matched.name}"`);
       navigate(`/student/exams/${matched.id}`);
     } else {
-      // If no local match, navigate to exams list with search
       toast.error(`Exam key "${key}" not found in your assigned tests.`);
     }
     setJoiningKey(false);
   };
 
-  // Copy key helper
   const copyToClipboard = (text) => {
     navigator.clipboard.writeText(text);
-    toast.success(`Copied key "${text}" to clipboard!`);
+    toast.success(`Copied key "${text}" to clipboard`);
   };
 
   if (loading) {
     return (
       <div className="sd-container">
-        <div className="sd-loading-wrap">
-          <div className="sd-spinner" />
-          <span style={{ fontSize: '0.95rem', fontWeight: 600, color: '#64748b' }}>
-            Initializing Candidate Dashboard...
-          </span>
+        <div className="es-page-header">
+          <div style={{ flex: 1 }}>
+            <div className="es-sk-bar" style={{ width: 180, height: 14, marginBottom: 14 }} />
+            <div className="es-sk-bar" style={{ width: '48%', maxWidth: 340, height: 32, marginBottom: 10 }} />
+            <div className="es-sk-bar" style={{ width: '62%', maxWidth: 460, height: 16 }} />
+          </div>
+          <div style={{ display: 'flex', gap: 10 }}>
+            <div className="es-sk-bar" style={{ width: 120, height: 40, borderRadius: 10 }} />
+            <div className="es-sk-bar" style={{ width: 148, height: 40, borderRadius: 10 }} />
+          </div>
+        </div>
+        <div className="sd-stats-grid" style={{ padding: 20, gap: 18 }}>
+          {[1, 2, 3, 4].map(n => (
+            <div key={n} className="es-sk-bar" style={{ height: 96, borderRadius: 12 }} />
+          ))}
+        </div>
+        <div className="sd-main-grid">
+          <div className="es-sk-bar" style={{ height: 320, borderRadius: 14 }} />
+          <div className="es-sk-bar" style={{ height: 320, borderRadius: 14 }} />
         </div>
       </div>
     );
   }
 
   const currentDateFormatted = formatIST(new Date(), 'longDate');
+  const firstName = user?.name ? user.name.split(' ')[0] : 'Candidate';
+  const rollLabel = user?.rollNo || user?.roll_no || user?.roll_number || user?.student_id || user?.studentId || 'EXM-STD';
+  const collegeLabel = user?.college_name || user?.collegeName || 'Institutional Assessment Center';
 
   return (
     <div className="sd-container">
       {/* ═══════════════════════════════════════════════════════════
-          1. HERO CANDIDATE BANNER
+          1. OPEN EDITORIAL COMMAND HEADER (Admin v6 Parity)
           ═══════════════════════════════════════════════════════════ */}
-      <section className="sd-hero-banner">
-        <div className="sd-hero-profile-wrap">
-          <div className="sd-hero-avatar">
-            {user?.name ? user.name.charAt(0).toUpperCase() : 'S'}
+      <header className="es-page-header es-rise">
+        <div className="sd-header-main">
+          <div className="es-eyebrow">
+            <span className="es-eyebrow-dot" />
+            <span>Candidate Command Center</span>
           </div>
-          <div className="sd-hero-info">
-            <h1>Welcome back, {user?.name ? user.name.split(' ')[0] : 'Candidate'}!</h1>
-            <div className="sd-hero-meta-row">
-              <span className="sd-hero-chip sd-hero-chip-verified">
-                <ShieldCheck size={14} /> Verified Student
-              </span>
-              <span className="sd-hero-chip sd-hero-chip-id">
-                Roll / ID: {user?.rollNo || user?.roll_no || user?.roll_number || user?.student_id || user?.studentId || 'EXM-STD'}
-              </span>
-              <span className="sd-hero-chip">
-                <BookOpen size={14} /> {user?.college_name || user?.collegeName || 'Institutional Assessment Center'}
-              </span>
-              <span className="sd-hero-chip">
-                <Calendar size={14} /> {currentDateFormatted}
-              </span>
-            </div>
+          <h1 className="es-page-title">
+            Welcome back, {firstName}
+          </h1>
+          <div className="sd-hero-meta-row">
+            <span className="sd-hero-chip sd-hero-chip-verified">
+              <ShieldCheck size={14} /> Verified Candidate
+            </span>
+            <span className="sd-hero-chip sd-hero-chip-id">
+              ID: {rollLabel}
+            </span>
+            <span className="sd-hero-chip">
+              <BookOpen size={14} /> {collegeLabel}
+            </span>
+            <span className="sd-hero-chip">
+              <Calendar size={14} /> {currentDateFormatted}
+            </span>
           </div>
         </div>
 
-        <div className="sd-hero-actions">
-          <button
-            onClick={() => navigate('/student/exams')}
-            className="sd-btn-primary"
-          >
-            <BookOpen size={18} />
-            <span>My Assessments</span>
-          </button>
+        <div className="es-page-actions">
           <button
             onClick={() => navigate('/student/results')}
-            className="sd-btn-secondary"
+            className="es-btn"
           >
-            <Trophy size={18} />
-            <span>Transcript</span>
+            <Trophy size={16} />
+            <span>Transcripts</span>
+          </button>
+          <button
+            onClick={() => navigate('/student/exams')}
+            className="es-btn es-btn-pri"
+          >
+            <BookOpen size={16} />
+            <span>My Assessments</span>
           </button>
         </div>
-      </section>
+      </header>
 
       {/* ═══════════════════════════════════════════════════════════
           2. LIVE ASSESSMENT ALERT (IF APPLICABLE)
           ═══════════════════════════════════════════════════════════ */}
       {liveExam && (
-        <section className="sd-live-alert-card">
+        <section className="sd-live-alert-card es-rise es-d1">
           <div className="sd-live-alert-content">
             <span className="sd-live-badge-pulse">
               <span className="sd-live-dot" /> Live Exam
@@ -303,83 +359,117 @@ export default function StudentDashboard() {
 
           <button
             onClick={() => navigate(`/student/exams/${liveExam.id}`)}
-            className="sd-live-alert-btn"
+            className="es-btn es-btn-pri"
           >
-            <Play size={16} fill="currentColor" />
+            <Play size={15} fill="currentColor" />
             <span>Enter Examination Room</span>
           </button>
         </section>
       )}
 
       {/* ═══════════════════════════════════════════════════════════
-          3. ACADEMIC KPI STATS (4 METRICS)
+          3. EXECUTIVE KPI STRIP WITH SPARKLINES & ANIMATED NUMBERS
           ═══════════════════════════════════════════════════════════ */}
-      <section className="sd-stats-grid">
+      <section className="sd-stats-grid es-rise es-d1">
         {/* Metric 1 */}
         <div className="sd-stat-card">
-          <div className="sd-stat-body">
-            <div className="sd-stat-top">
-              <span className="sd-stat-label">
-                <BookOpen size={14} /> Assigned Exams
-              </span>
-              <span className="sd-stat-pill">Schedule</span>
+          <div className="sd-stat-top">
+            <div className="sd-stat-head-left">
+              <div className="es-metric-icon" style={{ width: 34, height: 34, borderRadius: 9 }}>
+                <BookOpen size={16} />
+              </div>
+              <span className="sd-stat-label">Assigned Exams</span>
             </div>
-            <span className="sd-stat-value">{totalExams}</span>
-            <span className="sd-stat-subtext">Registered assessment modules</span>
+            <span className="sd-stat-pill">Schedule</span>
           </div>
+          <div className="sd-stat-num-row">
+            <span className="sd-stat-value es-tabular">
+              <AnimatedNumber value={totalExams} />
+            </span>
+            <svg className="sd-spark" viewBox="0 0 64 24" aria-hidden="true">
+              <path d="M2 18 L14 14 L26 16 L38 9 L50 11 L62 4" fill="none" stroke="var(--es-c1)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </div>
+          <span className="sd-stat-subtext">
+            {upcomingExams.length} upcoming in active term
+          </span>
         </div>
 
         {/* Metric 2 */}
         <div className="sd-stat-card">
-          <div className="sd-stat-body">
-            <div className="sd-stat-top">
-              <span className="sd-stat-label">
-                <Award size={14} /> Completed Tests
-              </span>
-              <span className="sd-stat-pill is-ok">Verified</span>
+          <div className="sd-stat-top">
+            <div className="sd-stat-head-left">
+              <div className="es-metric-icon good" style={{ width: 34, height: 34, borderRadius: 9 }}>
+                <Award size={16} />
+              </div>
+              <span className="sd-stat-label">Completed Tests</span>
             </div>
-            <span className="sd-stat-value">{completedExams}</span>
-            <span className="sd-stat-subtext">Submitted &amp; logged</span>
+            <span className="sd-stat-pill is-ok">Verified</span>
           </div>
+          <div className="sd-stat-num-row">
+            <span className="sd-stat-value es-tabular">
+              <AnimatedNumber value={completedExams} />
+            </span>
+            <svg className="sd-spark" viewBox="0 0 64 24" aria-hidden="true">
+              <path d="M2 20 L16 17 L28 12 L42 13 L52 7 L62 5" fill="none" stroke="var(--es-good)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </div>
+          <span className="sd-stat-subtext">Submitted &amp; proctor-sealed</span>
         </div>
 
         {/* Metric 3 */}
         <div className="sd-stat-card">
-          <div className="sd-stat-body">
-            <div className="sd-stat-top">
-              <span className="sd-stat-label">
-                <TrendingUp size={14} /> Academic Average
-              </span>
-              <span className="sd-stat-pill">Gradebook</span>
+          <div className="sd-stat-top">
+            <div className="sd-stat-head-left">
+              <div className="es-metric-icon gold" style={{ width: 34, height: 34, borderRadius: 9 }}>
+                <TrendingUp size={16} />
+              </div>
+              <span className="sd-stat-label">Academic Average</span>
             </div>
-            <span className="sd-stat-value">{averageScore}%</span>
-            <span className="sd-stat-subtext">
-              {averageScore >= 75 ? 'Distinction Tier' : averageScore >= 50 ? 'First Class' : averageScore > 0 ? 'Passing' : 'Pending Evaluation'}
-            </span>
+            <span className="sd-stat-pill is-gold">Gradebook</span>
           </div>
+          <div className="sd-stat-num-row">
+            <span className="sd-stat-value es-tabular">
+              <AnimatedNumber value={averageScore} suffix="%" />
+            </span>
+            <svg className="sd-spark" viewBox="0 0 64 24" aria-hidden="true">
+              <path d="M2 15 L15 18 L27 11 L40 10 L51 6 L62 3" fill="none" stroke="var(--es-gold)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </div>
+          <span className="sd-stat-subtext">
+            {averageScore >= 75 ? 'Distinction Tier' : averageScore >= 50 ? 'First Class Standing' : averageScore > 0 ? 'Passing Standing' : 'Pending Evaluation'}
+          </span>
         </div>
 
         {/* Metric 4 */}
         <div className="sd-stat-card">
-          <div className="sd-stat-body">
-            <div className="sd-stat-top">
-              <span className="sd-stat-label">
-                <Target size={14} /> Success Rate
-              </span>
-              <span className="sd-stat-pill">Integrity</span>
+          <div className="sd-stat-top">
+            <div className="sd-stat-head-left">
+              <div className="es-metric-icon" style={{ width: 34, height: 34, borderRadius: 9 }}>
+                <Target size={16} />
+              </div>
+              <span className="sd-stat-label">Success Rate</span>
             </div>
-            <span className="sd-stat-value">{passRate}%</span>
-            <span className="sd-stat-subtext">
-              {results.filter(r => r.status === 'pass' || (Number(r.percentage) >= 40)).length} cleared papers
-            </span>
+            <span className="sd-stat-pill">Integrity</span>
           </div>
+          <div className="sd-stat-num-row">
+            <span className="sd-stat-value es-tabular">
+              <AnimatedNumber value={passRate} suffix="%" />
+            </span>
+            <svg className="sd-spark" viewBox="0 0 64 24" aria-hidden="true">
+              <path d="M2 17 L15 12 L27 13 L39 7 L51 8 L62 4" fill="none" stroke="var(--es-c1)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </div>
+          <span className="sd-stat-subtext">
+            {results.filter(r => r.status === 'pass' || (Number(r.percentage) >= 40)).length} cleared evaluations
+          </span>
         </div>
       </section>
 
       {/* ═══════════════════════════════════════════════════════════
-          4. MAIN WORKSPACE (LEFT 68% / RIGHT 32%)
+          4. MAIN WORKSPACE SPLIT (EXAMS & TRANSCRIPTS | READINESS)
           ═══════════════════════════════════════════════════════════ */}
-      <div className="sd-main-grid">
+      <div className="sd-main-grid es-rise es-d2">
         {/* ── LEFT COLUMN: EXAMS & RESULTS ── */}
         <div className="sd-left-column">
           {/* Scheduled & Upcoming Assessments Card */}
@@ -392,7 +482,7 @@ export default function StudentDashboard() {
               <button
                 onClick={() => navigate('/student/exams')}
                 className="sd-card-link"
-                style={{ background: 'none', border: 'none', cursor: 'pointer' }}
+                type="button"
               >
                 <span>View Full Schedule</span>
                 <ArrowRight size={15} />
@@ -402,9 +492,9 @@ export default function StudentDashboard() {
             {upcomingExams.length === 0 ? (
               <div className="sd-empty-state">
                 <div className="sd-empty-icon">
-                  <FileCheck size={28} />
+                  <FileCheck size={24} />
                 </div>
-                <h4>All Caught Up!</h4>
+                <h4>All Caught Up</h4>
                 <p>You have no pending or scheduled examinations at this time.</p>
               </div>
             ) : (
@@ -447,12 +537,12 @@ export default function StudentDashboard() {
                             <Clock size={13} />
                             {exam.date_time ? formatIST(exam.date_time, 'dateTime') : 'Flexible Schedule'}
                           </span>
-                          <span>•</span>
+                          <span>·</span>
                           <span className="sd-exam-meta-pill">
                             <Activity size={13} />
                             {exam.duration || 60} mins
                           </span>
-                          <span>•</span>
+                          <span>·</span>
                           <span className="sd-exam-meta-pill">
                             <Award size={13} />
                             {exam.total_marks || 100} Marks
@@ -485,6 +575,64 @@ export default function StudentDashboard() {
             )}
           </div>
 
+          {/* Academic Readiness & Progress Telemetry (Admin Integrity Card Parity) */}
+          <div className="sd-card">
+            <div className="sd-card-header">
+              <h2 className="sd-card-title">
+                <Activity size={18} />
+                <span>Candidate Progress &amp; Integrity Telemetry</span>
+              </h2>
+              <span className="sd-stat-pill is-gold">Term Standing</span>
+            </div>
+
+            <div className="sd-segmented-bar" role="presentation">
+              <div
+                className="sd-seg-completed"
+                style={{ width: `${Math.max(completionRatio, totalExams ? 10 : 0)}%` }}
+                title={`Completed: ${completedExams}`}
+              />
+              <div
+                className="sd-seg-upcoming"
+                style={{ width: `${Math.max(totalExams ? Math.round((upcomingExams.length / totalExams) * 100) : 0, upcomingExams.length ? 12 : 0)}%` }}
+                title={`Scheduled: ${upcomingExams.length}`}
+              />
+              <div
+                className="sd-seg-remaining"
+                style={{ flex: 1 }}
+              />
+            </div>
+
+            <div className="sd-seg-legend">
+              <span><i style={{ background: 'var(--es-good)' }} /> Evaluated ({completedExams})</span>
+              <span><i style={{ background: 'var(--es-gold)' }} /> Scheduled ({upcomingExams.length})</span>
+              <span><i style={{ background: 'var(--es-border-strong)' }} /> Unattempted ({Math.max(0, totalExams - completedExams - upcomingExams.length)})</span>
+            </div>
+
+            <div className="sd-metric-bars-grid">
+              <div>
+                <div className="sd-metric-label-row">
+                  <span>Assessment Completion Rate</span>
+                  <b className="es-tabular">{completionRatio}%</b>
+                </div>
+                <div className="sd-metric-track">
+                  <div className="sd-metric-fill" style={{ width: `${completionRatio}%` }} />
+                </div>
+              </div>
+              <div>
+                <div className="sd-metric-label-row">
+                  <span>Workstation Readiness Score</span>
+                  <b className="es-tabular">{hwStatus.readinessScore}%</b>
+                </div>
+                <div className="sd-metric-track">
+                  <div
+                    className="sd-metric-fill is-good"
+                    style={{ width: `${hwStatus.readinessScore}%` }}
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+
           {/* Recent Performance & Results */}
           <div className="sd-card">
             <div className="sd-card-header">
@@ -495,7 +643,7 @@ export default function StudentDashboard() {
               <button
                 onClick={() => navigate('/student/results')}
                 className="sd-card-link"
-                style={{ background: 'none', border: 'none', cursor: 'pointer' }}
+                type="button"
               >
                 <span>All Results</span>
                 <ArrowRight size={15} />
@@ -505,7 +653,7 @@ export default function StudentDashboard() {
             {results.length === 0 ? (
               <div className="sd-empty-state">
                 <div className="sd-empty-icon">
-                  <Trophy size={28} />
+                  <Trophy size={24} />
                 </div>
                 <h4>No Examination History Yet</h4>
                 <p>Complete your first online assessment to view sealed scores and AI proctoring telemetry.</p>
@@ -528,7 +676,7 @@ export default function StudentDashboard() {
                           <span className="sd-subject-tag">
                             {resItem.subject || 'Academic Result'}
                           </span>
-                          <span style={{ fontSize: '0.74rem', color: 'var(--es-text-muted, #64748b)' }}>
+                          <span style={{ fontSize: '0.74rem', color: 'var(--es-text-muted)' }}>
                             {resItem.completed_at || resItem.submitted_at
                               ? formatDistanceToNow(new Date(resItem.completed_at || resItem.submitted_at)) + ' ago'
                               : isUnpublished ? 'Pending Release' : 'Graded Paper'}
@@ -542,21 +690,21 @@ export default function StudentDashboard() {
                       <div className="sd-result-score-block">
                         {isUnpublished ? (
                           <>
-                            <span className="sd-score-num" style={{ color: 'var(--es-warning-700, #b45309)', fontSize: '0.88rem' }}>
+                            <span className="sd-score-num" style={{ color: 'var(--es-warn)', fontSize: '0.88rem' }}>
                               Locked
                             </span>
                             <span className="sd-badge-eval">Awaiting Release</span>
                           </>
                         ) : (
                           <>
-                            <span className="sd-score-num" style={{ color: isPassed ? 'var(--es-success-700, #047857)' : 'var(--es-warning-700, #b45309)' }}>
+                            <span className="sd-score-num" style={{ color: isPassed ? 'var(--es-good)' : 'var(--es-warn)' }}>
                               {resItem.score !== undefined ? resItem.score : resItem.marks_obtained ?? '—'} / {resItem.total_marks || resItem.totalMarks || 100}
                             </span>
                             <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
                               <span className={isPassed ? 'sd-badge-pass' : 'sd-badge-eval'}>
                                 {resItem.status === 'pending' ? 'Evaluating' : isPassed ? 'PASSED' : 'COMPLETED'}
                               </span>
-                              <span style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--es-text-muted, #64748b)' }}>
+                              <span className="es-tabular" style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--es-text-muted)' }}>
                                 ({pct}%)
                               </span>
                             </div>
@@ -576,7 +724,7 @@ export default function StudentDashboard() {
           {/* Quick Exam Key Join Card */}
           <div className="sd-join-box">
             <h3 className="sd-join-title">
-              <KeyRound size={20} />
+              <KeyRound size={18} />
               <span>Direct Exam Key Entry</span>
             </h3>
             <p className="sd-join-desc">
@@ -595,9 +743,11 @@ export default function StudentDashboard() {
                 <button
                   type="submit"
                   disabled={joiningKey || !quickExamKey.trim()}
-                  className="sd-btn-join-submit"
+                  className="es-btn es-btn-pri"
+                  style={{ width: '100%' }}
                 >
-                  Join
+                  <span>Join Assessment</span>
+                  <ArrowRight size={15} />
                 </button>
               </div>
             </form>
@@ -692,6 +842,55 @@ export default function StudentDashboard() {
           </div>
         </div>
       </div>
+
+      {/* ═══════════════════════════════════════════════════════════
+          5. QUICK PORTAL NAVIGATION HUB (Admin .hubs Parity)
+          ═══════════════════════════════════════════════════════════ */}
+      <section className="sd-hubs es-rise es-d3" aria-label="Quick navigation">
+        <button type="button" className="sd-hub-card" onClick={() => navigate('/student/exams')}>
+          <div className="es-metric-icon">
+            <BookOpen size={20} />
+          </div>
+          <div className="sd-hub-text">
+            <b>My Assessments</b>
+            <span>View assigned &amp; live tests</span>
+          </div>
+          <ArrowRight size={16} className="sd-hub-arrow" />
+        </button>
+
+        <button type="button" className="sd-hub-card" onClick={() => navigate('/student/results')}>
+          <div className="es-metric-icon good">
+            <Trophy size={20} />
+          </div>
+          <div className="sd-hub-text">
+            <b>Transcripts &amp; PDFs</b>
+            <span>Inspect sealed grades</span>
+          </div>
+          <ArrowRight size={16} className="sd-hub-arrow" />
+        </button>
+
+        <button type="button" className="sd-hub-card" onClick={() => navigate('/student/profile')}>
+          <div className="es-metric-icon gold">
+            <UserCheck size={20} />
+          </div>
+          <div className="sd-hub-text">
+            <b>Academic Passport</b>
+            <span>Verified institutional ID</span>
+          </div>
+          <ArrowRight size={16} className="sd-hub-arrow" />
+        </button>
+
+        <button type="button" className="sd-hub-card" onClick={() => navigate('/student/settings')}>
+          <div className="es-metric-icon warn">
+            <Sliders size={20} />
+          </div>
+          <div className="sd-hub-text">
+            <b>Hardware &amp; Security</b>
+            <span>Run camera &amp; mic check</span>
+          </div>
+          <ArrowRight size={16} className="sd-hub-arrow" />
+        </button>
+      </section>
     </div>
   );
 }

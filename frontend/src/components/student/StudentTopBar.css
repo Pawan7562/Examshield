@@ -9,8 +9,8 @@
   right: 0;
   height: 60px;
   background: var(--es-topbar-bg);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(16px) saturate(1.4);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
   border-bottom: 1px solid var(--es-topbar-border);
   display: flex;
   align-items: center;
@@ -106,8 +106,9 @@
 
 .es-search-trigger:hover {
   background: var(--es-surface);
-  border-color: var(--es-border-strong);
-  color: var(--es-text-secondary);
+  border-color: color-mix(in srgb, var(--es-c1) 42%, var(--es-border));
+  color: var(--es-text-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--es-c1) 10%, transparent);
 }
 
 .es-search-icon {
@@ -171,8 +172,8 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--es-success-500);
-  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
+  background: var(--es-good);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--es-good) 24%, transparent);
   animation: esPulseGreen 2s infinite ease-in-out;
 }
 
@@ -249,7 +250,7 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #2563eb;
+  background: var(--es-c1);
   box-shadow: 0 0 0 2px var(--es-surface);
 }
 
@@ -275,11 +276,11 @@
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: var(--es-pr);
+  background: linear-gradient(140deg, var(--es-pr), var(--es-c1));
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--es-onpr);
+  color: #ffffff;
   font-size: 0.75rem;
   font-weight: 700;
 }
@@ -472,9 +473,9 @@
 .es-modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(15, 23, 42, 0.45);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
+  background: rgba(8, 13, 26, 0.56);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
   display: flex;
   align-items: flex-start;
   justify-content: center;

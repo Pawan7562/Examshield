@@ -3,14 +3,14 @@ import React, { useEffect, useState } from 'react';
 import { studentAPI } from '../../services/api';
 import { useAuth } from '../../context/AuthContext';
 import toast from 'react-hot-toast';
-import { 
-  User, 
-  Mail, 
-  Calendar, 
-  BookOpen, 
-  ShieldCheck, 
-  Lock, 
-  Eye, 
+import {
+  User,
+  Mail,
+  Calendar,
+  BookOpen,
+  ShieldCheck,
+  Lock,
+  Eye,
   EyeOff,
   Save,
   Building,
@@ -78,9 +78,9 @@ export default function Profile() {
     }
     setPwLoading(true);
     try {
-      await studentAPI.changePassword({ 
-        currentPassword: pwForm.currentPassword, 
-        newPassword: pwForm.newPassword 
+      await studentAPI.changePassword({
+        currentPassword: pwForm.currentPassword,
+        newPassword: pwForm.newPassword
       });
       toast.success('Security password updated successfully!');
       setPwForm({ currentPassword: '', newPassword: '', confirm: '' });
@@ -93,18 +93,22 @@ export default function Profile() {
 
   if (loading) {
     return (
-      <div className="pf-container" style={{ padding: '60px 0', textAlign: 'center' }}>
-        <div style={{
-          width: '42px',
-          height: '42px',
-          border: '3px solid var(--es-border, #e2e8f0)',
-          borderTopColor: '#1d4ed8',
-          borderRadius: '50%',
-          animation: 'spin 0.8s linear infinite',
-          margin: '0 auto 16px'
-        }} />
-        <h4 style={{ color: 'var(--es-text-primary, #0f172a)', margin: '0 0 6px', fontWeight: 700 }}>Authenticating Candidate Profile...</h4>
-        <p style={{ color: 'var(--es-text-muted, #64748b)', fontSize: '0.85rem' }}>Loading verified institutional credentials</p>
+      <div className="pf-container">
+        <header className="es-page-header">
+          <div style={{ flex: 1 }}>
+            <div className="es-sk-bar" style={{ width: 170, height: 14, marginBottom: 14 }} />
+            <div className="es-sk-bar" style={{ width: '44%', maxWidth: 340, height: 32, marginBottom: 10 }} />
+            <div className="es-sk-bar" style={{ width: '58%', maxWidth: 460, height: 16 }} />
+          </div>
+          <div className="es-sk-bar" style={{ width: 220, height: 40, borderRadius: 10 }} />
+        </header>
+        <div className="pf-layout-grid">
+          <div className="es-sk-bar" style={{ height: 420, borderRadius: 16 }} />
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
+            <div className="es-sk-bar" style={{ height: 240, borderRadius: 16 }} />
+            <div className="es-sk-bar" style={{ height: 240, borderRadius: 16 }} />
+          </div>
+        </div>
       </div>
     );
   }
@@ -113,39 +117,42 @@ export default function Profile() {
 
   return (
     <div className="pf-container">
-      {/* Header Banner */}
-      <div className="pf-header-banner">
-        <div className="pf-header-left">
-          <div className="pf-eyebrow">
-            <Fingerprint size={14} /> Verified Candidate Identity
+      {/* Open Editorial Header */}
+      <header className="es-page-header es-rise">
+        <div>
+          <div className="es-eyebrow">
+            <span className="es-eyebrow-dot" />
+            <span>Verified Candidate Identity</span>
           </div>
-          <h1>Candidate Records & Credentials</h1>
-          <p>Institutional registration details, biometric verification clearance, and account access controls.</p>
+          <h1 className="es-page-title">Candidate Records &amp; Credentials</h1>
+          <p className="es-page-subtitle">
+            Institutional registration details, biometric verification clearance, and account access controls.
+          </p>
         </div>
 
-        <div className="pf-header-actions">
+        <div className="es-page-actions">
           <button
             type="button"
-            className="pf-sync-btn"
+            className="es-btn"
             onClick={() => fetchProfile(true)}
             disabled={refreshing}
           >
-            <Clock size={14} />
+            <Clock size={15} />
             <span>{refreshing ? 'Syncing...' : 'Refresh Record'}</span>
           </button>
           <div className="pf-status-pill">
             <CheckCircle2 size={16} />
-            <span>Active & Authorized</span>
+            <span>Active &amp; Authorized</span>
           </div>
         </div>
-      </div>
+      </header>
 
-      <div className="pf-layout-grid">
+      <div className="pf-layout-grid es-rise es-d1">
         {/* Left Column: Candidate ID Card */}
         <div className="pf-passport-card">
           <div className="pf-passport-header">
             <div className="pf-passport-shield">
-              <ShieldCheck size={14} /> Official ID Passport
+              <Fingerprint size={14} /> Official ID Passport
             </div>
             <div className="pf-avatar-wrap">
               {initial}
@@ -351,7 +358,7 @@ export default function Profile() {
               </div>
 
               <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
-                <button type="submit" className="pf-btn-submit" disabled={pwLoading}>
+                <button type="submit" className="es-btn es-btn-pri" disabled={pwLoading}>
                   <Save size={16} />
                   {pwLoading ? 'Securing Credentials...' : 'Update Password'}
                 </button>

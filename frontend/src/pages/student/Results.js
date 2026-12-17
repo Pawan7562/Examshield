@@ -6,7 +6,6 @@ import { formatIST } from '../../utils/timezone';
 import {
   Trophy,
   Calendar,
-  Award,
   TrendingUp,
   Download,
   Eye,
@@ -253,50 +252,61 @@ export default function StudentResults() {
 
   if (loading) {
     return (
-      <div className="rs-container" style={{ padding: '60px 0', textAlign: 'center' }}>
-        <div style={{
-          width: '42px',
-          height: '42px',
-          border: '3px solid var(--es-border, #e2e8f0)',
-          borderTopColor: '#1d4ed8',
-          borderRadius: '50%',
-          animation: 'spin 0.8s linear infinite',
-          margin: '0 auto 16px'
-        }} />
-        <h4 style={{ color: 'var(--es-text-primary, #0f172a)', margin: '0 0 6px', fontWeight: 700 }}>Synchronizing Academic Transcripts...</h4>
-        <p style={{ color: 'var(--es-text-muted, #64748b)', fontSize: '0.85rem' }}>Fetching verified grading evaluation records from Nexify Examina Database</p>
+      <div className="rs-container">
+        <header className="es-page-header">
+          <div style={{ flex: 1 }}>
+            <div className="es-sk-bar" style={{ width: 140, height: 14, marginBottom: 14 }} />
+            <div className="es-sk-bar" style={{ width: '48%', maxWidth: 360, height: 32, marginBottom: 10 }} />
+            <div className="es-sk-bar" style={{ width: '58%', maxWidth: 450, height: 16 }} />
+          </div>
+          <div className="es-sk-bar" style={{ width: 150, height: 40, borderRadius: 10 }} />
+        </header>
+        <div className="es-sk-bar" style={{ height: 84, borderRadius: 16, marginBottom: 20 }} />
+        <div className="rs-stats-row" style={{ padding: 18, gap: 16 }}>
+          {[1, 2, 3, 4].map(n => (
+            <div key={n} className="es-sk-bar" style={{ height: 84, borderRadius: 12 }} />
+          ))}
+        </div>
+        {[1, 2].map(n => (
+          <div key={n} className="es-sk-bar" style={{ height: 110, borderRadius: 16, marginBottom: 12 }} />
+        ))}
       </div>
     );
   }
 
   return (
     <div className="rs-container">
-      {/* Header Banner */}
-      <div className="rs-header-banner">
-        <div className="rs-header-left">
-          <div className="rs-eyebrow">
-            <Award size={14} /> Official Transcripts
+      {/* Open Editorial Header */}
+      <header className="es-page-header es-rise">
+        <div>
+          <div className="es-eyebrow">
+            <span className="es-eyebrow-dot" />
+            <span>Official Transcripts</span>
           </div>
-          <h1>Examination Performance &amp; Records</h1>
-          <p>Review comprehensive grading breakdowns, proctoring integrity scores, and certified academic credentials.</p>
+          <h1 className="es-page-title">Examination Performance &amp; Records</h1>
+          <p className="es-page-subtitle">
+            Review comprehensive grading breakdowns, proctoring integrity scores, and certified academic credentials.
+          </p>
         </div>
 
-        <div style={{ display: 'flex', gap: '10px' }}>
+        <div className="es-page-actions">
           <button
-            className="rs-lookup-btn rs-batch-export-btn"
+            type="button"
+            className="es-btn"
             onClick={() => {
               const published = results.filter(r => r.is_published !== false);
               if (published.length === 0) return toast('No published transcripts available to export');
               published.forEach(r => downloadResultPDF(r));
             }}
           >
-            <Download size={15} /> Batch Export All
+            <Download size={15} />
+            <span>Batch Export All</span>
           </button>
         </div>
-      </div>
+      </header>
 
       {/* Instant Result by Key Card */}
-      <div className="rs-lookup-card">
+      <div className="rs-lookup-card es-rise es-d1">
         <div className="rs-lookup-info">
           <h3><Sparkles size={16} /> Instant Certificate &amp; Transcript Lookup</h3>
           <p>Have an Exam Access Key? Retrieve and download your official evaluated score card in seconds.</p>
@@ -310,7 +320,7 @@ export default function StudentResults() {
             onChange={(e) => setExamKeyInput(e.target.value.toUpperCase())}
           />
           <button
-            className="rs-lookup-btn"
+            className="es-btn es-btn-pri"
             onClick={handleDownloadByKey}
             disabled={downloadingKey || !examKeyInput.trim()}
           >
@@ -320,42 +330,62 @@ export default function StudentResults() {
         </div>
       </div>
 
-      {/* Unified KPI Strip */}
-      <div className="rs-stats-row">
+      {/* Unified Executive KPI Strip (44px Tinted Icon Wells) */}
+      <div className="rs-stats-row es-rise es-d1">
         <div className="rs-stat-box">
-          <div className="rs-stat-top">
-            <span className="rs-stat-lbl"><Trophy size={14} /> Completed</span>
-            <span className="rs-stat-tag">Total</span>
+          <div className="es-metric-icon">
+            <Trophy size={20} />
           </div>
-          <div className="rs-stat-num">{stats.total}</div>
-          <div className="rs-stat-sub">Assessments recorded</div>
+          <div className="rs-stat-meta">
+            <div className="rs-stat-top">
+              <span className="rs-stat-lbl">Completed</span>
+              <span className="rs-stat-tag">Total</span>
+            </div>
+            <div className="rs-stat-num es-tabular">{stats.total}</div>
+            <div className="rs-stat-sub">Assessments recorded</div>
+          </div>
         </div>
 
         <div className="rs-stat-box">
-          <div className="rs-stat-top">
-            <span className="rs-stat-lbl"><CheckCircle2 size={14} /> Cleared</span>
-            <span className="rs-stat-tag is-ok">Verified</span>
+          <div className="es-metric-icon good">
+            <CheckCircle2 size={20} />
           </div>
-          <div className="rs-stat-num is-emerald">{stats.passed}</div>
-          <div className="rs-stat-sub">Passed evaluations</div>
+          <div className="rs-stat-meta">
+            <div className="rs-stat-top">
+              <span className="rs-stat-lbl">Cleared</span>
+              <span className="rs-stat-tag is-ok">Verified</span>
+            </div>
+            <div className="rs-stat-num is-emerald es-tabular">{stats.passed}</div>
+            <div className="rs-stat-sub">Passed evaluations</div>
+          </div>
         </div>
 
         <div className="rs-stat-box">
-          <div className="rs-stat-top">
-            <span className="rs-stat-lbl"><TrendingUp size={14} /> Average</span>
-            <span className="rs-stat-tag">Gradebook</span>
+          <div className="es-metric-icon gold">
+            <TrendingUp size={20} />
           </div>
-          <div className="rs-stat-num">{stats.averageScore}%</div>
-          <div className="rs-stat-sub">Overall academic score</div>
+          <div className="rs-stat-meta">
+            <div className="rs-stat-top">
+              <span className="rs-stat-lbl">Average</span>
+              <span className="rs-stat-tag is-gold">Gradebook</span>
+            </div>
+            <div className="rs-stat-num es-tabular">{stats.averageScore}%</div>
+            <div className="rs-stat-sub">Overall academic score</div>
+          </div>
         </div>
 
         <div className="rs-stat-box">
-          <div className="rs-stat-top">
-            <span className="rs-stat-lbl"><Clock size={14} /> Pending Audit</span>
-            <span className="rs-stat-tag">Queue</span>
+          <div className="es-metric-icon warn">
+            <Clock size={20} />
           </div>
-          <div className="rs-stat-num is-amber">{stats.pending}</div>
-          <div className="rs-stat-sub">Awaiting release</div>
+          <div className="rs-stat-meta">
+            <div className="rs-stat-top">
+              <span className="rs-stat-lbl">Pending Audit</span>
+              <span className="rs-stat-tag is-warn">Queue</span>
+            </div>
+            <div className="rs-stat-num is-amber es-tabular">{stats.pending}</div>
+            <div className="rs-stat-sub">Awaiting release</div>
+          </div>
         </div>
       </div>
 
@@ -465,7 +495,7 @@ export default function StudentResults() {
                   <div
                     className="rs-score-val"
                     style={{
-                      color: result.status === 'pass' ? '#10b981' : result.status === 'fail' ? '#ef4444' : '#f59e0b'
+                      color: result.status === 'pass' ? 'var(--es-good)' : result.status === 'fail' ? 'var(--es-bad)' : 'var(--es-warn)'
                     }}
                   >
                     {result.percentage || 0}%
@@ -587,7 +617,7 @@ export default function StudentResults() {
 
             {/* Proctoring Verification Box */}
             <div className="rs-proctor-confirm-box">
-              <CheckCircle2 size={24} color="#059669" style={{ flexShrink: 0 }} />
+              <CheckCircle2 size={24} style={{ color: 'var(--es-good)', flexShrink: 0 }} />
               <div>
                 <h5>Proctoring Audit Confirmed</h5>
                 <p>Zero biometric anomalies or active tab-switches recorded during the proctored duration.</p>

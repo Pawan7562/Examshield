@@ -1,67 +1,19 @@
-/* ═══════════════════════════════════════════════════════════
-   Dashboard.css — Nexify Examina Architectural Candidate Portal
-   Restrained Porcelain Light / Charcoal Obsidian Dark System
-   Unified Hairline Strip + Calm Ink Hierarchy (Admin Parity)
-   ═══════════════════════════════════════════════════════════ */
+/* ═══════════════════════════════════════════════════════════════
+   Dashboard.css — Nexify Examina Executive Candidate Cockpit (v6)
+   Open Editorial Header + KPI Strip w/ Sparklines + Integrity Bar
+   1:1 Design Parity with Admin NexifyDashboardTheme.css
+   ═══════════════════════════════════════════════════════════════ */
 
 .sd-container {
   max-width: 1360px;
   margin: 0 auto;
   font-family: var(--es-font-ui, 'Inter', sans-serif);
   color: var(--es-text-primary);
-  animation: sdFadeIn 0.24s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@keyframes sdFadeIn {
-  from { opacity: 0; transform: translateY(6px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-/* ── 1. HEADER COMMAND BAR ──────────────────────────────────── */
-.sd-hero-banner {
-  background: var(--es-surface);
-  border: 1px solid var(--es-border);
-  border-radius: 14px;
-  padding: 22px 26px;
-  margin-bottom: 20px;
-  box-shadow: var(--es-shadow-xs);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  flex-wrap: wrap;
-}
-
-.sd-hero-profile-wrap {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  min-width: 0;
-}
-
-.sd-hero-avatar {
-  width: 50px;
-  height: 50px;
-  border-radius: 12px;
-  background: var(--es-pr);
-  color: var(--es-onpr);
-  font-family: var(--es-font-display);
-  font-size: 1.35rem;
-  font-weight: 700;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.sd-hero-info h1 {
-  font-family: var(--es-font-display);
-  font-size: clamp(1.35rem, 2.2vw, 1.65rem);
-  font-weight: 700;
-  color: var(--es-text-primary);
-  margin: 0 0 8px;
-  letter-spacing: -0.025em;
-  line-height: 1.18;
+.sd-header-main {
+  flex: 1;
+  min-width: 260px;
 }
 
 .sd-hero-meta-row {
@@ -69,6 +21,7 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 8px;
+  margin-top: 12px;
   font-size: 0.78rem;
   color: var(--es-text-muted);
 }
@@ -76,102 +29,52 @@
 .sd-hero-chip {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 3px 10px;
-  background: var(--es-surface-subtle);
+  gap: 6px;
+  padding: 4px 11px;
+  background: var(--es-surface);
   border: 1px solid var(--es-border);
-  border-radius: 7px;
+  border-radius: 999px;
   font-weight: 500;
   color: var(--es-text-secondary);
+  box-shadow: var(--es-sh);
 }
 
 .sd-hero-chip svg {
-  color: var(--es-text-muted);
+  color: var(--es-c1);
 }
 
 .sd-hero-chip-verified {
-  background: var(--es-surface-subtle);
-  color: var(--es-text-primary);
-  border-color: var(--es-border);
+  background: var(--es-goods);
+  color: var(--es-good);
+  border-color: color-mix(in srgb, var(--es-good) 22%, transparent);
   font-weight: 600;
 }
 
 .sd-hero-chip-verified svg {
-  color: var(--es-success-700);
+  color: var(--es-good);
 }
 
 .sd-hero-chip-id {
   font-family: var(--es-font-mono);
-  background: var(--es-surface-muted);
-  color: var(--es-text-primary);
-  border-color: var(--es-border);
+  background: var(--es-prs);
+  color: var(--es-c1);
+  border-color: color-mix(in srgb, var(--es-c1) 22%, transparent);
   font-weight: 600;
 }
 
-.sd-hero-actions {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.sd-btn-primary {
-  height: 38px;
-  padding: 0 16px;
-  background: var(--es-pr);
-  color: var(--es-onpr);
-  border: 1px solid transparent;
-  border-radius: 9px;
-  font-size: 0.83rem;
-  font-weight: 600;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  cursor: pointer;
-  transition: transform 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
-}
-
-.sd-btn-primary:hover {
-  background: var(--es-pr-hover);
-  transform: translateY(-1px);
-  box-shadow: var(--es-shadow-sm);
-}
-
-.sd-btn-secondary {
-  height: 38px;
-  padding: 0 15px;
-  background: var(--es-surface);
-  color: var(--es-text-primary);
-  border: 1px solid var(--es-border);
-  border-radius: 9px;
-  font-size: 0.83rem;
-  font-weight: 600;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  cursor: pointer;
-  box-shadow: var(--es-shadow-xs);
-  transition: all 0.16s ease;
-}
-
-.sd-btn-secondary:hover {
-  border-color: var(--es-border-strong);
-  background: var(--es-surface-muted);
-}
-
-/* ── 2. LIVE EXAM HIGHLIGHT BAR (Architectural Left-Accent) ──── */
+/* ── 2. LIVE EXAM HIGHLIGHT BAR (Executive Left-Accent) ─────────── */
 .sd-live-alert-card {
-  background: var(--es-surface);
-  border: 1px solid var(--es-border);
-  border-left: 3px solid var(--es-danger-600);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--es-bad) 6%, var(--es-surface)), var(--es-surface) 45%);
+  border: 1px solid color-mix(in srgb, var(--es-bad) 26%, var(--es-border));
+  border-left: 4px solid var(--es-bad);
   border-radius: 14px;
   padding: 16px 22px;
-  margin-bottom: 20px;
+  margin-bottom: 22px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  box-shadow: var(--es-shadow-xs);
+  box-shadow: var(--es-sh);
 }
 
 .sd-live-alert-content {
@@ -185,30 +88,30 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 3px 10px;
-  background: var(--es-danger-50);
-  border: 1px solid var(--es-danger-border);
-  color: var(--es-danger-600);
+  padding: 4px 11px;
+  background: var(--es-bads);
+  border: 1px solid color-mix(in srgb, var(--es-bad) 25%, transparent);
+  color: var(--es-bad);
   border-radius: 999px;
   font-size: 0.7rem;
   font-weight: 700;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   flex-shrink: 0;
 }
 
 .sd-live-dot {
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
-  background: var(--es-danger-600);
+  background: var(--es-bad);
   animation: sd-pulse 1.6s infinite;
 }
 
 .sd-live-text h3 {
-  margin: 0 0 2px;
+  margin: 0 0 3px;
   font-family: var(--es-font-display);
-  font-size: 0.98rem;
+  font-size: 1rem;
   font-weight: 700;
   color: var(--es-text-primary);
 }
@@ -222,51 +125,29 @@
 .sd-live-key-tag {
   display: inline-block;
   margin-left: 8px;
-  padding: 1px 7px;
-  border-radius: 5px;
-  background: var(--es-surface-muted);
-  border: 1px solid var(--es-border);
-  color: var(--es-text-primary);
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--es-prs);
+  border: 1px solid color-mix(in srgb, var(--es-c1) 24%, transparent);
+  color: var(--es-c1);
   font-family: var(--es-font-mono);
   font-size: 0.75rem;
   font-weight: 600;
 }
 
-.sd-live-alert-btn {
-  height: 38px;
-  padding: 0 16px;
-  background: var(--es-pr);
-  border: 1px solid transparent;
-  border-radius: 9px;
-  color: var(--es-onpr);
-  font-size: 0.83rem;
-  font-weight: 600;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  cursor: pointer;
-  transition: all 0.16s ease;
-  white-space: nowrap;
-}
-
-.sd-live-alert-btn:hover {
-  background: var(--es-pr-hover);
-  transform: translateY(-1px);
-}
-
-/* ── 3. UNIFIED ARCHITECTURAL KPI STRIP (Admin .kpis Parity) ── */
+/* ── 3. UNIFIED EXECUTIVE KPI STRIP (Admin .kpis Parity) ─────── */
 .sd-stats-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   background: var(--es-surface);
   border: 1px solid var(--es-border);
-  border-radius: 14px;
+  border-radius: 16px;
   overflow: hidden;
-  box-shadow: var(--es-shadow-xs);
+  box-shadow: var(--es-sh);
   margin-bottom: 22px;
 }
 
-@media (max-width: 1024px) {
+@media (max-width: 1080px) {
   .sd-stats-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -282,6 +163,8 @@
   padding: 20px 22px;
   border-left: 1px solid var(--es-border);
   position: relative;
+  display: flex;
+  flex-direction: column;
   transition: background 0.2s ease;
 }
 
@@ -289,7 +172,7 @@
   border-left: 0;
 }
 
-@media (max-width: 1024px) {
+@media (max-width: 1080px) {
   .sd-stat-card:nth-child(3) {
     border-left: 0;
   }
@@ -313,25 +196,20 @@
   position: absolute;
   left: 0;
   top: 0;
-  height: 2px;
+  height: 2.5px;
   width: 100%;
-  background: linear-gradient(90deg, var(--es-text-primary), transparent);
+  background: linear-gradient(90deg, var(--es-c1), var(--es-gold), transparent);
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.42s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .sd-stat-card:hover {
-  background: var(--es-surface-subtle);
+  background: var(--es-surface-hover);
 }
 
 .sd-stat-card:hover::before {
   transform: scaleX(1);
-}
-
-.sd-stat-body {
-  display: flex;
-  flex-direction: column;
 }
 
 .sd-stat-top {
@@ -342,29 +220,48 @@
   margin-bottom: 14px;
 }
 
-.sd-stat-label {
-  display: inline-flex;
+.sd-stat-head-left {
+  display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 9px;
+  min-width: 0;
+}
+
+.sd-stat-label {
   font-size: 0.78rem;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--es-text-muted);
 }
 
 .sd-stat-pill {
-  font-size: 0.69rem;
+  font-size: 0.68rem;
   font-weight: 600;
-  color: var(--es-text-muted);
-  background: var(--es-surface-muted);
-  border: 1px solid var(--es-border);
-  padding: 1px 7px;
+  color: var(--es-c1);
+  background: var(--es-prs);
+  border: 1px solid color-mix(in srgb, var(--es-c1) 20%, transparent);
+  padding: 2px 8px;
   border-radius: 999px;
+  flex-shrink: 0;
 }
 
 .sd-stat-pill.is-ok {
-  color: var(--es-success-700);
-  background: var(--es-success-50);
-  border-color: var(--es-success-border);
+  color: var(--es-good);
+  background: var(--es-goods);
+  border-color: color-mix(in srgb, var(--es-good) 22%, transparent);
+}
+
+.sd-stat-pill.is-gold {
+  color: var(--es-gold);
+  background: var(--es-golds);
+  border-color: color-mix(in srgb, var(--es-gold) 22%, transparent);
+}
+
+.sd-stat-num-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
 }
 
 .sd-stat-value {
@@ -374,8 +271,13 @@
   color: var(--es-text-primary);
   line-height: 1.05;
   letter-spacing: -0.03em;
-  font-variant-numeric: tabular-nums lining-nums;
-  margin-bottom: 6px;
+}
+
+.sd-spark {
+  width: 64px;
+  height: 24px;
+  flex-shrink: 0;
+  opacity: 0.85;
 }
 
 .sd-stat-subtext {
@@ -384,12 +286,13 @@
   font-weight: 400;
 }
 
-/* ── 4. MAIN WORKSPACE SPLIT ────────────────────────────────── */
+/* ── 4. MAIN WORKSPACE SPLIT ──────────────────────────────────── */
 .sd-main-grid {
   display: grid;
   grid-template-columns: 1fr 360px;
   gap: 20px;
   align-items: start;
+  margin-bottom: 22px;
 }
 
 @media (max-width: 1080px) {
@@ -401,10 +304,15 @@
 .sd-card {
   background: var(--es-surface);
   border: 1px solid var(--es-border);
-  border-radius: 14px;
+  border-radius: 16px;
   padding: 20px 22px;
-  box-shadow: var(--es-shadow-xs);
+  box-shadow: var(--es-sh);
   margin-bottom: 20px;
+  transition: box-shadow 0.2s ease;
+}
+
+.sd-card:last-child {
+  margin-bottom: 0;
 }
 
 .sd-card-header {
@@ -419,7 +327,7 @@
 .sd-card-title {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 9px;
   font-family: var(--es-font-display);
   font-size: 1.02rem;
   font-weight: 700;
@@ -428,24 +336,27 @@
 }
 
 .sd-card-title svg {
-  color: var(--es-text-muted);
+  color: var(--es-c1);
 }
 
 .sd-card-link {
   font-size: 0.8rem;
   font-weight: 600;
-  color: var(--es-text-secondary);
+  color: var(--es-c1);
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 4px 8px;
-  border-radius: 6px;
-  transition: background 0.16s ease, color 0.16s ease;
+  padding: 4px 10px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.16s ease, border-color 0.16s ease;
 }
 
 .sd-card-link:hover {
-  background: var(--es-surface-muted);
-  color: var(--es-text-primary);
+  background: var(--es-prs);
+  border-color: color-mix(in srgb, var(--es-c1) 20%, transparent);
 }
 
 /* Exam List Item Rows */
@@ -457,9 +368,9 @@
   padding: 14px 16px;
   background: var(--es-surface);
   border: 1px solid var(--es-border);
-  border-radius: 11px;
+  border-radius: 12px;
   margin-bottom: 10px;
-  transition: border-color 0.16s ease, background 0.16s ease;
+  transition: border-color 0.16s ease, background 0.16s ease, transform 0.16s ease;
 }
 
 .sd-exam-item:last-child {
@@ -467,8 +378,9 @@
 }
 
 .sd-exam-item:hover {
-  border-color: var(--es-border-strong);
-  background: var(--es-surface-subtle);
+  border-color: color-mix(in srgb, var(--es-c1) 35%, var(--es-border));
+  background: var(--es-surface-hover);
+  transform: translateY(-1px);
 }
 
 .sd-exam-info-col {
@@ -488,12 +400,12 @@
 
 .sd-subject-tag {
   font-size: 0.69rem;
-  font-weight: 600;
-  color: var(--es-text-secondary);
-  background: var(--es-surface-muted);
-  border: 1px solid var(--es-border);
-  padding: 2px 7px;
-  border-radius: 5px;
+  font-weight: 700;
+  color: var(--es-c1);
+  background: var(--es-prs);
+  border: 1px solid color-mix(in srgb, var(--es-c1) 20%, transparent);
+  padding: 2px 8px;
+  border-radius: 6px;
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
@@ -508,8 +420,14 @@
   color: var(--es-text-primary);
   background: var(--es-surface-subtle);
   border: 1px solid var(--es-border);
-  padding: 2px 7px;
-  border-radius: 5px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  transition: border-color 0.16s ease, color 0.16s ease;
+}
+
+.sd-key-badge:hover {
+  border-color: var(--es-c1);
+  color: var(--es-c1);
 }
 
 .sd-proctor-indicator {
@@ -518,15 +436,15 @@
   gap: 4px;
   font-size: 0.69rem;
   font-weight: 600;
-  color: var(--es-text-muted);
-  background: var(--es-surface-subtle);
-  border: 1px solid var(--es-border);
-  padding: 2px 7px;
-  border-radius: 5px;
+  color: var(--es-good);
+  background: var(--es-goods);
+  border: 1px solid color-mix(in srgb, var(--es-good) 22%, transparent);
+  padding: 2px 8px;
+  border-radius: 6px;
 }
 
 .sd-exam-title {
-  font-size: 0.94rem;
+  font-size: 0.95rem;
   font-weight: 600;
   color: var(--es-text-primary);
   margin: 0;
@@ -549,12 +467,12 @@
 }
 
 .sd-btn-take-exam {
-  height: 35px;
-  padding: 0 14px;
-  background: var(--es-pr);
+  height: 36px;
+  padding: 0 15px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--es-pr) 88%, #ffffff), var(--es-pr));
   color: var(--es-onpr);
-  border: none;
-  border-radius: 8px;
+  border: 1px solid var(--es-pr);
+  border-radius: 9px;
   font-size: 0.8rem;
   font-weight: 600;
   display: inline-flex;
@@ -562,21 +480,22 @@
   gap: 6px;
   cursor: pointer;
   white-space: nowrap;
-  transition: transform 0.16s ease, background 0.16s ease;
+  box-shadow: 0 6px 14px -8px var(--es-pr);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
 }
 
 .sd-btn-take-exam:hover {
-  background: var(--es-pr-hover);
   transform: translateY(-1px);
+  box-shadow: 0 10px 20px -8px var(--es-pr);
 }
 
 .sd-btn-exam-outline {
-  height: 35px;
+  height: 36px;
   padding: 0 13px;
   background: var(--es-surface);
   color: var(--es-text-secondary);
   border: 1px solid var(--es-border);
-  border-radius: 8px;
+  border-radius: 9px;
   font-size: 0.8rem;
   font-weight: 600;
   display: inline-flex;
@@ -588,9 +507,108 @@
 }
 
 .sd-btn-exam-outline:hover {
-  border-color: var(--es-border-strong);
+  border-color: var(--es-c1);
+  color: var(--es-c1);
+  background: var(--es-prs);
+}
+
+/* Segmented Academic & Integrity Telemetry (Admin .pi-segmented-bar Parity) */
+.sd-segmented-bar {
+  display: flex;
+  height: 10px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--es-surface-subtle);
+  border: 1px solid var(--es-border);
+  margin: 4px 0 12px;
+  gap: 2px;
+}
+
+.sd-seg-completed {
+  background: var(--es-good);
+  height: 100%;
+  transition: width 0.6s ease;
+}
+
+.sd-seg-upcoming {
+  background: var(--es-gold);
+  height: 100%;
+  transition: width 0.6s ease;
+}
+
+.sd-seg-remaining {
+  background: var(--es-border-strong);
+  height: 100%;
+  opacity: 0.35;
+}
+
+.sd-seg-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 0.77rem;
+  color: var(--es-text-muted);
+  margin-bottom: 16px;
+}
+
+.sd-seg-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+}
+
+.sd-seg-legend i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.sd-metric-bars-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--es-border-subtle);
+}
+
+@media (max-width: 600px) {
+  .sd-metric-bars-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sd-metric-label-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  color: var(--es-text-muted);
+  margin-bottom: 6px;
+}
+
+.sd-metric-label-row b {
   color: var(--es-text-primary);
-  background: var(--es-surface-muted);
+  font-weight: 700;
+}
+
+.sd-metric-track {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--es-surface-subtle);
+  overflow: hidden;
+  border: 1px solid var(--es-border);
+}
+
+.sd-metric-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--es-pr), var(--es-c1));
+  transition: width 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sd-metric-fill.is-good {
+  background: linear-gradient(90deg, var(--es-good), #10b981);
 }
 
 /* Recent Result Rows */
@@ -602,10 +620,10 @@
   padding: 13px 15px;
   background: var(--es-surface-subtle);
   border: 1px solid var(--es-border);
-  border-radius: 11px;
+  border-radius: 12px;
   margin-bottom: 10px;
   cursor: pointer;
-  transition: all 0.16s ease;
+  transition: border-color 0.16s ease, background 0.16s ease, transform 0.16s ease;
 }
 
 .sd-result-item:last-child {
@@ -613,8 +631,9 @@
 }
 
 .sd-result-item:hover {
-  border-color: var(--es-border-strong);
-  background: var(--es-surface-muted);
+  border-color: color-mix(in srgb, var(--es-c1) 35%, var(--es-border));
+  background: var(--es-surface);
+  transform: translateY(-1px);
 }
 
 .sd-result-score-block {
@@ -634,40 +653,40 @@
 
 .sd-badge-pass {
   font-size: 0.69rem;
-  font-weight: 600;
-  padding: 2px 7px;
-  border-radius: 5px;
-  background: var(--es-success-50);
-  color: var(--es-success-700);
-  border: 1px solid var(--es-success-border);
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--es-goods);
+  color: var(--es-good);
+  border: 1px solid color-mix(in srgb, var(--es-good) 24%, transparent);
 }
 
 .sd-badge-eval {
   font-size: 0.69rem;
-  font-weight: 600;
-  padding: 2px 7px;
-  border-radius: 5px;
-  background: var(--es-warning-50);
-  color: var(--es-warning-700);
-  border: 1px solid var(--es-warning-border);
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--es-warns);
+  color: var(--es-warn);
+  border: 1px solid color-mix(in srgb, var(--es-warn) 26%, transparent);
 }
 
-/* ── 5. RIGHT RAIL CARDS (Clean Surface Parity, Zero Heavy Blobs) */
+/* ── 5. RIGHT RAIL CARDS ──────────────────────────────────────── */
 .sd-join-box {
-  background: var(--es-surface);
+  background: radial-gradient(360px 180px at 90% -40px, color-mix(in srgb, var(--es-c1) 10%, transparent), transparent 70%), var(--es-surface);
   border: 1px solid var(--es-border);
-  border-radius: 14px;
+  border-radius: 16px;
   padding: 20px;
   color: var(--es-text-primary);
   margin-bottom: 18px;
-  box-shadow: var(--es-shadow-xs);
+  box-shadow: var(--es-sh);
 }
 
 .sd-join-title {
   font-family: var(--es-font-display);
   font-size: 1rem;
   font-weight: 700;
-  margin: 0 0 5px;
+  margin: 0 0 6px;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -675,7 +694,7 @@
 }
 
 .sd-join-title svg {
-  color: var(--es-text-muted);
+  color: var(--es-c1);
 }
 
 .sd-join-desc {
@@ -688,16 +707,16 @@
 .sd-join-input-group {
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: 10px;
 }
 
 .sd-join-input {
   width: 100%;
-  height: 40px;
+  height: 41px;
   padding: 0 13px;
   background: var(--es-surface-subtle);
   border: 1px solid var(--es-border);
-  border-radius: 9px;
+  border-radius: 10px;
   color: var(--es-text-primary);
   font-family: var(--es-font-mono);
   font-size: 0.86rem;
@@ -706,7 +725,7 @@
   text-transform: uppercase;
   outline: none;
   box-sizing: border-box;
-  transition: border-color 0.16s ease, background 0.16s ease;
+  transition: border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
 }
 
 .sd-join-input::placeholder {
@@ -722,41 +741,14 @@
   box-shadow: var(--es-shadow-focus);
 }
 
-.sd-btn-join-submit {
-  width: 100%;
-  height: 39px;
-  background: var(--es-pr);
-  color: var(--es-onpr);
-  border: none;
-  border-radius: 9px;
-  font-size: 0.83rem;
-  font-weight: 600;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  transition: background 0.16s ease, transform 0.16s ease;
-}
-
-.sd-btn-join-submit:hover:not(:disabled) {
-  background: var(--es-pr-hover);
-  transform: translateY(-1px);
-}
-
-.sd-btn-join-submit:disabled {
-  opacity: 0.48;
-  cursor: not-allowed;
-}
-
 /* Pre-Flight Readiness Box */
 .sd-readiness-box {
   background: var(--es-surface);
   border: 1px solid var(--es-border);
-  border-radius: 14px;
+  border-radius: 16px;
   padding: 20px;
   margin-bottom: 18px;
-  box-shadow: var(--es-shadow-xs);
+  box-shadow: var(--es-sh);
 }
 
 .sd-readiness-header {
@@ -777,26 +769,26 @@
 }
 
 .sd-readiness-title svg {
-  color: var(--es-text-muted);
+  color: var(--es-c1);
 }
 
 .sd-readiness-tag {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 5px;
   font-size: 0.71rem;
-  font-weight: 600;
-  color: var(--es-success-700);
-  background: var(--es-success-50);
-  border: 1px solid var(--es-success-border);
-  padding: 2px 8px;
-  border-radius: 6px;
+  font-weight: 700;
+  color: var(--es-good);
+  background: var(--es-goods);
+  border: 1px solid color-mix(in srgb, var(--es-good) 24%, transparent);
+  padding: 3px 9px;
+  border-radius: 999px;
 }
 
 .sd-readiness-tag.is-warn {
-  color: var(--es-warning-700);
-  background: var(--es-warning-50);
-  border-color: var(--es-warning-border);
+  color: var(--es-warn);
+  background: var(--es-warns);
+  border-color: color-mix(in srgb, var(--es-warn) 26%, transparent);
 }
 
 .sd-check-list {
@@ -812,7 +804,7 @@
   padding: 9px 12px;
   background: var(--es-surface-subtle);
   border: 1px solid var(--es-border);
-  border-radius: 9px;
+  border-radius: 10px;
   font-size: 0.8rem;
 }
 
@@ -825,24 +817,24 @@
 }
 
 .sd-check-left svg {
-  color: var(--es-text-muted);
+  color: var(--es-c1);
 }
 
 .sd-check-status {
   font-size: 0.72rem;
-  font-weight: 600;
-  color: var(--es-success-700);
+  font-weight: 700;
+  color: var(--es-good);
 }
 
 .sd-check-status.is-warn {
-  color: var(--es-warning-700);
+  color: var(--es-warn);
 }
 
 .sd-readiness-diag-btn {
   width: 100%;
   margin-top: 12px;
-  height: 36px;
-  border-radius: 9px;
+  height: 38px;
+  border-radius: 10px;
   border: 1px solid var(--es-border);
   background: var(--es-surface-subtle);
   color: var(--es-text-primary);
@@ -857,15 +849,16 @@
 }
 
 .sd-readiness-diag-btn:hover {
-  background: var(--es-surface-muted);
-  border-color: var(--es-border-strong);
+  background: var(--es-prs);
+  border-color: color-mix(in srgb, var(--es-c1) 35%, var(--es-border));
+  color: var(--es-c1);
 }
 
 /* Rules & Guidelines Widget */
 .sd-rules-box {
   background: var(--es-surface-subtle);
   border: 1px dashed var(--es-border-strong);
-  border-radius: 14px;
+  border-radius: 16px;
   padding: 18px;
 }
 
@@ -880,7 +873,7 @@
 }
 
 .sd-rules-title svg {
-  color: var(--es-text-muted);
+  color: var(--es-gold);
 }
 
 .sd-rules-item {
@@ -897,26 +890,26 @@
   margin-bottom: 0;
 }
 
-/* Empty & Loading States */
+/* Empty State */
 .sd-empty-state {
   text-align: center;
   padding: 34px 20px;
   background: var(--es-surface-subtle);
   border: 1px dashed var(--es-border-strong);
-  border-radius: 11px;
+  border-radius: 12px;
 }
 
 .sd-empty-icon {
   width: 46px;
   height: 46px;
-  border-radius: 11px;
-  background: var(--es-surface);
-  border: 1px solid var(--es-border);
+  border-radius: 12px;
+  background: var(--es-prs);
+  border: 1px solid color-mix(in srgb, var(--es-c1) 20%, transparent);
   display: flex;
   align-items: center;
   justify-content: center;
   margin: 0 auto 12px;
-  color: var(--es-text-faint);
+  color: var(--es-c1);
 }
 
 .sd-empty-state h4 {
@@ -932,40 +925,87 @@
   margin: 0;
 }
 
-.sd-loading-wrap {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 80px 20px;
+/* ── 6. QUICK PORTAL NAVIGATION HUB (Admin .hubs Parity) ─────── */
+.sd-hubs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
   gap: 14px;
 }
 
-.sd-spinner {
-  width: 34px;
-  height: 34px;
-  border: 3px solid var(--es-border);
-  border-top-color: var(--es-text-primary);
-  border-radius: 50%;
-  animation: sd-spin 0.8s linear infinite;
+@media (max-width: 1080px) {
+  .sd-hubs {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
-@keyframes sd-spin {
-  to { transform: rotate(360deg); }
+@media (max-width: 580px) {
+  .sd-hubs {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sd-hub-card {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 15px 16px;
+  background: var(--es-surface);
+  border: 1px solid var(--es-border);
+  border-radius: 14px;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: var(--es-sh);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.sd-hub-card:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--es-c1) 35%, var(--es-border));
+  box-shadow: var(--es-shh);
+}
+
+.sd-hub-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.sd-hub-text b {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--es-text-primary);
+  line-height: 1.25;
+}
+
+.sd-hub-text span {
+  font-size: 0.74rem;
+  color: var(--es-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sd-hub-arrow {
+  color: var(--es-text-faint);
+  transition: transform 0.18s ease, color 0.18s ease;
+  flex-shrink: 0;
+}
+
+.sd-hub-card:hover .sd-hub-arrow {
+  color: var(--es-c1);
+  transform: translateX(3px);
 }
 
 @keyframes sd-pulse {
   0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.4; transform: scale(1.2); }
+  50% { opacity: 0.4; transform: scale(1.25); }
 }
 
 @media (max-width: 720px) {
   .sd-live-alert-card {
     flex-direction: column;
     align-items: flex-start;
-  }
-  .sd-hero-banner {
-    padding: 18px;
   }
   .sd-exam-item {
     flex-direction: column;

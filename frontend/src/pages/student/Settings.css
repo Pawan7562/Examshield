@@ -1,75 +1,33 @@
-/* ═══════════════════════════════════════════════════════════
-   Settings.css — Nexify Examina Proctoring Diagnostics & Config
-   Restrained Porcelain Light / Charcoal Obsidian Dark System
-   ═══════════════════════════════════════════════════════════ */
+/* ═══════════════════════════════════════════════════════════════
+   Settings.css — Nexify Examina Proctoring Diagnostics & Config (v6)
+   Open Editorial Header + Segmented Navigation + Midnight Cam Feed
+   ═══════════════════════════════════════════════════════════════ */
 
 .st-container {
   max-width: 1360px;
   margin: 0 auto;
   font-family: var(--es-font-ui, 'Inter', sans-serif);
   color: var(--es-text-primary);
-  animation: sdFadeIn 0.24s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.st-header-banner {
-  background: var(--es-surface);
-  border: 1px solid var(--es-border);
-  border-radius: 14px;
-  padding: 22px 26px;
-  margin-bottom: 18px;
-  box-shadow: var(--es-shadow-xs);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  flex-wrap: wrap;
-}
-
-.st-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--es-text-muted);
-  font-size: 0.74rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  margin-bottom: 6px;
-}
-
-.st-header-left h1 {
-  font-family: var(--es-font-display);
-  font-size: clamp(1.35rem, 2.2vw, 1.65rem);
-  font-weight: 700;
-  color: var(--es-text-primary);
-  margin: 0 0 5px;
-  letter-spacing: -0.025em;
-}
-
-.st-header-left p {
-  font-size: 0.86rem;
-  color: var(--es-text-muted);
-  margin: 0;
-}
-
-/* Horizontal Navigation Tabs */
+/* Segmented Horizontal Navigation Tabs (Admin .seg Parity) */
 .st-tabs-bar {
-  display: flex;
-  background: var(--es-surface);
+  display: inline-flex;
+  background: var(--es-surface-muted);
   border: 1px solid var(--es-border);
-  border-radius: 11px;
+  border-radius: 12px;
   padding: 4px;
   gap: 4px;
-  margin-bottom: 18px;
-  box-shadow: var(--es-shadow-xs);
+  margin-bottom: 20px;
+  box-shadow: var(--es-sh);
   flex-wrap: wrap;
 }
 
 .st-tab-btn {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 8px 14px;
+  padding: 8px 15px;
   border: none;
   border-radius: 8px;
   background: transparent;
@@ -81,13 +39,13 @@
 }
 
 .st-tab-btn:hover {
-  background: var(--es-surface-subtle);
   color: var(--es-text-primary);
 }
 
 .st-tab-btn.active {
-  background: var(--es-surface-muted);
-  color: var(--es-text-primary);
+  background: var(--es-surface);
+  color: var(--es-c1);
+  box-shadow: var(--es-sh);
 }
 
 /* Grid Cards */
@@ -102,17 +60,23 @@
   .st-diag-grid {
     grid-template-columns: 1fr;
   }
-  .st-header-banner {
-    padding: 18px;
+
+  .st-tabs-bar {
+    display: flex;
+    width: 100%;
+  }
+  .st-tab-btn {
+    flex: 1;
+    justify-content: center;
   }
 }
 
 .st-card {
   background: var(--es-surface);
   border: 1px solid var(--es-border);
-  border-radius: 14px;
+  border-radius: 16px;
   padding: 20px 22px;
-  box-shadow: var(--es-shadow-xs);
+  box-shadow: var(--es-sh);
 }
 
 .st-card-header {
@@ -136,40 +100,52 @@
 }
 
 .st-card-title svg {
-  color: var(--es-text-muted);
+  color: var(--es-c1);
 }
 
 .st-status-pill {
   font-size: 0.71rem;
-  font-weight: 600;
-  padding: 3px 9px;
+  font-weight: 700;
+  padding: 3px 10px;
   border-radius: 999px;
   display: inline-flex;
   align-items: center;
   gap: 5px;
 }
 
-.pill-ready { background: var(--es-success-50); color: var(--es-success-700); border: 1px solid var(--es-success-border); }
-.pill-idle { background: var(--es-surface-muted); color: var(--es-text-muted); border: 1px solid var(--es-border); }
-.pill-error { background: var(--es-danger-50); color: var(--es-danger-600); border: 1px solid var(--es-danger-border); }
+.pill-ready { background: var(--es-goods); color: var(--es-good); border: 1px solid color-mix(in srgb, var(--es-good) 24%, transparent); }
+.pill-idle { background: var(--es-prs); color: var(--es-c1); border: 1px solid color-mix(in srgb, var(--es-c1) 20%, transparent); }
+.pill-error { background: var(--es-bads); color: var(--es-bad); border: 1px solid color-mix(in srgb, var(--es-bad) 24%, transparent); }
+
+.pill-idle {
+  background: var(--es-surface-muted);
+  color: var(--es-text-muted);
+  border: 1px solid var(--es-border);
+}
+
+.pill-error {
+  background: var(--es-danger-50);
+  color: var(--es-danger-600);
+  border: 1px solid var(--es-danger-border);
+}
 
 .st-error-alert {
-  background: var(--es-danger-50);
-  border: 1px solid var(--es-danger-border);
-  border-radius: 9px;
+  background: var(--es-bads);
+  border: 1px solid color-mix(in srgb, var(--es-bad) 28%, transparent);
+  border-radius: 10px;
   padding: 10px 14px;
   margin-bottom: 14px;
   font-size: 0.81rem;
-  color: var(--es-danger-600);
+  color: var(--es-bad);
 }
 
 /* Camera Viewport */
 .st-camera-viewport {
   width: 100%;
   height: 235px;
-  background: #090a0f;
+  background: radial-gradient(420px 180px at 50% 0, rgba(37, 99, 235, 0.14), transparent 72%), #080d1a;
   border: 1px solid var(--es-border);
-  border-radius: 12px;
+  border-radius: 13px;
   position: relative;
   overflow: hidden;
   display: flex;
@@ -187,8 +163,8 @@
 
 .st-camera-overlay {
   position: absolute;
-  inset: 0;
-  border: 2px dashed rgba(255, 255, 255, 0.25);
+  inset: 14px;
+  border: 2px dashed rgba(96, 165, 250, 0.35);
   border-radius: 12px;
   pointer-events: none;
   display: flex;
@@ -199,7 +175,7 @@
 .st-camera-guide {
   width: 128px;
   height: 158px;
-  border: 2px solid rgba(255, 255, 255, 0.45);
+  border: 2px solid rgba(52, 211, 153, 0.55);
   border-radius: 50% 50% 45% 45%;
 }
 
@@ -208,7 +184,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  color: #a1a1aa;
+  color: #cbd5e1;
   gap: 10px;
   text-align: center;
   padding: 20px;
@@ -235,7 +211,7 @@
 
 .st-meter-fill {
   height: 100%;
-  background: linear-gradient(90deg, #059669 0%, #3f3f46 72%, #dc2626 100%);
+  background: linear-gradient(90deg, var(--es-good) 0%, var(--es-c1) 58%, var(--es-warn) 84%, var(--es-bad) 100%);
   border-radius: 6px;
   transition: width 0.08s ease;
 }
@@ -254,7 +230,7 @@
   padding: 10px 13px;
   background: var(--es-surface-subtle);
   border: 1px solid var(--es-border);
-  border-radius: 9px;
+  border-radius: 10px;
   font-size: 0.82rem;
 }
 
@@ -266,62 +242,68 @@
   gap: 8px;
 }
 
+.st-spec-name svg {
+  color: var(--es-c1);
+}
+
 .st-spec-val {
   color: var(--es-text-primary);
   font-weight: 600;
 }
 
 .st-spec-val.is-ok {
-  color: var(--es-success-700);
+  color: var(--es-good);
 }
 
 /* Buttons */
 .st-btn-primary {
-  height: 39px;
+  height: 40px;
   padding: 0 18px;
-  background: var(--es-pr);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--es-pr) 88%, #ffffff), var(--es-pr));
   color: var(--es-onpr);
-  border: none;
-  border-radius: 9px;
+  border: 1px solid var(--es-pr);
+  border-radius: 10px;
   font-size: 0.83rem;
   font-weight: 600;
   display: inline-flex;
   align-items: center;
   gap: 8px;
   cursor: pointer;
-  transition: transform 0.16s ease, background 0.16s ease;
+  box-shadow: 0 6px 14px -8px var(--es-pr);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
 }
 
 .st-btn-primary:hover {
-  background: var(--es-pr-hover);
   transform: translateY(-1px);
+  box-shadow: 0 10px 20px -8px var(--es-pr);
 }
 
 .st-btn-danger {
-  height: 39px;
+  height: 40px;
   padding: 0 18px;
-  background: var(--es-danger-50);
-  color: var(--es-danger-600);
-  border: 1px solid var(--es-danger-border);
-  border-radius: 9px;
+  background: var(--es-bads);
+  color: var(--es-bad);
+  border: 1px solid color-mix(in srgb, var(--es-bad) 26%, transparent);
+  border-radius: 10px;
   font-size: 0.83rem;
   font-weight: 600;
   display: inline-flex;
   align-items: center;
   gap: 8px;
   cursor: pointer;
-  transition: filter 0.16s ease;
+  transition: filter 0.16s ease, transform 0.16s ease;
 }
 
 .st-btn-danger:hover {
   filter: brightness(0.95);
+  transform: translateY(-1px);
 }
 
-/* Environmental Verification Card (Clean Architectural Parity) */
+/* Environmental Verification Card */
 .st-env-card {
-  background: var(--es-surface);
+  background: radial-gradient(460px 180px at 90% -40px, color-mix(in srgb, var(--es-c1) 8%, transparent), transparent 72%), var(--es-surface);
   border: 1px solid var(--es-border);
-  border-radius: 14px;
+  border-radius: 16px;
   padding: 20px 24px;
   color: var(--es-text-primary);
   display: flex;
@@ -329,7 +311,7 @@
   justify-content: space-between;
   gap: 20px;
   flex-wrap: wrap;
-  box-shadow: var(--es-shadow-xs);
+  box-shadow: var(--es-sh);
   margin-top: 6px;
 }
 
@@ -345,7 +327,7 @@
 }
 
 .st-env-info h3 svg {
-  color: var(--es-text-muted);
+  color: var(--es-c1);
 }
 
 .st-env-info p {
@@ -367,7 +349,7 @@
   background: var(--es-surface-subtle);
   border: 1px solid var(--es-border);
   padding: 6px 12px;
-  border-radius: 8px;
+  border-radius: 9px;
   display: flex;
   align-items: center;
   gap: 7px;
@@ -377,13 +359,13 @@
 }
 
 .st-env-chip svg {
-  color: var(--es-text-muted);
+  color: var(--es-c1);
 }
 
 .st-env-ping-btn {
   background: var(--es-surface-subtle);
   border: 1px solid var(--es-border);
-  border-radius: 8px;
+  border-radius: 9px;
   width: 34px;
   height: 34px;
   display: flex;
@@ -395,9 +377,9 @@
 }
 
 .st-env-ping-btn:hover {
-  background: var(--es-surface-muted);
-  border-color: var(--es-border-strong);
-  color: var(--es-text-primary);
+  background: var(--es-prs);
+  border-color: var(--es-c1);
+  color: var(--es-c1);
 }
 
 /* Preferences List */
@@ -406,15 +388,15 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 14px 16px;
+  padding: 15px 16px;
   background: var(--es-surface-subtle);
   border-radius: 12px;
   border: 1px solid var(--es-border);
 }
 
 .st-pref-row-info {
-  background: var(--es-surface-muted);
-  border-color: var(--es-border);
+  background: var(--es-prs);
+  border-color: color-mix(in srgb, var(--es-c1) 20%, transparent);
 }
 
 .st-pref-title {
@@ -428,7 +410,7 @@
 }
 
 .st-pref-title svg {
-  color: var(--es-text-muted);
+  color: var(--es-c1);
 }
 
 .st-pref-desc {
@@ -439,11 +421,11 @@
 
 .st-pref-badge {
   font-size: 0.73rem;
-  font-weight: 600;
-  color: var(--es-text-primary);
+  font-weight: 700;
+  color: var(--es-c1);
   background: var(--es-surface);
-  padding: 3px 9px;
-  border-radius: 6px;
-  border: 1px solid var(--es-border);
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 1px solid color-mix(in srgb, var(--es-c1) 24%, transparent);
   white-space: nowrap;
 }

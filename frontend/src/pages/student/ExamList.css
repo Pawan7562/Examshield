@@ -1,99 +1,81 @@
-/* ═══════════════════════════════════════════════════════════
-   ExamList.css — Nexify Examina My Assigned Examinations
-   Restrained Porcelain Light / Charcoal Obsidian Dark System
-   ═══════════════════════════════════════════════════════════ */
+/* ═══════════════════════════════════════════════════════════════
+   ExamList.css — Nexify Examina My Assigned Examinations (v6)
+   Open Editorial Header + 44px Metric Wells + Executive Card Grid
+   Unified with Admin ExamCenter.css & NexifyDashboardTheme.css
+   ═══════════════════════════════════════════════════════════════ */
 
 .el-container {
   max-width: 1360px;
   margin: 0 auto;
   font-family: var(--es-font-ui, 'Inter', sans-serif);
   color: var(--es-text-primary);
-  animation: sdFadeIn 0.24s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Header Banner */
-.el-header-banner {
+/* ── 3-Tile Executive Metric Strip (ExamCenter.css Parity) ───── */
+.el-metrics-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 780px) {
+  .el-metrics-strip {
+    grid-template-columns: 1fr;
+  }
+}
+
+.el-metric-card {
   background: var(--es-surface);
   border: 1px solid var(--es-border);
   border-radius: 14px;
-  padding: 22px 26px;
-  margin-bottom: 18px;
-  box-shadow: var(--es-shadow-xs);
+  padding: 16px 18px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  flex-wrap: wrap;
+  gap: 14px;
+  box-shadow: var(--es-sh);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
 }
 
-.el-header-left h1 {
-  font-family: var(--es-font-display);
-  font-size: clamp(1.35rem, 2.2vw, 1.65rem);
-  font-weight: 700;
-  color: var(--es-text-primary);
-  margin: 0 0 5px;
-  letter-spacing: -0.025em;
+.el-metric-card:hover {
+  transform: translateY(-1px);
+  border-color: color-mix(in srgb, var(--es-c1) 30%, var(--es-border));
+  box-shadow: var(--es-shh);
 }
 
-.el-header-left p {
-  font-size: 0.86rem;
+.el-metric-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.el-metric-lbl {
+  font-size: 0.77rem;
+  font-weight: 600;
   color: var(--es-text-muted);
-  margin: 0;
 }
 
-.el-stats-pills {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.el-stat-chip {
-  background: var(--es-surface-subtle);
-  border: 1px solid var(--es-border);
-  padding: 6px 13px;
-  border-radius: 9px;
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 0.79rem;
-  font-weight: 500;
-  color: var(--es-text-secondary);
-}
-
-.el-stat-chip.is-live {
-  background: var(--es-danger-50);
-  border-color: var(--es-danger-border);
-  color: var(--es-danger-600);
-}
-
-.el-stat-chip.is-live .el-stat-num {
-  color: var(--es-danger-600);
-}
-
-.el-stat-chip.is-done .el-stat-num {
-  color: var(--es-success-700);
-}
-
-.el-stat-num {
+.el-metric-val {
+  font-family: var(--es-font-display);
+  font-size: 1.48rem;
   font-weight: 700;
   color: var(--es-text-primary);
-  font-family: var(--es-font-display);
-  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
 }
 
-/* Search & Filter Toolbar */
+/* ── Search & Segmented Filter Toolbar ───────────────────────── */
 .el-controls-bar {
   background: var(--es-surface);
   border: 1px solid var(--es-border);
-  border-radius: 13px;
+  border-radius: 14px;
   padding: 10px 14px;
-  margin-bottom: 20px;
+  margin-bottom: 22px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
   flex-wrap: wrap;
-  box-shadow: var(--es-shadow-xs);
+  box-shadow: var(--es-sh);
 }
 
 .el-search-input-wrap {
@@ -113,20 +95,21 @@
 
 .el-search-input-wrap input {
   width: 100%;
-  height: 36px;
+  height: 38px;
   padding: 0 13px 0 36px;
   background: var(--es-surface-subtle);
   border: 1px solid var(--es-border);
-  border-radius: 8px;
+  border-radius: 9px;
   font-size: 0.84rem;
   color: var(--es-text-primary);
   outline: none;
-  transition: border-color 0.16s ease, background 0.16s ease;
+  transition: border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
 }
 
 .el-search-input-wrap input:focus {
   background: var(--es-surface);
   border-color: var(--es-border-focus);
+  box-shadow: var(--es-shadow-focus);
 }
 
 .el-search-input-wrap input::placeholder {
@@ -137,8 +120,8 @@
   display: flex;
   align-items: center;
   background: var(--es-surface-muted);
-  padding: 3px;
-  border-radius: 9px;
+  padding: 4px;
+  border-radius: 10px;
   border: 1px solid var(--es-border);
   gap: 3px;
   flex-wrap: wrap;
@@ -146,9 +129,9 @@
 
 .el-filter-btn {
   height: 30px;
-  padding: 0 12px;
+  padding: 0 13px;
   border: none;
-  border-radius: 6px;
+  border-radius: 7px;
   background: transparent;
   color: var(--es-text-muted);
   font-size: 0.79rem;
@@ -163,11 +146,11 @@
 
 .el-filter-btn.active {
   background: var(--es-surface);
-  color: var(--es-text-primary);
-  box-shadow: var(--es-shadow-xs);
+  color: var(--es-c1);
+  box-shadow: var(--es-sh);
 }
 
-/* Examinations Cards Grid */
+/* ── Examinations Cards Grid ─────────────────────────────────── */
 .el-cards-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
@@ -175,9 +158,6 @@
 }
 
 @media (max-width: 720px) {
-  .el-header-banner {
-    padding: 18px;
-  }
   .el-controls-bar {
     flex-direction: column;
     align-items: stretch;
@@ -190,19 +170,36 @@
 .el-card {
   background: var(--es-surface);
   border: 1px solid var(--es-border);
-  border-radius: 14px;
+  border-left: 3px solid var(--es-c1);
+  border-radius: 16px;
   padding: 20px;
-  box-shadow: var(--es-shadow-xs);
+  box-shadow: var(--es-sh);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
 }
 
+.el-card.is-live-card {
+  border-left-color: var(--es-bad);
+}
+
+.el-card.is-done-card {
+  border-left-color: var(--es-good);
+}
+
 .el-card:hover {
   transform: translateY(-2px);
-  border-color: var(--es-border-strong);
-  box-shadow: var(--es-shadow-md);
+  border-color: color-mix(in srgb, var(--es-c1) 35%, var(--es-border));
+  box-shadow: var(--es-shh);
+}
+
+.el-card.is-live-card:hover {
+  border-left-color: var(--es-bad);
+}
+
+.el-card.is-done-card:hover {
+  border-left-color: var(--es-good);
 }
 
 .el-card-top-bar {
@@ -215,12 +212,12 @@
 
 .el-subject-pill {
   font-size: 0.7rem;
-  font-weight: 600;
-  color: var(--es-text-secondary);
-  background: var(--es-surface-muted);
-  border: 1px solid var(--es-border);
-  padding: 2px 8px;
-  border-radius: 5px;
+  font-weight: 700;
+  color: var(--es-c1);
+  background: var(--es-prs);
+  border: 1px solid color-mix(in srgb, var(--es-c1) 20%, transparent);
+  padding: 2px 9px;
+  border-radius: 6px;
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
@@ -231,34 +228,47 @@
   gap: 5px;
   font-size: 0.69rem;
   font-weight: 700;
-  padding: 2px 8px;
-  border-radius: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 
+.el-live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--es-bad);
+  animation: elPulse 1.6s infinite;
+}
+
+@keyframes elPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(1.25); }
+}
+
 .status-live {
-  background: var(--es-danger-50);
-  color: var(--es-danger-600);
-  border: 1px solid var(--es-danger-border);
+  background: var(--es-bads);
+  color: var(--es-bad);
+  border: 1px solid color-mix(in srgb, var(--es-bad) 24%, transparent);
 }
 
 .status-upcoming {
-  background: var(--es-surface-subtle);
-  color: var(--es-text-primary);
-  border: 1px solid var(--es-border);
+  background: var(--es-golds);
+  color: var(--es-gold);
+  border: 1px solid color-mix(in srgb, var(--es-gold) 24%, transparent);
 }
 
 .status-completed {
-  background: var(--es-surface-muted);
-  color: var(--es-text-muted);
-  border: 1px solid var(--es-border);
+  background: var(--es-goods);
+  color: var(--es-good);
+  border: 1px solid color-mix(in srgb, var(--es-good) 24%, transparent);
 }
 
 .el-card-title {
   font-family: var(--es-font-display);
   font-size: 1.08rem;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--es-text-primary);
   margin: 0 0 10px;
   line-height: 1.35;
@@ -278,12 +288,13 @@
   color: var(--es-text-primary);
   margin-bottom: 14px;
   cursor: pointer;
-  transition: border-color 0.16s ease, background 0.16s ease;
+  transition: border-color 0.16s ease, color 0.16s ease, background 0.16s ease;
 }
 
 .el-key-chip:hover {
-  background: var(--es-surface-muted);
-  border-color: var(--es-border-strong);
+  background: var(--es-prs);
+  border-color: var(--es-c1);
+  color: var(--es-c1);
 }
 
 .el-card-meta-grid {
@@ -307,7 +318,7 @@
 }
 
 .el-meta-item svg {
-  color: var(--es-text-muted);
+  color: var(--es-c1);
   flex-shrink: 0;
 }
 
@@ -325,42 +336,43 @@
   align-items: center;
   gap: 5px;
   font-size: 0.73rem;
-  font-weight: 500;
-  color: var(--es-text-muted);
+  font-weight: 600;
+  color: var(--es-good);
 }
 
 .el-proctor-notice svg {
-  color: var(--es-success-700);
+  color: var(--es-good);
 }
 
 .el-btn-launch {
-  height: 35px;
-  padding: 0 15px;
-  background: var(--es-pr);
+  height: 36px;
+  padding: 0 16px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--es-pr) 88%, #ffffff), var(--es-pr));
   color: var(--es-onpr);
-  border: none;
-  border-radius: 8px;
+  border: 1px solid var(--es-pr);
+  border-radius: 9px;
   font-size: 0.8rem;
   font-weight: 600;
   display: inline-flex;
   align-items: center;
   gap: 6px;
   cursor: pointer;
-  transition: transform 0.16s ease, background 0.16s ease;
+  box-shadow: 0 6px 14px -8px var(--es-pr);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
 }
 
 .el-btn-launch:hover {
-  background: var(--es-pr-hover);
   transform: translateY(-1px);
+  box-shadow: 0 10px 20px -8px var(--es-pr);
 }
 
 .el-btn-secondary {
-  height: 35px;
-  padding: 0 13px;
+  height: 36px;
+  padding: 0 14px;
   background: var(--es-surface);
   border: 1px solid var(--es-border);
   color: var(--es-text-secondary);
-  border-radius: 8px;
+  border-radius: 9px;
   font-size: 0.8rem;
   font-weight: 600;
   display: inline-flex;
@@ -371,27 +383,27 @@
 }
 
 .el-btn-secondary:hover {
-  border-color: var(--es-border-strong);
-  color: var(--es-text-primary);
-  background: var(--es-surface-muted);
+  border-color: var(--es-c1);
+  color: var(--es-c1);
+  background: var(--es-prs);
 }
 
 .el-empty-box {
   background: var(--es-surface);
-  border: 1px solid var(--es-border);
-  border-radius: 14px;
+  border: 1px dashed var(--es-border-strong);
+  border-radius: 16px;
   padding: 54px 24px;
   text-align: center;
-  box-shadow: var(--es-shadow-xs);
+  box-shadow: var(--es-sh);
 }
 
 .el-empty-icon {
   width: 52px;
   height: 52px;
-  border-radius: 12px;
-  background: var(--es-surface-muted);
-  border: 1px solid var(--es-border);
-  color: var(--es-text-faint);
+  border-radius: 13px;
+  background: var(--es-prs);
+  border: 1px solid color-mix(in srgb, var(--es-c1) 20%, transparent);
+  color: var(--es-c1);
   display: flex;
   align-items: center;
   justify-content: center;

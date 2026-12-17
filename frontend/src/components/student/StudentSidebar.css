@@ -157,23 +157,26 @@
 }
 
 .sidebar-org-card:hover {
-  border-color: var(--es-border-strong);
+  border-color: color-mix(in srgb, var(--es-c1) 35%, var(--es-border));
+  background: var(--es-surface);
 }
 
 .sidebar-org-monogram {
   width: 34px;
   height: 34px;
   border-radius: 9px;
-  background: var(--es-surface);
-  border: 1px solid var(--es-border);
-  color: var(--es-text-primary);
+  background: linear-gradient(150deg, var(--es-pr), color-mix(in srgb, var(--es-pr) 58%, var(--es-c1)));
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #ffffff;
   display: grid;
   place-items: center;
-  font-family: var(--es-font-ui);
+  font-family: var(--es-font-display, var(--es-font-ui));
   font-size: 0.74rem;
   font-weight: 700;
   font-style: normal;
+  letter-spacing: -0.02em;
   flex-shrink: 0;
+  box-shadow: 0 4px 10px -4px color-mix(in srgb, var(--es-pr) 55%, transparent);
 }
 
 .sidebar-org-meta {
@@ -201,24 +204,24 @@
   text-overflow: ellipsis;
 }
 
-/* Proctor Readiness Pill (Restrained Hairline) */
+/* Proctor Readiness Pill (Emerald Executive Indicator) */
 .sidebar-proctor-status {
   margin: 8px 14px 4px;
-  padding: 7px 11px;
-  background: var(--es-surface-subtle);
-  border: 1px solid var(--es-border);
-  border-radius: 9px;
+  padding: 8px 11px;
+  background: var(--es-goods);
+  border: 1px solid color-mix(in srgb, var(--es-good) 24%, transparent);
+  border-radius: 10px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  color: var(--es-text-secondary);
+  color: var(--es-good);
   cursor: pointer;
-  transition: border-color 0.16s ease, background 0.16s ease;
+  transition: border-color 0.16s ease, background 0.16s ease, transform 0.16s ease;
 }
 
 .sidebar-proctor-status:hover {
-  border-color: var(--es-border-strong);
-  background: var(--es-surface-muted);
+  border-color: color-mix(in srgb, var(--es-good) 42%, transparent);
+  transform: translateY(-1px);
 }
 
 .proctor-status-indicator {
@@ -227,14 +230,14 @@
   gap: 8px;
   font-size: 0.75rem;
   font-weight: 600;
-  color: var(--es-text-secondary);
+  color: var(--es-good);
 }
 
 .proctor-status-dot {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--es-success-500);
+  background: var(--es-good);
   position: relative;
   flex-shrink: 0;
 }
@@ -315,7 +318,8 @@
   bottom: 7px;
   width: 3px;
   border-radius: 0 3px 3px 0;
-  background: var(--es-sidebar-active-glow);
+  background: var(--es-c1);
+  box-shadow: 0 0 8px var(--es-c1);
 }
 
 .nav-item-icon {
@@ -359,14 +363,15 @@
   width: 32px;
   height: 32px;
   border-radius: 9px;
-  background: var(--es-pr);
-  color: var(--es-onpr);
+  background: linear-gradient(140deg, var(--es-pr), var(--es-c1));
+  color: #ffffff;
   font-size: 0.78rem;
   font-weight: 700;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  box-shadow: 0 4px 10px -4px color-mix(in srgb, var(--es-pr) 50%, transparent);
 }
 
 .user-details-text {

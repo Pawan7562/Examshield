@@ -112,12 +112,23 @@ export default function ExamList() {
   if (loading) {
     return (
       <div className="el-container">
-        <div style={{ textAlign: 'center', padding: '80px 20px', color: 'var(--es-text-muted, #64748b)' }}>
-          <div style={{
-            width: 40, height: 40, border: '3px solid var(--es-border, #e2e8f0)', borderTopColor: '#1d4ed8',
-            borderRadius: '50%', animation: 'spin 0.8s linear infinite', margin: '0 auto 16px'
-          }} />
-          <p style={{ fontWeight: 600 }}>Loading Assigned Examinations...</p>
+        <header className="es-page-header">
+          <div style={{ flex: 1 }}>
+            <div className="es-sk-bar" style={{ width: 150, height: 14, marginBottom: 14 }} />
+            <div className="es-sk-bar" style={{ width: '44%', maxWidth: 340, height: 32, marginBottom: 10 }} />
+            <div className="es-sk-bar" style={{ width: '60%', maxWidth: 460, height: 16 }} />
+          </div>
+          <div className="es-sk-bar" style={{ width: 130, height: 40, borderRadius: 10 }} />
+        </header>
+        <div className="el-metrics-strip">
+          {[1, 2, 3].map(n => (
+            <div key={n} className="es-sk-bar" style={{ height: 84, borderRadius: 14 }} />
+          ))}
+        </div>
+        <div className="el-cards-grid">
+          {[1, 2, 3].map(n => (
+            <div key={n} className="es-sk-bar" style={{ height: 260, borderRadius: 16 }} />
+          ))}
         </div>
       </div>
     );
@@ -170,31 +181,66 @@ export default function ExamList() {
 
   return (
     <div className="el-container">
-      {/* ── Header Banner ── */}
-      <div className="el-header-banner">
-        <div className="el-header-left">
-          <h1>My Assigned Examinations</h1>
-          <p>View your scheduled institutional assessments, access keys, and proctoring requirements.</p>
+      {/* ── Open Editorial Header ── */}
+      <header className="es-page-header es-rise">
+        <div>
+          <div className="es-eyebrow">
+            <span className="es-eyebrow-dot" />
+            <span>Assessment Schedule</span>
+          </div>
+          <h1 className="es-page-title">My Assigned Examinations</h1>
+          <p className="es-page-subtitle">
+            View your scheduled institutional assessments, access keys, and AI proctoring requirements.
+          </p>
         </div>
 
-        <div className="el-stats-pills">
-          <div className="el-stat-chip">
-            <span>Total Enrolled:</span>
-            <span className="el-stat-num">{counts.total}</span>
+        <div className="es-page-actions">
+          <button
+            type="button"
+            className="es-btn"
+            onClick={loadExams}
+          >
+            <RefreshCw size={15} />
+            <span>Refresh Schedule</span>
+          </button>
+        </div>
+      </header>
+
+      {/* ── Executive 3-Metric Strip (44px Tinted Icon Wells) ── */}
+      <section className="el-metrics-strip es-rise es-d1">
+        <div className="el-metric-card">
+          <div className="es-metric-icon">
+            <FileText size={20} />
           </div>
-          <div className={`el-stat-chip ${counts.live > 0 ? 'is-live' : ''}`}>
-            <span>Live Now:</span>
-            <span className="el-stat-num">{counts.live}</span>
-          </div>
-          <div className="el-stat-chip is-done">
-            <span>Completed:</span>
-            <span className="el-stat-num">{counts.completed}</span>
+          <div className="el-metric-info">
+            <span className="el-metric-lbl">Total Enrolled</span>
+            <b className="el-metric-val es-tabular">{counts.total}</b>
           </div>
         </div>
-      </div>
+
+        <div className="el-metric-card">
+          <div className={`es-metric-icon ${counts.live > 0 ? 'bad' : 'gold'}`}>
+            <Play size={18} />
+          </div>
+          <div className="el-metric-info">
+            <span className="el-metric-lbl">Live Now</span>
+            <b className="el-metric-val es-tabular">{counts.live}</b>
+          </div>
+        </div>
+
+        <div className="el-metric-card">
+          <div className="es-metric-icon good">
+            <CheckCircle2 size={20} />
+          </div>
+          <div className="el-metric-info">
+            <span className="el-metric-lbl">Completed Papers</span>
+            <b className="el-metric-val es-tabular">{counts.completed}</b>
+          </div>
+        </div>
+      </section>
 
       {/* ── Search & Filter Controls ── */}
-      <div className="el-controls-bar">
+      <div className="el-controls-bar es-rise es-d2">
         <div className="el-search-input-wrap">
           <Search size={18} color="#94a3b8" />
           <input
@@ -254,7 +300,10 @@ export default function ExamList() {
             const examCode = exam.exam_code || exam.exam_key;
 
             return (
-              <div key={exam.id} className="el-card">
+              <div
+                key={exam.id}
+                className={`el-card ${startable ? 'is-live-card' : isCompleted ? 'is-done-card' : ''}`}
+              >
                 <div>
                   <div className="el-card-top-bar">
                     <span className="el-subject-pill">
@@ -263,7 +312,7 @@ export default function ExamList() {
 
                     {startable ? (
                       <span className="el-status-pill status-live">
-                        <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#dc2626' }} />
+                        <span className="el-live-dot" />
                         Live Now
                       </span>
                     ) : isCompleted ? (

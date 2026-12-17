@@ -33,7 +33,7 @@
   height: 100vh;
   display: flex;
   flex-direction: column;
-  background: var(--er-bg);
+  background: radial-gradient(900px 380px at 70% -120px, rgba(29, 78, 216, 0.055), transparent 70%), var(--er-bg);
   color: var(--er-text);
   font-family: var(--er-font);
   overflow: hidden;
@@ -239,9 +239,9 @@
 .er-btn-submit-exam {
   height: 38px;
   padding: 0 18px;
-  background: #0f172a;
-  border: none;
-  border-radius: 9px;
+  background: linear-gradient(180deg, #172554, #0b1329);
+  border: 1px solid #0b1329;
+  border-radius: 10px;
   color: #ffffff;
   font-size: 0.84rem;
   font-weight: 600;
@@ -249,14 +249,14 @@
   align-items: center;
   gap: 8px;
   cursor: pointer;
-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.16);
+  box-shadow: 0 6px 14px -6px rgba(11, 19, 41, 0.42);
   transition: all 0.18s ease;
 }
 
 .er-btn-submit-exam:hover {
-  background: #1e293b;
+  background: linear-gradient(180deg, #1e3a8a, #0b1329);
   transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.24);
+  box-shadow: 0 10px 20px -6px rgba(29, 78, 216, 0.42);
 }
 
 /* ═══════════════════════════════════════════════════════════
@@ -677,9 +677,9 @@
 .er-btn-save-next {
   padding: 0 22px;
   height: 40px;
-  background: #0f172a;
-  border: none;
-  border-radius: 9px;
+  background: linear-gradient(180deg, #172554, #0b1329);
+  border: 1px solid #0b1329;
+  border-radius: 10px;
   font-size: 0.86rem;
   font-weight: 600;
   color: #ffffff;
@@ -687,13 +687,13 @@
   align-items: center;
   gap: 8px;
   cursor: pointer;
-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.16);
+  box-shadow: 0 6px 14px -6px rgba(11, 19, 41, 0.42);
   transition: all 0.18s ease;
 }
 
 .er-btn-save-next:hover {
-  background: #1e293b;
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.24);
+  background: linear-gradient(180deg, #1e3a8a, #0b1329);
+  box-shadow: 0 10px 20px -6px rgba(29, 78, 216, 0.42);
   transform: translateY(-1px);
 }
 
@@ -904,7 +904,7 @@
 .er-modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(15, 23, 42, 0.65);
+  background: rgba(8, 13, 26, 0.65);
   backdrop-filter: blur(8px);
   z-index: 200;
   display: flex;
@@ -1004,14 +1004,14 @@
 .er-modal-btn-confirm {
   flex: 1.2;
   height: 42px;
-  background: #0f172a;
-  border: none;
-  border-radius: 9px;
+  background: linear-gradient(180deg, #172554, #0b1329);
+  border: 1px solid #0b1329;
+  border-radius: 10px;
   font-size: 0.88rem;
   font-weight: 600;
   color: #ffffff;
   cursor: pointer;
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.2);
+  box-shadow: 0 6px 14px -6px rgba(11, 19, 41, 0.45);
 }
 
 /* Security / Instructions Slide-over */
