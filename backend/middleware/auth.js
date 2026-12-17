@@ -41,7 +41,7 @@ const authenticate = async (req, res, next) => {
     if (decoded.role !== 'super_admin') {
       const governance = await getGovernanceSettings();
       if (governance.maintenance_mode) {
-        return res.status(503).json({
+        return res.status(403).json({
           success: false,
           code: 'MAINTENANCE_MODE',
           maintenance: true,

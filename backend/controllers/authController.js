@@ -123,7 +123,7 @@ exports.collegeRegister = async (req, res) => {
 
     const governance = await getGovernanceSettings();
     if (governance.maintenance_mode) {
-      return res.status(503).json({
+      return res.status(403).json({
         success: false,
         code: 'MAINTENANCE_MODE',
         maintenance: true,
@@ -262,7 +262,7 @@ exports.collegeLogin = async (req, res) => {
 
     const governance = await getGovernanceSettings();
     if (governance.maintenance_mode) {
-      return res.status(503).json({
+      return res.status(403).json({
         success: false,
         code: 'MAINTENANCE_MODE',
         maintenance: true,
@@ -347,7 +347,7 @@ exports.studentLogin = async (req, res) => {
   try {
     const governance = await getGovernanceSettings();
     if (governance.maintenance_mode) {
-      return res.status(503).json({
+      return res.status(403).json({
         success: false,
         code: 'MAINTENANCE_MODE',
         maintenance: true,
