@@ -1,5 +1,5 @@
-import React, { useState, useEffect, useMemo } from 'react';
-import { Outlet, NavLink, useNavigate, useLocation, Link } from 'react-router-dom';
+import React, { useState, useEffect, useRef } from 'react';
+import { Outlet, useNavigate, useLocation } from 'react-router-dom';
 import {
   LayoutDashboard,
   Building2,
@@ -10,13 +10,11 @@ import {
   Sliders,
   LogOut,
   Menu,
-  X,
   ExternalLink,
-  ChevronRight,
-  ChevronLeft,
   Search,
   Sun,
   Moon,
+  Plus,
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { ThemeProvider, useTheme } from '../../context/ThemeContext';
@@ -30,20 +28,33 @@ function SuperAdminShell() {
   const navigate = useNavigate();
   const location = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [collapsed, setCollapsed] = useState(false);
-  const [paletteOpen, setPaletteOpen] = useState(false);
-  const [paletteQuery, setPaletteQuery] = useState('');
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
+  const searchInputRef = useRef(null);
+
+  useEffect(() => {
+    const onScroll = () => setIsScrolled(window.scrollY > 8);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   useEffect(() => {
     const onKeyDown = (e) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      if (e.key === 'Escape') {
+        setMobileOpen(false);
+        if (document.activeElement === searchInputRef.current) {
+          searchInputRef.current?.blur();
+        }
+      }
+      if (
+        e.key === '/' &&
+        !e.metaKey &&
+        !e.ctrlKey &&
+        !e.altKey &&
+        !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)
+      ) {
         e.preventDefault();
-        setPaletteOpen((v) => !v);
-      } else if (e.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) {
-        e.preventDefault();
-        setPaletteOpen(true);
-      } else if (e.key === 'Escape') {
-        setPaletteOpen(false);
+        searchInputRef.current?.focus();
       }
     };
     window.addEventListener('keydown', onKeyDown);
@@ -56,229 +67,230 @@ function SuperAdminShell() {
     navigate('/super-admin/login');
   };
 
-  const getPageTitle = () => {
-    if (location.pathname.includes('/growth')) return 'SEO & Customer Acquisition';
-    if (location.pathname.includes('/enquiries')) return 'Institutional Leads Pipeline';
-    if (location.pathname.includes('/colleges')) return 'Multi-Tenant College Directory';
-    if (location.pathname.includes('/payments')) return 'Payments & Revenue Ledger';
-    if (location.pathname.includes('/audit-logs')) return 'Security Audit & Compliance';
-    if (location.pathname.includes('/settings')) return 'Platform Governance & Policies';
-    return 'Executive Overview';
+  const getBreadcrumb = () => {
+    const p = location.pathname;
+    if (p.includes('/colleges')) return { group: 'Command center', page: 'Tenants & onboarding' };
+    if (p.includes('/enquiries')) return { group: 'Pipeline & revenue', page: 'Institutional leads' };
+    if (p.includes('/growth')) return { group: 'Pipeline & revenue', page: 'SEO & growth engine' };
+    if (p.includes('/payments')) return { group: 'Pipeline & revenue', page: 'Payments & ledger' };
+    if (p.includes('/audit-logs')) return { group: 'Security & policy', page: 'Audit & compliance' };
+    if (p.includes('/settings')) return { group: 'Security & policy', page: 'Platform governance' };
+    return { group: 'Command center', page: 'Executive overview' };
   };
 
-  const navLinks = useMemo(() => [
-    { to: '/super-admin/dashboard', icon: LayoutDashboard, label: 'Executive Overview', badge: 'Live' },
-    { to: '/super-admin/colleges', icon: Building2, label: 'Tenants & Onboarding', badge: null },
-    { to: '/super-admin/enquiries', icon: Inbox, label: 'Institutional Leads', badge: 'CRM' },
-    { to: '/super-admin/growth', icon: TrendingUp, label: 'SEO & Growth Engine', badge: null },
-    { to: '/super-admin/payments', icon: CreditCard, label: 'Payments & Revenue', badge: null },
-    { to: '/super-admin/audit-logs', icon: ShieldCheck, label: 'Audit & Compliance', badge: null },
-    { to: '/super-admin/settings', icon: Sliders, label: 'Platform Governance', badge: null },
-  ], []);
+  const navGroups = [
+    {
+      title: 'Command center',
+      items: [
+        { to: '/super-admin/dashboard', icon: LayoutDashboard, label: 'Executive overview' },
+        { to: '/super-admin/colleges', icon: Building2, label: 'Tenants & onboarding' },
+      ],
+    },
+    {
+      title: 'Pipeline & revenue',
+      items: [
+        { to: '/super-admin/enquiries', icon: Inbox, label: 'Institutional leads' },
+        { to: '/super-admin/growth', icon: TrendingUp, label: 'SEO & growth engine' },
+        { to: '/super-admin/payments', icon: CreditCard, label: 'Payments & ledger' },
+      ],
+    },
+    {
+      title: 'Security & policy',
+      items: [
+        { to: '/super-admin/audit-logs', icon: ShieldCheck, label: 'Audit & compliance' },
+        { to: '/super-admin/settings', icon: Sliders, label: 'Platform governance' },
+      ],
+    },
+  ];
 
-  const filteredPalette = useMemo(() => {
-    const q = paletteQuery.trim().toLowerCase();
-    if (!q) return navLinks;
-    return navLinks.filter((item) => item.label.toLowerCase().includes(q));
-  }, [navLinks, paletteQuery]);
+  const isNavActive = (path) => {
+    if (path === '/super-admin/dashboard') {
+      return location.pathname === '/super-admin/dashboard' || location.pathname === '/super-admin';
+    }
+    return location.pathname.startsWith(path);
+  };
 
-  const initial = user?.name ? user.name.trim().slice(0, 2).toUpperCase() : 'SA';
+  const handleNav = (path) => {
+    navigate(path);
+    setMobileOpen(false);
+  };
+
+  const handleSearchSubmit = (e) => {
+    e.preventDefault();
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return;
+    if (q.includes('lead') || q.includes('enquir') || q.includes('crm') || q.includes('demo')) {
+      navigate('/super-admin/enquiries');
+    } else if (q.includes('seo') || q.includes('growth') || q.includes('keyword')) {
+      navigate('/super-admin/growth');
+    } else if (q.includes('pay') || q.includes('rev') || q.includes('mrr') || q.includes('ledger')) {
+      navigate('/super-admin/payments');
+    } else if (q.includes('audit') || q.includes('log') || q.includes('sec')) {
+      navigate('/super-admin/audit-logs');
+    } else if (q.includes('set') || q.includes('polic') || q.includes('config') || q.includes('gov')) {
+      navigate('/super-admin/settings');
+    } else if (q.includes('col') || q.includes('ten') || q.includes('onboard')) {
+      navigate('/super-admin/colleges');
+    } else {
+      navigate('/super-admin/dashboard');
+    }
+    setSearchQuery('');
+    searchInputRef.current?.blur();
+  };
+
+  const breadcrumb = getBreadcrumb();
+  const displayName = user?.name || 'Master Administrator';
+  const initials = displayName
+    .split(' ')
+    .filter(Boolean)
+    .map((w) => w[0])
+    .join('')
+    .slice(0, 2)
+    .toUpperCase() || 'SA';
 
   return (
     <div className="sa-layout">
-      {mobileOpen && (
-        <div
-          className="sa-sidebar-backdrop"
-          onClick={() => setMobileOpen(false)}
-          aria-hidden="true"
-        />
-      )}
+      <div
+        className="sa-scrim"
+        onClick={() => setMobileOpen(false)}
+        style={{ pointerEvents: mobileOpen ? 'auto' : 'none', opacity: mobileOpen ? 1 : 0 }}
+        aria-hidden="true"
+      />
 
-      {/* ──── SIDEBAR ──── */}
-      <aside className={`sa-sidebar ${collapsed ? 'collapsed' : ''} ${mobileOpen ? 'mobile-open' : ''}`}>
-        <div className="sa-sidebar-header">
-          <Link to="/super-admin/dashboard" className="sa-sidebar-brand" onClick={() => setMobileOpen(false)}>
-            <img src={logoImg} alt="Nexify Examina Logo" className="sa-brand-logo" />
-            {!collapsed && (
-              <div className="sa-brand-text-stack">
-                <span className="sa-brand-title">
-                  Nexify<span>Examina</span>
-                </span>
-                <span className="sa-brand-badge">
-                  <span className="sa-pulse-bullet" />
-                  ROOT CONSOLE
-                </span>
-              </div>
-            )}
-          </Link>
-
-          <button
-            type="button"
-            className="sa-collapse-btn"
-            onClick={() => setCollapsed((c) => !c)}
-            title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-            aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-          >
-            {collapsed ? <ChevronRight size={15} /> : <ChevronLeft size={15} />}
-          </button>
+      {/* ──── SIDEBAR (Exact AdminSidebar Executive v6 Architecture) ──── */}
+      <aside className={`sa-side ${mobileOpen ? 'open' : ''}`} aria-label="Super Admin navigation">
+        <div className="sa-brand" onClick={() => handleNav('/super-admin/dashboard')}>
+          <img src={logoImg} alt="Nexify Examina" className="sa-brand-logo-img" />
+          <div>
+            <b>Nexify Examina</b>
+            <small>Root governance</small>
+          </div>
         </div>
 
-        <nav className="sa-nav">
-          {!collapsed && <div className="sa-nav-section-title">GOVERNANCE &amp; OVERSIGHT</div>}
-          {navLinks.map((item) => {
-            const Icon = item.icon;
-            return (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                className={({ isActive }) => `sa-nav-item ${isActive ? 'active' : ''}`}
-                onClick={() => setMobileOpen(false)}
-                title={collapsed ? item.label : undefined}
-              >
-                <Icon />
-                {!collapsed && <span>{item.label}</span>}
-                {!collapsed && item.badge && <span className="sa-nav-badge">{item.badge}</span>}
-              </NavLink>
-            );
-          })}
+        <div className="sa-org">
+          <i>{initials}</i>
+          <div>
+            <b>{displayName}</b>
+            <small>Super admin · Global root</small>
+          </div>
+        </div>
 
-          {!collapsed && (
-            <div className="sa-cluster-box">
-              <div className="sa-cluster-header">
-                <span>SYSTEM CLUSTER</span>
-                <span className="sa-pulse-bullet" />
-              </div>
-              <div className="sa-cluster-row">
-                <span>PostgreSQL</span>
-                <span className="sa-cluster-val">Connected</span>
-              </div>
-              <div className="sa-cluster-row">
-                <span>AI Proctoring</span>
-                <span className="sa-cluster-val">1080p Mesh</span>
-              </div>
-            </div>
-          )}
+        <nav className="sa-nav-scroll">
+          {navGroups.map((group) => (
+            <React.Fragment key={group.title}>
+              <div className="sa-grp">{group.title}</div>
+              {group.items.map((item) => {
+                const Icon = item.icon;
+                const on = isNavActive(item.to);
+                return (
+                  <button
+                    key={item.to}
+                    type="button"
+                    className={`sa-nav ${on ? 'on' : ''}`}
+                    onClick={() => handleNav(item.to)}
+                  >
+                    <Icon size={18} strokeWidth={1.75} />
+                    <span>{item.label}</span>
+                  </button>
+                );
+              })}
+            </React.Fragment>
+          ))}
         </nav>
 
-        <div className="sa-sidebar-footer">
-          <div className="sa-sidebar-user">
-            <div className="sa-user-avatar">{initial}</div>
-            {!collapsed && (
-              <div className="sa-user-info">
-                <span className="sa-user-name">{user?.name || 'Master Admin'}</span>
-                <span className="sa-user-role">SUPER ADMINISTRATOR</span>
-              </div>
-            )}
-          </div>
-
-          <button type="button" onClick={handleLogout} className="sa-logout-btn" title="Sign Out">
-            <LogOut size={15} />
-            {!collapsed && <span>Sign Out</span>}
-          </button>
+        <div className="sa-ai-st">
+          <span className="sa-dot" />
+          Platform mesh online
         </div>
+
+        <button type="button" className="sa-so" onClick={handleLogout}>
+          <LogOut size={16} strokeWidth={1.75} />
+          <span>Sign out root console</span>
+        </button>
       </aside>
 
-      {/* ──── MAIN CONTENT CONTAINER ──── */}
-      <div className={`sa-main ${collapsed ? 'expanded' : ''}`}>
-        <header className="sa-topbar">
-          <div className="sa-topbar-left">
-            <button
-              type="button"
-              className="sa-mobile-toggle"
-              onClick={() => setMobileOpen(!mobileOpen)}
-              aria-label="Toggle navigation"
-            >
-              {mobileOpen ? <X size={20} /> : <Menu size={20} />}
-            </button>
+      {/* ──── MAIN SHELL & GLASSMORPHIC TOPBAR ──── */}
+      <div className="sa-main">
+        <header className={`sa-top ${isScrolled ? 'sc' : ''}`}>
+          <button
+            type="button"
+            className="sa-ib sa-menu-btn"
+            aria-label="Open navigation"
+            onClick={() => setMobileOpen((prev) => !prev)}
+          >
+            <Menu size={18} />
+          </button>
 
-            <div className="sa-breadcrumbs">
-              <span>Root Governance</span>
-              <ChevronRight size={14} />
-              <span className="sa-breadcrumb-current">{getPageTitle()}</span>
-            </div>
+          <div className="sa-crumb">
+            <span>{breadcrumb.group}</span>
+            <span className="sa-crumb-sep" aria-hidden="true">›</span>
+            <b>{breadcrumb.page}</b>
           </div>
+
+          <div className="sa-sp" />
+
+          <form onSubmit={handleSearchSubmit} style={{ margin: 0, padding: 0 }}>
+            <label className="sa-search">
+              <Search size={15} />
+              <input
+                ref={searchInputRef}
+                placeholder="Jump to colleges, leads, logs..."
+                aria-label="Quick navigation search"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+              />
+              <kbd title="Press / to search">/</kbd>
+            </label>
+          </form>
 
           <button
             type="button"
-            className="sa-topbar-search"
-            onClick={() => setPaletteOpen(true)}
+            className="sa-top-cta"
+            onClick={() => navigate('/super-admin/colleges')}
+            title="Manage institutional directory & approvals"
           >
-            <Search size={15} />
-            <span>Jump to tenant tools, logs, revenue...</span>
-            <kbd>/</kbd>
+            <Plus size={15} />
+            <span>Onboard Tenant</span>
           </button>
 
-          <div className="sa-topbar-right">
-            <div className="sa-health-pill">
-              <span className="sa-pulse-bullet" />
-              <span>Mesh Operational</span>
-            </div>
+          <button
+            type="button"
+            className="sa-ib"
+            aria-label="Toggle theme"
+            onClick={toggleTheme}
+            title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+          >
+            {theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
+          </button>
 
-            <button
-              type="button"
-              className="sa-icon-top-btn"
-              onClick={toggleTheme}
-              title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-              aria-label="Toggle color theme"
-            >
-              {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
-            </button>
+          <a
+            href="/"
+            target="_blank"
+            rel="noreferrer"
+            className="sa-ib"
+            title="Open public website"
+            aria-label="Open public website"
+          >
+            <ExternalLink size={16} />
+          </a>
 
-            <Link to="/" target="_blank" rel="noreferrer" className="sa-public-link" title="Visit Public Landing Page">
-              <span>Live Site</span>
-              <ExternalLink size={13} />
-            </Link>
-          </div>
+          <button
+            type="button"
+            className="sa-me-pill"
+            onClick={() => navigate('/super-admin/settings')}
+            title={`Signed in as ${displayName}`}
+          >
+            <span className="sa-me">{initials}</span>
+            <span className="sa-me-meta">
+              <b>Root</b>
+            </span>
+          </button>
         </header>
 
         <main className="sa-content">
           <Outlet />
         </main>
       </div>
-
-      {/* ──── COMMAND PALETTE MODAL ──── */}
-      {paletteOpen && (
-        <div className="sa-modal-backdrop" onClick={() => setPaletteOpen(false)}>
-          <div className="sa-palette" onClick={(e) => e.stopPropagation()}>
-            <div className="sa-palette-head">
-              <Search size={16} style={{ color: 'var(--sa-c1)' }} />
-              <input
-                type="text"
-                autoFocus
-                placeholder="Jump to Super Admin console section..."
-                value={paletteQuery}
-                onChange={(e) => setPaletteQuery(e.target.value)}
-              />
-              <button type="button" className="sa-modal-close" onClick={() => setPaletteOpen(false)}>
-                <X size={15} />
-              </button>
-            </div>
-            <div className="sa-palette-list">
-              {filteredPalette.map((item) => {
-                const Icon = item.icon;
-                return (
-                  <button
-                    key={item.to}
-                    type="button"
-                    className="sa-palette-item"
-                    onClick={() => {
-                      navigate(item.to);
-                      setPaletteOpen(false);
-                      setPaletteQuery('');
-                    }}
-                  >
-                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 10 }}>
-                      <Icon size={15} />
-                      <span>{item.label}</span>
-                    </span>
-                    <ChevronRight size={14} />
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 }
