@@ -274,10 +274,10 @@ export default function StudentResults() {
       {/* Header Banner */}
       <div className="rs-header-banner">
         <div className="rs-header-left">
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: '#1d4ed8', fontSize: '0.82rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '6px' }}>
-            <Award size={15} /> Official Transcripts
+          <div className="rs-eyebrow">
+            <Award size={14} /> Official Transcripts
           </div>
-          <h1>Examination Performance & Records</h1>
+          <h1>Examination Performance &amp; Records</h1>
           <p>Review comprehensive grading breakdowns, proctoring integrity scores, and certified academic credentials.</p>
         </div>
 
@@ -290,7 +290,7 @@ export default function StudentResults() {
               published.forEach(r => downloadResultPDF(r));
             }}
           >
-            <Download size={16} color="#1d4ed8" /> Batch Export All
+            <Download size={15} /> Batch Export All
           </button>
         </div>
       </div>
@@ -298,7 +298,7 @@ export default function StudentResults() {
       {/* Instant Result by Key Card */}
       <div className="rs-lookup-card">
         <div className="rs-lookup-info">
-          <h3><Sparkles size={17} color="#60a5fa" /> Instant Certificate & Transcript Lookup</h3>
+          <h3><Sparkles size={16} /> Instant Certificate &amp; Transcript Lookup</h3>
           <p>Have an Exam Access Key? Retrieve and download your official evaluated score card in seconds.</p>
         </div>
         <div className="rs-lookup-form">
@@ -320,46 +320,42 @@ export default function StudentResults() {
         </div>
       </div>
 
-      {/* KPI Stats Row */}
+      {/* Unified KPI Strip */}
       <div className="rs-stats-row">
         <div className="rs-stat-box">
-          <div>
-            <div className="rs-stat-num">{stats.total}</div>
-            <div className="rs-stat-lbl">Assessments Completed</div>
+          <div className="rs-stat-top">
+            <span className="rs-stat-lbl"><Trophy size={14} /> Completed</span>
+            <span className="rs-stat-tag">Total</span>
           </div>
-          <div className="rs-stat-icon is-cobalt">
-            <Trophy size={19} />
-          </div>
+          <div className="rs-stat-num">{stats.total}</div>
+          <div className="rs-stat-sub">Assessments recorded</div>
         </div>
 
         <div className="rs-stat-box">
-          <div>
-            <div className="rs-stat-num is-emerald">{stats.passed}</div>
-            <div className="rs-stat-lbl">Passed & Cleared</div>
+          <div className="rs-stat-top">
+            <span className="rs-stat-lbl"><CheckCircle2 size={14} /> Cleared</span>
+            <span className="rs-stat-tag is-ok">Verified</span>
           </div>
-          <div className="rs-stat-icon is-emerald">
-            <CheckCircle2 size={19} />
-          </div>
+          <div className="rs-stat-num is-emerald">{stats.passed}</div>
+          <div className="rs-stat-sub">Passed evaluations</div>
         </div>
 
         <div className="rs-stat-box">
-          <div>
-            <div className="rs-stat-num is-cobalt">{stats.averageScore}%</div>
-            <div className="rs-stat-lbl">Overall Academic Average</div>
+          <div className="rs-stat-top">
+            <span className="rs-stat-lbl"><TrendingUp size={14} /> Average</span>
+            <span className="rs-stat-tag">Gradebook</span>
           </div>
-          <div className="rs-stat-icon is-cobalt">
-            <TrendingUp size={19} />
-          </div>
+          <div className="rs-stat-num">{stats.averageScore}%</div>
+          <div className="rs-stat-sub">Overall academic score</div>
         </div>
 
         <div className="rs-stat-box">
-          <div>
-            <div className="rs-stat-num is-amber">{stats.pending}</div>
-            <div className="rs-stat-lbl">Pending Final Audit</div>
+          <div className="rs-stat-top">
+            <span className="rs-stat-lbl"><Clock size={14} /> Pending Audit</span>
+            <span className="rs-stat-tag">Queue</span>
           </div>
-          <div className="rs-stat-icon is-amber">
-            <Clock size={19} />
-          </div>
+          <div className="rs-stat-num is-amber">{stats.pending}</div>
+          <div className="rs-stat-sub">Awaiting release</div>
         </div>
       </div>
 

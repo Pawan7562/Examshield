@@ -318,58 +318,60 @@ export default function StudentDashboard() {
         {/* Metric 1 */}
         <div className="sd-stat-card">
           <div className="sd-stat-body">
-            <span className="sd-stat-label">Assigned Exams</span>
+            <div className="sd-stat-top">
+              <span className="sd-stat-label">
+                <BookOpen size={14} /> Assigned Exams
+              </span>
+              <span className="sd-stat-pill">Schedule</span>
+            </div>
             <span className="sd-stat-value">{totalExams}</span>
-            <span className="sd-stat-subtext">
-              <BookOpen size={13} color="var(--es-primary-600, #1d4ed8)" /> Registered modules
-            </span>
-          </div>
-          <div className="sd-stat-icon-wrap icon-blue">
-            <BookOpen size={20} />
+            <span className="sd-stat-subtext">Registered assessment modules</span>
           </div>
         </div>
 
         {/* Metric 2 */}
         <div className="sd-stat-card">
           <div className="sd-stat-body">
-            <span className="sd-stat-label">Completed Tests</span>
+            <div className="sd-stat-top">
+              <span className="sd-stat-label">
+                <Award size={14} /> Completed Tests
+              </span>
+              <span className="sd-stat-pill is-ok">Verified</span>
+            </div>
             <span className="sd-stat-value">{completedExams}</span>
-            <span className="sd-stat-subtext">
-              <CheckCircle2 size={13} color="var(--es-success-700, #047857)" /> Submitted & graded
-            </span>
-          </div>
-          <div className="sd-stat-icon-wrap icon-green">
-            <Award size={20} />
+            <span className="sd-stat-subtext">Submitted &amp; logged</span>
           </div>
         </div>
 
         {/* Metric 3 */}
         <div className="sd-stat-card">
           <div className="sd-stat-body">
-            <span className="sd-stat-label">Academic Average</span>
+            <div className="sd-stat-top">
+              <span className="sd-stat-label">
+                <TrendingUp size={14} /> Academic Average
+              </span>
+              <span className="sd-stat-pill">Gradebook</span>
+            </div>
             <span className="sd-stat-value">{averageScore}%</span>
             <span className="sd-stat-subtext">
-              <TrendingUp size={13} color="var(--es-primary-600, #1d4ed8)" />
               {averageScore >= 75 ? 'Distinction Tier' : averageScore >= 50 ? 'First Class' : averageScore > 0 ? 'Passing' : 'Pending Evaluation'}
             </span>
-          </div>
-          <div className="sd-stat-icon-wrap icon-slate">
-            <TrendingUp size={20} />
           </div>
         </div>
 
         {/* Metric 4 */}
         <div className="sd-stat-card">
           <div className="sd-stat-body">
-            <span className="sd-stat-label">Success Rate</span>
+            <div className="sd-stat-top">
+              <span className="sd-stat-label">
+                <Target size={14} /> Success Rate
+              </span>
+              <span className="sd-stat-pill">Integrity</span>
+            </div>
             <span className="sd-stat-value">{passRate}%</span>
             <span className="sd-stat-subtext">
-              <Target size={13} color="var(--es-primary-600, #1d4ed8)" />
-              {results.filter(r => r.status === 'pass' || (Number(r.percentage) >= 40)).length} passed papers
+              {results.filter(r => r.status === 'pass' || (Number(r.percentage) >= 40)).length} cleared papers
             </span>
-          </div>
-          <div className="sd-stat-icon-wrap icon-cobalt">
-            <Target size={20} />
           </div>
         </div>
       </section>
@@ -384,7 +386,7 @@ export default function StudentDashboard() {
           <div className="sd-card">
             <div className="sd-card-header">
               <h2 className="sd-card-title">
-                <Calendar size={20} color="#1d4ed8" />
+                <Calendar size={18} />
                 <span>Scheduled Assessments</span>
               </h2>
               <button
@@ -487,8 +489,8 @@ export default function StudentDashboard() {
           <div className="sd-card">
             <div className="sd-card-header">
               <h2 className="sd-card-title">
-                <Trophy size={19} color="var(--es-primary-600, #1d4ed8)" />
-                <span>Recent Results & Transcripts</span>
+                <Trophy size={18} />
+                <span>Recent Results &amp; Transcripts</span>
               </h2>
               <button
                 onClick={() => navigate('/student/results')}
@@ -605,7 +607,7 @@ export default function StudentDashboard() {
           <div className="sd-readiness-box">
             <div className="sd-readiness-header">
               <div className="sd-readiness-title">
-                <ShieldCheck size={18} color="#1d4ed8" />
+                <ShieldCheck size={17} />
                 <span>Pre-Flight Readiness</span>
               </div>
               <span className={`sd-readiness-tag ${hwStatus.allReady ? '' : 'is-warn'}`}>
@@ -616,8 +618,8 @@ export default function StudentDashboard() {
             <div className="sd-check-list">
               <div className="sd-check-item">
                 <div className="sd-check-left">
-                  <Camera size={16} color="#1d4ed8" />
-                  <span>WebCam & AI Vision</span>
+                  <Camera size={15} />
+                  <span>WebCam &amp; AI Vision</span>
                 </div>
                 <span className={`sd-check-status ${hwStatus.camera === 'Blocked' || hwStatus.camera === 'Not Detected' ? 'is-warn' : ''}`}>
                   {hwStatus.camera}
@@ -626,8 +628,8 @@ export default function StudentDashboard() {
 
               <div className="sd-check-item">
                 <div className="sd-check-left">
-                  <Mic size={16} color="#1d4ed8" />
-                  <span>Audio & Microphone</span>
+                  <Mic size={15} />
+                  <span>Audio &amp; Microphone</span>
                 </div>
                 <span className={`sd-check-status ${hwStatus.mic === 'Blocked' || hwStatus.mic === 'Not Detected' ? 'is-warn' : ''}`}>
                   {hwStatus.mic}
@@ -636,7 +638,7 @@ export default function StudentDashboard() {
 
               <div className="sd-check-item">
                 <div className="sd-check-left">
-                  <Monitor size={16} color="#1d4ed8" />
+                  <Monitor size={15} />
                   <span>Fullscreen Security</span>
                 </div>
                 <span className={`sd-check-status ${hwStatus.fullscreen === 'Restricted' ? 'is-warn' : ''}`}>
@@ -646,7 +648,7 @@ export default function StudentDashboard() {
 
               <div className="sd-check-item">
                 <div className="sd-check-left">
-                  <Wifi size={16} color="#1d4ed8" />
+                  <Wifi size={15} />
                   <span>Network Connection</span>
                 </div>
                 <span className={`sd-check-status ${hwStatus.network === 'Offline' ? 'is-warn' : ''}`}>
@@ -668,7 +670,7 @@ export default function StudentDashboard() {
           {/* Examination Protocol Guidelines */}
           <div className="sd-rules-box">
             <div className="sd-rules-title">
-              <AlertCircle size={16} color="#1d4ed8" />
+              <AlertCircle size={15} />
               <span>Assessment Protocol</span>
             </div>
             <div className="sd-rules-item">

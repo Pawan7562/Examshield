@@ -196,7 +196,7 @@ const ChangePassword = () => {
             transition: 'all 0.2s'
           }}
         >
-          <Lock size={16} color={activeMode === 'change' ? '#1d4ed8' : '#64748b'} />
+          <Lock size={15} color={activeMode === 'change' ? 'var(--es-text-primary, #09090b)' : 'var(--es-text-muted, #71717a)'} />
           Change Password
         </button>
 
@@ -205,23 +205,23 @@ const ChangePassword = () => {
           onClick={() => setActiveMode('forgot')}
           style={{
             flex: 1,
-            padding: '10px 16px',
+            padding: '9px 14px',
             border: 'none',
             borderRadius: '8px',
-            fontSize: '0.88rem',
-            fontWeight: 700,
+            fontSize: '0.85rem',
+            fontWeight: 600,
             cursor: 'pointer',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
             gap: '8px',
             background: activeMode === 'forgot' ? 'var(--es-surface, #ffffff)' : 'transparent',
-            color: activeMode === 'forgot' ? 'var(--es-text-primary, #0f172a)' : 'var(--es-text-muted, #64748b)',
-            boxShadow: activeMode === 'forgot' ? '0 2px 6px rgba(0,0,0,0.06)' : 'none',
-            transition: 'all 0.2s'
+            color: activeMode === 'forgot' ? 'var(--es-text-primary, #09090b)' : 'var(--es-text-muted, #71717a)',
+            boxShadow: activeMode === 'forgot' ? '0 1px 3px rgba(0,0,0,0.08)' : 'none',
+            transition: 'all 0.16s'
           }}
         >
-          <HelpCircle size={16} color={activeMode === 'forgot' ? '#1d4ed8' : '#64748b'} />
+          <HelpCircle size={15} color={activeMode === 'forgot' ? 'var(--es-text-primary, #09090b)' : 'var(--es-text-muted, #71717a)'} />
           Forgot Password / Admin Reset
         </button>
       </div>
@@ -366,7 +366,7 @@ const ChangePassword = () => {
       ) : (
         <div>
           <div className="change-password-header">
-            <div className="change-password-icon" style={{ background: 'linear-gradient(150deg, #0b1329 0%, #1d4ed8 100%)' }}>
+            <div className="change-password-icon" style={{ background: 'var(--es-pr, #0f172a)' }}>
               <Building2 className="w-6 h-6" />
             </div>
             <div className="change-password-title">
@@ -449,14 +449,14 @@ const ChangePassword = () => {
           {/* Past Requests Section */}
           <div style={{ marginTop: '32px', borderTop: '1px solid var(--es-border, #e2e8f0)', paddingTop: '24px' }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px' }}>
-              <h3 style={{ fontSize: '1rem', fontWeight: 800, color: 'var(--es-text-primary, #0f172a)', margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <Clock size={16} color="#1d4ed8" />
+              <h3 style={{ fontSize: '0.96rem', fontWeight: 700, color: 'var(--es-text-primary, #09090b)', margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <Clock size={15} color="var(--es-text-muted, #71717a)" />
                 Your Password Assistance Requests
               </h3>
               <button
                 type="button"
                 onClick={fetchMyRequests}
-                style={{ background: 'none', border: 'none', color: '#1d4ed8', fontSize: '0.82rem', fontWeight: 600, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px' }}
+                style={{ background: 'none', border: 'none', color: 'var(--es-text-secondary, #3f3f46)', fontSize: '0.8rem', fontWeight: 600, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px' }}
               >
                 <RefreshCw size={13} className={requestsLoading ? 'spin' : ''} />
                 Refresh

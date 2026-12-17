@@ -116,8 +116,8 @@ export default function Profile() {
       {/* Header Banner */}
       <div className="pf-header-banner">
         <div className="pf-header-left">
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: '#1d4ed8', fontSize: '0.82rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '6px' }}>
-            <Fingerprint size={16} /> Verified Candidate Identity
+          <div className="pf-eyebrow">
+            <Fingerprint size={14} /> Verified Candidate Identity
           </div>
           <h1>Candidate Records & Credentials</h1>
           <p>Institutional registration details, biometric verification clearance, and account access controls.</p>
@@ -184,7 +184,7 @@ export default function Profile() {
             </div>
 
             <div className="pf-clearance-box">
-              <ShieldCheck size={26} color="#16a34a" style={{ flexShrink: 0 }} />
+              <ShieldCheck size={20} style={{ flexShrink: 0 }} />
               <div>
                 <h5>Proctoring Clearance Active</h5>
                 <p>Eligible for AI-proctored high-stakes online examinations with automated video and audio auditing.</p>
@@ -198,8 +198,8 @@ export default function Profile() {
           {/* Institutional Information Card */}
           <div className="pf-section-card">
             <h2 className="pf-section-title">
-              <GraduationCap size={20} color="#1d4ed8" />
-              Academic & Contact Profile
+              <GraduationCap size={18} />
+              Academic &amp; Contact Profile
             </h2>
             <p className="pf-section-subtitle">
               Verified records provided during institutional onboarding.
@@ -277,8 +277,8 @@ export default function Profile() {
           {/* Security Credentials Update */}
           <div className="pf-section-card">
             <h2 className="pf-section-title">
-              <Lock size={20} color="#1d4ed8" />
-              Account Security & Access Key
+              <Lock size={18} />
+              Account Security &amp; Access Key
             </h2>
             <p className="pf-section-subtitle">
               Update your account password to protect access to your assessments and transcripts.

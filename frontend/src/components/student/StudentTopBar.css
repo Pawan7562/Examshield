@@ -150,19 +150,21 @@
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  background: var(--es-success-50);
-  border: 1px solid var(--es-success-border);
+  background: var(--es-surface);
+  border: 1px solid var(--es-border);
   border-radius: var(--es-radius-full);
   padding: 4px 11px;
   font-size: 0.75rem;
   font-weight: 600;
-  color: var(--es-success-700);
+  color: var(--es-text-secondary);
   cursor: pointer;
+  box-shadow: var(--es-shadow-xs);
   transition: all var(--es-transition-fast);
 }
 
 .es-readiness-chip:hover {
-  filter: brightness(0.96);
+  border-color: var(--es-border-strong);
+  color: var(--es-text-primary);
 }
 
 .es-readiness-dot {
@@ -244,14 +246,14 @@
   position: absolute;
   top: 7px;
   right: 7px;
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
-  background: #1d4ed8;
+  background: #2563eb;
   box-shadow: 0 0 0 2px var(--es-surface);
 }
 
-/* User Button — Admin .me-pill parity */
+/* User Button — Architectural Ink Pill */
 .es-user-btn {
   display: inline-flex;
   align-items: center;
@@ -273,11 +275,11 @@
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: linear-gradient(150deg, var(--es-pr), #1d4ed8);
+  background: var(--es-pr);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #ffffff;
+  color: var(--es-onpr);
   font-size: 0.75rem;
   font-weight: 700;
 }

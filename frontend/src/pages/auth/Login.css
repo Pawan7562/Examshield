@@ -18,77 +18,76 @@
   align-items: center;
 }
 
-/* Eyebrow Pill matching Unified Theme */
+/* Eyebrow Pill matching Calm Enterprise Ink */
 .login-eyebrow-pill {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 6px 16px;
-  background: #eff6ff;
-  border: 1px solid #bfdbfe;
+  gap: 7px;
+  padding: 5px 14px;
+  background: #fafafa;
+  border: 1px solid #e4e4e7;
   border-radius: 999px;
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: #1d4ed8;
-  letter-spacing: 0.04em;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #3f3f46;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   margin-bottom: 18px;
-  box-shadow: 0 2px 8px rgba(29, 78, 216, 0.08);
 }
 
 .login-eyebrow-pill svg {
-  color: #1d4ed8;
+  color: #52525b;
 }
 
 /* Hero Titles */
 .login-page-header {
   text-align: center;
-  margin-bottom: 26px;
+  margin-bottom: 24px;
 }
 
 .login-page-title {
   font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-  font-size: clamp(2rem, 3.5vw, 2.5rem);
-  font-weight: 800;
-  color: #0b1329;
+  font-size: clamp(1.9rem, 3.3vw, 2.35rem);
+  font-weight: 700;
+  color: #09090b;
   line-height: 1.15;
   letter-spacing: -0.03em;
   margin: 0 0 10px;
 }
 
 .login-page-title span {
-  color: #1d4ed8;
+  color: #27272a;
 }
 
 .login-page-subtitle {
-  color: #475569;
-  font-size: 0.95rem;
+  color: #52525b;
+  font-size: 0.93rem;
   line-height: 1.55;
   margin: 0 auto;
   max-width: 440px;
 }
 
-/* Card matching Enterprise SaaS Surface */
+/* Card matching Clean Architectural Surface */
 .login-card {
   width: 100%;
   background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 20px;
-  padding: 34px 32px 30px;
-  box-shadow: 0 20px 44px -14px rgba(11, 19, 41, 0.12), 0 4px 12px rgba(11, 19, 41, 0.04);
-  transition: all 0.25s ease;
+  border: 1px solid #e4e4e7;
+  border-radius: 16px;
+  padding: 32px 30px 28px;
+  box-shadow: 0 16px 36px -14px rgba(9, 9, 11, 0.08), 0 1px 3px rgba(9, 9, 11, 0.04);
+  transition: all 0.22s ease;
 }
 
 /* Segmented Role Selector */
 .login-role-tabs {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  background: #f4f6f8;
-  padding: 5px;
-  border-radius: 12px;
-  gap: 6px;
-  margin-bottom: 24px;
-  border: 1px solid rgba(0, 0, 0, 0.05);
+  background: #f4f4f5;
+  padding: 4px;
+  border-radius: 10px;
+  gap: 4px;
+  margin-bottom: 22px;
+  border: 1px solid #e4e4e7;
 }
 
 .login-role-tab {
@@ -96,36 +95,32 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 10px 14px;
-  border: none;
-  border-radius: 9px;
+  padding: 9px 14px;
+  border: 1px solid transparent;
+  border-radius: 7px;
   background: transparent;
-  color: #64748b;
-  font-size: 0.88rem;
-  font-weight: 700;
+  color: #71717a;
+  font-size: 0.85rem;
+  font-weight: 600;
   font-family: inherit;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: all 0.16s ease;
 }
 
 .login-role-tab:hover:not(.active) {
-  color: #1f2430;
-  background: rgba(255, 255, 255, 0.65);
+  color: #18181b;
 }
 
 .login-role-tab.active {
   background: #ffffff;
-  color: #0b1329;
-  border: 1px solid #bfdbfe;
-  box-shadow: 0 2px 8px rgba(11, 19, 41, 0.08);
+  color: #09090b;
+  border-color: #e4e4e7;
+  box-shadow: 0 1px 3px rgba(9, 9, 11, 0.08);
 }
 
-.login-role-tab.active.admin-active {
-  color: #1d4ed8;
-}
-
+.login-role-tab.active.admin-active,
 .login-role-tab.active.student-active {
-  color: #047857;
+  color: #09090b;
 }
 
 .login-role-tab svg {
@@ -354,14 +349,14 @@
   cursor: pointer;
 }
 
-/* Primary Royal Cobalt Submit Button */
+/* Authoritative Obsidian Primary Submit Button */
 .login-submit-button {
   width: 100%;
-  min-height: 48px;
+  min-height: 46px;
   padding: 0 22px;
   border-radius: 10px;
-  font-size: 0.96rem;
-  font-weight: 700;
+  font-size: 0.92rem;
+  font-weight: 600;
   font-family: inherit;
   color: #ffffff;
   border: none;
@@ -370,9 +365,9 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
-  box-shadow: 0 8px 20px -4px rgba(29, 78, 216, 0.36);
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  background: #0f172a;
+  box-shadow: 0 6px 16px -6px rgba(15, 23, 42, 0.36);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   position: relative;
   overflow: hidden;
   margin-top: 4px;
@@ -380,8 +375,8 @@
 
 .login-submit-button:hover:not(:disabled) {
   transform: translateY(-1px);
-  box-shadow: 0 12px 26px -4px rgba(29, 78, 216, 0.44);
-  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  box-shadow: 0 10px 22px -6px rgba(15, 23, 42, 0.45);
+  background: #1e293b;
 }
 
 .login-submit-button:active:not(:disabled) {

@@ -164,8 +164,9 @@
   width: 34px;
   height: 34px;
   border-radius: 9px;
-  background: var(--es-primary-50);
-  color: var(--es-primary-600);
+  background: var(--es-surface);
+  border: 1px solid var(--es-border);
+  color: var(--es-text-primary);
   display: grid;
   place-items: center;
   font-family: var(--es-font-ui);
@@ -200,32 +201,33 @@
   text-overflow: ellipsis;
 }
 
-/* Proctor Readiness Pill (Admin .ai-st parity) */
+/* Proctor Readiness Pill (Restrained Hairline) */
 .sidebar-proctor-status {
   margin: 8px 14px 4px;
-  padding: 8px 11px;
-  background: var(--es-success-50);
-  border: 1px solid var(--es-success-border);
-  border-radius: 10px;
+  padding: 7px 11px;
+  background: var(--es-surface-subtle);
+  border: 1px solid var(--es-border);
+  border-radius: 9px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  color: var(--es-success-700);
+  color: var(--es-text-secondary);
   cursor: pointer;
-  transition: filter 0.16s ease;
+  transition: border-color 0.16s ease, background 0.16s ease;
 }
 
 .sidebar-proctor-status:hover {
-  filter: brightness(0.97);
+  border-color: var(--es-border-strong);
+  background: var(--es-surface-muted);
 }
 
 .proctor-status-indicator {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 0.76rem;
+  font-size: 0.75rem;
   font-weight: 600;
-  color: var(--es-success-700);
+  color: var(--es-text-secondary);
 }
 
 .proctor-status-dot {
@@ -357,8 +359,8 @@
   width: 32px;
   height: 32px;
   border-radius: 9px;
-  background: linear-gradient(150deg, var(--es-pr), #1d4ed8);
-  color: #ffffff;
+  background: var(--es-pr);
+  color: var(--es-onpr);
   font-size: 0.78rem;
   font-weight: 700;
   display: flex;

@@ -1,50 +1,52 @@
 /* ══════════════════════════════════════════════════════════════════
-   student-tokens.css — Nexify Examina Unified Enterprise Student Theme
-   Aligned with College Admin (Obsidian Navy / Royal Cobalt / Porcelain)
-   Scoped to Student Portal containers so public routes remain isolated
+   student-tokens.css — Nexify Examina Architectural SaaS Token Scale
+   Linear / Stripe / Admin Parity:
+   Clean Canvas + Pure White Surfaces + 1px Zinc Hairlines + Obsidian Ink
+   Surgical Sapphire Accent ONLY for active focus & links
    ══════════════════════════════════════════════════════════════════ */
 
 .student-layout,
 .er-shell,
 .password-reset-container {
-  /* ── 1. Brand & Interactive Scale ── */
-  --es-pr: #0b1329;
+  /* ── 1. Primary Authority & Surgical Accent ── */
+  --es-pr: #0f172a;
+  --es-pr-hover: #1e293b;
   --es-onpr: #ffffff;
-  --es-primary-50: #eff6ff;
-  --es-primary-100: #dbeafe;
-  --es-primary-200: #bfdbfe;
-  --es-primary-300: #93c5fd;
-  --es-primary-400: #60a5fa;
+  --es-primary-50: #f4f4f5;
+  --es-primary-100: #e4e4e7;
+  --es-primary-200: #d4d4d8;
+  --es-primary-300: #a1a1aa;
+  --es-primary-400: #71717a;
   --es-primary-500: #2563eb;
   --es-primary-600: #1d4ed8;
   --es-primary-700: #1e40af;
   --es-primary-800: #1e3a8a;
-  --es-primary-900: #0b1329;
+  --es-primary-900: #0f172a;
 
-  --es-wash: rgba(29, 78, 216, 0.06);
+  --es-wash: rgba(15, 23, 42, 0.025);
   --es-info-sky: #0284c7;
-  --es-info-bg: #e0f2fe;
+  --es-info-bg: #f4f4f5;
 
-  /* ── 2. Neutrals: Porcelain Slate Scale ── */
-  --es-slate-50: #f8fafc;
-  --es-slate-100: #f1f5f9;
-  --es-slate-200: #e2e8f0;
-  --es-slate-300: #cbd5e1;
-  --es-slate-400: #94a3b8;
-  --es-slate-500: #64748b;
-  --es-slate-600: #475569;
-  --es-slate-700: #334155;
-  --es-slate-800: #1e293b;
-  --es-slate-900: #0f172a;
-  --es-slate-950: #020617;
+  /* ── 2. Architectural Neutrals (Zinc-Slate Scale) ── */
+  --es-slate-50: #fafafa;
+  --es-slate-100: #f4f4f5;
+  --es-slate-200: #e4e4e7;
+  --es-slate-300: #d4d4d8;
+  --es-slate-400: #a1a1aa;
+  --es-slate-500: #71717a;
+  --es-slate-600: #52525b;
+  --es-slate-700: #3f3f46;
+  --es-slate-800: #27272a;
+  --es-slate-900: #18181b;
+  --es-slate-950: #09090b;
 
-  /* ── 3. Semantics (Restrained) ── */
-  --es-success-50: #ecfdf5;
-  --es-success-100: #d1fae5;
+  /* ── 3. Restrained Semantics ── */
+  --es-success-50: #f0fdf4;
+  --es-success-100: #dcfce7;
   --es-success-500: #10b981;
   --es-success-600: #059669;
   --es-success-700: #047857;
-  --es-success-border: rgba(4, 120, 87, 0.22);
+  --es-success-border: #bbf7d0;
 
   --es-warning-50: #fffbeb;
   --es-warning-100: #fef3c7;
@@ -58,43 +60,43 @@
   --es-danger-500: #ef4444;
   --es-danger-600: #dc2626;
   --es-danger-700: #b91c1c;
-  --es-danger-border: rgba(220, 38, 38, 0.22);
+  --es-danger-border: #fecaca;
 
-  --es-info-50: #f0f9ff;
-  --es-info-100: #e0f2fe;
-  --es-info-500: #0284c7;
-  --es-info-border: #bae6fd;
+  --es-info-50: #f8fafc;
+  --es-info-100: #f1f5f9;
+  --es-info-500: #475569;
+  --es-info-border: #e2e8f0;
 
-  /* ── 4. Surface & Structural Tokens (Light Mode Default) ── */
+  /* ── 4. Light Surface Tokens (Calm Architectural Canvas) ── */
   --es-bg: #f8fafc;
   --es-surface: #ffffff;
   --es-surface-raised: #ffffff;
-  --es-surface-subtle: #f8fafc;
-  --es-surface-muted: #f1f5f9;
-  --es-surface-hover: #f1f5f9;
+  --es-surface-subtle: #fafafa;
+  --es-surface-muted: #f4f4f5;
+  --es-surface-hover: #f4f4f5;
 
-  --es-border: #e2e8f0;
-  --es-border-subtle: #edf2f7;
-  --es-border-strong: #cbd5e1;
-  --es-border-focus: #1d4ed8;
+  --es-border: #e4e4e7;
+  --es-border-subtle: #f1f5f9;
+  --es-border-strong: #d4d4d8;
+  --es-border-focus: #2563eb;
 
-  --es-text-primary: #0f172a;
-  --es-text-secondary: #475569;
-  --es-text-muted: #64748b;
-  --es-text-faint: #94a3b8;
+  --es-text-primary: #09090b;
+  --es-text-secondary: #3f3f46;
+  --es-text-muted: #71717a;
+  --es-text-faint: #a1a1aa;
 
-  /* Sidebar Tokens (Porcelain Light Sidebar matching AdminSidebar) */
+  /* Sidebar Tokens (Pure White Architectural Sidebar matching Linear/Admin) */
   --es-sidebar-bg: #ffffff;
-  --es-sidebar-border: #e2e8f0;
-  --es-sidebar-text: #475569;
-  --es-sidebar-text-active: #1d4ed8;
-  --es-sidebar-item-hover: #f1f5f9;
-  --es-sidebar-item-active: #eff6ff;
-  --es-sidebar-active-glow: #1d4ed8;
+  --es-sidebar-border: #e4e4e7;
+  --es-sidebar-text: #52525b;
+  --es-sidebar-text-active: #09090b;
+  --es-sidebar-item-hover: #f4f4f5;
+  --es-sidebar-item-active: #f4f4f5;
+  --es-sidebar-active-glow: #0f172a;
 
   /* Top Bar */
-  --es-topbar-bg: rgba(248, 250, 252, 0.84);
-  --es-topbar-border: #e2e8f0;
+  --es-topbar-bg: rgba(255, 255, 255, 0.86);
+  --es-topbar-border: #e4e4e7;
 
   /* ── 5. Typography Scale ── */
   --es-font-ui: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -118,82 +120,83 @@
   --es-radius-xs: 4px;
   --es-radius-sm: 8px;
   --es-radius-md: 12px;
-  --es-radius-lg: 16px;
+  --es-radius-lg: 14px;
   --es-radius-full: 9999px;
 
-  /* ── 7. Elevation & Shadows (Restrained Architectural) ── */
-  --es-shadow-xs: 0 1px 2px rgba(11, 19, 41, 0.04), 0 1px 1px rgba(11, 19, 41, 0.02);
-  --es-shadow-sm: 0 1px 3px rgba(11, 19, 41, 0.05), 0 1px 2px rgba(11, 19, 41, 0.03);
-  --es-shadow-md: 0 4px 14px -2px rgba(11, 19, 41, 0.08), 0 12px 24px -14px rgba(11, 19, 41, 0.12);
-  --es-shadow-lg: 0 16px 32px -8px rgba(11, 19, 41, 0.14);
-  --es-shadow-focus: 0 0 0 3px #eff6ff;
+  /* ── 7. Crisp Hairline Elevation ── */
+  --es-shadow-xs: 0 1px 2px rgba(9, 9, 11, 0.04);
+  --es-shadow-sm: 0 1px 3px rgba(9, 9, 11, 0.05), 0 1px 1px rgba(9, 9, 11, 0.03);
+  --es-shadow-md: 0 4px 12px -2px rgba(9, 9, 11, 0.07), 0 2px 4px -2px rgba(9, 9, 11, 0.03);
+  --es-shadow-lg: 0 16px 32px -8px rgba(9, 9, 11, 0.14);
+  --es-shadow-focus: 0 0 0 3px rgba(37, 99, 235, 0.14);
 
   /* ── 8. Transitions ── */
-  --es-transition-fast: 160ms cubic-bezier(0.16, 1, 0.3, 1);
-  --es-transition-base: 240ms cubic-bezier(0.16, 1, 0.3, 1);
-  --es-transition-slow: 320ms cubic-bezier(0.16, 1, 0.3, 1);
+  --es-transition-fast: 150ms cubic-bezier(0.16, 1, 0.3, 1);
+  --es-transition-base: 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  --es-transition-slow: 300ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* ══════════════════════════════════════════════════════════════════
-   DARK MODE OVERRIDES via [data-theme="dark"] (Midnight Obsidian)
+   DARK MODE OVERRIDES via [data-theme="dark"] (True Charcoal Obsidian)
    ══════════════════════════════════════════════════════════════════ */
 [data-theme="dark"] .student-layout,
 [data-theme="dark"] .er-shell,
 [data-theme="dark"] .password-reset-container {
-  --es-pr: #2563eb;
-  --es-onpr: #ffffff;
-  --es-primary-50: rgba(37, 99, 235, 0.16);
-  --es-primary-100: rgba(37, 99, 235, 0.24);
-  --es-primary-200: rgba(59, 130, 246, 0.34);
-  --es-primary-600: #60a5fa;
-  --es-primary-700: #3b82f6;
-  --es-wash: rgba(96, 165, 250, 0.08);
+  --es-pr: #f4f4f5;
+  --es-pr-hover: #ffffff;
+  --es-onpr: #09090b;
+  --es-primary-50: rgba(255, 255, 255, 0.06);
+  --es-primary-100: rgba(255, 255, 255, 0.1);
+  --es-primary-200: rgba(255, 255, 255, 0.16);
+  --es-primary-600: #93c5fd;
+  --es-primary-700: #60a5fa;
+  --es-wash: rgba(255, 255, 255, 0.02);
 
-  --es-bg: #080d1a;
-  --es-surface: #0f172a;
-  --es-surface-raised: #162033;
-  --es-surface-subtle: #111b30;
-  --es-surface-muted: #162033;
-  --es-surface-hover: #1e293b;
+  --es-bg: #090a0f;
+  --es-surface: #11131a;
+  --es-surface-raised: #171a24;
+  --es-surface-subtle: #141720;
+  --es-surface-muted: #1b1e28;
+  --es-surface-hover: #212532;
 
-  --es-border: #1e293b;
-  --es-border-subtle: rgba(255, 255, 255, 0.06);
-  --es-border-strong: #334155;
+  --es-border: rgba(255, 255, 255, 0.09);
+  --es-border-subtle: rgba(255, 255, 255, 0.05);
+  --es-border-strong: rgba(255, 255, 255, 0.16);
   --es-border-focus: #60a5fa;
 
-  --es-text-primary: #f8fafc;
-  --es-text-secondary: #cbd5e1;
-  --es-text-muted: #94a3b8;
-  --es-text-faint: #64748b;
+  --es-text-primary: #f4f4f5;
+  --es-text-secondary: #d4d4d8;
+  --es-text-muted: #a1a1aa;
+  --es-text-faint: #71717a;
 
-  --es-sidebar-bg: #0b1329;
-  --es-sidebar-border: #1e293b;
-  --es-sidebar-text: #94a3b8;
-  --es-sidebar-text-active: #60a5fa;
-  --es-sidebar-item-hover: #162033;
-  --es-sidebar-item-active: rgba(37, 99, 235, 0.16);
-  --es-sidebar-active-glow: #60a5fa;
+  --es-sidebar-bg: #0c0d12;
+  --es-sidebar-border: rgba(255, 255, 255, 0.08);
+  --es-sidebar-text: #a1a1aa;
+  --es-sidebar-text-active: #ffffff;
+  --es-sidebar-item-hover: rgba(255, 255, 255, 0.05);
+  --es-sidebar-item-active: rgba(255, 255, 255, 0.09);
+  --es-sidebar-active-glow: #ffffff;
 
-  --es-topbar-bg: rgba(8, 13, 26, 0.82);
-  --es-topbar-border: #1e293b;
+  --es-topbar-bg: rgba(9, 10, 15, 0.84);
+  --es-topbar-border: rgba(255, 255, 255, 0.08);
 
-  --es-success-50: rgba(16, 185, 129, 0.14);
+  --es-success-50: rgba(16, 185, 129, 0.12);
   --es-success-700: #34d399;
-  --es-success-border: rgba(16, 185, 129, 0.28);
-  --es-warning-50: rgba(245, 158, 11, 0.14);
+  --es-success-border: rgba(16, 185, 129, 0.25);
+  --es-warning-50: rgba(245, 158, 11, 0.12);
   --es-warning-700: #fbbf24;
-  --es-warning-border: rgba(245, 158, 11, 0.28);
-  --es-danger-50: rgba(239, 68, 68, 0.14);
+  --es-warning-border: rgba(245, 158, 11, 0.25);
+  --es-danger-50: rgba(239, 68, 68, 0.12);
   --es-danger-600: #f87171;
-  --es-danger-border: rgba(239, 68, 68, 0.28);
-  --es-info-50: rgba(2, 132, 199, 0.14);
-  --es-info-border: rgba(56, 189, 248, 0.28);
+  --es-danger-border: rgba(239, 68, 68, 0.25);
+  --es-info-50: rgba(255, 255, 255, 0.04);
+  --es-info-border: rgba(255, 255, 255, 0.1);
 
-  --es-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.35);
-  --es-shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.45);
-  --es-shadow-md: 0 10px 24px -8px rgba(0, 0, 0, 0.65);
-  --es-shadow-lg: 0 20px 40px -12px rgba(0, 0, 0, 0.78);
-  --es-shadow-focus: 0 0 0 3px rgba(96, 165, 250, 0.22);
+  --es-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --es-shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.5);
+  --es-shadow-md: 0 8px 20px -6px rgba(0, 0, 0, 0.7);
+  --es-shadow-lg: 0 20px 40px -12px rgba(0, 0, 0, 0.82);
+  --es-shadow-focus: 0 0 0 3px rgba(96, 165, 250, 0.2);
   color-scheme: dark;
 }
 
@@ -212,7 +215,7 @@
 }
 
 .es-focus-ring:focus-visible {
-  outline: 2px solid var(--es-primary-600);
+  outline: 2px solid var(--es-border-focus);
   outline-offset: 2px;
 }
 

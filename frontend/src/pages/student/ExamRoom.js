@@ -2221,63 +2221,63 @@ export default function ExamRoom() {
               borderTop: '1px solid #f1f5f9'
             }}>
               {(exam.date_time || exam.dateTime) && (
-                <div style={{ background: '#f8fafc', border: '1.5px solid #bfdbfe', borderRadius: 12, padding: '14px 16px', display: 'flex', alignItems: 'center', gap: 12 }}>
-                  <div style={{ width: 40, height: 40, borderRadius: 10, background: '#eff6ff', color: '#1d4ed8', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                    <Clock size={20} />
+                <div style={{ background: '#fafafa', border: '1px solid #e4e4e7', borderRadius: 11, padding: '14px 16px', display: 'flex', alignItems: 'center', gap: 12 }}>
+                  <div style={{ width: 38, height: 38, borderRadius: 9, background: '#f4f4f5', border: '1px solid #e4e4e7', color: '#3f3f46', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                    <Clock size={18} />
                   </div>
                   <div style={{ minWidth: 0, flex: 1 }}>
-                    <div style={{ fontSize: '0.72rem', color: '#1d4ed8', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.04em' }}>Scheduled Window</div>
-                    <div style={{ fontSize: '0.96rem', fontWeight: 800, color: '#0f172a', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                    <div style={{ fontSize: '0.7rem', color: '#71717a', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.04em' }}>Scheduled Window</div>
+                    <div style={{ fontSize: '0.95rem', fontWeight: 700, color: '#09090b', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                       {formatIST(exam.date_time || exam.dateTime, 'date')}
                     </div>
-                    <div style={{ fontSize: '0.7rem', color: '#1d4ed8', fontWeight: 700 }}>
+                    <div style={{ fontSize: '0.7rem', color: '#52525b', fontWeight: 600 }}>
                       {formatIST(exam.date_time || exam.dateTime, 'time')} IST
                     </div>
                   </div>
                 </div>
               )}
 
-              <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: 12, padding: '14px 16px', display: 'flex', alignItems: 'center', gap: 12 }}>
-                <div style={{ width: 40, height: 40, borderRadius: 10, background: '#eff6ff', color: '#1d4ed8', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                  <Clock size={20} />
+              <div style={{ background: '#fafafa', border: '1px solid #e4e4e7', borderRadius: 11, padding: '14px 16px', display: 'flex', alignItems: 'center', gap: 12 }}>
+                <div style={{ width: 38, height: 38, borderRadius: 9, background: '#f4f4f5', border: '1px solid #e4e4e7', color: '#3f3f46', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                  <Clock size={18} />
                 </div>
                 <div>
-                  <div style={{ fontSize: '0.72rem', color: '#64748b', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.04em' }}>Allocated Time</div>
-                  <div style={{ fontSize: '1.15rem', fontWeight: 800, color: '#0f172a' }}>{durationMins} Minutes</div>
-                  <div style={{ fontSize: '0.7rem', color: '#1d4ed8', fontWeight: 600 }}>Server-Synchronized</div>
+                  <div style={{ fontSize: '0.7rem', color: '#71717a', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.04em' }}>Allocated Time</div>
+                  <div style={{ fontSize: '1.1rem', fontWeight: 700, color: '#09090b' }}>{durationMins} Minutes</div>
+                  <div style={{ fontSize: '0.7rem', color: '#52525b', fontWeight: 500 }}>Server-Synchronized</div>
                 </div>
               </div>
 
-              <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: 12, padding: '14px 16px', display: 'flex', alignItems: 'center', gap: 12 }}>
-                <div style={{ width: 40, height: 40, borderRadius: 10, background: '#f0fdf4', color: '#16a34a', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                  <BookOpen size={20} />
+              <div style={{ background: '#fafafa', border: '1px solid #e4e4e7', borderRadius: 11, padding: '14px 16px', display: 'flex', alignItems: 'center', gap: 12 }}>
+                <div style={{ width: 38, height: 38, borderRadius: 9, background: '#f4f4f5', border: '1px solid #e4e4e7', color: '#3f3f46', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                  <BookOpen size={18} />
                 </div>
                 <div>
-                  <div style={{ fontSize: '0.72rem', color: '#64748b', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.04em' }}>Total Questions</div>
-                  <div style={{ fontSize: '1.15rem', fontWeight: 800, color: '#0f172a' }}>{questionCount > 0 ? questionCount : 'Scheduled'} Items</div>
-                  <div style={{ fontSize: '0.7rem', color: '#16a34a', fontWeight: 600 }}>All Compulsory</div>
+                  <div style={{ fontSize: '0.7rem', color: '#71717a', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.04em' }}>Total Questions</div>
+                  <div style={{ fontSize: '1.1rem', fontWeight: 700, color: '#09090b' }}>{questionCount > 0 ? questionCount : 'Scheduled'} Items</div>
+                  <div style={{ fontSize: '0.7rem', color: '#047857', fontWeight: 600 }}>All Compulsory</div>
                 </div>
               </div>
 
-              <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: 12, padding: '14px 16px', display: 'flex', alignItems: 'center', gap: 12 }}>
-                <div style={{ width: 40, height: 40, borderRadius: 10, background: '#fef3c7', color: '#b45309', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                  <Award size={20} />
+              <div style={{ background: '#fafafa', border: '1px solid #e4e4e7', borderRadius: 11, padding: '14px 16px', display: 'flex', alignItems: 'center', gap: 12 }}>
+                <div style={{ width: 38, height: 38, borderRadius: 9, background: '#f4f4f5', border: '1px solid #e4e4e7', color: '#3f3f46', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                  <Award size={18} />
                 </div>
                 <div>
-                  <div style={{ fontSize: '0.72rem', color: '#64748b', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.04em' }}>Maximum Score</div>
-                  <div style={{ fontSize: '1.15rem', fontWeight: 800, color: '#0f172a' }}>{totalMarks} Marks</div>
-                  <div style={{ fontSize: '0.7rem', color: '#b45309', fontWeight: 600 }}>Passing: {passingMarks} Marks ({passPercentage}%)</div>
+                  <div style={{ fontSize: '0.7rem', color: '#71717a', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.04em' }}>Maximum Score</div>
+                  <div style={{ fontSize: '1.1rem', fontWeight: 700, color: '#09090b' }}>{totalMarks} Marks</div>
+                  <div style={{ fontSize: '0.7rem', color: '#52525b', fontWeight: 500 }}>Passing: {passingMarks} Marks ({passPercentage}%)</div>
                 </div>
               </div>
 
-              <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: 12, padding: '14px 16px', display: 'flex', alignItems: 'center', gap: 12 }}>
-                <div style={{ width: 40, height: 40, borderRadius: 10, background: '#eff6ff', color: '#1d4ed8', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                  <Shield size={20} />
+              <div style={{ background: '#fafafa', border: '1px solid #e4e4e7', borderRadius: 11, padding: '14px 16px', display: 'flex', alignItems: 'center', gap: 12 }}>
+                <div style={{ width: 38, height: 38, borderRadius: 9, background: '#f4f4f5', border: '1px solid #e4e4e7', color: '#3f3f46', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                  <Shield size={18} />
                 </div>
                 <div>
-                  <div style={{ fontSize: '0.72rem', color: '#64748b', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.04em' }}>Proctoring Engine</div>
-                  <div style={{ fontSize: '1.05rem', fontWeight: 800, color: '#0f172a' }}>Strict Level 3</div>
-                  <div style={{ fontSize: '0.7rem', color: '#1d4ed8', fontWeight: 600 }}>AI + Screen + Audio</div>
+                  <div style={{ fontSize: '0.7rem', color: '#71717a', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.04em' }}>Proctoring Engine</div>
+                  <div style={{ fontSize: '1.05rem', fontWeight: 700, color: '#09090b' }}>Strict Level 3</div>
+                  <div style={{ fontSize: '0.7rem', color: '#52525b', fontWeight: 500 }}>AI + Screen + Audio</div>
                 </div>
               </div>
             </div>

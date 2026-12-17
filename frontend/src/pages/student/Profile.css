@@ -1,6 +1,6 @@
 /* ═══════════════════════════════════════════════════════════
    Profile.css — Nexify Examina Academic Identity & Security
-   Architectural Light-First / Midnight Obsidian Dark System
+   Restrained Porcelain Light / Charcoal Obsidian Dark System
    ═══════════════════════════════════════════════════════════ */
 
 .pf-container {
@@ -8,21 +8,33 @@
   margin: 0 auto;
   font-family: var(--es-font-ui, 'Inter', sans-serif);
   color: var(--es-text-primary);
-  animation: sdFadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  animation: sdFadeIn 0.24s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .pf-header-banner {
   background: var(--es-surface);
   border: 1px solid var(--es-border);
-  border-radius: 16px;
+  border-radius: 14px;
   padding: 22px 26px;
-  margin-bottom: 22px;
+  margin-bottom: 20px;
   box-shadow: var(--es-shadow-xs);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 20px;
   flex-wrap: wrap;
+}
+
+.pf-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--es-text-muted);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 6px;
 }
 
 .pf-header-left h1 {
@@ -35,7 +47,7 @@
 }
 
 .pf-header-left p {
-  font-size: 0.87rem;
+  font-size: 0.86rem;
   color: var(--es-text-muted);
   margin: 0;
 }
@@ -49,9 +61,9 @@
 
 .pf-sync-btn {
   height: 36px;
-  padding: 0 14px;
-  border-radius: 9px;
-  border: 1px solid var(--es-border-strong);
+  padding: 0 13px;
+  border-radius: 8px;
+  border: 1px solid var(--es-border);
   background: var(--es-surface-subtle);
   color: var(--es-text-secondary);
   font-size: 0.8rem;
@@ -64,9 +76,9 @@
 }
 
 .pf-sync-btn:hover:not(:disabled) {
-  border-color: var(--es-primary-600);
-  color: var(--es-primary-600);
-  background: var(--es-primary-50);
+  border-color: var(--es-border-strong);
+  color: var(--es-text-primary);
+  background: var(--es-surface-muted);
 }
 
 .pf-sync-btn:disabled {
@@ -77,21 +89,25 @@
 .pf-status-pill {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  background: var(--es-success-50);
-  border: 1px solid var(--es-success-border);
-  padding: 7px 14px;
-  border-radius: 9px;
-  font-size: 0.8rem;
-  font-weight: 700;
+  gap: 6px;
+  background: var(--es-surface-subtle);
+  border: 1px solid var(--es-border);
+  padding: 6px 13px;
+  border-radius: 8px;
+  font-size: 0.79rem;
+  font-weight: 600;
+  color: var(--es-text-primary);
+}
+
+.pf-status-pill svg {
   color: var(--es-success-700);
 }
 
 /* Split Layout */
 .pf-layout-grid {
   display: grid;
-  grid-template-columns: 340px 1fr;
-  gap: 22px;
+  grid-template-columns: 335px 1fr;
+  gap: 20px;
   align-items: start;
 }
 
@@ -101,19 +117,19 @@
   }
 }
 
-/* Left Card: Candidate Architectural ID Passport */
+/* Left Card: Calm Architectural Candidate Passport */
 .pf-passport-card {
   background: var(--es-surface);
   border: 1px solid var(--es-border);
-  border-radius: 16px;
+  border-radius: 14px;
   overflow: hidden;
   box-shadow: var(--es-shadow-xs);
 }
 
 .pf-passport-header {
-  background: radial-gradient(360px 180px at 50% -20px, var(--es-primary-50), transparent 70%), var(--es-surface-muted);
+  background: var(--es-surface-subtle);
   border-bottom: 1px solid var(--es-border);
-  padding: 26px 22px 24px;
+  padding: 24px 20px 22px;
   text-align: center;
   position: relative;
 }
@@ -121,61 +137,61 @@
 .pf-passport-shield {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   background: var(--es-surface);
   border: 1px solid var(--es-border);
-  padding: 4px 12px;
+  padding: 3px 10px;
   border-radius: 999px;
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--es-primary-600);
-  margin-bottom: 16px;
+  color: var(--es-text-muted);
+  margin-bottom: 14px;
 }
 
 .pf-avatar-wrap {
-  width: 82px;
-  height: 82px;
+  width: 76px;
+  height: 76px;
   border-radius: 50%;
-  background: linear-gradient(150deg, var(--es-pr), #1d4ed8);
-  color: #ffffff;
+  background: var(--es-pr);
+  color: var(--es-onpr);
   font-family: var(--es-font-display);
-  font-size: 2.1rem;
+  font-size: 1.9rem;
   font-weight: 700;
   display: flex;
   align-items: center;
   justify-content: center;
   margin: 0 auto;
-  border: 3px solid var(--es-surface);
-  box-shadow: 0 8px 20px -8px rgba(11, 19, 41, 0.35);
+  border: 2px solid var(--es-surface);
+  box-shadow: var(--es-shadow-xs);
   position: relative;
 }
 
 .pf-avatar-verified {
   position: absolute;
-  bottom: 0;
-  right: 0;
-  width: 24px;
-  height: 24px;
-  background: #047857;
+  bottom: -1px;
+  right: -1px;
+  width: 22px;
+  height: 22px;
+  background: var(--es-success-700);
   color: #ffffff;
   border-radius: 50%;
-  border: 2.5px solid var(--es-surface);
+  border: 2px solid var(--es-surface);
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
 .pf-passport-body {
-  padding: 22px;
+  padding: 20px;
   background: var(--es-surface);
   text-align: center;
 }
 
 .pf-candidate-name {
   font-family: var(--es-font-display);
-  font-size: 1.25rem;
+  font-size: 1.2rem;
   font-weight: 700;
   color: var(--es-text-primary);
   margin: 0 0 6px;
@@ -183,11 +199,11 @@
 
 .pf-candidate-id {
   font-family: var(--es-font-mono);
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 600;
-  color: var(--es-primary-600);
-  background: var(--es-primary-50);
-  border: 1px solid var(--es-primary-200);
+  color: var(--es-text-primary);
+  background: var(--es-surface-muted);
+  border: 1px solid var(--es-border);
   display: inline-block;
   padding: 3px 10px;
   border-radius: 6px;
@@ -195,27 +211,27 @@
 }
 
 .pf-institution-name {
-  font-size: 0.84rem;
+  font-size: 0.83rem;
   color: var(--es-text-muted);
   font-weight: 500;
-  margin: 0 0 18px;
+  margin: 0 0 16px;
 }
 
 /* Passport Credentials List */
 .pf-passport-list {
   border-top: 1px solid var(--es-border);
-  padding-top: 16px;
+  padding-top: 14px;
   text-align: left;
   display: flex;
   flex-direction: column;
-  gap: 11px;
+  gap: 10px;
 }
 
 .pf-passport-item {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 0.81rem;
+  font-size: 0.8rem;
 }
 
 .pf-passport-item span:first-child {
@@ -228,31 +244,35 @@
   font-weight: 600;
 }
 
-/* Telemetry Clearance Box */
+/* Telemetry Clearance Box (Minimal Monochrome + Subtle Border) */
 .pf-clearance-box {
-  margin-top: 18px;
-  background: var(--es-success-50);
-  border: 1px solid var(--es-success-border);
-  border-radius: 12px;
-  padding: 13px 14px;
+  margin-top: 16px;
+  background: var(--es-surface-subtle);
+  border: 1px solid var(--es-border);
+  border-left: 3px solid var(--es-success-700);
+  border-radius: 10px;
+  padding: 12px 13px;
   display: flex;
   align-items: center;
-  gap: 11px;
+  gap: 10px;
   text-align: left;
+}
+
+.pf-clearance-box svg {
+  color: var(--es-success-700);
 }
 
 .pf-clearance-box h5 {
   margin: 0 0 2px;
-  font-size: 0.81rem;
-  font-weight: 700;
-  color: var(--es-success-700);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--es-text-primary);
 }
 
 .pf-clearance-box p {
   margin: 0;
   font-size: 0.74rem;
-  color: var(--es-success-700);
-  opacity: 0.88;
+  color: var(--es-text-muted);
   line-height: 1.4;
 }
 
@@ -260,45 +280,49 @@
 .pf-right-column {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 18px;
 }
 
 .pf-section-card {
   background: var(--es-surface);
   border: 1px solid var(--es-border);
-  border-radius: 16px;
-  padding: 24px 26px;
+  border-radius: 14px;
+  padding: 22px 24px;
   box-shadow: var(--es-shadow-xs);
 }
 
 .pf-section-title {
   font-family: var(--es-font-display);
-  font-size: 1.12rem;
+  font-size: 1.06rem;
   font-weight: 700;
   color: var(--es-text-primary);
-  margin: 0 0 5px;
+  margin: 0 0 4px;
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 8px;
+}
+
+.pf-section-title svg {
+  color: var(--es-text-muted);
 }
 
 .pf-section-subtitle {
-  font-size: 0.83rem;
+  font-size: 0.82rem;
   color: var(--es-text-muted);
-  margin: 0 0 20px;
+  margin: 0 0 18px;
 }
 
 .pf-fields-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
+  gap: 12px;
 }
 
 .pf-pwd-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
-  margin-bottom: 20px;
+  gap: 12px;
+  margin-bottom: 18px;
 }
 
 @media (max-width: 640px) {
@@ -314,8 +338,8 @@
 .pf-field-item {
   background: var(--es-surface-subtle);
   border: 1px solid var(--es-border);
-  border-radius: 12px;
-  padding: 13px 15px;
+  border-radius: 10px;
+  padding: 12px 14px;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -327,12 +351,12 @@
 }
 
 .pf-field-icon {
-  width: 38px;
-  height: 38px;
-  border-radius: 10px;
-  background: var(--es-primary-50);
-  border: 1px solid var(--es-primary-200);
-  color: var(--es-primary-600);
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background: var(--es-surface-muted);
+  border: 1px solid var(--es-border);
+  color: var(--es-text-secondary);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -340,8 +364,8 @@
 }
 
 .pf-field-label {
-  font-size: 0.7rem;
-  font-weight: 700;
+  font-size: 0.69rem;
+  font-weight: 600;
   color: var(--es-text-muted);
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -349,7 +373,7 @@
 }
 
 .pf-field-val {
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 600;
   color: var(--es-text-primary);
   word-break: break-word;
@@ -357,15 +381,15 @@
 
 /* Form Elements */
 .pf-form-row {
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 
 .pf-input-label {
   display: block;
-  font-size: 0.8rem;
+  font-size: 0.79rem;
   font-weight: 600;
   color: var(--es-text-secondary);
-  margin-bottom: 6px;
+  margin-bottom: 5px;
 }
 
 .pf-input-wrapper {
@@ -376,12 +400,12 @@
 
 .pf-input-field {
   width: 100%;
-  height: 42px;
-  padding: 0 42px 0 14px;
+  height: 40px;
+  padding: 0 40px 0 13px;
   background: var(--es-surface-subtle);
   border: 1px solid var(--es-border);
-  border-radius: 10px;
-  font-size: 0.88rem;
+  border-radius: 9px;
+  font-size: 0.86rem;
   color: var(--es-text-primary);
   outline: none;
   transition: all 0.16s ease;
@@ -410,27 +434,27 @@
 }
 
 .pf-btn-submit {
-  height: 40px;
-  padding: 0 20px;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--es-pr) 88%, #fff), var(--es-pr));
-  color: #ffffff;
+  height: 39px;
+  padding: 0 18px;
+  background: var(--es-pr);
+  color: var(--es-onpr);
   border: none;
-  border-radius: 10px;
-  font-size: 0.84rem;
+  border-radius: 9px;
+  font-size: 0.83rem;
   font-weight: 600;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   cursor: pointer;
-  transition: transform 0.16s ease, box-shadow 0.16s ease;
+  transition: transform 0.16s ease, background 0.16s ease;
 }
 
 .pf-btn-submit:hover:not(:disabled) {
+  background: var(--es-pr-hover);
   transform: translateY(-1px);
-  box-shadow: 0 6px 16px -6px var(--es-pr);
 }
 
 .pf-btn-submit:disabled {
-  opacity: 0.55;
+  opacity: 0.48;
   cursor: not-allowed;
 }

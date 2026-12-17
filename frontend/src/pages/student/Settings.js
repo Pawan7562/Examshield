@@ -192,8 +192,8 @@ export default function StudentSettings() {
       {/* Header Banner */}
       <div className="st-header-banner">
         <div className="st-header-left">
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: '#1d4ed8', fontSize: '0.82rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '6px' }}>
-            <SettingsIcon size={15} /> System Configuration
+          <div className="st-eyebrow">
+            <SettingsIcon size={14} /> System Configuration
           </div>
           <h1>Proctoring Diagnostics & Settings</h1>
           <p>Pre-flight hardware calibration, system compatibility verification, and candidate security options.</p>
@@ -241,7 +241,7 @@ export default function StudentSettings() {
             <div className="st-card">
               <div className="st-card-header">
                 <h3 className="st-card-title">
-                  <Camera size={20} color="#1d4ed8" />
+                  <Camera size={18} />
                   Live Camera Calibration
                 </h3>
                 <span className={`st-status-pill ${cameraActive ? 'pill-ready' : cameraError ? 'pill-error' : 'pill-idle'}`}>
@@ -309,8 +309,8 @@ export default function StudentSettings() {
             <div className="st-card">
               <div className="st-card-header">
                 <h3 className="st-card-title">
-                  <Mic size={20} color="#1d4ed8" />
-                  Microphone & Audio Sensitivity
+                  <Mic size={18} />
+                  Microphone &amp; Audio Sensitivity
                 </h3>
                 <span className={`st-status-pill ${micActive ? 'pill-ready' : micError ? 'pill-error' : 'pill-idle'}`}>
                   {micActive ? <CheckCircle2 size={12} /> : null}
@@ -320,10 +320,10 @@ export default function StudentSettings() {
 
               <div className="st-audio-meter-box">
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: '0.84rem' }}>
-                  <span style={{ fontWeight: 700, color: 'var(--es-text-secondary, #334155)', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                    <Volume2 size={16} color="#1d4ed8" /> Real-time Input Decibel Level
+                  <span style={{ fontWeight: 600, color: 'var(--es-text-secondary)', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                    <Volume2 size={15} /> Real-time Input Decibel Level
                   </span>
-                  <span style={{ fontWeight: 800, color: micVolume > 65 ? '#ef4444' : '#1d4ed8' }}>
+                  <span style={{ fontWeight: 700, color: micVolume > 65 ? '#dc2626' : 'var(--es-text-primary)' }}>
                     {micVolume}%
                   </span>
                 </div>
@@ -374,8 +374,8 @@ export default function StudentSettings() {
           <div className="st-env-card">
             <div className="st-env-info">
               <h3>
-                <Monitor size={20} color="#60a5fa" />
-                Workstation & Network Verification
+                <Monitor size={18} />
+                Workstation &amp; Network Verification
               </h3>
               <p>
                 Nexify Examina verifies screen dimensions, WebRTC streaming latency, and browser stability to ensure you suffer no disconnections during high-stakes evaluations.
@@ -384,23 +384,23 @@ export default function StudentSettings() {
 
             <div className="st-env-badges">
               <div className="st-env-chip">
-                <Globe size={15} color="#60a5fa" />
+                <Globe size={14} />
                 <span>{browserInfo}</span>
               </div>
               <div className="st-env-chip">
-                <Monitor size={15} color="#60a5fa" />
+                <Monitor size={14} />
                 <span>Display: {screenRes}</span>
               </div>
               <div className="st-env-chip">
-                <Wifi size={15} color={networkPing && networkPing < 100 ? '#34d399' : '#fbbf24'} />
+                <Wifi size={14} color={networkPing && networkPing < 100 ? '#047857' : '#d97706'} />
                 <span>Latency: {testingPing ? 'Pinging...' : `${networkPing || 32}ms Ultra-Low`}</span>
               </div>
               <button 
                 onClick={runNetworkPingTest}
-                style={{ background: 'rgba(255,255,255,0.12)', border: 'none', borderRadius: '10px', width: '38px', height: '38px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', color: '#ffffff' }}
+                className="st-env-ping-btn"
                 title="Re-test Network Ping"
               >
-                <RefreshCw size={15} className={testingPing ? 'spin' : ''} />
+                <RefreshCw size={14} className={testingPing ? 'spin' : ''} />
               </button>
             </div>
           </div>
@@ -413,10 +413,10 @@ export default function StudentSettings() {
           <div className="st-card-header">
             <div>
               <h3 className="st-card-title">
-                <Lock size={20} color="#1d4ed8" />
-                Security Credentials & Access Key
+                <Lock size={18} />
+                Security Credentials &amp; Access Key
               </h3>
-              <p style={{ margin: '4px 0 0', fontSize: '0.84rem', color: 'var(--es-text-muted, #64748b)' }}>
+              <p style={{ margin: '4px 0 0', fontSize: '0.84rem', color: 'var(--es-text-muted)' }}>
                 Update your login password and manage student session security.
               </p>
             </div>
@@ -432,20 +432,20 @@ export default function StudentSettings() {
           <div className="st-card-header">
             <div>
               <h3 className="st-card-title">
-                <Sliders size={20} color="#1d4ed8" />
-                Examination Mode & Accessibility
+                <Sliders size={18} />
+                Examination Mode &amp; Accessibility
               </h3>
-              <p style={{ margin: '4px 0 0', fontSize: '0.84rem', color: 'var(--es-text-muted, #64748b)' }}>
+              <p style={{ margin: '4px 0 0', fontSize: '0.84rem', color: 'var(--es-text-muted)' }}>
                 Configure real-time warnings, high-contrast visual display, and proctoring cues.
               </p>
             </div>
           </div>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', maxWidth: '680px' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', maxWidth: '680px' }}>
             <div className="st-pref-row">
               <div>
                 <h4 className="st-pref-title">
-                  <Bell size={16} color="#1d4ed8" /> Audio Warnings on Tab Switch
+                  <Bell size={15} /> Audio Warnings on Tab Switch
                 </h4>
                 <p className="st-pref-desc">
                   Plays an audible prompt immediately when focus leaves the proctored examination tab.
@@ -458,14 +458,14 @@ export default function StudentSettings() {
                   setSoundAlerts(e.target.checked);
                   toast.success(e.target.checked ? 'Audio alerts enabled' : 'Audio alerts muted');
                 }}
-                style={{ width: '20px', height: '20px', accentColor: '#1d4ed8', cursor: 'pointer' }}
+                style={{ width: '18px', height: '18px', accentColor: 'var(--es-pr)', cursor: 'pointer' }}
               />
             </div>
 
             <div className="st-pref-row">
               <div>
                 <h4 className="st-pref-title">
-                  <Monitor size={16} color="#1d4ed8" /> High-Contrast Reading Mode
+                  <Monitor size={15} /> High-Contrast Reading Mode
                 </h4>
                 <p className="st-pref-desc">
                   Increases question typography contrast and option border visibility for glare reduction.
@@ -478,14 +478,14 @@ export default function StudentSettings() {
                   setHighContrast(e.target.checked);
                   toast.success(e.target.checked ? 'High-contrast mode activated' : 'Standard contrast mode');
                 }}
-                style={{ width: '20px', height: '20px', accentColor: '#1d4ed8', cursor: 'pointer' }}
+                style={{ width: '18px', height: '18px', accentColor: 'var(--es-pr)', cursor: 'pointer' }}
               />
             </div>
 
-            <div className="st-pref-row st-pref-row-info">
+          <div className="st-pref-row st-pref-row-info">
               <div>
                 <h4 className="st-pref-title">
-                  <RefreshCw size={16} color="#1d4ed8" /> Automated Cloud Heartbeat & Autosave
+                  <RefreshCw size={15} /> Automated Cloud Heartbeat &amp; Autosave
                 </h4>
                 <p className="st-pref-desc">
                   Candidate answers are securely synced with the Nexify Examina database every 10 seconds.

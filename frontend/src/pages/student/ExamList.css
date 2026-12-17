@@ -1,6 +1,6 @@
 /* ═══════════════════════════════════════════════════════════
    ExamList.css — Nexify Examina My Assigned Examinations
-   Architectural Light-First / Midnight Obsidian Dark System
+   Restrained Porcelain Light / Charcoal Obsidian Dark System
    ═══════════════════════════════════════════════════════════ */
 
 .el-container {
@@ -8,16 +8,16 @@
   margin: 0 auto;
   font-family: var(--es-font-ui, 'Inter', sans-serif);
   color: var(--es-text-primary);
-  animation: sdFadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  animation: sdFadeIn 0.24s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* Header Banner */
 .el-header-banner {
   background: var(--es-surface);
   border: 1px solid var(--es-border);
-  border-radius: 16px;
+  border-radius: 14px;
   padding: 22px 26px;
-  margin-bottom: 20px;
+  margin-bottom: 18px;
   box-shadow: var(--es-shadow-xs);
   display: flex;
   align-items: center;
@@ -36,27 +36,27 @@
 }
 
 .el-header-left p {
-  font-size: 0.87rem;
+  font-size: 0.86rem;
   color: var(--es-text-muted);
   margin: 0;
 }
 
 .el-stats-pills {
   display: flex;
-  gap: 10px;
+  gap: 8px;
   flex-wrap: wrap;
 }
 
 .el-stat-chip {
   background: var(--es-surface-subtle);
   border: 1px solid var(--es-border);
-  padding: 7px 14px;
-  border-radius: 10px;
+  padding: 6px 13px;
+  border-radius: 9px;
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 0.8rem;
-  font-weight: 600;
+  gap: 7px;
+  font-size: 0.79rem;
+  font-weight: 500;
   color: var(--es-text-secondary);
 }
 
@@ -76,7 +76,7 @@
 
 .el-stat-num {
   font-weight: 700;
-  color: var(--es-primary-600);
+  color: var(--es-text-primary);
   font-family: var(--es-font-display);
   font-variant-numeric: tabular-nums;
 }
@@ -85,13 +85,13 @@
 .el-controls-bar {
   background: var(--es-surface);
   border: 1px solid var(--es-border);
-  border-radius: 14px;
-  padding: 12px 16px;
-  margin-bottom: 22px;
+  border-radius: 13px;
+  padding: 10px 14px;
+  margin-bottom: 20px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: 12px;
   flex-wrap: wrap;
   box-shadow: var(--es-shadow-xs);
 }
@@ -106,22 +106,22 @@
 
 .el-search-input-wrap svg {
   position: absolute;
-  left: 13px;
+  left: 12px;
   color: var(--es-text-faint);
   pointer-events: none;
 }
 
 .el-search-input-wrap input {
   width: 100%;
-  height: 38px;
-  padding: 0 14px 0 38px;
+  height: 36px;
+  padding: 0 13px 0 36px;
   background: var(--es-surface-subtle);
   border: 1px solid var(--es-border);
-  border-radius: 9px;
-  font-size: 0.85rem;
+  border-radius: 8px;
+  font-size: 0.84rem;
   color: var(--es-text-primary);
   outline: none;
-  transition: border-color 0.18s ease, background 0.18s ease;
+  transition: border-color 0.16s ease, background 0.16s ease;
 }
 
 .el-search-input-wrap input:focus {
@@ -137,21 +137,21 @@
   display: flex;
   align-items: center;
   background: var(--es-surface-muted);
-  padding: 4px;
-  border-radius: 10px;
+  padding: 3px;
+  border-radius: 9px;
   border: 1px solid var(--es-border);
   gap: 3px;
   flex-wrap: wrap;
 }
 
 .el-filter-btn {
-  height: 32px;
-  padding: 0 13px;
+  height: 30px;
+  padding: 0 12px;
   border: none;
-  border-radius: 7px;
+  border-radius: 6px;
   background: transparent;
   color: var(--es-text-muted);
-  font-size: 0.8rem;
+  font-size: 0.79rem;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.16s ease;
@@ -163,7 +163,7 @@
 
 .el-filter-btn.active {
   background: var(--es-surface);
-  color: var(--es-primary-600);
+  color: var(--es-text-primary);
   box-shadow: var(--es-shadow-xs);
 }
 
@@ -171,7 +171,7 @@
 .el-cards-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
-  gap: 18px;
+  gap: 16px;
 }
 
 @media (max-width: 720px) {
@@ -190,13 +190,13 @@
 .el-card {
   background: var(--es-surface);
   border: 1px solid var(--es-border);
-  border-radius: 16px;
-  padding: 22px;
+  border-radius: 14px;
+  padding: 20px;
   box-shadow: var(--es-shadow-xs);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
 }
 
 .el-card:hover {
@@ -214,13 +214,13 @@
 }
 
 .el-subject-pill {
-  font-size: 0.72rem;
-  font-weight: 700;
+  font-size: 0.7rem;
+  font-weight: 600;
   color: var(--es-text-secondary);
   background: var(--es-surface-muted);
   border: 1px solid var(--es-border);
-  padding: 3px 9px;
-  border-radius: 6px;
+  padding: 2px 8px;
+  border-radius: 5px;
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
@@ -229,10 +229,10 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  font-size: 0.7rem;
+  font-size: 0.69rem;
   font-weight: 700;
-  padding: 3px 9px;
-  border-radius: 6px;
+  padding: 2px 8px;
+  border-radius: 5px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
@@ -244,9 +244,9 @@
 }
 
 .status-upcoming {
-  background: var(--es-primary-50);
-  color: var(--es-primary-600);
-  border: 1px solid var(--es-primary-200);
+  background: var(--es-surface-subtle);
+  color: var(--es-text-primary);
+  border: 1px solid var(--es-border);
 }
 
 .status-completed {
@@ -257,8 +257,8 @@
 
 .el-card-title {
   font-family: var(--es-font-display);
-  font-size: 1.12rem;
-  font-weight: 700;
+  font-size: 1.08rem;
+  font-weight: 600;
   color: var(--es-text-primary);
   margin: 0 0 10px;
   line-height: 1.35;
@@ -269,30 +269,31 @@
   align-items: center;
   gap: 6px;
   padding: 3px 9px;
-  background: var(--es-primary-50);
-  border: 1px solid var(--es-primary-200);
+  background: var(--es-surface-subtle);
+  border: 1px solid var(--es-border);
   border-radius: 6px;
   font-family: var(--es-font-mono);
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   font-weight: 600;
-  color: var(--es-primary-600);
-  margin-bottom: 16px;
+  color: var(--es-text-primary);
+  margin-bottom: 14px;
   cursor: pointer;
-  transition: filter 0.16s ease;
+  transition: border-color 0.16s ease, background 0.16s ease;
 }
 
 .el-key-chip:hover {
-  filter: brightness(0.96);
+  background: var(--es-surface-muted);
+  border-color: var(--es-border-strong);
 }
 
 .el-card-meta-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  padding: 12px 14px;
+  gap: 9px;
+  padding: 12px 13px;
   background: var(--es-surface-subtle);
   border: 1px solid var(--es-border);
-  border-radius: 12px;
+  border-radius: 10px;
   margin-bottom: 16px;
 }
 
@@ -300,13 +301,13 @@
   display: flex;
   align-items: center;
   gap: 7px;
-  font-size: 0.78rem;
+  font-size: 0.77rem;
   color: var(--es-text-secondary);
   font-weight: 500;
 }
 
 .el-meta-item svg {
-  color: var(--es-primary-600);
+  color: var(--es-text-muted);
   flex-shrink: 0;
 }
 
@@ -315,7 +316,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding-top: 14px;
+  padding-top: 13px;
   border-top: 1px solid var(--es-border-subtle);
 }
 
@@ -323,40 +324,44 @@
   display: flex;
   align-items: center;
   gap: 5px;
-  font-size: 0.74rem;
-  font-weight: 600;
+  font-size: 0.73rem;
+  font-weight: 500;
+  color: var(--es-text-muted);
+}
+
+.el-proctor-notice svg {
   color: var(--es-success-700);
 }
 
 .el-btn-launch {
-  height: 36px;
-  padding: 0 16px;
-  background: linear-gradient(180deg, color-mix(in srgb, var(--es-pr) 88%, #fff), var(--es-pr));
-  color: #ffffff;
+  height: 35px;
+  padding: 0 15px;
+  background: var(--es-pr);
+  color: var(--es-onpr);
   border: none;
-  border-radius: 9px;
-  font-size: 0.81rem;
+  border-radius: 8px;
+  font-size: 0.8rem;
   font-weight: 600;
   display: inline-flex;
   align-items: center;
   gap: 6px;
   cursor: pointer;
-  transition: transform 0.16s ease, box-shadow 0.16s ease;
+  transition: transform 0.16s ease, background 0.16s ease;
 }
 
 .el-btn-launch:hover {
+  background: var(--es-pr-hover);
   transform: translateY(-1px);
-  box-shadow: 0 6px 14px -6px var(--es-pr);
 }
 
 .el-btn-secondary {
-  height: 36px;
-  padding: 0 14px;
+  height: 35px;
+  padding: 0 13px;
   background: var(--es-surface);
-  border: 1px solid var(--es-border-strong);
+  border: 1px solid var(--es-border);
   color: var(--es-text-secondary);
-  border-radius: 9px;
-  font-size: 0.81rem;
+  border-radius: 8px;
+  font-size: 0.8rem;
   font-weight: 600;
   display: inline-flex;
   align-items: center;
@@ -366,24 +371,24 @@
 }
 
 .el-btn-secondary:hover {
-  border-color: var(--es-primary-600);
-  color: var(--es-primary-600);
-  background: var(--es-primary-50);
+  border-color: var(--es-border-strong);
+  color: var(--es-text-primary);
+  background: var(--es-surface-muted);
 }
 
 .el-empty-box {
   background: var(--es-surface);
   border: 1px solid var(--es-border);
-  border-radius: 16px;
-  padding: 56px 24px;
+  border-radius: 14px;
+  padding: 54px 24px;
   text-align: center;
   box-shadow: var(--es-shadow-xs);
 }
 
 .el-empty-icon {
-  width: 56px;
-  height: 56px;
-  border-radius: 14px;
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
   background: var(--es-surface-muted);
   border: 1px solid var(--es-border);
   color: var(--es-text-faint);
@@ -394,14 +399,14 @@
 }
 
 .el-empty-box h3 {
-  font-size: 1.08rem;
-  font-weight: 700;
+  font-size: 1.05rem;
+  font-weight: 600;
   color: var(--es-text-primary);
   margin: 0 0 6px;
 }
 
 .el-empty-box p {
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   color: var(--es-text-muted);
   margin: 0;
 }
