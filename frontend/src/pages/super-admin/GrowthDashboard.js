@@ -1,20 +1,17 @@
-import React, { useEffect, useState, useCallback } from 'react';
+import React, { useEffect, useState, useCallback, useMemo } from 'react';
 import {
   TrendingUp,
   Search,
   RefreshCw,
-  Building2,
-  Users,
   Target,
   Globe,
-  CheckCircle2,
   ExternalLink,
   ShieldCheck,
-  FileText,
-  BarChart2,
-  Award,
-  Zap,
-  ArrowUpRight
+  Inbox,
+  Sparkles,
+  CalendarClock,
+  CheckCircle2,
+  ArrowUpRight,
 } from 'lucide-react';
 import { superAdminAPI } from '../../services/api';
 import toast from 'react-hot-toast';
@@ -24,6 +21,7 @@ import './SuperAdmin.css';
 export default function GrowthDashboard() {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [keywordQuery, setKeywordQuery] = useState('');
 
   const fetchMetrics = useCallback(async () => {
     setLoading(true);
@@ -50,202 +48,310 @@ export default function GrowthDashboard() {
     demoScheduled: 0,
     pilotStarted: 0,
     converted: 0,
-    conversionRatePercent: '0.0'
+    conversionRatePercent: '0.0',
   };
 
-  const sources = data?.sources || [];
-  const keywordClusters = data?.keywordClusters || [];
+  const sources = useMemo(() => data?.sources || [], [data]);
+  const maxSourceCount = useMemo(() => Math.max(1, ...sources.map((s) => Number(s.count) || 0)), [sources]);
+  const filteredKeywords = useMemo(() => {
+    const list = data?.keywordClusters || [];
+    const q = keywordQuery.trim().toLowerCase();
+    if (!q) return list;
+    return list.filter(
+      (k) =>
+        (k.keyword || '').toLowerCase().includes(q) ||
+        (k.targetPage || '').toLowerCase().includes(q) ||
+        (k.intent || '').toLowerCase().includes(q)
+    );
+  }, [data, keywordQuery]);
+
+  if (loading) {
+    return (
+      <>
+        <header className="sa-page-header">
+          <div style={{ flex: 1 }}>
+            <div className="sa-sk-bar" style={{ width: 170, height: 14, marginBottom: 14 }} />
+            <div className="sa-sk-bar" style={{ width: '52%', maxWidth: 420, height: 32, marginBottom: 10 }} />
+            <div className="sa-sk-bar" style={{ width: '64%', maxWidth: 500, height: 16 }} />
+          </div>
+          <div style={{ display: 'flex', gap: 10 }}>
+            <div className="sa-sk-bar" style={{ width: 160, height: 40 }} />
+            <div className="sa-sk-bar" style={{ width: 110, height: 40 }} />
+          </div>
+        </header>
+        <div className="sa-stats-grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))' }}>
+          {[1, 2, 3, 4, 5].map((n) => (
+            <div key={n} className="sa-sk-bar" style={{ height: 126, borderRadius: 16 }} />
+          ))}
+        </div>
+        <div className="sa-two-col">
+          <div className="sa-sk-bar" style={{ height: 280, borderRadius: 16 }} />
+          <div className="sa-sk-bar" style={{ height: 280, borderRadius: 16 }} />
+        </div>
+      </>
+    );
+  }
 
   return (
-    <div className="sa-container">
-      {/* Header */}
-      <div className="sa-header">
+    <>
+      {/* ──── OPEN EDITORIAL HEADER ──── */}
+      <header className="sa-page-header sa-rise">
         <div>
-          <h1 className="sa-title">
-            <TrendingUp className="sa-title-icon" /> National Organic SEO & Growth Dashboard
-          </h1>
-          <p className="sa-subtitle">
-            Real-time institutional pipeline, keyword cluster targeting, and customer acquisition attribution across India.
+          <div className="sa-eyebrow">
+            <span className="sa-eyebrow-dot" />
+            <span>National Organic Acquisition</span>
+          </div>
+          <h1 className="sa-page-title">SEO &amp; Growth Telemetry</h1>
+          <p className="sa-page-subtitle">
+            Real-time institutional funnel velocity, keyword cluster targeting, and landing-page conversion attribution.
           </p>
         </div>
-        <div style={{ display: 'flex', gap: '10px' }}>
-          <Link to="/super-admin/enquiries" className="sa-btn-primary" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '6px' }}>
+
+        <div className="sa-page-actions">
+          <Link to="/super-admin/enquiries" className="sa-action-btn sa-btn-primary">
             <span>Manage Leads Pipeline</span>
             <ArrowUpRight size={15} />
           </Link>
-          <button className="sa-btn-refresh" onClick={fetchMetrics} disabled={loading}>
-            <RefreshCw size={16} className={loading ? 'spin' : ''} />
+          <button type="button" className="sa-action-btn sa-btn-secondary" onClick={fetchMetrics} disabled={loading}>
+            <RefreshCw size={15} />
             <span>Refresh</span>
           </button>
         </div>
-      </div>
+      </header>
 
-      {/* KPI Funnel Grid */}
-      <div className="sa-stats-grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))' }}>
+      {/* ──── KPI FUNNEL GRID ──── */}
+      <section className="sa-stats-grid sa-rise sa-d1" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))' }}>
         <div className="sa-stat-card">
-          <div className="stat-label">Total Inquiries</div>
-          <div className="stat-value">{funnel.totalLeads}</div>
-          <div className="stat-sub">From organic landing pages</div>
+          <div className="sa-stat-top">
+            <div className="sa-metric-icon">
+              <Inbox size={20} />
+            </div>
+            <span className="sa-stat-badge">Organic</span>
+          </div>
+          <div className="sa-stat-val">{funnel.totalLeads}</div>
+          <div className="sa-stat-label">Total Inquiries</div>
         </div>
-        <div className="sa-stat-card">
-          <div className="stat-label">New / Action Required</div>
-          <div className="stat-value" style={{ color: '#38bdf8' }}>{funnel.newLeads}</div>
-          <div className="stat-sub">Awaiting callback</div>
-        </div>
-        <div className="sa-stat-card">
-          <div className="stat-label">Demos & Pilots</div>
-          <div className="stat-value" style={{ color: '#c084fc' }}>{funnel.demoScheduled + funnel.pilotStarted}</div>
-          <div className="stat-sub">Active faculty walkthroughs</div>
-        </div>
-        <div className="sa-stat-card">
-          <div className="stat-label">Converted Clients</div>
-          <div className="stat-value" style={{ color: '#10b981' }}>{funnel.converted}</div>
-          <div className="stat-sub">Active subscribed institutions</div>
-        </div>
-        <div className="sa-stat-card">
-          <div className="stat-label">Lead Conversion Rate</div>
-          <div className="stat-value" style={{ color: '#facc15' }}>{funnel.conversionRatePercent}%</div>
-          <div className="stat-sub">Lead-to-paid ratio</div>
-        </div>
-      </div>
 
-      {/* 2-Column Split: Lead Source Attribution + SEO Engine Status */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(360px, 1fr))', gap: '24px', marginBottom: '32px' }}>
-        {/* Lead Source Attribution */}
-        <div className="sa-table-card" style={{ padding: '24px' }}>
-          <h3 style={{ fontSize: '18px', fontWeight: '700', color: '#f8fafc', margin: '0 0 16px 0', display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <Target size={18} color="#10b981" /> Inbound Lead Attribution by Landing Page
-          </h3>
-          <p style={{ fontSize: '13px', color: '#94a3b8', margin: '0 0 20px 0' }}>
-            Identifies which dedicated SEO landing pages are generating the highest volume of college and university demo requests.
-          </p>
+        <div className="sa-stat-card">
+          <div className="sa-stat-top">
+            <div className="sa-metric-icon gold">
+              <Sparkles size={20} />
+            </div>
+            <span className="sa-stat-badge is-gold">Action Queue</span>
+          </div>
+          <div className="sa-stat-val" style={{ color: 'var(--sa-gold)' }}>{funnel.newLeads}</div>
+          <div className="sa-stat-label">Awaiting Callback</div>
+        </div>
+
+        <div className="sa-stat-card">
+          <div className="sa-stat-top">
+            <div className="sa-metric-icon violet">
+              <CalendarClock size={20} />
+            </div>
+            <span className="sa-stat-badge">Pipeline</span>
+          </div>
+          <div className="sa-stat-val" style={{ color: 'var(--sa-violet)' }}>
+            {(funnel.demoScheduled || 0) + (funnel.pilotStarted || 0)}
+          </div>
+          <div className="sa-stat-label">Demos &amp; Pilots</div>
+        </div>
+
+        <div className="sa-stat-card">
+          <div className="sa-stat-top">
+            <div className="sa-metric-icon good">
+              <CheckCircle2 size={20} />
+            </div>
+            <span className="sa-stat-badge is-good">Subscribed</span>
+          </div>
+          <div className="sa-stat-val" style={{ color: 'var(--sa-good)' }}>{funnel.converted}</div>
+          <div className="sa-stat-label">Converted Clients</div>
+        </div>
+
+        <div className="sa-stat-card">
+          <div className="sa-stat-top">
+            <div className="sa-metric-icon warn">
+              <TrendingUp size={20} />
+            </div>
+            <span className="sa-stat-badge is-warn">Efficiency</span>
+          </div>
+          <div className="sa-stat-val" style={{ color: 'var(--sa-warn)' }}>{funnel.conversionRatePercent}%</div>
+          <div className="sa-stat-label">Lead Conversion Rate</div>
+        </div>
+      </section>
+
+      {/* ──── 2-COLUMN SPLIT: ATTRIBUTION & SEO HEALTH ──── */}
+      <div className="sa-two-col sa-rise sa-d2">
+        {/* Inbound Attribution */}
+        <div className="sa-card">
+          <div className="sa-card-header">
+            <div>
+              <h2 className="sa-card-title">
+                <Target size={18} />
+                <span>Inbound Lead Attribution</span>
+              </h2>
+              <span className="sa-card-subtitle">Landing pages driving demo &amp; trial requests</span>
+            </div>
+          </div>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
             {sources.length === 0 ? (
-              <div style={{ color: '#64748b', fontSize: '14px', textAlign: 'center', padding: '20px' }}>No attribution data recorded yet.</div>
+              <div style={{ color: 'var(--sa-mu)', fontSize: '0.86rem', textAlign: 'center', padding: '28px' }}>
+                No attribution data recorded yet.
+              </div>
             ) : (
-              sources.map((s, idx) => (
-                <div key={idx} style={{
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'center',
-                  background: 'rgba(255,255,255,0.03)',
-                  padding: '12px 16px',
-                  borderRadius: '8px',
-                  border: '1px solid rgba(255,255,255,0.06)'
-                }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    <Globe size={14} color="#38bdf8" />
-                    <span style={{ fontSize: '14px', color: '#f1f5f9', fontWeight: '500' }}>{s.source}</span>
+              sources.map((s, idx) => {
+                const count = Number(s.count) || 0;
+                const pct = Math.round((count / maxSourceCount) * 100);
+                return (
+                  <div
+                    key={idx}
+                    style={{
+                      background: 'var(--sa-sf-subtle)',
+                      padding: '12px 14px',
+                      borderRadius: '11px',
+                      border: '1px solid var(--sa-bd)',
+                    }}
+                  >
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0 }}>
+                        <Globe size={14} style={{ color: 'var(--sa-c1)', flexShrink: 0 }} />
+                        <span className="sa-mono" style={{ fontSize: '0.82rem', color: 'var(--sa-tx)', fontWeight: 600 }}>
+                          {s.source || '/'}
+                        </span>
+                      </div>
+                      <span className="sa-badge sa-badge-active">
+                        {count} {count === 1 ? 'Lead' : 'Leads'}
+                      </span>
+                    </div>
+                    <div className="sa-plan-bar-track" style={{ height: 6 }}>
+                      <div className="sa-plan-bar-fill" style={{ width: `${pct}%`, background: 'var(--sa-c1)' }} />
+                    </div>
                   </div>
-                  <span style={{
-                    background: 'rgba(16, 185, 129, 0.15)',
-                    color: '#10b981',
-                    padding: '4px 10px',
-                    borderRadius: '999px',
-                    fontSize: '12px',
-                    fontWeight: '700'
-                  }}>
-                    {s.count} {s.count === 1 ? 'Lead' : 'Leads'}
-                  </span>
-                </div>
-              ))
+                );
+              })
             )}
           </div>
         </div>
 
         {/* SEO Infrastructure Health */}
-        <div className="sa-table-card" style={{ padding: '24px' }}>
-          <h3 style={{ fontSize: '18px', fontWeight: '700', color: '#f8fafc', margin: '0 0 16px 0', display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <ShieldCheck size={18} color="#10b981" /> Production SEO Infrastructure Health
-          </h3>
-          <p style={{ fontSize: '13px', color: '#94a3b8', margin: '0 0 20px 0' }}>
-            Automated crawler verification across search engines and AI discovery systems.
-          </p>
+        <div className="sa-card">
+          <div className="sa-card-header">
+            <div>
+              <h2 className="sa-card-title">
+                <ShieldCheck size={18} />
+                <span>Production SEO Infrastructure</span>
+              </h2>
+              <span className="sa-card-subtitle">Automated crawler, structured schema &amp; edge proxy checks</span>
+            </div>
+          </div>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', paddingBottom: '10px', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
-              <span style={{ fontSize: '14px', color: '#94a3b8' }}>Indexed Public URLs in Sitemap:</span>
-              <span style={{ fontSize: '14px', color: '#10b981', fontWeight: '600' }}>22 Live URLs (All 200 OK)</span>
-            </div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', paddingBottom: '10px', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
-              <span style={{ fontSize: '14px', color: '#94a3b8' }}>Server Response Time (TTFB):</span>
-              <span style={{ fontSize: '14px', color: '#10b981', fontWeight: '600' }}>~311ms (High Concurrency Cluster)</span>
-            </div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', paddingBottom: '10px', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
-              <span style={{ fontSize: '14px', color: '#94a3b8' }}>AI Search Specification (llms.txt):</span>
-              <span style={{ fontSize: '14px', color: '#10b981', fontWeight: '600' }}>Active (ChatGPT / Perplexity)</span>
-            </div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', paddingBottom: '10px', borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
-              <span style={{ fontSize: '14px', color: '#94a3b8' }}>Security Headers (HSTS & nosniff):</span>
-              <span style={{ fontSize: '14px', color: '#10b981', fontWeight: '600' }}>Enforced on SSL Proxy</span>
-            </div>
-            <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-              <span style={{ fontSize: '14px', color: '#94a3b8' }}>Structured Data Schemas:</span>
-              <span style={{ fontSize: '14px', color: '#38bdf8', fontWeight: '600' }}>Org, WebSite, Software, FAQ, Blog</span>
-            </div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+            {[
+              { label: 'Indexed Public URLs in Sitemap', val: '22 Live URLs (200 OK)', tone: 'var(--sa-good)' },
+              { label: 'Server Response Latency (TTFB)', val: 'High Concurrency Cluster', tone: 'var(--sa-good)' },
+              { label: 'AI Search Discovery (llms.txt)', val: 'Active (ChatGPT / Perplexity)', tone: 'var(--sa-good)' },
+              { label: 'Security Headers (HSTS & nosniff)', val: 'Enforced on SSL Proxy', tone: 'var(--sa-good)' },
+              { label: 'Structured Data Schemas', val: 'Org, WebSite, Software, FAQ, Blog', tone: 'var(--sa-c1)' },
+            ].map((row) => (
+              <div
+                key={row.label}
+                style={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  alignItems: 'center',
+                  gap: 12,
+                  padding: '10px 13px',
+                  borderRadius: '10px',
+                  background: 'var(--sa-sf-subtle)',
+                  border: '1px solid var(--sa-bd)',
+                }}
+              >
+                <span style={{ fontSize: '0.82rem', color: 'var(--sa-mu)', fontWeight: 500 }}>{row.label}</span>
+                <span style={{ fontSize: '0.81rem', color: row.tone, fontWeight: 700, textAlign: 'right' }}>{row.val}</span>
+              </div>
+            ))}
           </div>
         </div>
       </div>
 
-      {/* Target National Keyword Matrix Table */}
-      <div className="sa-table-card">
-        <div style={{ padding: '20px 24px', borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
-          <h3 style={{ fontSize: '18px', fontWeight: '700', color: '#f8fafc', margin: '0 0 6px 0' }}>
-            National Keyword Targeting Matrix (India Educational Market)
-          </h3>
-          <p style={{ fontSize: '13px', color: '#94a3b8', margin: 0 }}>
-            Commercial keywords targeted to colleges, state universities, CBSE/ICSE schools, and coaching academies.
-          </p>
+      {/* ──── KEYWORD TARGETING MATRIX ──── */}
+      <div className="sa-card sa-rise sa-d3" style={{ padding: '20px' }}>
+        <div className="sa-table-controls" style={{ marginBottom: 14 }}>
+          <div>
+            <h2 className="sa-card-title">National Keyword Targeting Matrix (India)</h2>
+            <span className="sa-card-subtitle">
+              Commercial terms mapped across colleges, autonomous universities, schools, and coding assessments.
+            </span>
+          </div>
+
+          <div className="sa-search-wrap" style={{ maxWidth: 320 }}>
+            <Search className="sa-search-icon" size={16} />
+            <input
+              type="text"
+              className="sa-search-input"
+              placeholder="Filter keywords or routes..."
+              value={keywordQuery}
+              onChange={(e) => setKeywordQuery(e.target.value)}
+            />
+          </div>
         </div>
 
-        <table className="sa-table">
-          <thead>
-            <tr>
-              <th>Target Keyword</th>
-              <th>Target Landing Page</th>
-              <th>Search Intent</th>
-              <th>Estimated Search Volume</th>
-              <th>Priority</th>
-            </tr>
-          </thead>
-          <tbody>
-            {keywordClusters.map((k, idx) => (
-              <tr key={idx}>
-                <td>
-                  <div style={{ fontWeight: '600', color: '#f8fafc' }}>{k.keyword}</div>
-                </td>
-                <td>
-                  <a href={`https://exam.nexifyforge.in${k.targetPage}`} target="_blank" rel="noreferrer" style={{ color: '#38bdf8', textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '4px' }}>
-                    <span>{k.targetPage}</span>
-                    <ExternalLink size={12} />
-                  </a>
-                </td>
-                <td>
-                  <span style={{ fontSize: '12px', color: '#cbd5e1', background: 'rgba(255,255,255,0.05)', padding: '2px 8px', borderRadius: '4px' }}>
-                    {k.intent}
-                  </span>
-                </td>
-                <td>
-                  <span style={{ fontWeight: '600', color: '#10b981' }}>{k.monthlySearchEst}</span>
-                </td>
-                <td>
-                  <span style={{
-                    fontSize: '11px',
-                    fontWeight: '700',
-                    padding: '2px 8px',
-                    borderRadius: '4px',
-                    background: k.priority === 'P1' ? 'rgba(239,68,68,0.15)' : 'rgba(234,179,8,0.15)',
-                    color: k.priority === 'P1' ? '#f87171' : '#facc15'
-                  }}>
-                    {k.priority} High Focus
-                  </span>
-                </td>
+        <div className="sa-table-wrapper">
+          <table className="sa-table">
+            <thead>
+              <tr>
+                <th>Target Keyword</th>
+                <th>Target Landing Page</th>
+                <th>Search Intent</th>
+                <th>Est. Monthly Searches</th>
+                <th>Priority</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {filteredKeywords.length === 0 ? (
+                <tr>
+                  <td colSpan={5} style={{ textAlign: 'center', padding: '36px', color: 'var(--sa-mu)' }}>
+                    No keyword clusters matched your filter.
+                  </td>
+                </tr>
+              ) : (
+                filteredKeywords.map((k, idx) => (
+                  <tr key={idx}>
+                    <td>
+                      <div style={{ fontWeight: 600, color: 'var(--sa-tx)' }}>{k.keyword}</div>
+                    </td>
+                    <td>
+                      <a
+                        href={`https://exam.nexifyforge.in${k.targetPage}`}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="sa-mono"
+                        style={{ color: 'var(--sa-c1)', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '5px', fontSize: '0.8rem', fontWeight: 600 }}
+                      >
+                        <span>{k.targetPage}</span>
+                        <ExternalLink size={12} />
+                      </a>
+                    </td>
+                    <td>
+                      <span className="sa-badge sa-plan-basic">{k.intent}</span>
+                    </td>
+                    <td>
+                      <span style={{ fontWeight: 700, color: 'var(--sa-good)' }} className="sa-tabular">
+                        {k.monthlySearchEst}
+                      </span>
+                    </td>
+                    <td>
+                      <span className={`sa-badge ${k.priority === 'P1' ? 'sa-badge-suspended' : 'sa-badge-pending'}`}>
+                        {k.priority} Priority
+                      </span>
+                    </td>
+                  </tr>
+                ))
+              )}
+            </tbody>
+          </table>
+        </div>
       </div>
-    </div>
+    </>
   );
 }

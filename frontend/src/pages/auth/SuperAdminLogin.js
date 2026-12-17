@@ -87,8 +87,8 @@ export default function SuperAdminLogin() {
       <section className="public-shell login-page-section" aria-labelledby="super-admin-heading">
         <div className="login-shell-centered">
           {/* Eyebrow Pill */}
-          <div className="login-eyebrow-pill" style={{ borderColor: 'rgba(234, 88, 12, 0.4)', color: '#c2410c' }}>
-            <ShieldAlert size={14} style={{ color: '#ea580c' }} aria-hidden="true" />
+          <div className="login-eyebrow-pill">
+            <ShieldAlert size={14} aria-hidden="true" />
             <span>Internal Platform Administration</span>
           </div>
 
@@ -103,7 +103,7 @@ export default function SuperAdminLogin() {
           </div>
 
           {/* Main Card */}
-          <div className="login-card" style={{ borderTop: '4px solid #ea580c' }}>
+          <div className="login-card">
             {/* Header pill indicator */}
             <div
               style={{
@@ -111,14 +111,14 @@ export default function SuperAdminLogin() {
                 alignItems: 'center',
                 justifyContent: 'center',
                 gap: '8px',
-                padding: '8px 14px',
-                background: '#fff7ed',
-                borderRadius: '8px',
-                color: '#c2410c',
-                fontSize: '0.82rem',
+                padding: '9px 14px',
+                background: '#eff6ff',
+                borderRadius: '10px',
+                color: '#1d4ed8',
+                fontSize: '0.8rem',
                 fontWeight: 700,
                 marginBottom: '20px',
-                border: '1px solid rgba(234, 88, 12, 0.2)',
+                border: '1px solid rgba(29, 78, 216, 0.18)',
               }}
             >
               <KeyRound size={15} />
@@ -233,11 +233,6 @@ export default function SuperAdminLogin() {
                 disabled={loading}
                 className="login-submit-button"
                 id="super-admin-submit-button"
-                style={{
-                  background: 'linear-gradient(180deg, #ea580c 0%, #c2410c 100%)',
-                  color: '#ffffff',
-                  boxShadow: '0 12px 24px rgba(234, 88, 12, 0.28)',
-                }}
               >
                 {loading ? (
                   <>

@@ -2,19 +2,11 @@ import React, { useEffect, useState, useCallback } from 'react';
 import {
   CreditCard,
   Search,
-  Filter,
   RefreshCw,
   Plus,
-  ExternalLink,
-  CheckCircle2,
-  XCircle,
-  Calendar,
   Building2,
   ArrowUpRight,
   Receipt,
-  FileText,
-  DollarSign,
-  AlertCircle,
   X,
 } from 'lucide-react';
 import { superAdminAPI } from '../../services/api';
@@ -59,9 +51,9 @@ export default function PaymentManagement() {
         plan: planFilter !== 'all' ? planFilter : undefined,
       });
       setPayments(res?.payments || res?.data?.payments || []);
-      const metrics = res?.metrics || res?.data?.metrics;
-      if (metrics) {
-        setMetrics(metrics);
+      const serverMetrics = res?.metrics || res?.data?.metrics;
+      if (serverMetrics) {
+        setMetrics(serverMetrics);
       }
     } catch (err) {
       console.error('Error fetching payments:', err);
@@ -123,18 +115,20 @@ export default function PaymentManagement() {
 
   return (
     <>
-      {/* ──── PAGE HEADER ──── */}
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '20px', flexWrap: 'wrap' }}>
+      {/* ──── OPEN EDITORIAL HEADER ──── */}
+      <header className="sa-page-header sa-rise">
         <div>
-          <h1 style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: '1.55rem', fontWeight: 800, color: 'var(--sa-text)', margin: '0 0 4px' }}>
-            Payment &amp; Financial Ledger
-          </h1>
-          <p style={{ color: 'var(--sa-text-muted)', fontSize: '0.9rem', margin: 0 }}>
+          <div className="sa-eyebrow">
+            <span className="sa-eyebrow-dot" />
+            <span>SaaS Revenue &amp; Billing</span>
+          </div>
+          <h1 className="sa-page-title">Payment &amp; Financial Ledger</h1>
+          <p className="sa-page-subtitle">
             Audit multi-tenant revenue streams, track university subscription renewals, and log manual offline receipts.
           </p>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+        <div className="sa-page-actions">
           <button
             type="button"
             className="sa-action-btn sa-btn-secondary"
@@ -142,7 +136,7 @@ export default function PaymentManagement() {
             disabled={loading}
             title="Reload financial records"
           >
-            <RefreshCw size={14} className={loading ? 'sa-pulse-bullet' : ''} />
+            <RefreshCw size={14} className={loading ? 'sa-spin' : ''} />
             <span>Refresh</span>
           </button>
 
@@ -156,80 +150,81 @@ export default function PaymentManagement() {
             <span>Record Offline Transaction</span>
           </button>
         </div>
-      </div>
+      </header>
 
-      {/* ──── METRICS CARDS ──── */}
-      <div className="sa-stats-grid">
-        {/* Active MRR */}
+      {/* ──── METRICS KPI STRIP ──── */}
+      <section className="sa-stats-grid sa-rise sa-d1">
         <div className="sa-stat-card">
           <div className="sa-stat-top">
-            <span className="sa-stat-label">Active Platform MRR</span>
-            <div className="sa-stat-icon-wrap" style={{ background: 'var(--sa-emerald-light)', color: 'var(--sa-emerald)' }}>
-              <CreditCard size={18} />
+            <div className="sa-metric-icon good">
+              <CreditCard size={20} />
             </div>
+            <span className="sa-stat-badge is-good">RECURRING</span>
           </div>
-          <div className="sa-stat-value" style={{ color: 'var(--sa-emerald)' }}>
-            ₹{metrics.activeRevenue.toLocaleString('en-IN')}
+          <div className="sa-stat-num-row">
+            <div className="sa-stat-val" style={{ color: 'var(--sa-good)' }}>
+              ₹{(metrics.activeRevenue || 0).toLocaleString('en-IN')}
+            </div>
+            <svg className="sa-spark" viewBox="0 0 64 24" aria-hidden="true">
+              <path d="M2 19 L16 14 L30 11 L44 7 L62 3" fill="none" stroke="var(--sa-good)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
           </div>
-          <div className="sa-stat-footer">
-            <span className="sa-badge sa-badge-active" style={{ fontSize: '0.68rem', padding: '1px 6px' }}>
-              RECURRING
-            </span>
-            <span>Across active university contracts</span>
-          </div>
+          <div className="sa-stat-label">Active Platform MRR</div>
         </div>
 
-        {/* All-Time Volume */}
         <div className="sa-stat-card">
           <div className="sa-stat-top">
-            <span className="sa-stat-label">All-Time Billed Volume</span>
-            <div className="sa-stat-icon-wrap" style={{ background: 'var(--sa-primary-light)', color: 'var(--sa-primary)' }}>
-              <ArrowUpRight size={18} />
+            <div className="sa-metric-icon">
+              <ArrowUpRight size={20} />
             </div>
+            <span className="sa-stat-badge">Cumulative</span>
           </div>
-          <div className="sa-stat-value">
-            ₹{metrics.totalVolume.toLocaleString('en-IN')}
+          <div className="sa-stat-num-row">
+            <div className="sa-stat-val">
+              ₹{(metrics.totalVolume || 0).toLocaleString('en-IN')}
+            </div>
+            <svg className="sa-spark" viewBox="0 0 64 24" aria-hidden="true">
+              <path d="M2 18 L15 15 L29 12 L42 9 L62 4" fill="none" stroke="var(--sa-c1)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
           </div>
-          <div className="sa-stat-footer">
-            <span>Cumulative gross revenue</span>
-          </div>
+          <div className="sa-stat-label">All-Time Billed Volume</div>
         </div>
 
-        {/* Active Subscriptions */}
         <div className="sa-stat-card">
           <div className="sa-stat-top">
-            <span className="sa-stat-label">Active Licenses</span>
-            <div className="sa-stat-icon-wrap" style={{ background: 'var(--sa-purple-light)', color: 'var(--sa-purple)' }}>
-              <Building2 size={18} />
+            <div className="sa-metric-icon violet">
+              <Building2 size={20} />
             </div>
+            <span className="sa-stat-badge">Seats</span>
           </div>
-          <div className="sa-stat-value">
-            {metrics.activeCount}
+          <div className="sa-stat-num-row">
+            <div className="sa-stat-val">{metrics.activeCount}</div>
+            <svg className="sa-spark" viewBox="0 0 64 24" aria-hidden="true">
+              <path d="M2 16 L16 13 L30 14 L44 8 L62 5" fill="none" stroke="var(--sa-violet)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
           </div>
-          <div className="sa-stat-footer">
-            <span>Active subscription seats</span>
-          </div>
+          <div className="sa-stat-label">Active Licenses</div>
         </div>
 
-        {/* Total Transactions */}
         <div className="sa-stat-card">
           <div className="sa-stat-top">
-            <span className="sa-stat-label">Total Transactions</span>
-            <div className="sa-stat-icon-wrap" style={{ background: 'var(--sa-amber-light)', color: 'var(--sa-amber)' }}>
-              <Receipt size={18} />
+            <div className="sa-metric-icon warn">
+              <Receipt size={20} />
             </div>
+            <span className="sa-stat-badge is-warn">Invoices</span>
           </div>
-          <div className="sa-stat-value">
-            {metrics.totalTransactions}
+          <div className="sa-stat-num-row">
+            <div className="sa-stat-val">{metrics.totalTransactions}</div>
+            <svg className="sa-spark" viewBox="0 0 64 24" aria-hidden="true">
+              <path d="M2 17 L18 12 L34 14 L49 8 L62 6" fill="none" stroke="var(--sa-warn)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
           </div>
-          <div className="sa-stat-footer">
-            <span>Invoices &amp; Gateway events</span>
-          </div>
+          <div className="sa-stat-label">Total Transactions</div>
         </div>
-      </div>
+      </section>
 
       {/* ──── SEARCH AND FILTER CONTROLS ──── */}
-      <div className="sa-card" style={{ padding: '20px' }}>
+      <div className="sa-card sa-rise sa-d2" style={{ padding: '20px' }}>
         <div className="sa-table-controls">
           <div className="sa-search-wrap">
             <Search className="sa-search-icon" size={17} />
@@ -242,28 +237,43 @@ export default function PaymentManagement() {
             />
           </div>
 
-          <div className="sa-filter-pills">
-            <button
-              type="button"
-              className={`sa-filter-pill ${statusFilter === 'all' ? 'active' : ''}`}
-              onClick={() => setStatusFilter('all')}
+          <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+            <div className="sa-filter-pills">
+              <button
+                type="button"
+                className={`sa-filter-pill ${statusFilter === 'all' ? 'active' : ''}`}
+                onClick={() => setStatusFilter('all')}
+              >
+                All Status
+              </button>
+              <button
+                type="button"
+                className={`sa-filter-pill ${statusFilter === 'active' ? 'active' : ''}`}
+                onClick={() => setStatusFilter('active')}
+              >
+                Active ({metrics.activeCount})
+              </button>
+              <button
+                type="button"
+                className={`sa-filter-pill ${statusFilter === 'expired' ? 'active' : ''}`}
+                onClick={() => setStatusFilter('expired')}
+              >
+                Expired ({metrics.expiredCount})
+              </button>
+            </div>
+
+            <select
+              className="sa-form-select"
+              style={{ width: 'auto', minWidth: 140, padding: '8px 12px' }}
+              value={planFilter}
+              onChange={(e) => setPlanFilter(e.target.value)}
+              aria-label="Filter by subscription tier"
             >
-              All Status
-            </button>
-            <button
-              type="button"
-              className={`sa-filter-pill ${statusFilter === 'active' ? 'active' : ''}`}
-              onClick={() => setStatusFilter('active')}
-            >
-              Active ({metrics.activeCount})
-            </button>
-            <button
-              type="button"
-              className={`sa-filter-pill ${statusFilter === 'expired' ? 'active' : ''}`}
-              onClick={() => setStatusFilter('expired')}
-            >
-              Expired ({metrics.expiredCount})
-            </button>
+              <option value="all">All Tiers</option>
+              <option value="basic">Basic</option>
+              <option value="standard">Standard</option>
+              <option value="premium">Premium</option>
+            </select>
           </div>
         </div>
 
@@ -283,14 +293,16 @@ export default function PaymentManagement() {
             </thead>
             <tbody>
               {loading ? (
-                <tr>
-                  <td colSpan={7} style={{ textAlign: 'center', padding: '48px', color: '#94a3b8' }}>
-                    Loading financial ledger records...
-                  </td>
-                </tr>
+                [1, 2, 3].map((row) => (
+                  <tr key={row}>
+                    <td colSpan={7} style={{ padding: '14px 16px' }}>
+                      <div className="sa-sk-bar" style={{ height: 34, width: '100%' }} />
+                    </td>
+                  </tr>
+                ))
               ) : payments.length === 0 ? (
                 <tr>
-                  <td colSpan={7} style={{ textAlign: 'center', padding: '48px', color: '#94a3b8' }}>
+                  <td colSpan={7} style={{ textAlign: 'center', padding: '48px', color: 'var(--sa-mu)' }}>
                     No payment records matched your search parameters.
                   </td>
                 </tr>
@@ -301,19 +313,17 @@ export default function PaymentManagement() {
 
                   return (
                     <tr key={p.id}>
-                      {/* Ref & Gateway */}
                       <td>
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
-                          <span style={{ fontFamily: 'monospace', fontWeight: 700, color: 'var(--sa-text)', fontSize: '0.86rem' }}>
-                            {p.payment_id || p.id.substring(0, 13)}
+                          <span className="sa-mono" style={{ fontWeight: 700, color: 'var(--sa-tx)', fontSize: '0.84rem' }}>
+                            {p.payment_id || String(p.id).substring(0, 13)}
                           </span>
-                          <span style={{ fontSize: '0.74rem', color: '#64748b', textTransform: 'uppercase' }}>
+                          <span style={{ fontSize: '0.72rem', color: 'var(--sa-faint)', textTransform: 'uppercase' }}>
                             {p.payment_gateway || 'Manual'}
                           </span>
                         </div>
                       </td>
 
-                      {/* Institution */}
                       <td>
                         <div className="sa-college-cell">
                           <div className="sa-college-avatar">
@@ -326,41 +336,34 @@ export default function PaymentManagement() {
                         </div>
                       </td>
 
-                      {/* Plan Tier */}
                       <td>
                         <span className={`sa-badge sa-plan-${p.plan || 'basic'}`}>
                           {(p.plan || 'basic').toUpperCase()}
                         </span>
                       </td>
 
-                      {/* Amount */}
                       <td>
-                        <div style={{ fontFamily: 'Space Grotesk, sans-serif', fontWeight: 800, fontSize: '0.98rem', color: 'var(--sa-text)' }}>
+                        <div className="sa-tabular" style={{ fontFamily: 'var(--sa-font-display)', fontWeight: 700, fontSize: '0.96rem', color: 'var(--sa-tx)' }}>
                           ₹{amount.toLocaleString('en-IN')}
                         </div>
                       </td>
 
-                      {/* Validity Period */}
                       <td>
-                        <div style={{ fontSize: '0.78rem', color: '#64748b', display: 'flex', flexDirection: 'column', gap: '2px' }}>
-                          <span>
-                            From: {p.start_date ? formatIST(p.start_date, 'dateOnly') : '—'}
-                          </span>
-                          <span style={{ color: isActive ? 'var(--sa-emerald)' : 'var(--sa-rose)', fontWeight: 600 }}>
+                        <div style={{ fontSize: '0.78rem', color: 'var(--sa-mu)', display: 'flex', flexDirection: 'column', gap: '2px' }}>
+                          <span>From: {p.start_date ? formatIST(p.start_date, 'dateOnly') : '—'}</span>
+                          <span style={{ color: isActive ? 'var(--sa-good)' : 'var(--sa-bad)', fontWeight: 600 }}>
                             To: {p.end_date ? formatIST(p.end_date, 'dateOnly') : '—'}
                           </span>
                         </div>
                       </td>
 
-                      {/* Status */}
                       <td>
                         <span className={`sa-badge ${isActive ? 'sa-badge-active' : 'sa-badge-suspended'}`}>
                           {p.status ? p.status.toUpperCase() : 'ACTIVE'}
                         </span>
                       </td>
 
-                      {/* Created On */}
-                      <td style={{ textAlign: 'right', fontSize: '0.8rem', color: '#64748b' }}>
+                      <td style={{ textAlign: 'right', fontSize: '0.8rem', color: 'var(--sa-mu)' }}>
                         {p.created_at ? formatIST(p.created_at, 'dateTime') : '—'}
                       </td>
                     </tr>
@@ -372,20 +375,18 @@ export default function PaymentManagement() {
         </div>
       </div>
 
-      {/* ═══════════════════════════════════════════════════════════
-          MODAL: RECORD OFFLINE PAYMENT
-          ═══════════════════════════════════════════════════════════ */}
+      {/* ──── MODAL: RECORD OFFLINE PAYMENT ──── */}
       {showRecordModal && (
         <div className="sa-modal-backdrop" onClick={() => setShowRecordModal(false)}>
           <div className="sa-modal sa-modal-lg" onClick={(e) => e.stopPropagation()}>
             <div className="sa-modal-header">
               <div>
                 <h3 className="sa-modal-title">
-                  <Receipt size={20} style={{ color: 'var(--sa-primary)' }} />
+                  <Receipt size={20} style={{ color: 'var(--sa-c1)' }} />
                   Record Manual / Offline Transaction
                 </h3>
                 <p className="sa-modal-subtitle">
-                  Manually register bank wires, university purchase orders, or direct corporate payments.
+                  Manually register bank wires, university purchase orders, or direct institutional payments.
                 </p>
               </div>
               <button type="button" className="sa-modal-close" onClick={() => setShowRecordModal(false)}>
@@ -488,7 +489,7 @@ export default function PaymentManagement() {
                   <div className="sa-form-group sa-form-grid-full">
                     <label className="sa-form-label">Administrative Ledger Notes</label>
                     <textarea
-                      placeholder="e.g. Received via State Bank of India account, authorized by Finance Officer"
+                      placeholder="e.g. Received via institutional NEFT, authorized by Finance Officer"
                       className="sa-form-textarea"
                       value={recordData.notes}
                       onChange={(e) => setRecordData({ ...recordData, notes: e.target.value })}

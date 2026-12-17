@@ -3,20 +3,15 @@ import {
   Inbox,
   Search,
   RefreshCw,
-  Building2,
-  User,
   Mail,
   Phone,
-  Calendar,
-  Clock,
   CheckCircle2,
   Trash2,
   Edit2,
   X,
-  ShieldCheck,
-  Send,
-  HelpCircle,
-  Users
+  FileText,
+  Sparkles,
+  CalendarClock,
 } from 'lucide-react';
 import { superAdminAPI } from '../../services/api';
 import toast from 'react-hot-toast';
@@ -27,7 +22,7 @@ export default function Enquiries() {
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
-  const [page, setPage] = useState(1);
+  const [page] = useState(1);
   const [pagination, setPagination] = useState({ total: 0, totalPages: 1 });
 
   // Modal State
@@ -99,241 +94,328 @@ export default function Enquiries() {
 
   const getStatusBadge = (status) => {
     const config = {
-      new: { label: 'New Lead', bg: 'rgba(56, 189, 248, 0.15)', text: '#38bdf8' },
-      contacted: { label: 'Contacted', bg: 'rgba(250, 204, 21, 0.15)', text: '#facc15' },
-      demo_scheduled: { label: 'Demo Scheduled', bg: 'rgba(192, 132, 252, 0.15)', text: '#c084fc' },
-      demo_completed: { label: 'Demo Completed', bg: 'rgba(96, 165, 250, 0.15)', text: '#60a5fa' },
-      pilot_started: { label: 'Campus Pilot Active', bg: 'rgba(52, 211, 153, 0.15)', text: '#34d399' },
-      converted: { label: 'Converted Client', bg: 'rgba(16, 185, 129, 0.2)', text: '#10b981' },
-      not_interested: { label: 'Closed / Not Interested', bg: 'rgba(148, 163, 184, 0.15)', text: '#94a3b8' },
+      new: { label: 'New Lead', cls: 'sa-plan-standard' },
+      contacted: { label: 'Contacted', cls: 'sa-badge-pending' },
+      demo_scheduled: { label: 'Demo Scheduled', cls: 'sa-plan-premium' },
+      demo_completed: { label: 'Demo Completed', cls: 'sa-plan-standard' },
+      pilot_started: { label: 'Campus Pilot Active', cls: 'sa-badge-active' },
+      converted: { label: 'Converted Client', cls: 'sa-badge-active' },
+      not_interested: { label: 'Closed', cls: 'sa-plan-basic' },
     };
-    const c = config[status] || { label: status, bg: 'rgba(255,255,255,0.1)', text: '#e2e8f0' };
-    return (
-      <span style={{
-        display: 'inline-block',
-        padding: '4px 10px',
-        borderRadius: '999px',
-        fontSize: '12px',
-        fontWeight: '600',
-        background: c.bg,
-        color: c.text
-      }}>
-        {c.label}
-      </span>
-    );
+    const c = config[status] || { label: status || 'New', cls: 'sa-plan-basic' };
+    return <span className={`sa-badge ${c.cls}`}>{c.label}</span>;
   };
 
-  // Metrics summary
   const metrics = {
     total: pagination.total || enquiries.length,
-    newCount: enquiries.filter(e => e.status === 'new').length,
-    demoScheduled: enquiries.filter(e => e.status === 'demo_scheduled' || e.status === 'pilot_started').length,
-    converted: enquiries.filter(e => e.status === 'converted').length,
+    newCount: enquiries.filter((e) => e.status === 'new').length,
+    demoScheduled: enquiries.filter((e) => e.status === 'demo_scheduled' || e.status === 'pilot_started').length,
+    converted: enquiries.filter((e) => e.status === 'converted').length,
   };
 
   return (
-    <div className="sa-container">
-      {/* Header */}
-      <div className="sa-header">
+    <>
+      {/* ──── OPEN EDITORIAL HEADER ──── */}
+      <header className="sa-page-header sa-rise">
         <div>
-          <h1 className="sa-title">
-            <Inbox className="sa-title-icon" /> Institutional Inquiries & Demo Leads
-          </h1>
-          <p className="sa-subtitle">
-            Manage incoming demo requests, college inquiries, and sales pipeline from public SEO landing pages.
+          <div className="sa-eyebrow">
+            <span className="sa-eyebrow-dot" />
+            <span>Institutional CRM Pipeline</span>
+          </div>
+          <h1 className="sa-page-title">Institutional Inquiries &amp; Demo Leads</h1>
+          <p className="sa-page-subtitle">
+            Manage incoming demo requests, campus inquiries, and conversion stages from public landing pages.
           </p>
         </div>
-        <button className="sa-btn-refresh" onClick={fetchEnquiries} disabled={loading}>
-          <RefreshCw size={16} className={loading ? 'spin' : ''} />
-          <span>Refresh</span>
-        </button>
-      </div>
 
-      {/* Metrics Row */}
-      <div className="sa-stats-grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))' }}>
-        <div className="sa-stat-card">
-          <div className="stat-label">Total Inquiries</div>
-          <div className="stat-value">{metrics.total}</div>
-          <div className="stat-sub">From all public pages</div>
+        <div className="sa-page-actions">
+          <button
+            type="button"
+            className="sa-action-btn sa-btn-secondary"
+            onClick={fetchEnquiries}
+            disabled={loading}
+          >
+            <RefreshCw size={14} className={loading ? 'sa-spin' : ''} />
+            <span>{loading ? 'Refreshing...' : 'Refresh Leads'}</span>
+          </button>
         </div>
-        <div className="sa-stat-card">
-          <div className="stat-label">New / Action Required</div>
-          <div className="stat-value" style={{ color: '#38bdf8' }}>{metrics.newCount}</div>
-          <div className="stat-sub">Awaiting initial contact</div>
-        </div>
-        <div className="sa-stat-card">
-          <div className="stat-label">Demos / Pilots Active</div>
-          <div className="stat-value" style={{ color: '#c084fc' }}>{metrics.demoScheduled}</div>
-          <div className="stat-sub">Walkthroughs & pilots in progress</div>
-        </div>
-        <div className="sa-stat-card">
-          <div className="stat-label">Converted Institutions</div>
-          <div className="stat-value" style={{ color: '#10b981' }}>{metrics.converted}</div>
-          <div className="stat-sub">Signed institutional tenants</div>
-        </div>
-      </div>
+      </header>
 
-      {/* Filter and Search Bar */}
-      <div className="sa-controls-bar">
-        <div className="sa-search-wrap">
-          <Search size={16} color="#64748b" />
-          <input
-            type="text"
-            placeholder="Search by college, contact person, email, or phone..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-          />
+      {/* ──── METRICS KPI STRIP ──── */}
+      <section className="sa-stats-grid sa-rise sa-d1">
+        <div className="sa-stat-card">
+          <div className="sa-stat-top">
+            <div className="sa-metric-icon">
+              <Inbox size={20} />
+            </div>
+            <span className="sa-stat-badge">All Pages</span>
+          </div>
+          <div className="sa-stat-num-row">
+            <div className="sa-stat-val">{metrics.total}</div>
+            <svg className="sa-spark" viewBox="0 0 64 24" aria-hidden="true">
+              <path d="M2 18 L15 15 L29 13 L42 10 L53 7 L62 4" fill="none" stroke="var(--sa-c1)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </div>
+          <div className="sa-stat-label">Total Inquiries</div>
         </div>
 
-        <div className="sa-filter-selects">
-          <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)}>
-            <option value="all">All Statuses</option>
-            <option value="new">New Inquiries</option>
-            <option value="contacted">Contacted</option>
-            <option value="demo_scheduled">Demo Scheduled</option>
-            <option value="demo_completed">Demo Completed</option>
-            <option value="pilot_started">Campus Pilot Active</option>
-            <option value="converted">Converted Client</option>
-            <option value="not_interested">Not Interested</option>
-          </select>
+        <div
+          className="sa-stat-card is-clickable"
+          onClick={() => setStatusFilter('new')}
+          title="Filter new leads"
+        >
+          <div className="sa-stat-top">
+            <div className="sa-metric-icon gold">
+              <Sparkles size={20} />
+            </div>
+            <span className="sa-stat-badge is-gold">Action Needed</span>
+          </div>
+          <div className="sa-stat-num-row">
+            <div className="sa-stat-val" style={{ color: 'var(--sa-gold)' }}>{metrics.newCount}</div>
+            <svg className="sa-spark" viewBox="0 0 64 24" aria-hidden="true">
+              <path d="M2 16 L17 12 L31 14 L46 8 L62 5" fill="none" stroke="var(--sa-gold)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </div>
+          <div className="sa-stat-label">New Inquiries</div>
         </div>
-      </div>
 
-      {/* Table */}
-      <div className="sa-table-card">
-        <table className="sa-table">
-          <thead>
-            <tr>
-              <th>Institution & Type</th>
-              <th>Contact Person</th>
-              <th>Contact Details</th>
-              <th>Student Scope</th>
-              <th>Lead Source</th>
-              <th>Status</th>
-              <th>Actions</th>
-            </tr>
-          </thead>
-          <tbody>
-            {enquiries.length === 0 ? (
+        <div
+          className="sa-stat-card is-clickable"
+          onClick={() => setStatusFilter('demo_scheduled')}
+          title="Filter scheduled demos"
+        >
+          <div className="sa-stat-top">
+            <div className="sa-metric-icon violet">
+              <CalendarClock size={20} />
+            </div>
+            <span className="sa-stat-badge">Active</span>
+          </div>
+          <div className="sa-stat-num-row">
+            <div className="sa-stat-val" style={{ color: 'var(--sa-violet)' }}>{metrics.demoScheduled}</div>
+            <svg className="sa-spark" viewBox="0 0 64 24" aria-hidden="true">
+              <path d="M2 19 L18 14 L34 11 L49 9 L62 4" fill="none" stroke="var(--sa-violet)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </div>
+          <div className="sa-stat-label">Demos &amp; Campus Pilots</div>
+        </div>
+
+        <div
+          className="sa-stat-card is-clickable"
+          onClick={() => setStatusFilter('converted')}
+          title="Filter converted clients"
+        >
+          <div className="sa-stat-top">
+            <div className="sa-metric-icon good">
+              <CheckCircle2 size={20} />
+            </div>
+            <span className="sa-stat-badge is-good">Signed</span>
+          </div>
+          <div className="sa-stat-num-row">
+            <div className="sa-stat-val" style={{ color: 'var(--sa-good)' }}>{metrics.converted}</div>
+            <svg className="sa-spark" viewBox="0 0 64 24" aria-hidden="true">
+              <path d="M2 20 L16 15 L31 12 L46 7 L62 3" fill="none" stroke="var(--sa-good)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </div>
+          <div className="sa-stat-label">Converted Institutions</div>
+        </div>
+      </section>
+
+      {/* ──── FILTER TOOLBAR + LEADS TABLE ──── */}
+      <div className="sa-card sa-rise sa-d2" style={{ padding: '20px' }}>
+        <div className="sa-table-controls">
+          <div className="sa-search-wrap">
+            <Search className="sa-search-icon" size={16} />
+            <input
+              type="text"
+              className="sa-search-input"
+              placeholder="Search by college, contact person, email, or phone..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+            />
+          </div>
+
+          <div style={{ minWidth: 210 }}>
+            <select
+              className="sa-form-select"
+              value={statusFilter}
+              onChange={(e) => setStatusFilter(e.target.value)}
+              aria-label="Filter leads by status"
+            >
+              <option value="all">All Pipeline Statuses</option>
+              <option value="new">New Inquiries</option>
+              <option value="contacted">Contacted</option>
+              <option value="demo_scheduled">Demo Scheduled</option>
+              <option value="demo_completed">Demo Completed</option>
+              <option value="pilot_started">Campus Pilot Active</option>
+              <option value="converted">Converted Client</option>
+              <option value="not_interested">Not Interested / Closed</option>
+            </select>
+          </div>
+        </div>
+
+        <div className="sa-table-wrapper">
+          <table className="sa-table">
+            <thead>
               <tr>
-                <td colSpan="7" style={{ textAlign: 'center', padding: '40px', color: '#64748b' }}>
-                  {loading ? 'Fetching inquiries...' : 'No inquiries found matching your filters.'}
-                </td>
+                <th>Institution &amp; Type</th>
+                <th>Contact Person</th>
+                <th>Contact Details</th>
+                <th>Student Scope</th>
+                <th>Lead Source</th>
+                <th>Status &amp; Notes</th>
+                <th style={{ textAlign: 'right' }}>Actions</th>
               </tr>
-            ) : (
-              enquiries.map((enq) => (
-                <tr key={enq.id}>
-                  <td>
-                    <div style={{ fontWeight: '600', color: '#f8fafc' }}>{enq.institution_name}</div>
-                    <div style={{ fontSize: '12px', color: '#94a3b8' }}>{enq.institution_type}</div>
-                  </td>
-                  <td>
-                    <div style={{ color: '#e2e8f0', fontWeight: '500' }}>{enq.contact_person}</div>
-                    <div style={{ fontSize: '11px', color: '#64748b' }}>
-                      {new Date(enq.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
-                    </div>
-                  </td>
-                  <td>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '13px' }}>
-                      <Mail size={12} color="#10b981" />
-                      <a href={`mailto:${enq.email}`} style={{ color: '#38bdf8', textDecoration: 'none' }}>{enq.email}</a>
-                    </div>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '13px', marginTop: '2px' }}>
-                      <Phone size={12} color="#10b981" />
-                      <a href={`tel:${enq.phone}`} style={{ color: '#94a3b8', textDecoration: 'none' }}>{enq.phone}</a>
-                    </div>
-                  </td>
-                  <td>
-                    <div style={{ fontSize: '13px', color: '#cbd5e1' }}>{enq.student_count || 'Flexible'}</div>
-                    <div style={{ fontSize: '11px', color: '#64748b' }}>{enq.exam_frequency || 'Semester'}</div>
-                  </td>
-                  <td>
-                    <span style={{ fontSize: '12px', background: 'rgba(255,255,255,0.05)', padding: '2px 8px', borderRadius: '4px', color: '#94a3b8' }}>
-                      {enq.source_page || '/'}
-                    </span>
-                  </td>
-                  <td>
-                    {getStatusBadge(enq.status)}
-                    {enq.notes && (
-                      <div style={{ fontSize: '11px', color: '#94a3b8', marginTop: '4px', maxWidth: '160px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                        📝 {enq.notes}
-                      </div>
-                    )}
-                  </td>
-                  <td>
-                    <div style={{ display: 'flex', gap: '8px' }}>
-                      <button
-                        title="Update Status & Notes"
-                        onClick={() => {
-                          setSelectedEnquiry(enq);
-                          setEditStatus(enq.status || 'new');
-                          setEditNotes(enq.notes || '');
-                        }}
-                        style={{
-                          background: 'rgba(56, 189, 248, 0.1)',
-                          border: '1px solid rgba(56, 189, 248, 0.3)',
-                          color: '#38bdf8',
-                          padding: '6px 10px',
-                          borderRadius: '6px',
-                          cursor: 'pointer',
-                          display: 'flex',
-                          alignItems: 'center',
-                          gap: '4px',
-                          fontSize: '12px'
-                        }}
-                      >
-                        <Edit2 size={13} /> Update
-                      </button>
-                      <button
-                        title="Delete Lead"
-                        onClick={() => handleDelete(enq.id)}
-                        style={{
-                          background: 'rgba(239, 68, 68, 0.1)',
-                          border: '1px solid rgba(239, 68, 68, 0.3)',
-                          color: '#ef4444',
-                          padding: '6px 8px',
-                          borderRadius: '6px',
-                          cursor: 'pointer'
-                        }}
-                      >
-                        <Trash2 size={13} />
-                      </button>
-                    </div>
+            </thead>
+            <tbody>
+              {loading ? (
+                [1, 2, 3].map((r) => (
+                  <tr key={r}>
+                    <td colSpan={7} style={{ padding: '14px 16px' }}>
+                      <div className="sa-sk-bar" style={{ height: 34, width: '100%' }} />
+                    </td>
+                  </tr>
+                ))
+              ) : enquiries.length === 0 ? (
+                <tr>
+                  <td colSpan={7} style={{ textAlign: 'center', padding: '44px', color: 'var(--sa-mu)' }}>
+                    No inquiries found matching your filters.
                   </td>
                 </tr>
-              ))
-            )}
-          </tbody>
-        </table>
+              ) : (
+                enquiries.map((enq) => (
+                  <tr key={enq.id}>
+                    <td>
+                      <div className="sa-college-name">{enq.institution_name}</div>
+                      <div className="sa-college-email">{enq.institution_type || 'Educational Institution'}</div>
+                    </td>
+
+                    <td>
+                      <div style={{ color: 'var(--sa-tx)', fontWeight: 600 }}>{enq.contact_person}</div>
+                      <div style={{ fontSize: '0.74rem', color: 'var(--sa-faint)' }}>
+                        {enq.created_at
+                          ? new Date(enq.created_at).toLocaleDateString('en-IN', {
+                              day: 'numeric',
+                              month: 'short',
+                              year: 'numeric',
+                            })
+                          : '—'}
+                      </div>
+                    </td>
+
+                    <td>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.82rem' }}>
+                        <Mail size={13} style={{ color: 'var(--sa-c1)', flexShrink: 0 }} />
+                        <a href={`mailto:${enq.email}`} style={{ color: 'var(--sa-c1)', textDecoration: 'none', fontWeight: 500 }}>
+                          {enq.email}
+                        </a>
+                      </div>
+                      {enq.phone && (
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.79rem', marginTop: '3px', color: 'var(--sa-mu)' }}>
+                          <Phone size={12} style={{ color: 'var(--sa-good)', flexShrink: 0 }} />
+                          <a href={`tel:${enq.phone}`} style={{ color: 'var(--sa-mu)', textDecoration: 'none' }}>
+                            {enq.phone}
+                          </a>
+                        </div>
+                      )}
+                    </td>
+
+                    <td>
+                      <div style={{ fontSize: '0.84rem', fontWeight: 600, color: 'var(--sa-tx)' }}>
+                        {enq.student_count || 'Flexible'}
+                      </div>
+                      <div style={{ fontSize: '0.74rem', color: 'var(--sa-faint)' }}>
+                        {enq.exam_frequency || 'Semester'}
+                      </div>
+                    </td>
+
+                    <td>
+                      <span className="sa-mono" style={{ fontSize: '0.74rem', background: 'var(--sa-sf-subtle)', border: '1px solid var(--sa-bd)', padding: '3px 8px', borderRadius: '6px', color: 'var(--sa-mu)' }}>
+                        {enq.source_page || '/'}
+                      </span>
+                    </td>
+
+                    <td>
+                      {getStatusBadge(enq.status)}
+                      {enq.notes && (
+                        <div style={{ display: 'flex', alignItems: 'center', gap: 4, fontSize: '0.74rem', color: 'var(--sa-mu)', marginTop: '5px', maxWidth: '175px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                          <FileText size={11} style={{ flexShrink: 0 }} />
+                          <span>{enq.notes}</span>
+                        </div>
+                      )}
+                    </td>
+
+                    <td style={{ textAlign: 'right' }}>
+                      <div className="sa-action-btn-group">
+                        <button
+                          type="button"
+                          className="sa-icon-btn"
+                          style={{ padding: '6px 11px', gap: 5, fontSize: '0.76rem', fontWeight: 600 }}
+                          title="Update Status & Notes"
+                          onClick={() => {
+                            setSelectedEnquiry(enq);
+                            setEditStatus(enq.status || 'new');
+                            setEditNotes(enq.notes || '');
+                          }}
+                        >
+                          <Edit2 size={13} />
+                          <span>Update</span>
+                        </button>
+                        <button
+                          type="button"
+                          className="sa-icon-btn sa-icon-btn-danger"
+                          title="Delete Lead"
+                          onClick={() => handleDelete(enq.id)}
+                        >
+                          <Trash2 size={14} />
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                ))
+              )}
+            </tbody>
+          </table>
+        </div>
       </div>
 
-      {/* Edit Modal */}
+      {/* ──── UPDATE LEAD MODAL ──── */}
       {selectedEnquiry && (
-        <div className="sa-modal-backdrop">
-          <div className="sa-modal-card" style={{ maxWidth: '520px' }}>
-            <div className="modal-header">
-              <h3>Manage Inquiry: {selectedEnquiry.institution_name}</h3>
-              <button className="close-btn" onClick={() => setSelectedEnquiry(null)}>
+        <div className="sa-modal-backdrop" onClick={() => setSelectedEnquiry(null)}>
+          <div className="sa-modal" onClick={(e) => e.stopPropagation()}>
+            <div className="sa-modal-header">
+              <div>
+                <h3 className="sa-modal-title">
+                  <Edit2 size={18} style={{ color: 'var(--sa-c1)' }} />
+                  Manage Inquiry: {selectedEnquiry.institution_name}
+                </h3>
+                <p className="sa-modal-subtitle">
+                  Track institutional sales progress, walkthroughs, and onboarding notes.
+                </p>
+              </div>
+              <button type="button" className="sa-modal-close" onClick={() => setSelectedEnquiry(null)}>
                 <X size={18} />
               </button>
             </div>
+
             <form onSubmit={handleUpdateStatus}>
-              <div className="modal-body" style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-                <div>
-                  <div style={{ fontSize: '13px', color: '#94a3b8' }}>Contact: <strong>{selectedEnquiry.contact_person}</strong> ({selectedEnquiry.email} | {selectedEnquiry.phone})</div>
+              <div className="sa-modal-body" style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+                <div style={{ background: 'var(--sa-sf-subtle)', border: '1px solid var(--sa-bd)', borderRadius: '10px', padding: '12px 14px', fontSize: '0.84rem', color: 'var(--sa-tx2)' }}>
+                  <div>
+                    Contact: <strong style={{ color: 'var(--sa-tx)' }}>{selectedEnquiry.contact_person}</strong> ({selectedEnquiry.email}{selectedEnquiry.phone ? ` · ${selectedEnquiry.phone}` : ''})
+                  </div>
                   {selectedEnquiry.requirements && (
-                    <div style={{ background: 'rgba(255,255,255,0.03)', padding: '10px', borderRadius: '6px', fontSize: '13px', marginTop: '8px', color: '#cbd5e1' }}>
-                      <strong>Requirements:</strong> {selectedEnquiry.requirements}
+                    <div style={{ marginTop: '8px', paddingTop: '8px', borderTop: '1px solid var(--sa-bd)', fontSize: '0.8rem', color: 'var(--sa-mu)' }}>
+                      <strong style={{ color: 'var(--sa-tx)' }}>Requirements:</strong> {selectedEnquiry.requirements}
                     </div>
                   )}
                 </div>
 
-                <div>
-                  <label style={{ display: 'block', fontSize: '13px', color: '#cbd5e1', marginBottom: '6px' }}>Lead Status</label>
+                <div className="sa-form-group">
+                  <label className="sa-form-label">Lead Status</label>
                   <select
+                    className="sa-form-select"
                     value={editStatus}
                     onChange={(e) => setEditStatus(e.target.value)}
-                    style={{ width: '100%', padding: '10px', background: '#091319', border: '1px solid rgba(255,255,255,0.15)', borderRadius: '8px', color: '#fff' }}
                   >
                     <option value="new">New Lead</option>
                     <option value="contacted">Contacted (Call / Email Sent)</option>
@@ -345,21 +427,31 @@ export default function Enquiries() {
                   </select>
                 </div>
 
-                <div>
-                  <label style={{ display: 'block', fontSize: '13px', color: '#cbd5e1', marginBottom: '6px' }}>Internal Notes / Meeting Log</label>
+                <div className="sa-form-group">
+                  <label className="sa-form-label">Internal Notes / Meeting Log</label>
                   <textarea
                     rows={4}
+                    className="sa-form-textarea"
                     value={editNotes}
                     onChange={(e) => setEditNotes(e.target.value)}
                     placeholder="e.g. Conducted Google Meet demo with HOD and Dean. They want 1,200 students tested for semester coding exams starting next month."
-                    style={{ width: '100%', padding: '10px', background: '#091319', border: '1px solid rgba(255,255,255,0.15)', borderRadius: '8px', color: '#fff', resize: 'vertical' }}
                   />
                 </div>
               </div>
 
-              <div className="modal-footer" style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px', marginTop: '20px' }}>
-                <button type="button" className="btn-cancel" onClick={() => setSelectedEnquiry(null)}>Cancel</button>
-                <button type="submit" className="btn-save" disabled={updating}>
+              <div className="sa-modal-footer">
+                <button
+                  type="button"
+                  className="sa-action-btn sa-btn-secondary"
+                  onClick={() => setSelectedEnquiry(null)}
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  className="sa-action-btn sa-btn-primary"
+                  disabled={updating}
+                >
                   {updating ? 'Saving...' : 'Save Lead Updates'}
                 </button>
               </div>
@@ -367,6 +459,6 @@ export default function Enquiries() {
           </div>
         </div>
       )}
-    </div>
+    </>
   );
 }

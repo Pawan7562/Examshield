@@ -2,17 +2,13 @@ import React, { useEffect, useState, useCallback } from 'react';
 import {
   Building2,
   Search,
-  Filter,
   RefreshCw,
   ExternalLink,
-  ShieldAlert,
-  ShieldCheck,
   CheckCircle2,
   XCircle,
   Users,
   Phone,
   Globe,
-  Calendar,
   AlertTriangle,
   Plus,
   Edit2,
@@ -20,10 +16,6 @@ import {
   Award,
   Trash2,
   X,
-  CreditCard,
-  MapPin,
-  Lock,
-  Mail,
   Sparkles,
   Clock,
 } from 'lucide-react';
@@ -328,18 +320,20 @@ export default function CollegeManagement() {
 
   return (
     <>
-      {/* ──── PAGE HEADER ──── */}
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '20px', flexWrap: 'wrap' }}>
+      {/* ──── OPEN EDITORIAL HEADER ──── */}
+      <header className="sa-page-header sa-rise">
         <div>
-          <h1 style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: '1.55rem', fontWeight: 800, color: 'var(--sa-text)', margin: '0 0 4px' }}>
-            Multi-Tenant College Directory
-          </h1>
-          <p style={{ color: 'var(--sa-text-muted)', fontSize: '0.9rem', margin: 0 }}>
-            Inspect accredited institutions, onboard new university tenants, manage licensing tiers, and oversee permissions.
+          <div className="sa-eyebrow">
+            <span className="sa-eyebrow-dot" />
+            <span>Tenant Administration</span>
+          </div>
+          <h1 className="sa-page-title">Multi-Tenant College Directory</h1>
+          <p className="sa-page-subtitle">
+            Inspect accredited institutions, approve onboarding requests, manage licensing tiers, and oversee permissions.
           </p>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+        <div className="sa-page-actions">
           <button
             type="button"
             className="sa-action-btn sa-btn-secondary"
@@ -361,60 +355,84 @@ export default function CollegeManagement() {
             <span>Onboard Institution</span>
           </button>
         </div>
-      </div>
+      </header>
 
-      {/* ──── DIRECTORY STATS RIBBON ──── */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '14px' }}>
-        <div style={{ background: 'var(--sa-card-bg)', border: '1px solid var(--sa-border)', borderRadius: '12px', padding: '16px 20px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', boxShadow: 'var(--sa-shadow-sm)' }}>
-          <div>
-            <span style={{ fontSize: '0.74rem', color: 'var(--sa-text-muted)', textTransform: 'uppercase', fontWeight: 700, letterSpacing: '0.04em' }}>Total Colleges</span>
-            <div style={{ fontSize: '1.6rem', fontWeight: 800, color: 'var(--sa-text)', fontFamily: 'Space Grotesk' }}>{totalCount}</div>
+      {/* ──── DIRECTORY EXECUTIVE STATS STRIP ──── */}
+      <section className="sa-stats-grid sa-rise sa-d1">
+        <div className="sa-stat-card">
+          <div className="sa-stat-top">
+            <div className="sa-metric-icon">
+              <Building2 size={20} />
+            </div>
+            <span className="sa-stat-badge">Directory</span>
           </div>
-          <Building2 size={24} style={{ color: 'var(--sa-blue)', opacity: 0.85 }} />
+          <div className="sa-stat-num-row">
+            <div className="sa-stat-val">{totalCount}</div>
+            <svg className="sa-spark" viewBox="0 0 64 24" aria-hidden="true">
+              <path d="M2 18 L15 15 L28 14 L42 9 L53 7 L62 4" fill="none" stroke="var(--sa-c1)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </div>
+          <div className="sa-stat-label">Total Institutions</div>
         </div>
 
         <div
           onClick={() => setStatusFilter('pending')}
-          style={{
-            background: pendingCount > 0 ? 'rgba(245, 158, 11, 0.08)' : 'var(--sa-card-bg)',
-            border: pendingCount > 0 ? '1px solid rgba(245, 158, 11, 0.4)' : '1px solid var(--sa-border)',
-            borderRadius: '12px',
-            padding: '16px 20px',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            boxShadow: 'var(--sa-shadow-sm)',
-            cursor: 'pointer',
-            transition: 'all 0.2s ease'
-          }}
-          title="Click to view pending approval requests"
+          className="sa-stat-card is-clickable"
+          style={pendingCount > 0 ? { borderColor: 'color-mix(in srgb, var(--sa-warn) 45%, var(--sa-bd))' } : undefined}
+          title="Click to filter pending approval requests"
         >
-          <div>
-            <span style={{ fontSize: '0.74rem', color: pendingCount > 0 ? '#d97706' : 'var(--sa-text-muted)', textTransform: 'uppercase', fontWeight: 700, letterSpacing: '0.04em' }}>Pending Approval</span>
-            <div style={{ fontSize: '1.6rem', fontWeight: 800, color: pendingCount > 0 ? '#d97706' : 'var(--sa-text)', fontFamily: 'Space Grotesk' }}>{pendingCount}</div>
+          <div className="sa-stat-top">
+            <div className="sa-metric-icon warn">
+              <Clock size={20} />
+            </div>
+            <span className={`sa-stat-badge ${pendingCount > 0 ? 'is-warn' : ''}`}>Queue</span>
           </div>
-          <Clock size={24} style={{ color: '#f59e0b', opacity: 0.95 }} />
+          <div className="sa-stat-num-row">
+            <div className="sa-stat-val" style={{ color: pendingCount > 0 ? 'var(--sa-warn)' : 'var(--sa-tx)' }}>
+              {pendingCount}
+            </div>
+            <svg className="sa-spark" viewBox="0 0 64 24" aria-hidden="true">
+              <path d="M2 14 L18 16 L32 10 L46 13 L62 8" fill="none" stroke="var(--sa-warn)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </div>
+          <div className="sa-stat-label">Pending Approval</div>
         </div>
 
-        <div style={{ background: 'var(--sa-card-bg)', border: '1px solid var(--sa-border)', borderRadius: '12px', padding: '16px 20px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', boxShadow: 'var(--sa-shadow-sm)' }}>
-          <div>
-            <span style={{ fontSize: '0.74rem', color: 'var(--sa-text-muted)', textTransform: 'uppercase', fontWeight: 700, letterSpacing: '0.04em' }}>Active Licenses</span>
-            <div style={{ fontSize: '1.6rem', fontWeight: 800, color: 'var(--sa-emerald)', fontFamily: 'Space Grotesk' }}>{activeCount}</div>
+        <div className="sa-stat-card">
+          <div className="sa-stat-top">
+            <div className="sa-metric-icon good">
+              <CheckCircle2 size={20} />
+            </div>
+            <span className="sa-stat-badge is-good">Live</span>
           </div>
-          <CheckCircle2 size={24} style={{ color: 'var(--sa-emerald)', opacity: 0.85 }} />
+          <div className="sa-stat-num-row">
+            <div className="sa-stat-val" style={{ color: 'var(--sa-good)' }}>{activeCount}</div>
+            <svg className="sa-spark" viewBox="0 0 64 24" aria-hidden="true">
+              <path d="M2 19 L16 14 L30 12 L44 7 L62 4" fill="none" stroke="var(--sa-good)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </div>
+          <div className="sa-stat-label">Active Licenses</div>
         </div>
 
-        <div style={{ background: 'var(--sa-card-bg)', border: '1px solid var(--sa-border)', borderRadius: '12px', padding: '16px 20px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', boxShadow: 'var(--sa-shadow-sm)' }}>
-          <div>
-            <span style={{ fontSize: '0.74rem', color: 'var(--sa-text-muted)', textTransform: 'uppercase', fontWeight: 700, letterSpacing: '0.04em' }}>Suspended / Inactive</span>
-            <div style={{ fontSize: '1.6rem', fontWeight: 800, color: 'var(--sa-rose)', fontFamily: 'Space Grotesk' }}>{suspendedCount}</div>
+        <div className="sa-stat-card">
+          <div className="sa-stat-top">
+            <div className="sa-metric-icon bad">
+              <XCircle size={20} />
+            </div>
+            <span className="sa-stat-badge">Restricted</span>
           </div>
-          <XCircle size={24} style={{ color: 'var(--sa-rose)', opacity: 0.85 }} />
+          <div className="sa-stat-num-row">
+            <div className="sa-stat-val" style={{ color: suspendedCount > 0 ? 'var(--sa-bad)' : 'var(--sa-tx)' }}>{suspendedCount}</div>
+            <svg className="sa-spark" viewBox="0 0 64 24" aria-hidden="true">
+              <path d="M2 8 L18 11 L34 15 L48 14 L62 18" fill="none" stroke="var(--sa-bad)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </div>
+          <div className="sa-stat-label">Suspended / Inactive</div>
         </div>
-      </div>
+      </section>
 
       {/* ──── SEARCH AND FILTER CONTROLS ──── */}
-      <div className="sa-card" style={{ padding: '20px' }}>
+      <div className="sa-card sa-rise sa-d2" style={{ padding: '20px' }}>
         <div className="sa-table-controls">
           <div className="sa-search-wrap">
             <Search className="sa-search-icon" size={17} />
@@ -438,10 +456,11 @@ export default function CollegeManagement() {
             <button
               type="button"
               className={`sa-filter-pill ${statusFilter === 'pending' ? 'active' : ''}`}
-              style={pendingCount > 0 ? { borderColor: '#f59e0b', color: statusFilter === 'pending' ? '#fff' : '#d97706' } : {}}
+              style={pendingCount > 0 && statusFilter !== 'pending' ? { color: 'var(--sa-warn)' } : undefined}
               onClick={() => setStatusFilter('pending')}
             >
-              ⏳ Pending Approval ({pendingCount})
+              <Clock size={13} />
+              <span>Pending ({pendingCount})</span>
             </button>
             <button
               type="button"
@@ -475,14 +494,16 @@ export default function CollegeManagement() {
             </thead>
             <tbody>
               {loading ? (
-                <tr>
-                  <td colSpan={6} style={{ textAlign: 'center', padding: '48px', color: '#94a3b8' }}>
-                    Loading college records from database...
-                  </td>
-                </tr>
+                [1, 2, 3].map((row) => (
+                  <tr key={row}>
+                    <td colSpan={6} style={{ padding: '14px 16px' }}>
+                      <div className="sa-sk-bar" style={{ height: 34, width: '100%' }} />
+                    </td>
+                  </tr>
+                ))
               ) : filteredColleges.length === 0 ? (
                 <tr>
-                  <td colSpan={6} style={{ textAlign: 'center', padding: '48px', color: '#94a3b8' }}>
+                  <td colSpan={6} style={{ textAlign: 'center', padding: '48px', color: 'var(--sa-mu)' }}>
                     No institutions matched your current search filters.
                   </td>
                 </tr>
@@ -503,7 +524,7 @@ export default function CollegeManagement() {
                           <div>
                             <div className="sa-college-name">{c.name}</div>
                             {c.address && (
-                              <div style={{ fontSize: '0.74rem', color: '#64748b' }}>
+                              <div style={{ fontSize: '0.74rem', color: 'var(--sa-faint)' }}>
                                 {c.address}
                               </div>
                             )}
@@ -514,8 +535,8 @@ export default function CollegeManagement() {
                       {/* Contact & Website */}
                       <td>
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
-                          <span style={{ color: 'var(--sa-text)', fontSize: '0.84rem', fontWeight: 600 }}>{c.email}</span>
-                          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '0.76rem', color: '#64748b' }}>
+                          <span style={{ color: 'var(--sa-tx)', fontSize: '0.84rem', fontWeight: 600 }}>{c.email}</span>
+                          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '0.76rem', color: 'var(--sa-faint)' }}>
                             {c.phone && (
                               <span style={{ display: 'inline-flex', alignItems: 'center', gap: '3px' }}>
                                 <Phone size={11} /> {c.phone}
@@ -526,7 +547,7 @@ export default function CollegeManagement() {
                                 href={c.website.startsWith('http') ? c.website : `https://${c.website}`}
                                 target="_blank"
                                 rel="noreferrer"
-                                style={{ color: 'var(--sa-blue)', display: 'inline-flex', alignItems: 'center', gap: '3px', textDecoration: 'none' }}
+                                style={{ color: 'var(--sa-c1)', display: 'inline-flex', alignItems: 'center', gap: '3px', textDecoration: 'none', fontWeight: 600 }}
                               >
                                 <Globe size={11} /> Visit <ExternalLink size={10} />
                               </a>
@@ -543,7 +564,7 @@ export default function CollegeManagement() {
                               {(c.subscription_plan || 'basic').toUpperCase()}
                             </span>
                           </div>
-                          <span style={{ fontSize: '0.74rem', color: '#64748b' }}>
+                          <span style={{ fontSize: '0.74rem', color: 'var(--sa-faint)' }}>
                             Expires: {c.subscription_expiry ? formatIST(c.subscription_expiry, 'dateOnly') : 'No Expiry'}
                           </span>
                         </div>
@@ -551,40 +572,21 @@ export default function CollegeManagement() {
 
                       {/* Enrolled Candidates */}
                       <td>
-                        <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: 'var(--sa-text)', fontWeight: 600 }}>
-                          <Users size={14} style={{ color: '#94a3b8' }} />
-                          <span>{studentCount} Students</span>
+                        <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: 'var(--sa-tx)', fontWeight: 600 }}>
+                          <Users size={14} style={{ color: 'var(--sa-c1)' }} />
+                          <span className="sa-tabular">{studentCount} Students</span>
                         </div>
                       </td>
 
                       {/* Status */}
                       <td>
                         {c.status === 'pending' ? (
-                          <span
-                            className="sa-badge"
-                            style={{
-                              background: 'rgba(245, 158, 11, 0.15)',
-                              color: '#d97706',
-                              border: '1px solid rgba(245, 158, 11, 0.35)',
-                              fontWeight: 700,
-                              display: 'inline-flex',
-                              alignItems: 'center',
-                              gap: '4px'
-                            }}
-                          >
+                          <span className="sa-badge sa-badge-pending">
                             <Clock size={11} />
                             PENDING
                           </span>
                         ) : c.status === 'rejected' ? (
-                          <span
-                            className="sa-badge"
-                            style={{
-                              background: 'rgba(239, 68, 68, 0.15)',
-                              color: '#ef4444',
-                              border: '1px solid rgba(239, 68, 68, 0.35)',
-                              fontWeight: 700
-                            }}
-                          >
+                          <span className="sa-badge sa-badge-suspended">
                             REJECTED
                           </span>
                         ) : (
@@ -600,21 +602,8 @@ export default function CollegeManagement() {
                           <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
                             <button
                               type="button"
-                              className="sa-action-btn"
-                              style={{
-                                background: '#10b981',
-                                color: '#ffffff',
-                                border: 'none',
-                                padding: '6px 14px',
-                                borderRadius: '6px',
-                                fontSize: '0.8rem',
-                                fontWeight: 700,
-                                cursor: 'pointer',
-                                display: 'inline-flex',
-                                alignItems: 'center',
-                                gap: '5px',
-                                boxShadow: '0 2px 4px rgba(16, 185, 129, 0.25)'
-                              }}
+                              className="sa-action-btn sa-btn-activate"
+                              style={{ padding: '6px 13px', minHeight: 34, fontSize: '0.78rem' }}
                               onClick={() => handleApproveCollege(c.id, c.name)}
                               disabled={approvingId === c.id}
                               title="Approve registration request"
@@ -625,20 +614,8 @@ export default function CollegeManagement() {
 
                             <button
                               type="button"
-                              className="sa-action-btn"
-                              style={{
-                                background: '#ef4444',
-                                color: '#ffffff',
-                                border: 'none',
-                                padding: '6px 12px',
-                                borderRadius: '6px',
-                                fontSize: '0.8rem',
-                                fontWeight: 600,
-                                cursor: 'pointer',
-                                display: 'inline-flex',
-                                alignItems: 'center',
-                                gap: '5px'
-                              }}
+                              className="sa-action-btn sa-btn-suspend"
+                              style={{ padding: '6px 12px', minHeight: 34, fontSize: '0.78rem' }}
                               onClick={() => openReject(c)}
                               title="Decline registration request"
                             >
@@ -738,7 +715,7 @@ export default function CollegeManagement() {
             <div className="sa-modal-header">
               <div>
                 <h3 className="sa-modal-title">
-                  <Building2 size={20} style={{ color: 'var(--sa-blue)' }} />
+                  <Building2 size={20} style={{ color: 'var(--sa-c1)' }} />
                   Direct Institution Onboarding
                 </h3>
                 <p className="sa-modal-subtitle">
@@ -915,7 +892,7 @@ export default function CollegeManagement() {
             <div className="sa-modal-header">
               <div>
                 <h3 className="sa-modal-title">
-                  <Edit2 size={18} style={{ color: 'var(--sa-blue)' }} />
+                  <Edit2 size={18} style={{ color: 'var(--sa-c1)' }} />
                   Edit Institution Details
                 </h3>
                 <p className="sa-modal-subtitle">Modify contact and profile details for {activeCollege.name}</p>
@@ -1133,7 +1110,7 @@ export default function CollegeManagement() {
             <div className="sa-modal-header">
               <div>
                 <h3 className="sa-modal-title">
-                  <KeyRound size={20} style={{ color: 'var(--sa-blue)' }} />
+                  <KeyRound size={20} style={{ color: 'var(--sa-c1)' }} />
                   Reset Administrator Password
                 </h3>
                 <p className="sa-modal-subtitle">Override credentials for {activeCollege.name}</p>
@@ -1225,8 +1202,7 @@ export default function CollegeManagement() {
               </button>
               <button
                 type="button"
-                className="sa-action-btn"
-                style={{ background: 'var(--sa-rose)', color: '#ffffff', border: 'none' }}
+                className="sa-action-btn sa-btn-danger-solid"
                 onClick={handleDeleteSubmit}
                 disabled={submitting}
               >
@@ -1274,7 +1250,7 @@ export default function CollegeManagement() {
                     onChange={(e) => setRejectReason(e.target.value)}
                     style={{ resize: 'vertical' }}
                   />
-                  <span style={{ fontSize: '0.74rem', color: '#64748b', marginTop: '4px', display: 'block' }}>
+                  <span style={{ fontSize: '0.74rem', color: 'var(--sa-faint)', marginTop: '4px', display: 'block' }}>
                     This reason will be recorded and shown if the administrator attempts to sign in.
                   </span>
                 </div>
@@ -1290,8 +1266,7 @@ export default function CollegeManagement() {
                 </button>
                 <button
                   type="submit"
-                  className="sa-action-btn"
-                  style={{ background: 'var(--sa-rose)', color: '#ffffff', border: 'none' }}
+                  className="sa-action-btn sa-btn-danger-solid"
                   disabled={submitting}
                 >
                   {submitting ? 'Rejecting...' : 'Confirm Rejection'}
