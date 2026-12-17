@@ -27,7 +27,7 @@
 }
 
 .el-header-left h1 {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
   font-size: 1.6rem;
   font-weight: 800;
   color: #0f172a;
@@ -63,8 +63,8 @@
 .el-stat-num {
   font-weight: 800;
   font-size: 1rem;
-  color: #0a74da;
-  font-family: 'Space Grotesk', sans-serif;
+  color: #1d4ed8;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
 }
 
 /* Filter & Search Bar */
@@ -132,7 +132,7 @@
 
 .el-filter-btn.active {
   background: #ffffff;
-  color: #0a74da;
+  color: #1d4ed8;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
 }
 
@@ -216,7 +216,7 @@
 }
 
 .el-card-title {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
   font-size: 1.15rem;
   font-weight: 800;
   color: #0f172a;
@@ -267,7 +267,7 @@
 }
 
 .el-meta-item svg {
-  color: #0a74da;
+  color: #1d4ed8;
   flex-shrink: 0;
 }
 
@@ -366,4 +366,70 @@
   font-size: 0.88rem;
   color: #64748b;
   margin: 0;
+}
+
+@media (max-width: 720px) {
+  .el-header-banner {
+    padding: 20px;
+  }
+  .el-controls-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .el-cards-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Dark Mode Overrides ── */
+[data-theme="dark"] .el-header-banner,
+[data-theme="dark"] .el-stat-chip,
+[data-theme="dark"] .el-controls-bar,
+[data-theme="dark"] .el-card,
+[data-theme="dark"] .el-empty-box {
+  background: #0e172a;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+[data-theme="dark"] .el-header-left h1,
+[data-theme="dark"] .el-card-title,
+[data-theme="dark"] .el-empty-box h3 {
+  color: #f8fafc;
+}
+
+[data-theme="dark"] .el-header-left p,
+[data-theme="dark"] .el-meta-item,
+[data-theme="dark"] .el-empty-box p {
+  color: #94a3b8;
+}
+
+[data-theme="dark"] .el-search-input-wrap input,
+[data-theme="dark"] .el-filter-tabs,
+[data-theme="dark"] .el-card-meta-grid,
+[data-theme="dark"] .el-btn-secondary,
+[data-theme="dark"] .el-empty-icon {
+  background: #141f36;
+  border-color: rgba(255, 255, 255, 0.1);
+  color: #e2e8f0;
+}
+
+[data-theme="dark"] .el-filter-btn {
+  color: #94a3b8;
+}
+
+[data-theme="dark"] .el-filter-btn.active {
+  background: #1d4ed8;
+  color: #ffffff;
+}
+
+[data-theme="dark"] .el-subject-pill,
+[data-theme="dark"] .status-completed {
+  background: rgba(255, 255, 255, 0.08);
+  color: #cbd5e1;
+}
+
+[data-theme="dark"] .el-key-chip {
+  background: rgba(37, 99, 235, 0.16);
+  border-color: rgba(59, 130, 246, 0.3);
+  color: #93c5fd;
 }

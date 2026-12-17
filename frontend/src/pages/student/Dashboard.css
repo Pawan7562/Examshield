@@ -3,7 +3,6 @@
    Tailored for academic clarity, distraction-free usability
    ═══════════════════════════════════════════════════════════ */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&family=JetBrains+Mono:wght@500;600&display=swap');
 
 :root {
   --sd-bg: #f8fafc;
@@ -13,8 +12,8 @@
   --sd-border-strong: #cbd5e1;
   --sd-text: #0f172a;
   --sd-text-muted: #64748b;
-  --sd-primary: #0a74da;
-  --sd-primary-hover: #075bb0;
+  --sd-primary: #1d4ed8;
+  --sd-primary-hover: #1e40af;
   --sd-primary-light: #eff6ff;
   --sd-success: #10b981;
   --sd-success-light: #ecfdf5;
@@ -25,7 +24,7 @@
   --sd-purple: #8b5cf6;
   --sd-purple-light: #f5f3ff;
   --sd-font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --sd-font-heading: 'Space Grotesk', var(--sd-font);
+  --sd-font-heading: var(--es-font-display, 'Plus Jakarta Sans', var(--sd-font));
   --sd-font-mono: 'JetBrains Mono', monospace;
   --sd-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
   --sd-shadow-md: 0 4px 14px -2px rgba(0, 0, 0, 0.06);
@@ -68,7 +67,7 @@
   right: 0;
   width: 300px;
   height: 100%;
-  background: radial-gradient(circle at 100% 50%, rgba(10, 116, 218, 0.04) 0%, transparent 70%);
+  background: radial-gradient(circle at 100% 50%, rgba(29, 78, 216, 0.04) 0%, transparent 70%);
   pointer-events: none;
 }
 
@@ -82,7 +81,7 @@
   width: 64px;
   height: 64px;
   border-radius: 18px;
-  background: linear-gradient(135deg, #0a74da 0%, #0656a3 100%);
+  background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
   color: #ffffff;
   display: flex;
   align-items: center;
@@ -90,7 +89,7 @@
   font-size: 1.5rem;
   font-weight: 800;
   font-family: var(--sd-font-heading);
-  box-shadow: 0 6px 16px rgba(10, 116, 218, 0.28);
+  box-shadow: 0 6px 16px rgba(29, 78, 216, 0.28);
   flex-shrink: 0;
 }
 
@@ -148,7 +147,7 @@
 .sd-btn-primary {
   height: 44px;
   padding: 0 20px;
-  background: linear-gradient(135deg, #0a74da 0%, #0656a3 100%);
+  background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
   border: none;
   border-radius: 12px;
   color: #ffffff;
@@ -158,14 +157,14 @@
   align-items: center;
   gap: 8px;
   cursor: pointer;
-  box-shadow: 0 4px 14px rgba(10, 116, 218, 0.3);
+  box-shadow: 0 4px 14px rgba(29, 78, 216, 0.3);
   transition: all 0.2s ease;
   text-decoration: none;
 }
 
 .sd-btn-primary:hover {
   transform: translateY(-1px);
-  box-shadow: 0 6px 18px rgba(10, 116, 218, 0.4);
+  box-shadow: 0 6px 18px rgba(29, 78, 216, 0.4);
 }
 
 .sd-btn-secondary {
@@ -195,8 +194,8 @@
    2. URGENT / LIVE EXAM HIGHLIGHT BOX
    ═══════════════════════════════════════════════════════════ */
 .sd-live-alert-card {
-  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
-  border: 1.5px solid #fde68a;
+  background: linear-gradient(135deg, #0b1329 0%, #172554 100%);
+  border: 1.5px solid rgba(59, 130, 246, 0.35);
   border-radius: 16px;
   padding: 18px 24px;
   margin-bottom: 24px;
@@ -204,7 +203,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  box-shadow: 0 4px 14px rgba(245, 158, 11, 0.12);
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.16);
 }
 
 .sd-live-alert-content {
@@ -237,21 +236,22 @@
 
 .sd-live-text h3 {
   margin: 0 0 3px;
+  font-family: var(--sd-font-heading);
   font-size: 1rem;
   font-weight: 800;
-  color: #92400e;
+  color: #ffffff;
 }
 
 .sd-live-text p {
   margin: 0;
   font-size: 0.84rem;
-  color: #b45309;
+  color: #cbd5e1;
 }
 
 .sd-live-alert-btn {
   height: 40px;
   padding: 0 18px;
-  background: #b45309;
+  background: #2563eb;
   border: none;
   border-radius: 10px;
   color: #ffffff;
@@ -263,10 +263,11 @@
   cursor: pointer;
   transition: all 0.2s ease;
   white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
 }
 
 .sd-live-alert-btn:hover {
-  background: #92400e;
+  background: #1d4ed8;
   transform: translateY(-1px);
 }
 
@@ -617,12 +618,12 @@
    ═══════════════════════════════════════════════════════════ */
 /* Fast Key Join Box */
 .sd-join-box {
-  background: linear-gradient(135deg, #0a74da 0%, #0656a3 100%);
+  background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
   border-radius: 18px;
   padding: 24px;
   color: #ffffff;
   margin-bottom: 24px;
-  box-shadow: 0 8px 24px rgba(10, 116, 218, 0.25);
+  box-shadow: 0 8px 24px rgba(29, 78, 216, 0.25);
 }
 
 .sd-join-title {
@@ -677,7 +678,7 @@
   background: #ffffff;
   border: none;
   border-radius: 10px;
-  color: #0a74da;
+  color: #1d4ed8;
   font-weight: 800;
   font-size: 0.85rem;
   cursor: pointer;
@@ -833,7 +834,7 @@
   width: 44px;
   height: 44px;
   border: 3.5px solid #e2e8f0;
-  border-top-color: #0a74da;
+  border-top-color: #1d4ed8;
   border-radius: 50%;
   animation: sd-spin 0.8s linear infinite;
 }
@@ -845,4 +846,138 @@
 @keyframes sd-pulse {
   0%, 100% { opacity: 1; transform: scale(1); }
   50% { opacity: 0.4; transform: scale(0.85); }
+}
+
+/* Pre-Flight Diagnostics CTA & States */
+.sd-readiness-tag.is-warn {
+  color: #b45309;
+  background: #fef3c7;
+}
+
+.sd-check-status.is-warn {
+  color: #d97706;
+}
+
+.sd-readiness-diag-btn {
+  width: 100%;
+  margin-top: 14px;
+  height: 38px;
+  border-radius: 10px;
+  border: 1px solid var(--es-border, #e2e8f0);
+  background: var(--es-surface-subtle, #f8fafc);
+  color: var(--es-primary-600, #1d4ed8);
+  font-size: 0.82rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.sd-readiness-diag-btn:hover {
+  background: var(--es-primary-50, #eff6ff);
+  border-color: var(--es-primary-200, #bfdbfe);
+}
+
+@media (max-width: 720px) {
+  .sd-live-alert-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .sd-hero-banner {
+    padding: 20px;
+  }
+}
+
+/* ── Dark Mode Overrides ── */
+[data-theme="dark"] {
+  --sd-bg: #070d19;
+  --sd-surface: #0e172a;
+  --sd-surface-subtle: #141f36;
+  --sd-border: rgba(255, 255, 255, 0.08);
+  --sd-border-strong: rgba(255, 255, 255, 0.16);
+  --sd-text: #f8fafc;
+  --sd-text-muted: #94a3b8;
+  --sd-primary: #3b82f6;
+  --sd-primary-light: rgba(37, 99, 235, 0.16);
+  --sd-success-light: rgba(16, 185, 129, 0.14);
+  --sd-purple-light: rgba(139, 92, 246, 0.16);
+  --sd-warning-light: rgba(245, 158, 11, 0.16);
+}
+
+[data-theme="dark"] .sd-hero-banner,
+[data-theme="dark"] .sd-stat-card,
+[data-theme="dark"] .sd-card,
+[data-theme="dark"] .sd-readiness-box,
+[data-theme="dark"] .sd-exam-item {
+  background: #0e172a;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+[data-theme="dark"] .sd-hero-info h1,
+[data-theme="dark"] .sd-stat-value,
+[data-theme="dark"] .sd-card-title,
+[data-theme="dark"] .sd-exam-title,
+[data-theme="dark"] .sd-readiness-title,
+[data-theme="dark"] .sd-rules-title,
+[data-theme="dark"] .sd-empty-state h4,
+[data-theme="dark"] .sd-score-num {
+  color: #f8fafc;
+}
+
+[data-theme="dark"] .sd-hero-chip,
+[data-theme="dark"] .sd-check-item,
+[data-theme="dark"] .sd-rules-box,
+[data-theme="dark"] .sd-result-item,
+[data-theme="dark"] .sd-empty-state,
+[data-theme="dark"] .sd-btn-secondary,
+[data-theme="dark"] .sd-btn-exam-outline,
+[data-theme="dark"] .sd-readiness-diag-btn {
+  background: #141f36;
+  border-color: rgba(255, 255, 255, 0.1);
+  color: #cbd5e1;
+}
+
+[data-theme="dark"] .sd-readiness-diag-btn {
+  color: #60a5fa;
+}
+
+[data-theme="dark"] .sd-hero-chip-verified {
+  background: rgba(16, 185, 129, 0.14);
+  color: #34d399;
+  border-color: rgba(16, 185, 129, 0.28);
+}
+
+[data-theme="dark"] .sd-hero-chip-id {
+  background: rgba(37, 99, 235, 0.18);
+  color: #93c5fd;
+  border-color: rgba(59, 130, 246, 0.28);
+}
+
+[data-theme="dark"] .sd-stat-label,
+[data-theme="dark"] .sd-stat-subtext,
+[data-theme="dark"] .sd-exam-meta-pill,
+[data-theme="dark"] .sd-check-left,
+[data-theme="dark"] .sd-rules-item,
+[data-theme="dark"] .sd-empty-state p {
+  color: #94a3b8;
+}
+
+[data-theme="dark"] .sd-subject-tag {
+  background: rgba(255, 255, 255, 0.08);
+  color: #cbd5e1;
+}
+
+[data-theme="dark"] .sd-key-badge {
+  background: rgba(37, 99, 235, 0.16);
+  color: #93c5fd;
+  border-color: rgba(59, 130, 246, 0.25);
+}
+
+[data-theme="dark"] .sd-proctor-indicator {
+  background: rgba(245, 158, 11, 0.14);
+  color: #fbbf24;
+  border-color: rgba(245, 158, 11, 0.28);
 }

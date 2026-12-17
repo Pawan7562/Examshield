@@ -521,17 +521,16 @@
 }
 
 /* Dark Mode Support */
-@media (prefers-color-scheme: dark) {
-  .student-pages-container {
+/* Theme-controlled dark mode overrides */
+  [data-theme="dark"] .student-pages-container {
     background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
   }
   
-  .content-card,
-  .student-header {
+  [data-theme="dark"] .content-card,
+  [data-theme="dark"] .student-header {
     background: rgba(30, 41, 59, 0.95);
     border-color: rgba(148, 163, 184, 0.5);
-  }
-}
+  }
 
 /* Header Actions */
 .header-actions {

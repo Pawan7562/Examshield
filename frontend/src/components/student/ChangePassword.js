@@ -189,13 +189,13 @@ const ChangePassword = () => {
             alignItems: 'center',
             justifyContent: 'center',
             gap: '8px',
-            background: activeMode === 'change' ? '#ffffff' : 'transparent',
-            color: activeMode === 'change' ? '#0f172a' : '#64748b',
+            background: activeMode === 'change' ? 'var(--es-surface, #ffffff)' : 'transparent',
+            color: activeMode === 'change' ? 'var(--es-text-primary, #0f172a)' : 'var(--es-text-muted, #64748b)',
             boxShadow: activeMode === 'change' ? '0 2px 6px rgba(0,0,0,0.06)' : 'none',
             transition: 'all 0.2s'
           }}
         >
-          <Lock size={16} color={activeMode === 'change' ? '#0a74da' : '#64748b'} />
+          <Lock size={16} color={activeMode === 'change' ? '#1d4ed8' : '#64748b'} />
           Change Password
         </button>
 
@@ -214,13 +214,13 @@ const ChangePassword = () => {
             alignItems: 'center',
             justifyContent: 'center',
             gap: '8px',
-            background: activeMode === 'forgot' ? '#ffffff' : 'transparent',
-            color: activeMode === 'forgot' ? '#0f172a' : '#64748b',
+            background: activeMode === 'forgot' ? 'var(--es-surface, #ffffff)' : 'transparent',
+            color: activeMode === 'forgot' ? 'var(--es-text-primary, #0f172a)' : 'var(--es-text-muted, #64748b)',
             boxShadow: activeMode === 'forgot' ? '0 2px 6px rgba(0,0,0,0.06)' : 'none',
             transition: 'all 0.2s'
           }}
         >
-          <HelpCircle size={16} color={activeMode === 'forgot' ? '#0a74da' : '#64748b'} />
+          <HelpCircle size={16} color={activeMode === 'forgot' ? '#1d4ed8' : '#64748b'} />
           Forgot Password / Admin Reset
         </button>
       </div>
@@ -346,7 +346,7 @@ const ChangePassword = () => {
               style={{
                 width: '100%',
                 padding: '12px 20px',
-                background: '#0a74da',
+                background: '#1d4ed8',
                 color: '#ffffff',
                 border: 'none',
                 borderRadius: '10px',
@@ -365,7 +365,7 @@ const ChangePassword = () => {
       ) : (
         <div>
           <div className="change-password-header">
-            <div className="change-password-icon" style={{ background: 'linear-gradient(135deg, #0a74da 0%, #0284c7 100%)' }}>
+            <div className="change-password-icon" style={{ background: 'linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%)' }}>
               <Building2 className="w-6 h-6" />
             </div>
             <div className="change-password-title">
@@ -375,16 +375,16 @@ const ChangePassword = () => {
           </div>
 
           <div style={{
-            background: '#f8fafc',
-            border: '1px solid #e2e8f0',
+            background: 'var(--es-surface-subtle, #f8fafc)',
+            border: '1px solid var(--es-border, #e2e8f0)',
             borderRadius: '12px',
             padding: '18px 20px',
             marginBottom: '20px'
           }}>
-            <h4 style={{ margin: '0 0 6px', fontSize: '0.95rem', fontWeight: 800, color: '#0f172a' }}>
+            <h4 style={{ margin: '0 0 6px', fontSize: '0.95rem', fontWeight: 800, color: 'var(--es-text-primary, #0f172a)' }}>
               How Does Student Password Recovery Work?
             </h4>
-            <p style={{ margin: 0, fontSize: '0.84rem', color: '#64748b', lineHeight: 1.55 }}>
+            <p style={{ margin: 0, fontSize: '0.84rem', color: 'var(--es-text-muted, #64748b)', lineHeight: 1.55 }}>
               Under strict anti-cheating regulations, candidate credentials are monitored and validated by your College Exam Cell. 
               Submitting this request alerts your College Administrator to verify your student profile and dispatch an updated temporary password or reset notification.
             </p>
@@ -425,7 +425,7 @@ const ChangePassword = () => {
               style={{
                 width: '100%',
                 padding: '12px 20px',
-                background: '#0a74da',
+                background: '#1d4ed8',
                 color: '#ffffff',
                 border: 'none',
                 borderRadius: '10px',
@@ -446,16 +446,16 @@ const ChangePassword = () => {
           </form>
 
           {/* Past Requests Section */}
-          <div style={{ marginTop: '32px', borderTop: '1px solid #e2e8f0', paddingTop: '24px' }}>
+          <div style={{ marginTop: '32px', borderTop: '1px solid var(--es-border, #e2e8f0)', paddingTop: '24px' }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px' }}>
-              <h3 style={{ fontSize: '1rem', fontWeight: 800, color: '#0f172a', margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <Clock size={16} color="#0a74da" />
+              <h3 style={{ fontSize: '1rem', fontWeight: 800, color: 'var(--es-text-primary, #0f172a)', margin: 0, display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <Clock size={16} color="#1d4ed8" />
                 Your Password Assistance Requests
               </h3>
               <button
                 type="button"
                 onClick={fetchMyRequests}
-                style={{ background: 'none', border: 'none', color: '#0a74da', fontSize: '0.82rem', fontWeight: 600, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px' }}
+                style={{ background: 'none', border: 'none', color: '#1d4ed8', fontSize: '0.82rem', fontWeight: 600, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px' }}
               >
                 <RefreshCw size={13} className={requestsLoading ? 'spin' : ''} />
                 Refresh
@@ -463,16 +463,16 @@ const ChangePassword = () => {
             </div>
 
             {requestsLoading ? (
-              <p style={{ fontSize: '0.86rem', color: '#64748b' }}>Checking request status...</p>
+              <p style={{ fontSize: '0.86rem', color: 'var(--es-text-muted, #64748b)' }}>Checking request status...</p>
             ) : myRequests.length === 0 ? (
               <div style={{
                 textAlign: 'center',
                 padding: '24px',
-                background: '#f8fafc',
+                background: 'var(--es-surface-subtle, #f8fafc)',
                 borderRadius: '10px',
-                border: '1px dashed #cbd5e1'
+                border: '1px dashed var(--es-border-strong, #cbd5e1)'
               }}>
-                <p style={{ margin: 0, fontSize: '0.86rem', color: '#64748b' }}>
+                <p style={{ margin: 0, fontSize: '0.86rem', color: 'var(--es-text-muted, #64748b)' }}>
                   No active password reset requests logged. If you ever lose or forget your credentials, you can submit one here anytime.
                 </p>
               </div>
@@ -483,8 +483,8 @@ const ChangePassword = () => {
                     key={req.id}
                     style={{
                       padding: '14px 16px',
-                      background: '#ffffff',
-                      border: '1px solid #e2e8f0',
+                      background: 'var(--es-surface, #ffffff)',
+                      border: '1px solid var(--es-border, #e2e8f0)',
                       borderRadius: '10px',
                       display: 'flex',
                       alignItems: 'flex-start',
@@ -494,7 +494,7 @@ const ChangePassword = () => {
                   >
                     <div>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
-                        <span style={{ fontSize: '0.88rem', fontWeight: 700, color: '#0f172a' }}>
+                        <span style={{ fontSize: '0.88rem', fontWeight: 700, color: 'var(--es-text-primary, #0f172a)' }}>
                           {req.reason || 'Password Reset Assistance'}
                         </span>
                         <span style={{

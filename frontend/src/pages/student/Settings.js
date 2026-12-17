@@ -192,7 +192,7 @@ export default function StudentSettings() {
       {/* Header Banner */}
       <div className="st-header-banner">
         <div className="st-header-left">
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: '#0a74da', fontSize: '0.82rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '6px' }}>
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: '#1d4ed8', fontSize: '0.82rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '6px' }}>
             <SettingsIcon size={15} /> System Configuration
           </div>
           <h1>Proctoring Diagnostics & Settings</h1>
@@ -241,7 +241,7 @@ export default function StudentSettings() {
             <div className="st-card">
               <div className="st-card-header">
                 <h3 className="st-card-title">
-                  <Camera size={20} color="#0a74da" />
+                  <Camera size={20} color="#1d4ed8" />
                   Live Camera Calibration
                 </h3>
                 <span className={`st-status-pill ${cameraActive ? 'pill-ready' : cameraError ? 'pill-error' : 'pill-idle'}`}>
@@ -309,7 +309,7 @@ export default function StudentSettings() {
             <div className="st-card">
               <div className="st-card-header">
                 <h3 className="st-card-title">
-                  <Mic size={20} color="#0a74da" />
+                  <Mic size={20} color="#1d4ed8" />
                   Microphone & Audio Sensitivity
                 </h3>
                 <span className={`st-status-pill ${micActive ? 'pill-ready' : micError ? 'pill-error' : 'pill-idle'}`}>
@@ -320,10 +320,10 @@ export default function StudentSettings() {
 
               <div className="st-audio-meter-box">
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: '0.84rem' }}>
-                  <span style={{ fontWeight: 700, color: '#334155', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                    <Volume2 size={16} color="#0a74da" /> Real-time Input Decibel Level
+                  <span style={{ fontWeight: 700, color: 'var(--es-text-secondary, #334155)', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                    <Volume2 size={16} color="#1d4ed8" /> Real-time Input Decibel Level
                   </span>
-                  <span style={{ fontWeight: 800, color: micVolume > 65 ? '#ef4444' : '#0a74da' }}>
+                  <span style={{ fontWeight: 800, color: micVolume > 65 ? '#ef4444' : '#1d4ed8' }}>
                     {micVolume}%
                   </span>
                 </div>
@@ -413,10 +413,10 @@ export default function StudentSettings() {
           <div className="st-card-header">
             <div>
               <h3 className="st-card-title">
-                <Lock size={20} color="#0a74da" />
+                <Lock size={20} color="#1d4ed8" />
                 Security Credentials & Access Key
               </h3>
-              <p style={{ margin: '4px 0 0', fontSize: '0.84rem', color: '#64748b' }}>
+              <p style={{ margin: '4px 0 0', fontSize: '0.84rem', color: 'var(--es-text-muted, #64748b)' }}>
                 Update your login password and manage student session security.
               </p>
             </div>
@@ -432,22 +432,22 @@ export default function StudentSettings() {
           <div className="st-card-header">
             <div>
               <h3 className="st-card-title">
-                <Sliders size={20} color="#0a74da" />
+                <Sliders size={20} color="#1d4ed8" />
                 Examination Mode & Accessibility
               </h3>
-              <p style={{ margin: '4px 0 0', fontSize: '0.84rem', color: '#64748b' }}>
+              <p style={{ margin: '4px 0 0', fontSize: '0.84rem', color: 'var(--es-text-muted, #64748b)' }}>
                 Configure real-time warnings, high-contrast visual display, and proctoring cues.
               </p>
             </div>
           </div>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '16px', maxWidth: '680px' }}>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '16px 20px', background: '#f8fafc', borderRadius: '14px', border: '1.5px solid #e2e8f0' }}>
+            <div className="st-pref-row">
               <div>
-                <h4 style={{ margin: '0 0 4px', fontSize: '0.92rem', fontWeight: 800, color: '#0f172a', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <Bell size={16} color="#0a74da" /> Audio Warnings on Tab Switch
+                <h4 className="st-pref-title">
+                  <Bell size={16} color="#1d4ed8" /> Audio Warnings on Tab Switch
                 </h4>
-                <p style={{ margin: 0, fontSize: '0.8rem', color: '#64748b' }}>
+                <p className="st-pref-desc">
                   Plays an audible prompt immediately when focus leaves the proctored examination tab.
                 </p>
               </div>
@@ -458,16 +458,16 @@ export default function StudentSettings() {
                   setSoundAlerts(e.target.checked);
                   toast.success(e.target.checked ? 'Audio alerts enabled' : 'Audio alerts muted');
                 }}
-                style={{ width: '20px', height: '20px', accentColor: '#0a74da', cursor: 'pointer' }}
+                style={{ width: '20px', height: '20px', accentColor: '#1d4ed8', cursor: 'pointer' }}
               />
             </div>
 
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '16px 20px', background: '#f8fafc', borderRadius: '14px', border: '1.5px solid #e2e8f0' }}>
+            <div className="st-pref-row">
               <div>
-                <h4 style={{ margin: '0 0 4px', fontSize: '0.92rem', fontWeight: 800, color: '#0f172a', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <Monitor size={16} color="#0a74da" /> High-Contrast Reading Mode
+                <h4 className="st-pref-title">
+                  <Monitor size={16} color="#1d4ed8" /> High-Contrast Reading Mode
                 </h4>
-                <p style={{ margin: 0, fontSize: '0.8rem', color: '#64748b' }}>
+                <p className="st-pref-desc">
                   Increases question typography contrast and option border visibility for glare reduction.
                 </p>
               </div>
@@ -478,20 +478,20 @@ export default function StudentSettings() {
                   setHighContrast(e.target.checked);
                   toast.success(e.target.checked ? 'High-contrast mode activated' : 'Standard contrast mode');
                 }}
-                style={{ width: '20px', height: '20px', accentColor: '#0a74da', cursor: 'pointer' }}
+                style={{ width: '20px', height: '20px', accentColor: '#1d4ed8', cursor: 'pointer' }}
               />
             </div>
 
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '16px 20px', background: '#eff6ff', borderRadius: '14px', border: '1.5px solid #bfdbfe' }}>
+            <div className="st-pref-row st-pref-row-info">
               <div>
-                <h4 style={{ margin: '0 0 4px', fontSize: '0.92rem', fontWeight: 800, color: '#1e40af', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <h4 className="st-pref-title">
                   <RefreshCw size={16} color="#1d4ed8" /> Automated Cloud Heartbeat & Autosave
                 </h4>
-                <p style={{ margin: 0, fontSize: '0.8rem', color: '#1e3a8a' }}>
-                  Candidate answers are securely synced with the ExamShield database every 10 seconds.
+                <p className="st-pref-desc">
+                  Candidate answers are securely synced with the Nexify Examina database every 10 seconds.
                 </p>
               </div>
-              <span style={{ fontSize: '0.78rem', fontWeight: 800, color: '#1d4ed8', background: '#ffffff', padding: '4px 10px', borderRadius: '8px', border: '1px solid #bfdbfe' }}>
+              <span className="st-pref-badge">
                 Continuous
               </span>
             </div>

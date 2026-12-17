@@ -1,25 +1,23 @@
 /* ═══════════════════════════════════════════════════════════
    StudentSidebar.css — Enterprise Examination Portal Navigation
-   Dark Navy Cockpit Sidebar + Distraction-free Content Surface
+   Deep Trust Navy Sidebar (#0b1329) + Clean Slate Content Surface
    ═══════════════════════════════════════════════════════════ */
-
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&family=JetBrains+Mono:wght@500;600&display=swap');
 
 /* Master Layout */
 .student-layout {
   display: flex;
   min-height: 100vh;
-  background: #f8fafc;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  color: #0f172a;
+  background: var(--es-bg, #f8fafc);
+  font-family: var(--es-font-ui, 'Inter', -apple-system, BlinkMacSystemFont, sans-serif);
+  color: var(--es-text-primary, #0f172a);
   position: relative;
 }
 
 /* Sidebar Shell */
 .student-sidebar {
   width: 270px;
-  background: #0b1329;
-  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--es-sidebar-bg, #0b1329);
+  border-right: 1px solid var(--es-sidebar-border, rgba(255, 255, 255, 0.08));
   display: flex;
   flex-direction: column;
   position: fixed;
@@ -28,7 +26,7 @@
   top: 0;
   z-index: 1000;
   transition: width 0.25s cubic-bezier(0.16, 1, 0.3, 1), transform 0.25s ease;
-  box-shadow: 4px 0 24px rgba(0, 0, 0, 0.15);
+  box-shadow: 4px 0 24px rgba(11, 19, 41, 0.16);
   user-select: none;
 }
 
@@ -36,16 +34,26 @@
   width: 78px;
 }
 
+.student-sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(11, 19, 41, 0.56);
+  backdrop-filter: blur(3px);
+  z-index: 990;
+}
+
 /* Main Content Area */
 .student-main-content {
   flex: 1;
   margin-left: 270px;
-  padding: 2.2rem 2.8rem;
-  overflow-y: auto;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
   transition: margin-left 0.25s cubic-bezier(0.16, 1, 0.3, 1), width 0.25s ease;
   min-height: 100vh;
   width: calc(100% - 270px);
-  background: #f8fafc;
+  background: var(--es-bg, #f8fafc);
+  color: var(--es-text-primary, #0f172a);
   box-sizing: border-box;
 }
 
@@ -56,8 +64,10 @@
 
 .main-content-wrapper {
   width: 100%;
-  max-width: 1360px;
+  max-width: 1380px;
   margin: 0 auto;
+  padding: 28px 36px 56px;
+  box-sizing: border-box;
 }
 
 /* ═══════════════════════════════════════════════════════════
@@ -83,12 +93,12 @@
   width: 36px;
   height: 36px;
   border-radius: 10px;
-  background: linear-gradient(135deg, #0a74da 0%, #0656a3 100%);
+  background: linear-gradient(135deg, #1d4ed8 0%, #1e3a8a 100%);
   color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 12px rgba(10, 116, 218, 0.4);
+  box-shadow: 0 4px 12px rgba(29, 78, 216, 0.38);
   flex-shrink: 0;
 }
 
@@ -99,11 +109,11 @@
 }
 
 .sidebar-brand-name {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 1.15rem;
+  font-family: var(--es-font-display, 'Plus Jakarta Sans', 'Inter', sans-serif);
+  font-size: 1.08rem;
   font-weight: 800;
   color: #ffffff;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
 }
 
 .sidebar-brand-name span {
@@ -216,13 +226,13 @@
 }
 
 .nav-item.active {
-  background: rgba(10, 116, 218, 0.18);
-  color: #38bdf8;
+  background: rgba(37, 99, 235, 0.18);
+  color: #60a5fa;
   font-weight: 700;
 }
 
 .nav-item.active .nav-item-icon {
-  color: #38bdf8;
+  color: #60a5fa;
 }
 
 .nav-active-pill {
@@ -232,8 +242,8 @@
   bottom: 6px;
   width: 3.5px;
   border-radius: 3px 0 0 3px;
-  background: #38bdf8;
-  box-shadow: 0 0 10px #38bdf8;
+  background: #3b82f6;
+  box-shadow: 0 0 10px rgba(59, 130, 246, 0.7);
 }
 
 .nav-item-icon {
@@ -279,7 +289,7 @@
   width: 34px;
   height: 34px;
   border-radius: 10px;
-  background: linear-gradient(135deg, #0a74da, #0656a3);
+  background: linear-gradient(135deg, #1d4ed8, #1e3a8a);
   color: #ffffff;
   font-size: 0.85rem;
   font-weight: 800;
@@ -350,32 +360,17 @@
   }
   .student-main-content {
     margin-left: 78px;
-    padding: 1.5rem;
     width: calc(100% - 78px);
+  }
+  .main-content-wrapper {
+    padding: 20px 22px 44px;
   }
 }
 
-@media (max-width: 600px) {
-  .mobile-menu-toggle {
-    display: flex;
-    position: fixed;
-    bottom: 20px;
-    right: 20px;
-    z-index: 1200;
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    background: #0a74da;
-    color: #ffffff;
-    border: none;
-    box-shadow: 0 4px 16px rgba(10, 116, 218, 0.4);
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-  }
-
+@media (max-width: 767px) {
   .student-sidebar {
     transform: translateX(-100%);
+    width: 270px;
   }
 
   .student-sidebar.mobile-open {
@@ -392,9 +387,13 @@
     display: flex;
   }
 
-  .student-main-content {
+  .student-main-content,
+  .student-main-content.expanded {
     margin-left: 0;
-    padding: 1rem;
     width: 100%;
+  }
+
+  .main-content-wrapper {
+    padding: 18px 16px 40px;
   }
 }

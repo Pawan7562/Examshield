@@ -9,14 +9,10 @@ import {
   Sun,
   Moon,
   Bell,
-  CheckCircle2,
   Menu,
-  X,
-  Command,
   ArrowRight,
   ShieldCheck,
   Clock,
-  Sparkles,
   User,
   Settings,
   LogOut,
@@ -59,12 +55,22 @@ export default function StudentTopBar() {
     return () => clearInterval(interval);
   }, []);
 
-  // Global Keyboard Shortcut (Cmd+K / Ctrl+K)
+  // Global Keyboard Shortcut (Cmd+K / Ctrl+K or `/` outside inputs)
   useEffect(() => {
     const handleKeyDown = (e) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         setSearchOpen((prev) => !prev);
+      }
+      if (
+        e.key === '/' &&
+        !e.metaKey &&
+        !e.ctrlKey &&
+        !e.altKey &&
+        !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)
+      ) {
+        e.preventDefault();
+        setSearchOpen(true);
       }
       if (e.key === 'Escape') {
         setSearchOpen(false);
@@ -137,17 +143,19 @@ export default function StudentTopBar() {
   const notifications = [
     {
       id: 1,
-      title: 'AI Proctoring Cleared',
-      desc: 'Your webcam & microphone passed pre-flight security checks.',
-      time: '10m ago',
-      read: false
+      title: 'AI Proctoring Protection Active',
+      desc: 'Continuous webcam and browser integrity safeguards are enforced during live sessions.',
+      time: 'Session Policy',
+      read: false,
+      path: '/student/settings'
     },
     {
       id: 2,
-      title: 'Assessment Schedule Confirmed',
-      desc: 'Final Term examination slots have been published by your college.',
-      time: '1h ago',
-      read: true
+      title: 'Pre-Flight Hardware Check',
+      desc: 'Verify your webcam, microphone levels, and latency before joining an exam room.',
+      time: 'Recommended',
+      read: true,
+      path: '/student/settings'
     }
   ];
 
@@ -238,9 +246,17 @@ export default function StudentTopBar() {
               </div>
               <div className="es-notif-list">
                 {notifications.map((n) => (
-                  <div key={n.id} className={`es-notif-item ${!n.read ? 'unread' : ''}`}>
+                  <div
+                    key={n.id}
+                    className={`es-notif-item ${!n.read ? 'unread' : ''}`}
+                    style={{ cursor: 'pointer' }}
+                    onClick={() => {
+                      setNotifOpen(false);
+                      navigate(n.path || '/student/settings');
+                    }}
+                  >
                     <div className="es-notif-icon">
-                      <ShieldCheck size={16} color="#10b981" />
+                      <ShieldCheck size={16} color="var(--es-success-600, #059669)" />
                     </div>
                     <div className="es-notif-content">
                       <div className="es-notif-item-title">{n.title}</div>
@@ -275,7 +291,7 @@ export default function StudentTopBar() {
               <div className="es-menu-header">
                 <div className="es-menu-name">{user?.name || 'Candidate'}</div>
                 <div className="es-menu-id es-mono">
-                  {user?.roll_number || user?.enrollment_number || user?.studentId || 'Verified Student'}
+                  {user?.rollNo || user?.roll_no || user?.studentId || user?.student_id || 'Verified Candidate'}
                 </div>
               </div>
               <div className="es-menu-divider" />

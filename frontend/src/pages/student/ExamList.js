@@ -1,6 +1,6 @@
 // src/pages/student/ExamList.js — Professional Examination Schedule & Catalog
 import React, { useEffect, useState, useMemo, useCallback } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { studentAPI } from '../../services/api';
 import { formatIST, isExamStartable, isExamEnded } from '../../utils/timezone';
 import { getFriendlyErrorMessage } from '../../utils/errorHandler';
@@ -22,12 +22,26 @@ import {
 import './ExamList.css';
 
 export default function ExamList() {
+  const navigate = useNavigate();
+  const location = useLocation();
   const [exams, setExams] = useState([]);
   const [loading, setLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState(null);
   const [filter, setFilter] = useState('all'); // 'all' | 'live' | 'upcoming' | 'completed'
-  const [searchQuery, setSearchQuery] = useState('');
-  const navigate = useNavigate();
+  const [searchQuery, setSearchQuery] = useState(() => {
+    try {
+      return new URLSearchParams(window.location.search).get('q') || '';
+    } catch (_) {
+      return '';
+    }
+  });
+
+  useEffect(() => {
+    try {
+      const q = new URLSearchParams(location.search).get('q') || '';
+      setSearchQuery(q);
+    } catch (_) {}
+  }, [location.search]);
 
   const loadExams = useCallback(() => {
     setLoading(true);
@@ -98,9 +112,9 @@ export default function ExamList() {
   if (loading) {
     return (
       <div className="el-container">
-        <div style={{ textAlign: 'center', padding: '80px 20px', color: '#64748b' }}>
+        <div style={{ textAlign: 'center', padding: '80px 20px', color: 'var(--es-text-muted, #64748b)' }}>
           <div style={{
-            width: 40, height: 40, border: '3px solid #e2e8f0', borderTopColor: '#0a74da',
+            width: 40, height: 40, border: '3px solid var(--es-border, #e2e8f0)', borderTopColor: '#1d4ed8',
             borderRadius: '50%', animation: 'spin 0.8s linear infinite', margin: '0 auto 16px'
           }} />
           <p style={{ fontWeight: 600 }}>Loading Assigned Examinations...</p>
@@ -117,18 +131,18 @@ export default function ExamList() {
           padding: '60px 24px', 
           maxWidth: 480, 
           margin: '40px auto',
-          background: '#ffffff',
+          background: 'var(--es-surface, #ffffff)',
           borderRadius: '16px',
-          border: '1px solid #e2e8f0',
+          border: '1px solid var(--es-border, #e2e8f0)',
           boxShadow: '0 4px 12px rgba(0,0,0,0.03)'
         }}>
-          <div style={{ width: 48, height: 48, borderRadius: '50%', background: '#fef2f2', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 14px' }}>
+          <div style={{ width: 48, height: 48, borderRadius: '50%', background: 'var(--es-danger-50, #fef2f2)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 14px' }}>
             <AlertCircle size={24} color="#ef4444" />
           </div>
-          <h3 style={{ fontSize: '1.05rem', fontWeight: 700, color: '#0f172a', margin: '0 0 8px' }}>
+          <h3 style={{ fontSize: '1.05rem', fontWeight: 700, color: 'var(--es-text-primary, #0f172a)', margin: '0 0 8px' }}>
             Unable to Load Examination Schedule
           </h3>
-          <p style={{ color: '#64748b', fontSize: '0.88rem', lineHeight: '1.5', margin: '0 0 20px' }}>
+          <p style={{ color: 'var(--es-text-muted, #64748b)', fontSize: '0.88rem', lineHeight: '1.5', margin: '0 0 20px' }}>
             {errorMessage}
           </p>
           <button 
@@ -139,7 +153,7 @@ export default function ExamList() {
               gap: '8px',
               padding: '10px 20px',
               borderRadius: '10px',
-              background: '#0a74da',
+              background: '#1d4ed8',
               color: '#ffffff',
               border: 'none',
               fontWeight: 600,

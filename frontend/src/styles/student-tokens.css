@@ -1,10 +1,8 @@
 /* ══════════════════════════════════════════════════════════════════
-   student-tokens.css — Industry-Grade Design System for ExamShield
-   Inspired by Linear, Vercel, Stripe Dashboard & Notion
+   student-tokens.css — Industry-Grade Design System for Nexify Examina
+   Clean White/Slate + Academic Obsidian Navy + Royal Cobalt Blue
    Strict 4/8px Grid · Accessible WCAG AA · Full Dark/Light Support
    ══════════════════════════════════════════════════════════════════ */
-
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
 :root {
   /* ── 1. Color Palette: Blue-Indigo Primary Scale ── */
@@ -13,9 +11,9 @@
   --es-primary-200: #bfdbfe;
   --es-primary-300: #93c5fd;
   --es-primary-400: #60a5fa;
-  --es-primary-500: #3b82f6;
-  --es-primary-600: #2563eb;
-  --es-primary-700: #1d4ed8;
+  --es-primary-500: #2563eb;
+  --es-primary-600: #1d4ed8;
+  --es-primary-700: #1e40af;
   --es-primary-800: #1e40af;
   --es-primary-900: #1e3a8a;
 

@@ -37,20 +37,34 @@ export default function Profile() {
   const [showNewPassword, setShowNewPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [loading, setLoading] = useState(!profile);
+  const [refreshing, setRefreshing] = useState(false);
 
-  useEffect(() => {
-    studentAPI.getProfile()
+  const fetchProfile = React.useCallback((showToast = false) => {
+    if (showToast) setRefreshing(true);
+    return studentAPI.getProfile()
       .then(r => {
-        const studentProfile = r?.data?.student || r?.data?.profile || r?.data || r?.profile || r?.student || r;
-        if (studentProfile && typeof studentProfile === 'object') {
+        const studentProfile = r?.data?.profile || r?.data?.student || r?.profile || r?.student || r?.data || r;
+        if (studentProfile && typeof studentProfile === 'object' && !studentProfile.success) {
           setProfile(prev => ({ ...(prev || {}), ...studentProfile }));
+          if (showToast) toast.success('Candidate profile synced');
+        } else if (studentProfile?.data && typeof studentProfile.data === 'object') {
+          setProfile(prev => ({ ...(prev || {}), ...studentProfile.data }));
+          if (showToast) toast.success('Candidate profile synced');
         }
       })
       .catch((err) => {
         console.error('Failed to load candidate profile:', err);
+        if (showToast) toast.error('Unable to sync profile from server');
       })
-      .finally(() => setLoading(false));
+      .finally(() => {
+        setLoading(false);
+        setRefreshing(false);
+      });
   }, []);
+
+  useEffect(() => {
+    fetchProfile(false);
+  }, [fetchProfile]);
 
   const handlePwChange = async (e) => {
     e.preventDefault();
@@ -83,14 +97,14 @@ export default function Profile() {
         <div style={{
           width: '42px',
           height: '42px',
-          border: '3px solid #e2e8f0',
-          borderTopColor: '#0a74da',
+          border: '3px solid var(--es-border, #e2e8f0)',
+          borderTopColor: '#1d4ed8',
           borderRadius: '50%',
           animation: 'spin 0.8s linear infinite',
           margin: '0 auto 16px'
         }} />
-        <h4 style={{ color: '#0f172a', margin: '0 0 6px', fontWeight: 700 }}>Authenticating Candidate Profile...</h4>
-        <p style={{ color: '#64748b', fontSize: '0.85rem' }}>Loading verified institutional credentials</p>
+        <h4 style={{ color: 'var(--es-text-primary, #0f172a)', margin: '0 0 6px', fontWeight: 700 }}>Authenticating Candidate Profile...</h4>
+        <p style={{ color: 'var(--es-text-muted, #64748b)', fontSize: '0.85rem' }}>Loading verified institutional credentials</p>
       </div>
     );
   }
@@ -102,18 +116,27 @@ export default function Profile() {
       {/* Header Banner */}
       <div className="pf-header-banner">
         <div className="pf-header-left">
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: '#0a74da', fontSize: '0.82rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '6px' }}>
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: '#1d4ed8', fontSize: '0.82rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '6px' }}>
             <Fingerprint size={16} /> Verified Candidate Identity
           </div>
           <h1>Candidate Records & Credentials</h1>
           <p>Institutional registration details, biometric verification clearance, and account access controls.</p>
         </div>
 
-        <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', background: '#ecfdf5', border: '1.5px solid #a7f3d0', padding: '8px 16px', borderRadius: '12px' }}>
-          <CheckCircle2 size={18} color="#059669" />
-          <span style={{ fontSize: '0.82rem', fontWeight: 800, color: '#065f46' }}>
-            Status: Active & Authorized
-          </span>
+        <div className="pf-header-actions">
+          <button
+            type="button"
+            className="pf-sync-btn"
+            onClick={() => fetchProfile(true)}
+            disabled={refreshing}
+          >
+            <Clock size={14} />
+            <span>{refreshing ? 'Syncing...' : 'Refresh Record'}</span>
+          </button>
+          <div className="pf-status-pill">
+            <CheckCircle2 size={16} />
+            <span>Active & Authorized</span>
+          </div>
         </div>
       </div>
 
@@ -133,30 +156,30 @@ export default function Profile() {
           </div>
 
           <div className="pf-passport-body">
-            <h2 className="pf-candidate-name">{profile?.name || authUser?.name || 'Verified Student'}</h2>
+            <h2 className="pf-candidate-name">{profile?.name || authUser?.name || 'Candidate'}</h2>
             <div className="pf-candidate-id">
-              ID: {profile?.student_id || profile?.studentId || authUser?.studentId || (profile?.id ? `EXS-${profile.id.slice(0, 8).toUpperCase()}` : 'EXS-CANDIDATE')}
+              ID: {profile?.student_id || profile?.studentId || authUser?.studentId || authUser?.student_id || (profile?.id ? `EXM-${String(profile.id).slice(0, 8).toUpperCase()}` : 'Not assigned')}
             </div>
             <div className="pf-institution-name">
-              {profile?.college_name || profile?.collegeName || authUser?.collegeName || 'Enrolled Academic Institution'}
+              {profile?.college_name || profile?.collegeName || authUser?.collegeName || authUser?.college_name || 'Not specified'}
             </div>
 
             <div className="pf-passport-list">
               <div className="pf-passport-item">
                 <span>Roll / Reg No:</span>
-                <span>{profile?.roll_no || profile?.rollNo || authUser?.rollNo || 'Assigned via Portal'}</span>
+                <span>{profile?.roll_no || profile?.rollNo || profile?.roll_number || authUser?.rollNo || authUser?.roll_no || 'Not assigned'}</span>
               </div>
               <div className="pf-passport-item">
                 <span>Department:</span>
-                <span>{profile?.department || authUser?.department || 'Information Technology'}</span>
+                <span>{profile?.department || authUser?.department || 'Not specified'}</span>
               </div>
               <div className="pf-passport-item">
                 <span>Academic Semester:</span>
-                <span>{profile?.semester ? `Semester ${profile.semester}` : (profile?.department ? 'Current Term' : 'N/A')}</span>
+                <span>{profile?.semester ? `Semester ${profile.semester}` : 'Not specified'}</span>
               </div>
               <div className="pf-passport-item">
                 <span>Graduation Batch:</span>
-                <span>{profile?.batch || authUser?.batch || '2024 - 2028'}</span>
+                <span>{profile?.batch || authUser?.batch || 'Not specified'}</span>
               </div>
             </div>
 
@@ -175,7 +198,7 @@ export default function Profile() {
           {/* Institutional Information Card */}
           <div className="pf-section-card">
             <h2 className="pf-section-title">
-              <GraduationCap size={20} color="#0a74da" />
+              <GraduationCap size={20} color="#1d4ed8" />
               Academic & Contact Profile
             </h2>
             <p className="pf-section-subtitle">
@@ -189,7 +212,7 @@ export default function Profile() {
                 </div>
                 <div>
                   <div className="pf-field-label">Full Legal Name</div>
-                  <div className="pf-field-val">{profile?.name || authUser?.name || 'Candidate'}</div>
+                  <div className="pf-field-val">{profile?.name || authUser?.name || 'Not specified'}</div>
                 </div>
               </div>
 
@@ -199,7 +222,7 @@ export default function Profile() {
                 </div>
                 <div>
                   <div className="pf-field-label">Institutional Email</div>
-                  <div className="pf-field-val">{profile?.email || authUser?.email || 'N/A'}</div>
+                  <div className="pf-field-val">{profile?.email || authUser?.email || 'Not specified'}</div>
                 </div>
               </div>
 
@@ -209,7 +232,7 @@ export default function Profile() {
                 </div>
                 <div>
                   <div className="pf-field-label">College / University</div>
-                  <div className="pf-field-val">{profile?.college_name || profile?.collegeName || authUser?.collegeName || 'Academic Institution'}</div>
+                  <div className="pf-field-val">{profile?.college_name || profile?.collegeName || authUser?.collegeName || authUser?.college_name || 'Not specified'}</div>
                 </div>
               </div>
 
@@ -219,7 +242,7 @@ export default function Profile() {
                 </div>
                 <div>
                   <div className="pf-field-label">Assigned Roll Number</div>
-                  <div className="pf-field-val">{profile?.roll_no || profile?.rollNo || authUser?.rollNo || 'Not Assigned'}</div>
+                  <div className="pf-field-val">{profile?.roll_no || profile?.rollNo || profile?.roll_number || authUser?.rollNo || authUser?.roll_no || 'Not assigned'}</div>
                 </div>
               </div>
 
@@ -229,7 +252,7 @@ export default function Profile() {
                 </div>
                 <div>
                   <div className="pf-field-label">Enrolled Batch</div>
-                  <div className="pf-field-val">{profile?.batch || authUser?.batch || 'Active Academic Year'}</div>
+                  <div className="pf-field-val">{profile?.batch || authUser?.batch || 'Not specified'}</div>
                 </div>
               </div>
 
@@ -238,11 +261,13 @@ export default function Profile() {
                   <Clock size={18} />
                 </div>
                 <div>
-                  <div className="pf-field-label">Registration Date</div>
+                  <div className="pf-field-label">{profile?.phone ? 'Phone / Contact' : 'Registration Date'}</div>
                   <div className="pf-field-val">
-                    {(profile?.created_at || authUser?.created_at)
-                      ? new Date(profile?.created_at || authUser?.created_at).toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' })
-                      : 'Verified Account'}
+                    {profile?.phone
+                      ? profile.phone
+                      : ((profile?.created_at || authUser?.created_at)
+                        ? new Date(profile?.created_at || authUser?.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
+                        : 'Not specified')}
                   </div>
                 </div>
               </div>
@@ -252,7 +277,7 @@ export default function Profile() {
           {/* Security Credentials Update */}
           <div className="pf-section-card">
             <h2 className="pf-section-title">
-              <Lock size={20} color="#0a74da" />
+              <Lock size={20} color="#1d4ed8" />
               Account Security & Access Key
             </h2>
             <p className="pf-section-subtitle">
@@ -281,7 +306,7 @@ export default function Profile() {
                 </div>
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '16px', marginBottom: '24px' }}>
+              <div className="pf-pwd-grid">
                 <div>
                   <label className="pf-input-label">New Password</label>
                   <div className="pf-input-wrapper">

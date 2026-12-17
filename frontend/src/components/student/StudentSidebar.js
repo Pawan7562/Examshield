@@ -9,12 +9,10 @@ import {
   Trophy,
   User,
   Settings,
-  Shield,
   ShieldCheck,
   LogOut,
   ChevronRight,
-  ChevronLeft,
-  Menu
+  ChevronLeft
 } from 'lucide-react';
 import logoImg from '../../assets/logo-mark.png';
 import './StudentSidebar.css';
@@ -89,15 +87,13 @@ export default function StudentSidebar() {
 
   return (
     <>
-      {/* Mobile Toggle */}
-      {isMobile && (
-        <button 
-          className="mobile-menu-toggle"
-          onClick={toggleSidebar}
-          aria-label="Toggle Navigation Menu"
-        >
-          <Menu size={22} />
-        </button>
+      {/* Mobile Backdrop Scrim */}
+      {isMobile && isMobileOpen && (
+        <div
+          className="student-sidebar-backdrop"
+          onClick={closeMobileSidebar}
+          aria-hidden="true"
+        />
       )}
 
       {/* Main Sidebar Shell */}
@@ -184,7 +180,7 @@ export default function StudentSidebar() {
               <div className="user-details-text">
                 <span className="user-name-title">{user?.name || 'Candidate'}</span>
                 <span className="user-id-subtitle">
-                  {user?.roll_number || user?.enrollment_number || user?.studentId || 'Verified'}
+                  {user?.rollNo || user?.roll_no || user?.studentId || user?.student_id || 'Verified Candidate'}
                 </span>
               </div>
             </div>

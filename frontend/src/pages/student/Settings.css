@@ -27,7 +27,7 @@
 }
 
 .st-header-left h1 {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
   font-size: 1.6rem;
   font-weight: 800;
   color: #0f172a;
@@ -76,7 +76,7 @@
 
 .st-tab-btn.active {
   background: #ffffff;
-  color: #0a74da;
+  color: #1d4ed8;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
@@ -113,7 +113,7 @@
 }
 
 .st-card-title {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
   font-size: 1.2rem;
   font-weight: 800;
   color: #0f172a;
@@ -247,7 +247,7 @@
 .st-btn-primary {
   height: 42px;
   padding: 0 20px;
-  background: linear-gradient(135deg, #0a74da 0%, #0656a3 100%);
+  background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
   color: #ffffff;
   border: none;
   border-radius: 10px;
@@ -262,7 +262,7 @@
 
 .st-btn-primary:hover {
   transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(10, 116, 218, 0.35);
+  box-shadow: 0 4px 12px rgba(29, 78, 216, 0.35);
 }
 
 .st-btn-danger {
@@ -301,7 +301,7 @@
 }
 
 .st-env-info h3 {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
   font-size: 1.2rem;
   font-weight: 800;
   margin: 0 0 6px;
@@ -334,4 +334,99 @@
   font-size: 0.82rem;
   font-weight: 700;
   color: #ffffff;
+}
+
+.st-pref-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  background: var(--es-surface-subtle, #f8fafc);
+  border-radius: 14px;
+  border: 1.5px solid var(--es-border, #e2e8f0);
+}
+
+.st-pref-row-info {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+}
+
+.st-pref-title {
+  margin: 0 0 4px;
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--es-text-primary, #0f172a);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.st-pref-desc {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--es-text-muted, #64748b);
+}
+
+.st-pref-badge {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #1d4ed8;
+  background: var(--es-surface, #ffffff);
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 1px solid #bfdbfe;
+  white-space: nowrap;
+}
+
+/* ── Dark Mode Overrides ── */
+[data-theme="dark"] .st-header-banner,
+[data-theme="dark"] .st-tabs-bar,
+[data-theme="dark"] .st-card {
+  background: #0e172a;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+[data-theme="dark"] .st-header-left h1,
+[data-theme="dark"] .st-card-title,
+[data-theme="dark"] .st-spec-val,
+[data-theme="dark"] .st-pref-title {
+  color: #f8fafc;
+}
+
+[data-theme="dark"] .st-header-left p,
+[data-theme="dark"] .st-spec-name,
+[data-theme="dark"] .st-pref-desc {
+  color: #94a3b8;
+}
+
+[data-theme="dark"] .st-tab-btn {
+  color: #94a3b8;
+}
+
+[data-theme="dark"] .st-tab-btn.active {
+  background: rgba(37, 99, 235, 0.18);
+  color: #93c5fd;
+}
+
+[data-theme="dark"] .st-audio-meter-box,
+[data-theme="dark"] .st-spec-item,
+[data-theme="dark"] .st-pref-row {
+  background: #141f36;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="dark"] .st-pref-row-info {
+  background: rgba(37, 99, 235, 0.14);
+  border-color: rgba(59, 130, 246, 0.28);
+}
+
+[data-theme="dark"] .st-pref-badge {
+  background: #0e172a;
+  border-color: rgba(59, 130, 246, 0.35);
+  color: #93c5fd;
+}
+
+[data-theme="dark"] .st-meter-track {
+  background: #1e293b;
 }

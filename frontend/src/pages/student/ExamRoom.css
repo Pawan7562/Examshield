@@ -3,7 +3,6 @@
    Built for high-stakes, distraction-free assessments
    ═══════════════════════════════════════════════════════════ */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&family=JetBrains+Mono:wght@500;600&display=swap');
 
 :root {
   --er-bg: #f8fafc;
@@ -12,9 +11,9 @@
   --er-border-strong: #cbd5e1;
   --er-text: #0f172a;
   --er-text-muted: #64748b;
-  --er-primary: #0a74da;
-  --er-primary-hover: #075bb0;
-  --er-primary-subtle: rgba(10, 116, 218, 0.08);
+  --er-primary: #1d4ed8;
+  --er-primary-hover: #1e40af;
+  --er-primary-subtle: rgba(29, 78, 216, 0.08);
   --er-success: #10b981;
   --er-success-subtle: rgba(16, 185, 129, 0.1);
   --er-warning: #f59e0b;
@@ -68,7 +67,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
   font-weight: 800;
   font-size: 1.15rem;
   color: #0f172a;
@@ -129,7 +128,7 @@
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #0a74da, #0656a3);
+  background: linear-gradient(135deg, #1d4ed8, #1e40af);
   color: #ffffff;
   font-size: 0.75rem;
   font-weight: 700;
@@ -240,7 +239,7 @@
 .er-btn-submit-exam {
   height: 38px;
   padding: 0 18px;
-  background: linear-gradient(135deg, #0a74da 0%, #0656a3 100%);
+  background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
   border: none;
   border-radius: 10px;
   color: #ffffff;
@@ -250,13 +249,13 @@
   align-items: center;
   gap: 8px;
   cursor: pointer;
-  box-shadow: 0 2px 10px rgba(10, 116, 218, 0.25);
+  box-shadow: 0 2px 10px rgba(29, 78, 216, 0.25);
   transition: all 0.2s ease;
 }
 
 .er-btn-submit-exam:hover {
   transform: translateY(-1px);
-  box-shadow: 0 4px 14px rgba(10, 116, 218, 0.35);
+  box-shadow: 0 4px 14px rgba(29, 78, 216, 0.35);
 }
 
 /* ═══════════════════════════════════════════════════════════
@@ -298,7 +297,7 @@
 
 .er-progress-bar-fill {
   height: 100%;
-  background: linear-gradient(90deg, #10b981, #0a74da);
+  background: linear-gradient(90deg, #10b981, #1d4ed8);
   transition: width 0.3s ease;
 }
 
@@ -425,12 +424,12 @@
   align-items: center;
   justify-content: center;
   padding: 6px 14px;
-  background: #0a74da;
+  background: #1d4ed8;
   color: #ffffff;
   border-radius: 10px;
   font-size: 0.95rem;
   font-weight: 800;
-  box-shadow: 0 2px 8px rgba(10, 116, 218, 0.25);
+  box-shadow: 0 2px 8px rgba(29, 78, 216, 0.25);
 }
 
 .er-q-type-badge {
@@ -553,9 +552,9 @@
 }
 
 .er-option-card.selected {
-  border-color: #0a74da;
-  background: rgba(10, 116, 218, 0.05);
-  box-shadow: 0 0 0 1px #0a74da;
+  border-color: #1d4ed8;
+  background: rgba(29, 78, 216, 0.05);
+  box-shadow: 0 0 0 1px #1d4ed8;
 }
 
 .er-option-card input[type="radio"] {
@@ -581,10 +580,10 @@
 }
 
 .er-option-card.selected .er-option-letter {
-  background: #0a74da;
-  border-color: #0a74da;
+  background: #1d4ed8;
+  border-color: #1d4ed8;
   color: #ffffff;
-  box-shadow: 0 2px 8px rgba(10, 116, 218, 0.3);
+  box-shadow: 0 2px 8px rgba(29, 78, 216, 0.3);
 }
 
 .er-option-text {
@@ -601,7 +600,7 @@
 }
 
 .er-option-check {
-  color: #0a74da;
+  color: #1d4ed8;
   opacity: 0;
   transition: opacity 0.2s ease;
 }
@@ -677,7 +676,7 @@
 .er-btn-save-next {
   padding: 0 22px;
   height: 42px;
-  background: linear-gradient(135deg, #0a74da 0%, #0656a3 100%);
+  background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
   border: none;
   border-radius: 10px;
   font-size: 0.88rem;
@@ -687,12 +686,12 @@
   align-items: center;
   gap: 8px;
   cursor: pointer;
-  box-shadow: 0 2px 10px rgba(10, 116, 218, 0.25);
+  box-shadow: 0 2px 10px rgba(29, 78, 216, 0.25);
   transition: all 0.2s ease;
 }
 
 .er-btn-save-next:hover {
-  box-shadow: 0 4px 14px rgba(10, 116, 218, 0.35);
+  box-shadow: 0 4px 14px rgba(29, 78, 216, 0.35);
   transform: translateY(-1px);
 }
 
@@ -800,8 +799,8 @@
 }
 
 .er-palette-btn.current {
-  border-color: #0a74da !important;
-  box-shadow: 0 0 0 2px rgba(10, 116, 218, 0.3) !important;
+  border-color: #1d4ed8 !important;
+  box-shadow: 0 0 0 2px rgba(29, 78, 216, 0.3) !important;
   font-weight: 800;
 }
 
@@ -939,7 +938,7 @@
 }
 
 .er-modal-title {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
   font-size: 1.35rem;
   font-weight: 800;
   color: #0f172a;
@@ -1003,14 +1002,14 @@
 .er-modal-btn-confirm {
   flex: 1.2;
   height: 44px;
-  background: linear-gradient(135deg, #0a74da, #0656a3);
+  background: linear-gradient(135deg, #1d4ed8, #1e40af);
   border: none;
   border-radius: 10px;
   font-size: 0.9rem;
   font-weight: 700;
   color: #ffffff;
   cursor: pointer;
-  box-shadow: 0 4px 14px rgba(10, 116, 218, 0.3);
+  box-shadow: 0 4px 14px rgba(29, 78, 216, 0.3);
 }
 
 /* Security / Instructions Slide-over */

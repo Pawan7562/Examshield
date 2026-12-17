@@ -1,5 +1,6 @@
 // src/pages/student/Results.js
 import React, { useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { studentAPI } from '../../services/api';
 import { formatIST } from '../../utils/timezone';
 import {
@@ -22,6 +23,7 @@ import toast from 'react-hot-toast';
 import './Results.css';
 
 export default function StudentResults() {
+  const location = useLocation();
   const [results, setResults] = useState([]);
   const [loading, setLoading] = useState(true);
   const [selectedResult, setSelectedResult] = useState(null);
@@ -32,13 +34,23 @@ export default function StudentResults() {
 
   useEffect(() => {
     studentAPI.getResults()
-      .then(r => setResults(r.data.results || []))
+      .then(r => {
+        const list = r.data?.results || [];
+        setResults(list);
+        try {
+          const examId = new URLSearchParams(location.search).get('examId');
+          if (examId) {
+            const match = list.find(item => String(item.exam_id || '') === examId || String(item.id || '') === examId);
+            if (match) setSelectedResult(match);
+          }
+        } catch (_) {}
+      })
       .catch(() => toast.error('Failed to load assessment transcripts'))
       .finally(() => setLoading(false));
-  }, []);
+  }, [location.search]);
 
   const downloadResultPDF = (resultData) => {
-    if (!resultData) return;
+    if (!resultData || resultData.is_published === false) return;
     const doc = new jsPDF();
     const pageWidth = doc.internal.pageSize.getWidth();
 
@@ -120,7 +132,6 @@ export default function StudentResults() {
     const key = examKeyInput.trim();
     if (!key) {
       toast('Please enter your Examination Access Key or Code.', {
-        icon: 'ℹ️',
         style: {
           background: '#0f172a',
           color: '#f8fafc',
@@ -149,12 +160,11 @@ export default function StudentResults() {
       const payload = response?.data || response;
       const resData = payload?.data?.result || payload?.result;
 
-      if (!payload?.success || !resData) {
+      if (!payload?.success || !resData || resData.is_published === false) {
         // Pending evaluation or informational status
         const infoMsg = payload?.message || 'Evaluation in Progress: Official transcripts will be released once grading is approved by your institution.';
         toast(infoMsg, {
           id: downloadId,
-          icon: '📋',
           duration: 5500,
           style: {
             background: '#0f172a',
@@ -189,7 +199,6 @@ export default function StudentResults() {
 
       toast(errMsg, {
         id: downloadId,
-        icon: isNotFound ? '🔍' : '📋',
         duration: 5500,
         style: {
           background: '#0f172a',
@@ -248,14 +257,14 @@ export default function StudentResults() {
         <div style={{
           width: '42px',
           height: '42px',
-          border: '3px solid #e2e8f0',
-          borderTopColor: '#0a74da',
+          border: '3px solid var(--es-border, #e2e8f0)',
+          borderTopColor: '#1d4ed8',
           borderRadius: '50%',
           animation: 'spin 0.8s linear infinite',
           margin: '0 auto 16px'
         }} />
-        <h4 style={{ color: '#0f172a', margin: '0 0 6px', fontWeight: 700 }}>Synchronizing Academic Transcripts...</h4>
-        <p style={{ color: '#64748b', fontSize: '0.85rem' }}>Fetching verified grading evaluation records from ExamShield Database</p>
+        <h4 style={{ color: 'var(--es-text-primary, #0f172a)', margin: '0 0 6px', fontWeight: 700 }}>Synchronizing Academic Transcripts...</h4>
+        <p style={{ color: 'var(--es-text-muted, #64748b)', fontSize: '0.85rem' }}>Fetching verified grading evaluation records from Nexify Examina Database</p>
       </div>
     );
   }
@@ -265,7 +274,7 @@ export default function StudentResults() {
       {/* Header Banner */}
       <div className="rs-header-banner">
         <div className="rs-header-left">
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: '#0a74da', fontSize: '0.82rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '6px' }}>
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: '#1d4ed8', fontSize: '0.82rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '6px' }}>
             <Award size={15} /> Official Transcripts
           </div>
           <h1>Examination Performance & Records</h1>
@@ -274,14 +283,14 @@ export default function StudentResults() {
 
         <div style={{ display: 'flex', gap: '10px' }}>
           <button
-            className="rs-lookup-btn"
-            style={{ background: '#ffffff', color: '#0f172a', border: '1.5px solid #cbd5e1' }}
+            className="rs-lookup-btn rs-batch-export-btn"
             onClick={() => {
-              if (results.length === 0) return toast('No transcripts available to export', { icon: 'ℹ️' });
-              results.forEach(r => downloadResultPDF(r));
+              const published = results.filter(r => r.is_published !== false);
+              if (published.length === 0) return toast('No published transcripts available to export');
+              published.forEach(r => downloadResultPDF(r));
             }}
           >
-            <Download size={16} color="#0a74da" /> Batch Export All
+            <Download size={16} color="#1d4ed8" /> Batch Export All
           </button>
         </div>
       </div>
@@ -318,27 +327,27 @@ export default function StudentResults() {
             <div className="rs-stat-num">{stats.total}</div>
             <div className="rs-stat-lbl">Assessments Completed</div>
           </div>
-          <div style={{ width: '42px', height: '42px', borderRadius: '12px', background: '#eff6ff', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#0a74da' }}>
+          <div style={{ width: '42px', height: '42px', borderRadius: '12px', background: 'var(--es-primary-50, #eff6ff)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#1d4ed8' }}>
             <Trophy size={20} />
           </div>
         </div>
 
         <div className="rs-stat-box">
           <div>
-            <div className="rs-stat-num" style={{ color: '#10b981' }}>{stats.passed}</div>
+            <div className="rs-stat-num" style={{ color: '#059669' }}>{stats.passed}</div>
             <div className="rs-stat-lbl">Passed & Cleared</div>
           </div>
-          <div style={{ width: '42px', height: '42px', borderRadius: '12px', background: '#ecfdf5', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#10b981' }}>
+          <div style={{ width: '42px', height: '42px', borderRadius: '12px', background: 'var(--es-success-50, #ecfdf5)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#059669' }}>
             <CheckCircle2 size={20} />
           </div>
         </div>
 
         <div className="rs-stat-box">
           <div>
-            <div className="rs-stat-num" style={{ color: '#0a74da' }}>{stats.averageScore}%</div>
+            <div className="rs-stat-num" style={{ color: '#1d4ed8' }}>{stats.averageScore}%</div>
             <div className="rs-stat-lbl">Overall Academic Average</div>
           </div>
-          <div style={{ width: '42px', height: '42px', borderRadius: '12px', background: '#eff6ff', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#0a74da' }}>
+          <div style={{ width: '42px', height: '42px', borderRadius: '12px', background: 'var(--es-primary-50, #eff6ff)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#1d4ed8' }}>
             <TrendingUp size={20} />
           </div>
         </div>
@@ -386,31 +395,14 @@ export default function StudentResults() {
 
       {/* Transcripts List */}
       {filteredResults.length === 0 ? (
-        <div style={{
-          background: '#ffffff',
-          border: '1.5px solid #e2e8f0',
-          borderRadius: '18px',
-          padding: '60px 20px',
-          textAlign: 'center',
-          boxShadow: '0 2px 8px rgba(0,0,0,0.03)'
-        }}>
-          <div style={{
-            width: '64px',
-            height: '64px',
-            borderRadius: '50%',
-            background: '#f1f5f9',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            margin: '0 auto 16px',
-            color: '#94a3b8'
-          }}>
+        <div className="rs-empty-card">
+          <div className="rs-empty-icon">
             <Trophy size={32} />
           </div>
-          <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#0f172a', margin: '0 0 6px' }}>
+          <h3>
             {results.length === 0 ? 'No Transcripts Generated Yet' : 'No Matching Records Found'}
           </h3>
-          <p style={{ color: '#64748b', fontSize: '0.88rem', maxWidth: '420px', margin: '0 auto' }}>
+          <p>
             {results.length === 0
               ? 'Complete your scheduled assessments to view comprehensive evaluations and verified score cards.'
               : 'Try clearing your search query or switching filter tabs to locate your results.'}
@@ -493,16 +485,7 @@ export default function StudentResults() {
             <div className="rs-actions-col">
               <button
                 className="rs-btn-view"
-                onClick={() => {
-                  if (result.is_published === false) {
-                    toast('Official score breakdown and detailed answer keys will become visible once your institution publishes the gradebook.', {
-                      icon: '⏳',
-                      style: { background: '#0f172a', color: '#f8fafc', borderRadius: '10px', fontSize: '13px' }
-                    });
-                    return;
-                  }
-                  setSelectedResult(result);
-                }}
+                onClick={() => setSelectedResult(result)}
               >
                 <Eye size={15} /> View Audit
               </button>
@@ -510,8 +493,7 @@ export default function StudentResults() {
                 className="rs-btn-pdf"
                 onClick={() => {
                   if (result.is_published === false) {
-                    toast('Official certified transcripts become downloadable as soon as results are published by the examination authority.', {
-                      icon: '📄',
+                    toast('Official certified transcripts become downloadable once results are published by the examination authority.', {
                       style: { background: '#0f172a', color: '#f8fafc', borderRadius: '10px', fontSize: '13px' }
                     });
                     return;
@@ -530,97 +512,120 @@ export default function StudentResults() {
       {selectedResult && (
         <div className="rs-modal-backdrop" onClick={() => setSelectedResult(null)}>
           <div className="rs-modal-card" onClick={e => e.stopPropagation()}>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '20px', paddingBottom: '16px', borderBottom: '1.5px solid #f1f5f9' }}>
+            <div className="rs-modal-head">
               <div>
-                <span style={{ fontSize: '0.72rem', fontWeight: 800, color: '#0a74da', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+                <span className="rs-modal-kicker">
                   Official Audit Breakdown
                 </span>
-                <h3 style={{ fontFamily: 'Space Grotesk, sans-serif', fontSize: '1.3rem', fontWeight: 800, color: '#0f172a', margin: '4px 0 0' }}>
+                <h3 className="rs-modal-title">
                   {selectedResult.exam_name}
                 </h3>
               </div>
               <button
+                type="button"
+                className="rs-modal-close"
                 onClick={() => setSelectedResult(null)}
-                style={{ background: '#f1f5f9', border: 'none', borderRadius: '10px', width: '36px', height: '36px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', color: '#64748b' }}
               >
                 <X size={18} />
               </button>
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '14px', marginBottom: '24px' }}>
-              <div style={{ background: '#f8fafc', padding: '12px 14px', borderRadius: '12px', border: '1px solid #e2e8f0' }}>
-                <span style={{ fontSize: '0.72rem', color: '#64748b', fontWeight: 700, textTransform: 'uppercase' }}>Subject Domain</span>
-                <p style={{ margin: '4px 0 0', fontWeight: 700, color: '#0f172a', fontSize: '0.9rem' }}>{selectedResult.subject || 'Core Curriculum'}</p>
-              </div>
+            {selectedResult.is_published === false ? (
+              <>
+                <div className="rs-release-lock-banner">
+                  <div className="rs-release-lock-title">
+                    <Clock size={18} />
+                    <span>Results Awaiting Official College Release</span>
+                  </div>
+                  <p>
+                    The results have not yet been published by the College Admin. Please note that your results are currently unavailable and will be accessible once the College Admin officially publishes them.
+                  </p>
+                </div>
 
-              <div style={{ background: '#f8fafc', padding: '12px 14px', borderRadius: '12px', border: '1px solid #e2e8f0' }}>
-                <span style={{ fontSize: '0.72rem', color: '#64748b', fontWeight: 700, textTransform: 'uppercase' }}>Date Submitted</span>
-                <p style={{ margin: '4px 0 0', fontWeight: 700, color: '#0f172a', fontSize: '0.9rem' }}>
-                  {formatIST(selectedResult.date_time || Date.now(), 'dateTime')}
-                </p>
-              </div>
+                <div className="rs-modal-grid">
+                  <div className="rs-modal-cell">
+                    <span>Subject Domain</span>
+                    <p>{selectedResult.subject || 'General'}</p>
+                  </div>
+                  <div className="rs-modal-cell">
+                    <span>Date Submitted</span>
+                    <p>{formatIST(selectedResult.date_time || Date.now(), 'dateTime')}</p>
+                  </div>
+                  <div className="rs-modal-cell">
+                    <span>Submission Status</span>
+                    <p className="is-amber">Recorded · Pending Approval</p>
+                  </div>
+                  <div className="rs-modal-cell">
+                    <span>Official Transcripts</span>
+                    <p>Locked by College Admin</p>
+                  </div>
+                </div>
+              </>
+            ) : (
+              <div className="rs-modal-grid">
+                <div className="rs-modal-cell">
+                  <span>Subject Domain</span>
+                  <p>{selectedResult.subject || 'Core Curriculum'}</p>
+                </div>
 
-              <div style={{ background: '#f8fafc', padding: '12px 14px', borderRadius: '12px', border: '1px solid #e2e8f0' }}>
-                <span style={{ fontSize: '0.72rem', color: '#64748b', fontWeight: 700, textTransform: 'uppercase' }}>Score / Maximum</span>
-                <p style={{ margin: '4px 0 0', fontWeight: 800, color: '#0f172a', fontSize: '1.1rem' }}>
-                  {selectedResult.marks_obtained} <span style={{ fontSize: '0.85rem', color: '#64748b', fontWeight: 600 }}>/ {selectedResult.total_marks}</span>
-                </p>
-              </div>
+                <div className="rs-modal-cell">
+                  <span>Date Submitted</span>
+                  <p>{formatIST(selectedResult.date_time || Date.now(), 'dateTime')}</p>
+                </div>
 
-              <div style={{ background: '#f8fafc', padding: '12px 14px', borderRadius: '12px', border: '1px solid #e2e8f0' }}>
-                <span style={{ fontSize: '0.72rem', color: '#64748b', fontWeight: 700, textTransform: 'uppercase' }}>Academic Rating</span>
-                <p style={{ margin: '4px 0 0', fontWeight: 800, color: '#0a74da', fontSize: '1.1rem' }}>
-                  Grade {selectedResult.grade || 'A'} ({selectedResult.percentage}%)
-                </p>
+                <div className="rs-modal-cell">
+                  <span>Score / Maximum</span>
+                  <p className="is-lg">
+                    {selectedResult.marks_obtained} <span className="rs-modal-max">/ {selectedResult.total_marks}</span>
+                  </p>
+                </div>
+
+                <div className="rs-modal-cell">
+                  <span>Academic Rating</span>
+                  <p className="is-primary">
+                    Grade {selectedResult.grade || 'A'} ({selectedResult.percentage}%)
+                  </p>
+                </div>
               </div>
-            </div>
+            )}
 
             {/* Proctoring Verification Box */}
-            <div style={{
-              background: '#f0fdf4',
-              border: '1.5px solid #bbf7d0',
-              borderRadius: '14px',
-              padding: '14px 18px',
-              marginBottom: '24px',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '12px'
-            }}>
-              <CheckCircle2 size={24} color="#16a34a" style={{ flexShrink: 0 }} />
+            <div className="rs-proctor-confirm-box">
+              <CheckCircle2 size={24} color="#059669" style={{ flexShrink: 0 }} />
               <div>
-                <h5 style={{ margin: '0 0 2px', fontSize: '0.88rem', fontWeight: 800, color: '#166534' }}>
-                  Proctoring Audit Confirmed
-                </h5>
-                <p style={{ margin: 0, fontSize: '0.78rem', color: '#15803d' }}>
-                  Zero biometric anomalies or active tab-switches recorded during the proctored duration.
-                </p>
+                <h5>Proctoring Audit Confirmed</h5>
+                <p>Zero biometric anomalies or active tab-switches recorded during the proctored duration.</p>
               </div>
             </div>
 
-            <div style={{ display: 'flex', gap: '12px', justifyContent: 'flex-end' }}>
-              <button
-                onClick={() => setSelectedResult(null)}
-                style={{
-                  height: '42px',
-                  padding: '0 18px',
-                  background: '#f1f5f9',
-                  border: 'none',
-                  borderRadius: '10px',
-                  color: '#475569',
-                  fontWeight: 700,
-                  fontSize: '0.85rem',
-                  cursor: 'pointer'
-                }}
-              >
-                Close Audit
-              </button>
-              <button
-                onClick={() => downloadResultPDF(selectedResult)}
-                className="rs-lookup-btn"
-                style={{ height: '42px' }}
-              >
-                <Download size={16} /> Download Signed PDF Slip
-              </button>
+            <div className="rs-modal-actions">
+              {selectedResult.is_published === false ? (
+                <button
+                  type="button"
+                  onClick={() => setSelectedResult(null)}
+                  className="rs-modal-btn-dark"
+                >
+                  Got It, Return
+                </button>
+              ) : (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedResult(null)}
+                    className="rs-modal-btn-muted"
+                  >
+                    Close Audit
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => downloadResultPDF(selectedResult)}
+                    className="rs-lookup-btn"
+                    style={{ height: '42px' }}
+                  >
+                    <Download size={16} /> Download Signed PDF Slip
+                  </button>
+                </>
+              )}
             </div>
           </div>
         </div>

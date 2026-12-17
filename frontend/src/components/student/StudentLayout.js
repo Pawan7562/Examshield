@@ -3,6 +3,7 @@ import React from 'react';
 import StudentSidebar from './StudentSidebar';
 import MainContent from './MainContent';
 import { SidebarProvider } from '../../context/SidebarContext';
+import '../../styles/student-tokens.css';
 import './StudentSidebar.css';
 
 export default function StudentLayout() {
