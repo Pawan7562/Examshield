@@ -383,7 +383,7 @@ const CodingQuestion = ({ question, answer, onAnswer, sessionId, examId, initial
         {(activeTab === 'all' || activeTab === 'statement') && (
           <div className="er-coding-section">
             <div className="er-coding-section-header">
-              <FileText size={16} color="#0a74da" />
+              <FileText size={16} color="#1d4ed8" />
               <h4>Description</h4>
             </div>
             <div className="er-coding-body">
@@ -469,7 +469,7 @@ const CodingQuestion = ({ question, answer, onAnswer, sessionId, examId, initial
         {(activeTab === 'all' || activeTab === 'constraints') && (
           <div className="er-coding-section">
             <div className="er-coding-section-header">
-              <Hash size={16} color="#0a74da" />
+              <Hash size={16} color="#1d4ed8" />
               <h4>Constraints</h4>
             </div>
             <div className="er-coding-constraints-card">
@@ -489,7 +489,7 @@ const CodingQuestion = ({ question, answer, onAnswer, sessionId, examId, initial
         {(activeTab === 'all' || activeTab === 'complexity') && (
           <div className="er-coding-section">
             <div className="er-coding-section-header">
-              <Cpu size={16} color="#0a74da" />
+              <Cpu size={16} color="#1d4ed8" />
               <h4>Complexity</h4>
             </div>
             <div className="er-coding-complexity-card">
@@ -509,20 +509,20 @@ const CodingQuestion = ({ question, answer, onAnswer, sessionId, examId, initial
         {activeTab === 'all' && (inputFormat || outputFormat) && (
           <div className="er-coding-section">
             <div className="er-coding-section-header">
-              <Terminal size={16} color="#0a74da" />
+              <Terminal size={16} color="#1d4ed8" />
               <h4>I/O Specification</h4>
             </div>
 
             {inputFormat && (
               <div className="er-coding-format-card">
-                <div className="er-coding-format-title">📥 Input Format</div>
+                <div className="er-coding-format-title">Input Format</div>
                 <div className="er-coding-format-content" style={{ whiteSpace: 'pre-line' }}>{inputFormat}</div>
               </div>
             )}
 
             {outputFormat && (
               <div className="er-coding-format-card" style={{ marginTop: '8px' }}>
-                <div className="er-coding-format-title" style={{ color: '#10b981' }}>📤 Output Format</div>
+                <div className="er-coding-format-title" style={{ color: '#047857' }}>Output Format</div>
                 <div className="er-coding-format-content" style={{ whiteSpace: 'pre-line' }}>{outputFormat}</div>
               </div>
             )}

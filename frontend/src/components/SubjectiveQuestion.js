@@ -40,8 +40,8 @@ const SubjectiveQuestion = ({ question, answer, onAnswer }) => {
             boxSizing: 'border-box'
           }}
           onFocus={(e) => {
-            e.target.style.borderColor = '#0a74da';
-            e.target.style.boxShadow = '0 0 0 3px rgba(10, 116, 218, 0.15)';
+            e.target.style.borderColor = '#1d4ed8';
+            e.target.style.boxShadow = '0 0 0 3px rgba(29, 78, 216, 0.15)';
           }}
           onBlur={(e) => {
             e.target.style.borderColor = '#cbd5e1';
