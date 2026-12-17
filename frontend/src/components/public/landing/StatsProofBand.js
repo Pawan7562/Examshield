@@ -1,6 +1,16 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, GraduationCap, School, Building2, BookOpen } from 'lucide-react';
+import {
+  ArrowRight,
+  GraduationCap,
+  School,
+  Building2,
+  BookOpen,
+  Server,
+  ShieldCheck,
+  Terminal,
+  Users,
+} from 'lucide-react';
 import { VERIFIED_METRICS, INSTITUTION_SEGMENTS } from '../../../content/landingContent';
 
 const SEGMENT_ICONS = {
@@ -10,6 +20,15 @@ const SEGMENT_ICONS = {
   coaching: BookOpen,
 };
 
+const KPI_ICONS = [Users, Server, Terminal, ShieldCheck];
+
+const INFRA_BADGES = [
+  '16-Node Cluster High Availability',
+  'Multi-Tenant Role Isolation',
+  'Zero Kernel Driver Footprint',
+  'IST Synchronized Exam Clocks',
+];
+
 export default function StatsProofBand() {
   return (
     <section
@@ -17,14 +36,32 @@ export default function StatsProofBand() {
       aria-label="Platform capabilities and institutional segments"
     >
       <div className="es-container">
-        {/* Clean Typographic KPI Strip — no heavy card chrome */}
+        {/* Clean Typographic KPI Strip with Cobalt Accents */}
         <div className="nx-kpi-strip" role="list">
-          {VERIFIED_METRICS.map((metric) => (
-            <div key={metric.label} className="nx-kpi-item" role="listitem">
-              <div className="nx-kpi-value">{metric.value}</div>
-              <h3 className="nx-kpi-label">{metric.label}</h3>
-              <p className="nx-kpi-caption">{metric.caption}</p>
-            </div>
+          {VERIFIED_METRICS.map((metric, idx) => {
+            const IconComp = KPI_ICONS[idx % KPI_ICONS.length];
+            return (
+              <div key={metric.label} className="nx-kpi-item" role="listitem">
+                <div className="nx-kpi-top-accent">
+                  <span className="nx-kpi-icon-sm" aria-hidden="true">
+                    <IconComp size={15} />
+                  </span>
+                </div>
+                <div className="nx-kpi-value">{metric.value}</div>
+                <h3 className="nx-kpi-label">{metric.label}</h3>
+                <p className="nx-kpi-caption">{metric.caption}</p>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Verified Infrastructure Pill Ribbon */}
+        <div className="nx-infra-bar" aria-label="Architecture highlights">
+          {INFRA_BADGES.map((badge) => (
+            <span key={badge} className="nx-infra-tag">
+              <span className="nx-infra-dot" aria-hidden="true" />
+              {badge}
+            </span>
           ))}
         </div>
 

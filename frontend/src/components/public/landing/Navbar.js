@@ -78,6 +78,19 @@ export default function Navbar() {
 
   return (
     <>
+      {/* Enterprise Company Top Bar */}
+      <div className="nx-top-announcement">
+        <div className="es-container nx-top-announcement-inner">
+          <span className="nx-ann-pill">NEW</span>
+          <span className="nx-ann-text">
+            Multi-Language Coding Practicals + 6-Layer MediaPipe Proctoring — zero student downloads
+          </span>
+          <Link to={PORTAL_LINKS.demoRequest} className="nx-ann-cta">
+            Book 14-day campus pilot <ArrowRight size={12} aria-hidden="true" />
+          </Link>
+        </div>
+      </div>
+
       <header
         className={`es-navbar-header ${scrolled ? 'es-navbar-scrolled' : ''}`}
         role="banner"

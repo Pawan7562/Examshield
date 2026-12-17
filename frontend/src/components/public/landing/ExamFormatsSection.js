@@ -11,6 +11,7 @@ import {
   Clock,
   CheckCircle2,
   ShieldCheck,
+  Play,
 } from 'lucide-react';
 import { ASSESSMENT_FORMATS } from '../../../content/landingContent';
 
@@ -39,7 +40,7 @@ function getFormatIcon(iconName) {
   }
 }
 
-function FormatPreviewPanel({ activeFormat, index }) {
+function FormatPreviewPanel({ index, runCount, onRunTests }) {
   if (index === 1) {
     return (
       <div className="nx-sandbox-frame">
@@ -52,7 +53,13 @@ function FormatPreviewPanel({ activeFormat, index }) {
           <span className="nx-sandbox-title">
             <Terminal size={13} aria-hidden="true" /> compiler-sandbox • solution.py
           </span>
-          <span className="nx-pill-verified">Accepted • 8/8</span>
+          <div className="nx-sandbox-actions">
+            <button type="button" className="nx-sandbox-run-btn" onClick={onRunTests}>
+              <Play size={11} fill="currentColor" aria-hidden="true" />
+              <span>Re-run Suite</span>
+            </button>
+            <span className="nx-pill-verified">Accepted • 8/8</span>
+          </div>
         </div>
 
         <div className="nx-sandbox-code">
@@ -61,24 +68,61 @@ function FormatPreviewPanel({ activeFormat, index }) {
             <span>Time Limit: 2.0s</span>
             <span>Memory: 512 MB</span>
           </div>
-          <pre className="nx-code-block">
-{`def max_subarray_sum(nums: list[int]) -> int:
-    best = current = nums[0]
-    for value in nums[1:]:
-        current = max(value, current + value)
-        best = max(best, current)
-    return best`}
-          </pre>
+          <div className="nx-syntax-editor" role="region" aria-label="Python code editor preview">
+            <div className="nx-syntax-line">
+              <span className="nx-ln">1</span>
+              <span>
+                <span className="tok-kw">def</span>{' '}
+                <span className="tok-fn">max_subarray_sum</span>(
+                <span className="tok-var">nums</span>:{' '}
+                <span className="tok-type">list</span>[
+                <span className="tok-type">int</span>]) -&gt;{' '}
+                <span className="tok-type">int</span>:
+              </span>
+            </div>
+            <div className="nx-syntax-line">
+              <span className="nx-ln">2</span>
+              <span>
+                {'    '}best = current = nums[<span className="tok-num">0</span>]
+              </span>
+            </div>
+            <div className="nx-syntax-line">
+              <span className="nx-ln">3</span>
+              <span>
+                {'    '}
+                <span className="tok-kw">for</span> value <span className="tok-kw">in</span> nums[<span className="tok-num">1</span>:]:
+              </span>
+            </div>
+            <div className="nx-syntax-line">
+              <span className="nx-ln">4</span>
+              <span>
+                {'        '}current = <span className="tok-fn">max</span>(value, current + value)
+              </span>
+            </div>
+            <div className="nx-syntax-line">
+              <span className="nx-ln">5</span>
+              <span>
+                {'        '}best = <span className="tok-fn">max</span>(best, current)
+              </span>
+            </div>
+            <div className="nx-syntax-line">
+              <span className="nx-ln">6</span>
+              <span>
+                {'    '}
+                <span className="tok-kw">return</span> best
+              </span>
+            </div>
+          </div>
         </div>
 
         <div className="nx-sandbox-results">
           <div className="nx-test-row passed">
             <span><CheckCircle2 size={14} aria-hidden="true" /> Sample Case 1 — Standard array</span>
-            <strong>14 ms • Passed</strong>
+            <strong>{14 + (runCount % 3)} ms • Passed</strong>
           </div>
           <div className="nx-test-row passed">
             <span><CheckCircle2 size={14} aria-hidden="true" /> Sample Case 2 — All negative integers</span>
-            <strong>12 ms • Passed</strong>
+            <strong>{11 + (runCount % 2)} ms • Passed</strong>
           </div>
           <div className="nx-test-row passed">
             <span><ShieldCheck size={14} aria-hidden="true" /> Hidden Institutional Suite (6 cases)</span>
@@ -112,7 +156,7 @@ function FormatPreviewPanel({ activeFormat, index }) {
             Explain B+ Tree indexing structure and why database engines prefer it over binary search trees for disk storage.
           </p>
           <div className="nx-mock-answer-box">
-            Each internal node stores routing keys while all record pointers live in linked leaf pages, minimizing disk I/O depth and enabling fast range scans...
+            Each internal node stores routing keys while all record pointers live in linked leaf pages, minimizing disk I/O depth and enabling fast range scans across contiguous blocks...
           </div>
           <div className="nx-mock-rubric-bar">
             <div>
@@ -136,32 +180,32 @@ function FormatPreviewPanel({ activeFormat, index }) {
             <span />
           </div>
           <span className="nx-sandbox-title">
-            <Sparkles size={13} aria-hidden="true" /> hybrid-blueprint • Placement Drive 2026
+            <Sparkles size={13} aria-hidden="true" /> ai-question-studio • Generator
           </span>
-          <span className="nx-pill-verified">Auto-Sequenced</span>
+          <span className="nx-pill-verified">Blueprint Ready</span>
         </div>
         <div className="nx-sandbox-card-inner">
           <div className="nx-hybrid-rows">
             <div className="nx-hybrid-row">
               <div>
-                <strong>Section 1 — Aptitude & Core CS MCQs</strong>
-                <span>30 Questions • +4 / -1 Marking • Shuffled Order</span>
+                <strong>Unit 1 — Core Operating Systems MCQs</strong>
+                <span>30 Questions generated • Balanced Easy / Medium / Hard</span>
               </div>
-              <span className="nx-hybrid-time"><Clock size={12} /> 30m</span>
+              <span className="nx-hybrid-time"><Clock size={12} /> Ready</span>
             </div>
             <div className="nx-hybrid-row">
               <div>
-                <strong>Section 2 — DSA Coding Assessment</strong>
-                <span>2 Problems • Isolated C++ / Python / Java Sandbox</span>
+                <strong>Unit 2 — Graph Traversal Coding Challenge</strong>
+                <span>C++ / Python / Java boilerplate + 6 hidden test cases</span>
               </div>
-              <span className="nx-hybrid-time"><Clock size={12} /> 45m</span>
+              <span className="nx-hybrid-time"><Clock size={12} /> Sandbox</span>
             </div>
             <div className="nx-hybrid-row">
               <div>
-                <strong>Section 3 — System Design Response</strong>
-                <span>1 Architecture Essay • Faculty Rubric Scoring</span>
+                <strong>Unit 3 — CSV / Excel Bank Import</strong>
+                <span>Instant department question validation &amp; randomization</span>
               </div>
-              <span className="nx-hybrid-time"><Clock size={12} /> 15m</span>
+              <span className="nx-hybrid-time"><Clock size={12} /> Synced</span>
             </div>
           </div>
         </div>
@@ -191,15 +235,15 @@ function FormatPreviewPanel({ activeFormat, index }) {
           Which scheduling policy prevents starvation by gradually increasing priority of processes waiting in the ready queue?
         </p>
         <div className="nx-mock-options">
-          <div className="nx-mock-opt">A. Strict Non-Preemptive SJF</div>
+          <div className="nx-mock-opt">A. Strict Non-Preemptive Shortest Job First</div>
           <div className="nx-mock-opt selected">
             <span>B. Multi-Level Feedback Queue with Aging</span>
             <Check size={14} aria-hidden="true" />
           </div>
-          <div className="nx-mock-opt">C. First-Come First-Served Batch</div>
+          <div className="nx-mock-opt">C. First-Come First-Served Strict Batch</div>
         </div>
         <div className="nx-mock-rubric-bar">
-          <span>Auto-saved 2s ago to encrypted session log</span>
+          <span>Auto-saved 2s ago to Redis exam session</span>
           <span className="nx-pill-blue">Option Order Shuffled</span>
         </div>
       </div>
@@ -209,7 +253,7 @@ function FormatPreviewPanel({ activeFormat, index }) {
 
 export default function ExamFormatsSection() {
   const [activeIdx, setActiveIdx] = useState(1);
-  const activeFormat = ASSESSMENT_FORMATS[activeIdx] || ASSESSMENT_FORMATS[0];
+  const [runCount, setRunCount] = useState(0);
 
   return (
     <section
@@ -219,7 +263,6 @@ export default function ExamFormatsSection() {
     >
       <div className="es-container">
         <div className="nx-split-layout">
-          {/* Left Column — Header + Interactive Format Selector + Language Pills */}
           <div className="nx-split-left">
             <span className="nx-eyebrow-pill">VERSATILE ASSESSMENT ENGINE</span>
             <h2 id="formats-heading" className="nx-section-title">
@@ -267,9 +310,12 @@ export default function ExamFormatsSection() {
             </div>
           </div>
 
-          {/* Right Column — Authentic Live Engine Preview + Supported Languages */}
           <div className="nx-split-right">
-            <FormatPreviewPanel activeFormat={activeFormat} index={activeIdx} />
+            <FormatPreviewPanel
+              index={activeIdx}
+              runCount={runCount}
+              onRunTests={() => setRunCount((c) => c + 1)}
+            />
 
             <div className="nx-lang-strip-card">
               <div className="nx-lang-strip-top">

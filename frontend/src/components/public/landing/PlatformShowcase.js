@@ -10,7 +10,8 @@ import {
   Send,
   Sparkles,
   Code2,
-  ShieldCheck
+  ShieldCheck,
+  TrendingUp,
 } from 'lucide-react';
 import { PLATFORM_WORKSPACES, PORTAL_LINKS } from '../../../content/landingContent';
 
@@ -50,11 +51,11 @@ export default function PlatformShowcase() {
             Designed cleanly for every portal user
           </h2>
           <p className="es-section-desc">
-            Switch views to explore how invigilators monitor sessions live, how college administrators orchestrate schedules and results, and how students take exams seamlessly.
+            Switch views to explore how college administrators orchestrate schedules and results, how invigilators supervise live rooms, and how students write exams.
           </p>
         </div>
 
-        {/* Workspace Role Tabs */}
+        {/* Workspace Role Segmented Tabs */}
         <div className="es-showcase-tabs" role="tablist" aria-label="Platform workspace views">
           {PLATFORM_WORKSPACES.map((ws) => {
             const isActive = activeTabId === ws.id;
@@ -79,7 +80,6 @@ export default function PlatformShowcase() {
 
         {/* Main Split Showcase Panel */}
         <div className="es-showcase-panel" role="tabpanel">
-          {/* Left Side: Functional Copy & Action */}
           <div className="es-showcase-copy">
             <div className="es-showcase-meta-row">
               <span className="es-showcase-eyebrow">{activeWorkspace.eyebrow}</span>
@@ -120,7 +120,6 @@ export default function PlatformShowcase() {
             </div>
           </div>
 
-          {/* Right Side: Interactive Workspace Mock */}
           <div className="es-showcase-visual">
             {simNotice && (
               <div className="es-sim-toast" role="status" aria-live="polite">
@@ -192,6 +191,24 @@ export default function PlatformShowcase() {
                       <small>{st.note}</small>
                     </div>
                   ))}
+                </div>
+
+                {/* Submission Completion Telemetry Bar */}
+                <div className="nx-admin-throughput-card">
+                  <div className="nx-admin-tp-head">
+                    <span><TrendingUp size={13} aria-hidden="true" /> Live Examination Completion</span>
+                    <strong>Automated Grading Active</strong>
+                  </div>
+                  <div className="nx-admin-tp-bars" aria-hidden="true">
+                    <span style={{ width: '48%' }} className="tp-b1" />
+                    <span style={{ width: '32%' }} className="tp-b2" />
+                    <span style={{ width: '20%' }} className="tp-b3" />
+                  </div>
+                  <div className="nx-admin-tp-legend">
+                    <span>MCQ Scored Instantly</span>
+                    <span>Coding Sandbox Queued</span>
+                    <span>Admin Moderation</span>
+                  </div>
                 </div>
 
                 <div className="es-mock-cand-list">

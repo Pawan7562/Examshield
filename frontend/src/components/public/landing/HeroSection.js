@@ -14,6 +14,7 @@ import {
   Settings,
   LockKeyhole,
   Eye,
+  Activity,
 } from 'lucide-react';
 import { useAuth } from '../../../context/AuthContext';
 import { PORTAL_LINKS } from '../../../content/landingContent';
@@ -27,6 +28,7 @@ const dashboardPathFor = (role) => {
 const HERO_SESSION_ROWS = [
   {
     id: '2420512',
+    initials: 'AS',
     name: 'Aarav Sharma',
     dept: 'B.Tech CSE · Sem 6',
     mode: 'Fullscreen Proctored',
@@ -36,6 +38,7 @@ const HERO_SESSION_ROWS = [
   },
   {
     id: '2420534',
+    initials: 'PN',
     name: 'Priya Nair',
     dept: 'B.Tech AI & ML',
     mode: 'Python 3 Sandbox (8/8)',
@@ -45,6 +48,7 @@ const HERO_SESSION_ROWS = [
   },
   {
     id: '2420588',
+    initials: 'RV',
     name: 'Rohan Verma',
     dept: 'ECE · Sem 6',
     mode: 'Tab Switch Recorded',
@@ -54,6 +58,7 @@ const HERO_SESSION_ROWS = [
   },
   {
     id: '2420601',
+    initials: 'AI',
     name: 'Ananya Iyer',
     dept: 'IT · Sem 8',
     mode: 'Descriptive Evaluation',
@@ -130,6 +135,8 @@ export default function HeroSection() {
   return (
     <section id="hero" className="es-hero-section" aria-labelledby="hero-heading">
       <div className="es-hero-ambient" aria-hidden="true" />
+      <div className="es-hero-dots-mesh" aria-hidden="true" />
+
       <div className="es-container es-hero-container">
         {/* Left Column: Clear Positioning & Enterprise CTA */}
         <div className="es-hero-copy">
@@ -184,23 +191,22 @@ export default function HeroSection() {
           <ul className="es-hero-checklist" role="list" aria-label="Core institutional advantages">
             <li>
               <CheckCircle2 size={15} aria-hidden="true" />
-              <span>Zero desktop downloads or extensions required</span>
+              <span>Zero desktop downloads or browser extensions required</span>
             </li>
             <li>
               <CheckCircle2 size={15} aria-hidden="true" />
-              <span>8+ language sandbox compiler with hidden test suites</span>
+              <span>8+ language sandbox compiler with automated hidden test suites</span>
             </li>
             <li>
               <CheckCircle2 size={15} aria-hidden="true" />
-              <span>Cluster-tested for 2,000+ simultaneous exam sessions</span>
+              <span>Cluster-tested for 2,000+ simultaneous candidate sessions</span>
             </li>
           </ul>
         </div>
 
-        {/* Right Column: Clean App Viewport Mirroring Nexify Examina Console */}
+        {/* Right Column: Rich App Shell Preview */}
         <div className="es-hero-visual">
           <div className="es-app-shell" role="region" aria-label="Nexify Examina live invigilation console preview">
-            {/* Slim Navy App Navigation Rail matching portal UI */}
             <div className="es-app-rail" aria-hidden="true">
               <div className="es-rail-logo">NE</div>
               <div className="es-rail-icons">
@@ -214,7 +220,6 @@ export default function HeroSection() {
               </div>
             </div>
 
-            {/* Clean Light App Workspace */}
             <div className="es-app-main">
               <div className="es-app-topbar">
                 <div>
@@ -229,26 +234,40 @@ export default function HeroSection() {
                 </div>
               </div>
 
-              {/* Clean Metric Cards */}
+              {/* Clean Metric Cards with SVG Trend Sparklines */}
               <div className="es-app-kpi-row">
                 <div className="es-app-kpi-box">
-                  <span>FACE PRESENCE AI</span>
+                  <div className="es-kpi-top-line">
+                    <span>FACE PRESENCE AI</span>
+                    <Activity size={12} className="es-kpi-mini-ico" aria-hidden="true" />
+                  </div>
                   <strong>99.4%</strong>
+                  <div className="es-kpi-bar-track"><span style={{ width: '99%' }} /></div>
                   <small>On-device MediaPipe</small>
                 </div>
                 <div className="es-app-kpi-box">
-                  <span>KIOSK ENFORCEMENT</span>
+                  <div className="es-kpi-top-line">
+                    <span>KIOSK LOCK</span>
+                    <LockKeyhole size={12} className="es-kpi-mini-ico" aria-hidden="true" />
+                  </div>
                   <strong>Strict</strong>
-                  <small>3-Strike tab lockdown</small>
+                  <div className="es-kpi-bar-track"><span style={{ width: '100%' }} /></div>
+                  <small>3-Strike tab guard</small>
                 </div>
                 <div className="es-app-kpi-box">
-                  <span>AUTO-SAVE LATENCY</span>
+                  <div className="es-kpi-top-line">
+                    <span>AUTO-SAVE SYNC</span>
+                    <svg width="34" height="12" viewBox="0 0 34 12" fill="none" aria-hidden="true">
+                      <path d="M1 9L7 7L13 8L19 4L25 6L33 2" stroke="#1d4ed8" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </div>
                   <strong>18 ms</strong>
+                  <div className="es-kpi-bar-track"><span style={{ width: '94%' }} /></div>
                   <small>Redis write-behind</small>
                 </div>
               </div>
 
-              {/* Clean Tabular Session Monitor */}
+              {/* Crisp Tabular Session Monitor */}
               <div className="es-app-table-card">
                 <div className="es-app-table-head">
                   <span>Candidate</span>
@@ -259,9 +278,14 @@ export default function HeroSection() {
                 <div className="es-app-table-body">
                   {HERO_SESSION_ROWS.map((row) => (
                     <div key={row.id} className="es-app-table-row">
-                      <div className="es-row-cand">
-                        <strong>{row.name}</strong>
-                        <span>{row.id} · {row.dept}</span>
+                      <div className="es-row-cand-wrap">
+                        <span className={`es-cand-monogram ${row.tone}`} aria-hidden="true">
+                          {row.initials}
+                        </span>
+                        <div className="es-row-cand">
+                          <strong>{row.name}</strong>
+                          <span>{row.id} · {row.dept}</span>
+                        </div>
                       </div>
                       <div className="es-row-mode">
                         <span>{row.mode}</span>
@@ -307,7 +331,7 @@ export default function HeroSection() {
         </div>
       </div>
 
-      {/* 90s Walkthrough Modal */}
+      {/* Walkthrough Modal */}
       {isDemoOpen && (
         <div
           className="es-demo-modal-backdrop"

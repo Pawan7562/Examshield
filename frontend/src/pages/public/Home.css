@@ -3145,6 +3145,493 @@ html[data-theme="light"] body {
 }
 
 /* ==========================================================================
+   14. VISUAL DEPTH, SYNTAX IDE, PROCTORING HUD & MICRO-INTERACTIONS
+   ========================================================================== */
+
+/* Top Company Announcement Bar */
+.nx-top-announcement {
+  background: var(--es-navy);
+  color: #e2e8f0;
+  font-size: 0.78rem;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.nx-top-announcement-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 36px;
+  padding-top: 6px;
+  padding-bottom: 6px;
+  flex-wrap: wrap;
+  text-align: center;
+}
+
+.nx-ann-pill {
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: var(--es-brand);
+  color: #ffffff;
+}
+
+.nx-ann-text {
+  color: #cbd5e1;
+}
+
+.nx-ann-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #93c5fd;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.nx-ann-cta:hover {
+  color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Subtle Architectural Dots Backdrop behind Hero Visual */
+.es-hero-dots-mesh {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 58%;
+  height: 100%;
+  background-image: radial-gradient(rgba(29, 78, 216, 0.14) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse 75% 75% at 72% 42%, black, transparent);
+  -webkit-mask-image: radial-gradient(ellipse 75% 75% at 72% 42%, black, transparent);
+  pointer-events: none;
+}
+
+/* Hero App Shell KPI Sparklines & Candidate Monograms */
+.es-kpi-top-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 3px;
+}
+
+.es-kpi-mini-ico {
+  color: var(--es-brand);
+}
+
+.es-kpi-bar-track {
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  overflow: hidden;
+  margin: 6px 0 4px;
+}
+
+.es-kpi-bar-track span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--es-brand);
+}
+
+.es-row-cand-wrap {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.es-cand-monogram {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.es-cand-monogram.verified {
+  background: var(--es-verified-bg);
+  color: var(--es-verified);
+}
+
+.es-cand-monogram.blue {
+  background: var(--es-brand-subtle);
+  color: var(--es-brand);
+}
+
+.es-cand-monogram.warn {
+  background: #fffbeb;
+  color: #b45309;
+}
+
+/* StatsProofBand KPI Icons & Verified Infrastructure Ribbon */
+.nx-kpi-top-accent {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.nx-kpi-icon-sm {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: #ffffff;
+  border: 1px solid var(--es-border-subtle);
+  color: var(--es-brand);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--es-shadow-xs);
+}
+
+.nx-infra-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--es-border-subtle);
+}
+
+.nx-infra-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--es-text-secondary);
+}
+
+.nx-infra-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--es-brand);
+}
+
+/* Syntax Highlighted Sandbox IDE + Interactive Run Button */
+.nx-sandbox-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nx-sandbox-run-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: rgba(37, 99, 235, 0.28);
+  border: 1px solid rgba(96, 165, 250, 0.45);
+  color: #ffffff;
+  font-family: var(--es-font-body);
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--es-duration-fast) var(--es-ease);
+}
+
+.nx-sandbox-run-btn:hover {
+  background: rgba(37, 99, 235, 0.55);
+}
+
+.nx-syntax-editor {
+  background: #060b14;
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-family: var(--es-font-mono);
+  font-size: 0.8rem;
+  line-height: 1.65;
+  color: #e2e8f0;
+  overflow-x: auto;
+}
+
+.nx-syntax-line {
+  display: flex;
+  gap: 14px;
+  white-space: pre;
+}
+
+.nx-ln {
+  user-select: none;
+  width: 14px;
+  text-align: right;
+  color: #475569;
+  flex-shrink: 0;
+}
+
+.tok-kw { color: #c084fc; font-weight: 600; }
+.tok-fn { color: #60a5fa; }
+.tok-type { color: #38bdf8; }
+.tok-var { color: #f8fafc; }
+.tok-num { color: #fbbf24; }
+
+/* Sticky Navy Proctoring Biometric HUD Card */
+.nx-proc-hud-card {
+  margin-top: 22px;
+  background: var(--es-navy);
+  border: 1px solid #1e293b;
+  border-radius: 12px;
+  padding: 16px;
+  color: #e2e8f0;
+  box-shadow: var(--es-shadow-card);
+}
+
+.nx-hud-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+  margin-bottom: 14px;
+}
+
+.nx-hud-title-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #93c5fd;
+}
+
+.nx-hud-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 8px #10b981;
+}
+
+.nx-hud-badge {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #6ee7b7;
+  background: rgba(5, 150, 105, 0.18);
+  padding: 2px 8px;
+  border-radius: var(--es-radius-full);
+}
+
+.nx-hud-body {
+  display: grid;
+  grid-template-columns: 74px 1fr;
+  gap: 16px;
+  align-items: center;
+}
+
+.nx-hud-reticle {
+  width: 74px;
+  height: 74px;
+  border-radius: 10px;
+  background: #060b14;
+  border: 1px solid rgba(96, 165, 250, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nx-hud-meters {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.nx-hud-meter-row > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.74rem;
+  margin-bottom: 4px;
+}
+
+.nx-hud-meter-row > div:first-child span { color: #cbd5e1; }
+.nx-hud-meter-row > div:first-child strong { color: #ffffff; font-weight: 700; }
+
+.nx-hud-bar {
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.18);
+  overflow: hidden;
+}
+
+.nx-hud-bar span {
+  display: block;
+  height: 100%;
+  background: #10b981;
+  border-radius: 999px;
+}
+
+.nx-hud-bar.blue span {
+  background: #3b82f6;
+}
+
+/* PlatformShowcase Admin Completion Card */
+.nx-admin-throughput-card {
+  background: #ffffff;
+  border: 1px solid var(--es-border-subtle);
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 10px;
+}
+
+.nx-admin-tp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.74rem;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.nx-admin-tp-head span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 700;
+  color: var(--es-navy);
+}
+
+.nx-admin-tp-head span svg { color: var(--es-brand); }
+.nx-admin-tp-head strong { color: var(--es-verified); font-weight: 700; }
+
+.nx-admin-tp-bars {
+  display: flex;
+  gap: 3px;
+  height: 7px;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.tp-b1 { background: #1d4ed8; }
+.tp-b2 { background: #60a5fa; }
+.tp-b3 { background: #cbd5e1; }
+
+.nx-admin-tp-legend {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.68rem;
+  color: var(--es-text-muted);
+  flex-wrap: wrap;
+}
+
+/* Pricing Tier Classification & Custom University Callout */
+.nx-tier-class {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--es-brand);
+  margin-bottom: 6px;
+}
+
+.nx-enterprise-pricing-bar {
+  margin-top: 28px;
+  padding: 20px 24px;
+  background: var(--es-bg-surface);
+  border: 1px solid var(--es-border-subtle);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.nx-ent-bar-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.nx-ent-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 9px;
+  background: #ffffff;
+  border: 1px solid var(--es-border-subtle);
+  color: var(--es-brand);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.nx-ent-bar-left strong {
+  display: block;
+  font-size: 0.96rem;
+  color: var(--es-navy);
+  margin-bottom: 2px;
+}
+
+.nx-ent-bar-left p {
+  font-size: 0.85rem;
+  color: var(--es-text-secondary);
+  margin: 0;
+}
+
+/* Tactile Micro-Interactions & Focus Polish */
+.es-pricing-card,
+.nx-sec-pillar-row {
+  transition: transform var(--es-duration-fast) var(--es-ease), box-shadow var(--es-duration-fast) var(--es-ease), border-color var(--es-duration-fast) var(--es-ease);
+}
+
+.es-pricing-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--es-shadow-card);
+}
+
+.nx-sec-pillar-row:hover {
+  border-color: #cbd5e1;
+  box-shadow: var(--es-shadow-xs);
+}
+
+.es-btn:focus-visible,
+.nx-faq-btn:focus-visible,
+.nx-format-tab-item:focus-visible,
+.es-showcase-tab-btn:focus-visible,
+.es-nav-link:focus-visible {
+  outline: 2px solid var(--es-brand);
+  outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .nx-top-announcement-inner {
+    font-size: 0.72rem;
+    gap: 6px;
+  }
+  .nx-ann-text {
+    display: none;
+  }
+  .nx-hud-body {
+    grid-template-columns: 1fr;
+  }
+  .nx-hud-reticle {
+    display: none;
+  }
+  .nx-enterprise-pricing-bar .es-btn {
+    width: 100%;
+  }
+}
+
+/* ==========================================================================
    13. TABLET & MOBILE RESPONSIVENESS
    ========================================================================== */
 @media (max-width: 1024px) {

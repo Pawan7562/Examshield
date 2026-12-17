@@ -1,7 +1,13 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Check, ArrowRight, CreditCard } from 'lucide-react';
+import { Check, ArrowRight, CreditCard, Building2 } from 'lucide-react';
 import { PRICING_TIERS, PORTAL_LINKS } from '../../../content/landingContent';
+
+const TIER_CLASSIFICATION = {
+  basic: 'Department Starter',
+  standard: 'Campus Growth Suite',
+  premium: 'University Grid',
+};
 
 export default function PricingPreview() {
   const [annual, setAnnual] = useState(false);
@@ -21,7 +27,6 @@ export default function PricingPreview() {
             Start with a 14-day pilot or choose a predictable monthly or annual subscription with zero per-student hidden fees.
           </p>
 
-          {/* Billing Toggle */}
           <div className="es-pricing-toggle-wrap" role="group" aria-label="Billing interval toggle">
             <button
               type="button"
@@ -55,6 +60,7 @@ export default function PricingPreview() {
                 )}
 
                 <div className="es-price-card-head">
+                  <span className="nx-tier-class">{TIER_CLASSIFICATION[tier.id] || 'Institutional Plan'}</span>
                   <h3 className="es-tier-name">{tier.name}</h3>
                   <p className="es-tier-tagline">{tier.tagline}</p>
                 </div>
@@ -89,6 +95,23 @@ export default function PricingPreview() {
               </article>
             );
           })}
+        </div>
+
+        {/* Custom Multi-Campus Callout */}
+        <div className="nx-enterprise-pricing-bar">
+          <div className="nx-ent-bar-left">
+            <div className="nx-ent-icon" aria-hidden="true">
+              <Building2 size={18} />
+            </div>
+            <div>
+              <strong>State Universities, Autonomous Councils &amp; Custom Tenders</strong>
+              <p>Need dedicated multi-campus clusters, custom branding, or support for 5,000+ concurrent examinees?</p>
+            </div>
+          </div>
+          <Link to={PORTAL_LINKS.demoRequest} className="es-btn es-btn-secondary es-btn-md">
+            <span>Request Custom Quote</span>
+            <ArrowRight size={14} aria-hidden="true" />
+          </Link>
         </div>
 
         <div className="es-section-action-center">
