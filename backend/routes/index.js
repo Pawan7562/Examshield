@@ -86,6 +86,7 @@ const {
   collegeLoginLimiter,
   collegeRegisterLimiter,
   collegePaymentOrderLimiter,
+  collegePaymentCompleteLimiter,
   studentLoginLimiter,
   passwordRecoveryLimiter
 } = require('../middleware/rateLimiter');
@@ -94,7 +95,7 @@ const auth = express.Router();
 auth.post('/super-admin/login', superAdminLoginLimiter, authController.superAdminLogin);
 auth.post('/college/register', collegeRegisterLimiter, authController.collegeRegister);
 auth.post('/college/register/order', collegePaymentOrderLimiter, authController.createCollegeRegistrationOrder);
-auth.post('/college/register/complete', collegeRegisterLimiter, authController.completeCollegePaidRegistration);
+auth.post('/college/register/complete', collegePaymentCompleteLimiter, authController.completeCollegePaidRegistration);
 auth.get('/college/application-status', authController.getCollegeApplicationStatus);
 auth.post('/college/application-status', authController.getCollegeApplicationStatus);
 auth.post('/college/login', collegeLoginLimiter, authController.collegeLogin);

@@ -171,8 +171,8 @@ const collegeRegisterLimiter = rateLimit({
  * Allows up to 20 checkout attempts per hour per IP so users can switch plans or retry checkout safely.
  */
 const collegePaymentOrderLimiter = rateLimit({
-  windowMs: 60 * 60 * 1000,
-  max: 20,
+  windowMs: 15 * 60 * 1000,
+  max: 25,
   standardHeaders: true,
   legacyHeaders: false,
   store: new ClusterRateLimitStore('rl:college_reg_order:'),
@@ -183,7 +183,29 @@ const collegePaymentOrderLimiter = rateLimit({
       success: false,
       code: 'RATE_LIMIT_EXCEEDED',
       message: 'Too many checkout sessions started. Please wait a moment before trying again.',
-      retryAfter: 3600
+      retryAfter: 900
+    });
+  }
+});
+
+/**
+ * Paid Registration Completion Limiter
+ * Separate bucket from free pending-approval limit (25 per 15m per IP) to prevent shared campus NAT collisions.
+ */
+const collegePaymentCompleteLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 25,
+  standardHeaders: true,
+  legacyHeaders: false,
+  store: new ClusterRateLimitStore('rl:college_reg_complete:'),
+  keyGenerator: (req) => getClientIp(req),
+  skip: (req) => req.method === 'OPTIONS',
+  handler: (req, res) => {
+    res.status(429).json({
+      success: false,
+      code: 'RATE_LIMIT_EXCEEDED',
+      message: 'Too many registration completion attempts from this network. Please wait a few minutes before retrying.',
+      retryAfter: 900
     });
   }
 });
@@ -334,6 +356,7 @@ module.exports = {
   collegeLoginLimiter,
   collegeRegisterLimiter,
   collegePaymentOrderLimiter,
+  collegePaymentCompleteLimiter,
   studentLoginLimiter,
   passwordRecoveryLimiter,
   apiGeneralLimiter,
