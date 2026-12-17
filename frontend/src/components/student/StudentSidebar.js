@@ -136,7 +136,7 @@ export default function StudentSidebar() {
 
         {/* Institution & Proctoring Pill */}
         {!isCollapsed && (
-          <div className="sidebar-org-card" onClick={() => handleNav('/student/profile')}>
+          <div className="sidebar-org-card" onClick={() => handleNavClick('/student/profile')}>
             <i className="sidebar-org-monogram">{collegeInitials}</i>
             <div className="sidebar-org-meta">
               <b>{collegeName}</b>
@@ -146,7 +146,7 @@ export default function StudentSidebar() {
         )}
 
         {!isCollapsed && (
-          <div className="sidebar-proctor-status" onClick={() => handleNav('/student/settings')}>
+          <div className="sidebar-proctor-status" onClick={() => handleNavClick('/student/settings')}>
             <div className="proctor-status-indicator">
               <span className="proctor-status-dot" />
               <span>Proctor engine ready</span>
