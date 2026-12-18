@@ -100,6 +100,44 @@ services:
         aliases:
           - postgres
 
+  # 3b. PgBouncer Transaction Pooler (multiplexes 1000+ client conns onto 35-45 real PG backends)
+  pgbouncer:
+    image: edoburu/pgbouncer:v1.23.1-p3
+    container_name: examshield_pgbouncer
+    restart: always
+    logging: *default_logging
+    mem_limit: 64m
+    cpus: "0.25"
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_USER: ${POSTGRES_USER:-examshield_admin}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in .env}
+      DB_NAME: ${POSTGRES_DB:-examshield_prod}
+      LISTEN_PORT: 5432
+      AUTH_TYPE: scram-sha-256
+      POOL_MODE: transaction
+      MAX_CLIENT_CONN: 1000
+      DEFAULT_POOL_SIZE: 35
+      RESERVE_POOL_SIZE: 10
+      RESERVE_POOL_TIMEOUT: 3
+      MAX_DB_CONNECTIONS: 60
+      IGNORE_STARTUP_PARAMETERS: extra_float_digits,options
+      ADMIN_USERS: ${POSTGRES_USER:-examshield_admin}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -p 5432 -U \"$${DB_USER}\" -d \"$${DB_NAME}\" || exit 1"]
+      interval: 15s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      examshield_network:
+        aliases:
+          - pgbouncer
+
   # 4. Air-Gapped Code Compilation & Execution Sandbox (internal network: ZERO internet, DB, Redis, or secrets)
   sandbox:
     build:
@@ -178,7 +216,7 @@ services:
       PORT: 5000
       INSTANCE_ID: cluster_node_1
       REDIS_URL: redis://redis:6379
-      DATABASE_URL: postgresql://${POSTGRES_USER:-examshield_admin}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in .env}@postgres:5432/${POSTGRES_DB:-examshield_prod}?sslmode=disable
+      DATABASE_URL: postgresql://${POSTGRES_USER:-examshield_admin}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in .env}@pgbouncer:5432/${POSTGRES_DB:-examshield_prod}?sslmode=disable
       DATABASE_URL_UNPOOLED: postgresql://${POSTGRES_USER:-examshield_admin}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in .env}@postgres:5432/${POSTGRES_DB:-examshield_prod}?sslmode=disable
       PG_POOL_MAX: 20
       PG_CONNECTION_TIMEOUT_MS: 10000
@@ -194,6 +232,8 @@ services:
       redis:
         condition: service_healthy
       postgres:
+        condition: service_healthy
+      pgbouncer:
         condition: service_healthy
       sandbox:
         condition: service_healthy
@@ -211,7 +251,7 @@ services:
       PORT: 5000
       INSTANCE_ID: cluster_node_2
       REDIS_URL: redis://redis:6379
-      DATABASE_URL: postgresql://${POSTGRES_USER:-examshield_admin}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in .env}@postgres:5432/${POSTGRES_DB:-examshield_prod}?sslmode=disable
+      DATABASE_URL: postgresql://${POSTGRES_USER:-examshield_admin}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in .env}@pgbouncer:5432/${POSTGRES_DB:-examshield_prod}?sslmode=disable
       DATABASE_URL_UNPOOLED: postgresql://${POSTGRES_USER:-examshield_admin}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in .env}@postgres:5432/${POSTGRES_DB:-examshield_prod}?sslmode=disable
       PG_POOL_MAX: 20
       PG_CONNECTION_TIMEOUT_MS: 10000
@@ -226,7 +266,7 @@ services:
       PORT: 5000
       INSTANCE_ID: cluster_node_3
       REDIS_URL: redis://redis:6379
-      DATABASE_URL: postgresql://${POSTGRES_USER:-examshield_admin}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in .env}@postgres:5432/${POSTGRES_DB:-examshield_prod}?sslmode=disable
+      DATABASE_URL: postgresql://${POSTGRES_USER:-examshield_admin}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in .env}@pgbouncer:5432/${POSTGRES_DB:-examshield_prod}?sslmode=disable
       DATABASE_URL_UNPOOLED: postgresql://${POSTGRES_USER:-examshield_admin}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in .env}@postgres:5432/${POSTGRES_DB:-examshield_prod}?sslmode=disable
       PG_POOL_MAX: 20
       PG_CONNECTION_TIMEOUT_MS: 10000
@@ -241,7 +281,7 @@ services:
       PORT: 5000
       INSTANCE_ID: cluster_node_4
       REDIS_URL: redis://redis:6379
-      DATABASE_URL: postgresql://${POSTGRES_USER:-examshield_admin}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in .env}@postgres:5432/${POSTGRES_DB:-examshield_prod}?sslmode=disable
+      DATABASE_URL: postgresql://${POSTGRES_USER:-examshield_admin}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in .env}@pgbouncer:5432/${POSTGRES_DB:-examshield_prod}?sslmode=disable
       DATABASE_URL_UNPOOLED: postgresql://${POSTGRES_USER:-examshield_admin}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in .env}@postgres:5432/${POSTGRES_DB:-examshield_prod}?sslmode=disable
       PG_POOL_MAX: 20
       PG_CONNECTION_TIMEOUT_MS: 10000
@@ -256,7 +296,7 @@ services:
       PORT: 5000
       INSTANCE_ID: cluster_node_5
       REDIS_URL: redis://redis:6379
-      DATABASE_URL: postgresql://${POSTGRES_USER:-examshield_admin}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in .env}@postgres:5432/${POSTGRES_DB:-examshield_prod}?sslmode=disable
+      DATABASE_URL: postgresql://${POSTGRES_USER:-examshield_admin}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in .env}@pgbouncer:5432/${POSTGRES_DB:-examshield_prod}?sslmode=disable
       DATABASE_URL_UNPOOLED: postgresql://${POSTGRES_USER:-examshield_admin}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in .env}@postgres:5432/${POSTGRES_DB:-examshield_prod}?sslmode=disable
       PG_POOL_MAX: 20
       PG_CONNECTION_TIMEOUT_MS: 10000
@@ -271,7 +311,7 @@ services:
       PORT: 5000
       INSTANCE_ID: cluster_node_6
       REDIS_URL: redis://redis:6379
-      DATABASE_URL: postgresql://${POSTGRES_USER:-examshield_admin}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in .env}@postgres:5432/${POSTGRES_DB:-examshield_prod}?sslmode=disable
+      DATABASE_URL: postgresql://${POSTGRES_USER:-examshield_admin}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in .env}@pgbouncer:5432/${POSTGRES_DB:-examshield_prod}?sslmode=disable
       DATABASE_URL_UNPOOLED: postgresql://${POSTGRES_USER:-examshield_admin}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in .env}@postgres:5432/${POSTGRES_DB:-examshield_prod}?sslmode=disable
       PG_POOL_MAX: 20
       PG_CONNECTION_TIMEOUT_MS: 10000
