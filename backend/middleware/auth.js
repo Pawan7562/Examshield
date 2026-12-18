@@ -2,6 +2,7 @@
 const jwt = require('jsonwebtoken');
 const { supabase } = require('../config/supabase-clean');
 const { getGovernanceSettings } = require('../services/platformSettingsService');
+const { publishCacheInvalidation } = require('../config/redis');
 
 // High-performance In-Memory Session Cache for 50k-100k Concurrent Users
 // Prevents connection pool starvation by caching verified profiles for 60 seconds
@@ -28,17 +29,12 @@ const authenticate = async (req, res, next) => {
       return res.status(401).json({ success: false, message: 'Access denied. No token provided.' });
     }
 
-    const token = authHeader.split(' ')[1];
-    let decoded;
-    try {
-      decoded = jwt.verify(token, process.env.JWT_SECRET || 'examshield_jwt_secret_key_change_in_production_123456');
-    } catch (tokenErr) {
-      try {
-        decoded = jwt.verify(token, 'CollegeExam_jwt_secret_key_change_in_production_123456');
-      } catch (fallbackErr) {
-        throw tokenErr;
-      }
+    const jwtSecret = process.env.JWT_SECRET;
+    if (!jwtSecret) {
+      return res.status(500).json({ success: false, message: 'Server authentication configuration error.' });
     }
+    const token = authHeader.split(' ')[1];
+    const decoded = jwt.verify(token, jwtSecret);
 
     if (decoded.role !== 'super_admin') {
       const reqUrl = req.originalUrl || req.url || '';
@@ -192,10 +188,15 @@ const auditLog = (action, resourceType) => async (req, res, next) => {
   next();
 };
 
-const invalidateUserCache = (role, id) => {
+const evictLocalUserCache = (role, id) => {
   if (role && id) {
     userCache.delete(`${role}:${id}`);
   }
 };
 
-module.exports = { authenticate, authorize, checkSubscription, auditLog, invalidateUserCache };
+const invalidateUserCache = (role, id) => {
+  evictLocalUserCache(role, id);
+  publishCacheInvalidation(role, id).catch(() => {});
+};
+
+module.exports = { authenticate, authorize, checkSubscription, auditLog, invalidateUserCache, evictLocalUserCache };

@@ -88,7 +88,9 @@ const {
   collegePaymentOrderLimiter,
   collegePaymentCompleteLimiter,
   studentLoginLimiter,
-  passwordRecoveryLimiter
+  passwordRecoveryLimiter,
+  publicEnquiryLimiter,
+  applicationStatusLimiter
 } = require('../middleware/rateLimiter');
 
 const auth = express.Router();
@@ -96,8 +98,8 @@ auth.post('/super-admin/login', superAdminLoginLimiter, authController.superAdmi
 auth.post('/college/register', collegeRegisterLimiter, authController.collegeRegister);
 auth.post('/college/register/order', collegePaymentOrderLimiter, authController.createCollegeRegistrationOrder);
 auth.post('/college/register/complete', collegePaymentCompleteLimiter, authController.completeCollegePaidRegistration);
-auth.get('/college/application-status', authController.getCollegeApplicationStatus);
-auth.post('/college/application-status', authController.getCollegeApplicationStatus);
+auth.get('/college/application-status', applicationStatusLimiter, authController.getCollegeApplicationStatus);
+auth.post('/college/application-status', applicationStatusLimiter, authController.getCollegeApplicationStatus);
 auth.post('/college/login', collegeLoginLimiter, authController.collegeLogin);
 auth.post('/college/forgot-password', passwordRecoveryLimiter, authController.collegeForgotPassword);
 auth.post('/college/reset-password', passwordRecoveryLimiter, authController.collegeResetPassword);
@@ -127,7 +129,12 @@ admin.post('/students/password-requests/:id/resolve', studentController.resolveP
 // Exam management
 admin.get('/exams', adminController.getExams);
 admin.get('/exams/health-check', examController.healthCheck);
-admin.get('/debug/schema', examController.debugSchema);
+admin.get('/debug/schema', (req, res, next) => {
+  if (process.env.NODE_ENV === 'production') {
+    return res.status(403).json({ success: false, message: 'Schema diagnostics disabled in production.' });
+  }
+  return next();
+}, examController.debugSchema);
 admin.post('/exams', checkSubscription, examController.createExam);
 admin.put('/exams/:id', examController.updateExam);
 admin.delete('/exams/:id', async (req, res) => {
@@ -294,8 +301,8 @@ router.use('/super-admin', superAdmin);
 router.get('/public/platform-status', subscriptionController.getPublicPlatformStatus);
 
 // Institutional Enquiries
-router.post('/public/enquiries', enquiryController.createEnquiry);
-router.post('/enquiries', enquiryController.createEnquiry);
+router.post('/public/enquiries', publicEnquiryLimiter, enquiryController.createEnquiry);
+router.post('/enquiries', publicEnquiryLimiter, enquiryController.createEnquiry);
 
 // =====================================================
 // STUDENT PASSWORD ROUTES (Public - No authentication required)

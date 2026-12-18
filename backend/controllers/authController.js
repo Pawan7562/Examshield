@@ -20,8 +20,11 @@ const { createGatewayOrder, verifyGatewayPayment } = require('../services/razorp
  * Generate JWT tokens
  */
 const generateTokens = (payload) => {
-  const jwtSecret = process.env.JWT_SECRET || 'CollegeExam_jwt_secret_key_change_in_production_123456';
-  const jwtRefreshSecret = process.env.JWT_REFRESH_SECRET || 'CollegeExam_refresh_secret_key_change_in_production_123456';
+  const jwtSecret = process.env.JWT_SECRET;
+  const jwtRefreshSecret = process.env.JWT_REFRESH_SECRET;
+  if (!jwtSecret || !jwtRefreshSecret) {
+    throw new Error('JWT_SECRET and JWT_REFRESH_SECRET must be configured.');
+  }
   
   const accessToken = jwt.sign(payload, jwtSecret, {
     expiresIn: process.env.JWT_EXPIRES_IN || '7d',
@@ -891,7 +894,10 @@ exports.refreshToken = async (req, res) => {
       return res.status(400).json({ success: false, message: 'Refresh token required.' });
     }
 
-    const jwtRefreshSecret = process.env.JWT_REFRESH_SECRET || 'CollegeExam_refresh_secret_key_change_in_production_123456';
+    const jwtRefreshSecret = process.env.JWT_REFRESH_SECRET;
+    if (!jwtRefreshSecret) {
+      return res.status(500).json({ success: false, message: 'Server authentication configuration error.' });
+    }
     const decoded = jwt.verify(refreshToken, jwtRefreshSecret);
 
     // Re-validate live account approval and active status before refreshing tokens

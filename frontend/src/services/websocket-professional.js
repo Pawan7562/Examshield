@@ -66,16 +66,26 @@ class WebSocketService {
           // Show user-friendly notification
           if (typeof window !== 'undefined') {
             const notification = document.createElement('div');
-            notification.innerHTML = `
-              <div style="position: fixed; top: 20px; right: 20px; background: #f44336; color: white; padding: 15px; border-radius: 8px; z-index: 9999; font-family: Arial, sans-serif; box-shadow: 0 4px 12px rgba(0,0,0,0.0.15);">
-                <div style="font-weight: bold; margin-bottom: 8px;">⚠️ Connection Issue</div>
-                <div style="font-size: 14px;">Unable to connect to server. Please check your internet connection and try refreshing the page.</div>
-                <div style="font-size: 12px; margin-top: 8px; opacity: 0.8;">Error: ${errorMessage}</div>
-              </div>
-            `;
+            notification.setAttribute('role', 'alert');
+            notification.style.cssText = 'position:fixed;top:20px;right:20px;background:#b91c1c;color:#fff;padding:14px 16px;border-radius:8px;z-index:9999;font-family:Inter,Arial,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,0.2);max-width:360px;';
+
+            const title = document.createElement('div');
+            title.style.cssText = 'font-weight:700;margin-bottom:6px;';
+            title.textContent = 'Connection Issue';
+
+            const desc = document.createElement('div');
+            desc.style.cssText = 'font-size:13px;line-height:1.45;';
+            desc.textContent = 'Unable to connect to server. Please check your internet connection and try refreshing the page.';
+
+            const detail = document.createElement('div');
+            detail.style.cssText = 'font-size:12px;margin-top:6px;opacity:0.85;';
+            detail.textContent = `Error: ${errorMessage}`;
+
+            notification.appendChild(title);
+            notification.appendChild(desc);
+            notification.appendChild(detail);
             document.body.appendChild(notification);
-            
-            // Auto-remove after 8 seconds
+
             setTimeout(() => {
               if (notification.parentNode) {
                 notification.parentNode.removeChild(notification);

@@ -1,6 +1,7 @@
 // services/examLifecycleService.js
 // Enterprise Exam Lifecycle & Auto-Close Service (IST Anchored)
 const { pool } = require('../config/database');
+const { acquireDistributedLock, releaseDistributedLock } = require('../config/redis');
 
 /**
  * Automatically transitions all examinations whose scheduled duration has passed
@@ -8,6 +9,10 @@ const { pool } = require('../config/database');
  * Also auto-submits any active exam sessions that remained open past the scheduled end time.
  */
 async function autoCloseExpiredExams() {
+  const lockToken = await acquireDistributedLock('cron:exam_lifecycle', 90000);
+  if (process.env.REDIS_URL && !lockToken) {
+    return { skipped: true, closedExamsCount: 0, autoSubmittedSessionsCount: 0 };
+  }
   try {
     // 1. Identify all expired exams that are still marked published or active
     const findExpiredQuery = `
@@ -67,6 +72,8 @@ async function autoCloseExpiredExams() {
   } catch (error) {
     console.error('[ExamLifecycle] Error during autoCloseExpiredExams:', error.message);
     return { error: error.message };
+  } finally {
+    await releaseDistributedLock('cron:exam_lifecycle', lockToken);
   }
 }
 

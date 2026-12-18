@@ -262,7 +262,8 @@ exports.changePassword = async (req, res) => {
     if (!studentId && req.headers.authorization && req.headers.authorization.startsWith('Bearer ')) {
       try {
         const token = req.headers.authorization.split(' ')[1];
-        const jwtSecret = process.env.JWT_SECRET || 'CollegeExam_jwt_secret_key_change_in_production_123456';
+        const jwtSecret = process.env.JWT_SECRET;
+        if (!jwtSecret) throw new Error('JWT_SECRET not configured');
         const decoded = jwt.verify(token, jwtSecret);
         studentId = decoded.id;
       } catch (_) {}
@@ -351,7 +352,8 @@ exports.requestAdminAssistance = async (req, res) => {
     if (!authUser && req.headers.authorization && req.headers.authorization.startsWith('Bearer ')) {
       try {
         const token = req.headers.authorization.split(' ')[1];
-        const jwtSecret = process.env.JWT_SECRET || 'CollegeExam_jwt_secret_key_change_in_production_123456';
+        const jwtSecret = process.env.JWT_SECRET;
+        if (!jwtSecret) throw new Error('JWT_SECRET not configured');
         authUser = jwt.verify(token, jwtSecret);
       } catch (_) {}
     }
@@ -470,7 +472,8 @@ exports.getMyPasswordRequests = async (req, res) => {
     if (!studentId && req.headers.authorization && req.headers.authorization.startsWith('Bearer ')) {
       try {
         const token = req.headers.authorization.split(' ')[1];
-        const jwtSecret = process.env.JWT_SECRET || 'CollegeExam_jwt_secret_key_change_in_production_123456';
+        const jwtSecret = process.env.JWT_SECRET;
+        if (!jwtSecret) throw new Error('JWT_SECRET not configured');
         const decoded = jwt.verify(token, jwtSecret);
         studentId = decoded.id;
       } catch (_) {}

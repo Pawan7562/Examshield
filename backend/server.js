@@ -13,6 +13,10 @@ if (dns.setDefaultResultOrder) {
 }
 
 require('dotenv').config();
+if (process.env.NODE_ENV === 'production' && (!process.env.JWT_SECRET || !process.env.JWT_REFRESH_SECRET)) {
+  console.error('FATAL: JWT_SECRET and JWT_REFRESH_SECRET must be set in production.');
+  process.exit(1);
+}
 const express = require('express');
 const http = require('http');
 const { Server } = require('socket.io');
@@ -89,8 +93,7 @@ const corsOriginFn = (origin, callback) => {
       hostname === 'nexifyforge.in' ||
       hostname.endsWith('.nexifyforge.in') ||
       hostname === 'pkthenexgenexam.xyz' ||
-      hostname.endsWith('.pkthenexgenexam.xyz') ||
-      hostname.endsWith('.vercel.app')
+      hostname.endsWith('.pkthenexgenexam.xyz')
     ) {
       return callback(null, true);
     }
@@ -111,9 +114,17 @@ const io = new Server(server, {
   },
 });
 
-// Horizontal load balancing: Connect Socket.IO to Redis cluster if REDIS_URL is provided (Upstash / ElastiCache)
-const { initRedisAdapter, getRedisClient } = require('./config/redis');
-initRedisAdapter(io);
+// Horizontal load balancing: Connect Socket.IO to Redis cluster if REDIS_URL is provided
+const {
+  initRedisAdapter,
+  getRedisClient,
+  acquireDistributedLock,
+  releaseDistributedLock,
+  subscribeCacheInvalidation,
+  closeRedisClients,
+} = require('./config/redis');
+const { authenticate, authorize, evictLocalUserCache } = require('./middleware/auth');
+initRedisAdapter(io).then(() => subscribeCacheInvalidation(evictLocalUserCache));
 
 // Socket.IO rooms and stream management for exam monitoring
 const MAX_PROCTOR_STREAMS = parseInt(process.env.MAX_PROCTOR_STREAMS || '4', 10);
@@ -142,8 +153,10 @@ setInterval(() => {
   }
 }, 10 * 60 * 1000).unref();
 
-// Automatic scheduled exam lifecycle synchronizer (activates scheduled exams when start time arrives)
-setInterval(async () => {
+// Automatic scheduled exam lifecycle synchronizer (single-leader lock prevents 16x duplicate sweeps)
+const autoActivateInterval = setInterval(async () => {
+  const lockToken = await acquireDistributedLock('cron:auto_activate', 90000);
+  if (process.env.REDIS_URL && !lockToken) return;
   try {
     const { supabase } = require('./config/supabase-clean');
     const { parseToIST } = require('./utils/timezone');
@@ -175,8 +188,11 @@ setInterval(async () => {
     }
   } catch (_) {
     // Non-blocking background sync
+  } finally {
+    await releaseDistributedLock('cron:auto_activate', lockToken);
   }
-}, 120 * 1000).unref();
+}, 120 * 1000);
+autoActivateInterval.unref();
 
 // Exam ownership cache with 5-minute TTL to minimize database queries during high concurrency
 const examCollegeCache = new Map();
@@ -208,7 +224,11 @@ io.use((socket, next) => {
   }
 
   try {
-    const decoded = jwt.verify(token, process.env.JWT_SECRET || 'examshield_jwt_secret_key_change_in_production_123456');
+    const jwtSecret = process.env.JWT_SECRET;
+    if (!jwtSecret) {
+      return next(new Error('Server authentication configuration error.'));
+    }
+    const decoded = jwt.verify(token, jwtSecret);
     socket.user = decoded;
     next();
   } catch (e) {
@@ -846,8 +866,8 @@ app.use(helmet({ contentSecurityPolicy: false }));
 app.use(compression());
 
 // Body parsers MUST be mounted BEFORE rate limiters so keyGenerator can inspect req.body!
-app.use(express.json({ limit: '10mb' }));
-app.use(express.urlencoded({ extended: true, limit: '10mb' }));
+app.use(express.json({ limit: '2mb' }));
+app.use(express.urlencoded({ extended: true, limit: '2mb' }));
 
 // Enterprise Rate Limiting Architecture
 const { apiGeneralLimiter, codeExecutionLimiter } = require('./middleware/rateLimiter');
@@ -857,7 +877,6 @@ app.use('/api/student/submit-code', codeExecutionLimiter);
 app.use('/api/code/', codeExecutionLimiter);
 
 // Secure uploads directory (Restricted to authenticated access)
-const { authenticate } = require('./middleware/auth');
 app.use('/uploads', authenticate, express.static(path.join(__dirname, 'uploads')));
 
 // =====================================================
@@ -888,18 +907,20 @@ app.use((req, res, next) => {
 const routes = require('./routes');
 app.use('/api', routes);
 
-// Health check & Deep Cluster Observability Probe
+// Health check (minimal public status; full diagnostics only for localhost probes)
 app.get('/api/health', (req, res) => {
+  const remoteIp = req.socket?.remoteAddress || '';
+  const isLocalProbe = remoteIp === '127.0.0.1' || remoteIp === '::1' || remoteIp === '::ffff:127.0.0.1';
+  if (!isLocalProbe) {
+    return res.json({ status: 'healthy', timestamp: new Date().toISOString() });
+  }
   const { pool } = require('./config/database');
   const { isRedisConnected } = require('./config/redis');
   const mem = process.memoryUsage();
-
-  res.json({
+  return res.json({
     status: 'healthy',
     timestamp: new Date().toISOString(),
     uptime: Math.round(process.uptime()),
-    version: '1.2.0-brevo-rest-fix',
-    emailEngine: 'Brevo HTTPS REST API (Port 443)',
     cluster: {
       redisClustering: isRedisConnected(),
       activeCandidates: activeExamSessions.size,
@@ -917,8 +938,8 @@ app.get('/api/health', (req, res) => {
   });
 });
 
-// Diagnostic Email Route — tests emailService with Brevo HTTPS REST API & SMTP fallback
-app.get('/api/test-email', async (req, res) => {
+// Diagnostic Email Route — Super Admin only
+app.get('/api/test-email', authenticate, authorize('super_admin'), async (req, res) => {
   const { sendStudentCredentials } = require('./services/emailService');
   const to = req.query.email || 'exam@nexifyforge.in';
 
@@ -964,13 +985,15 @@ app.get('/api/test-email', async (req, res) => {
   }
 });
 
-// Automated Daily Email Batch Manual Trigger Endpoint
-app.get('/api/trigger-email-batch', async (req, res) => {
+// Automated Daily Email Batch Manual Trigger Endpoint — Super Admin only
+app.post('/api/trigger-email-batch', authenticate, authorize('super_admin'), async (req, res) => {
   try {
-    const limit = Math.min(parseInt(req.query.limit) || 300, 300);
+    const rawLimit = (req.body && req.body.limit !== undefined) ? req.body.limit : req.query.limit;
+    const limit = Math.min(Math.max(parseInt(rawLimit, 10) || 300, 1), 300);
+    const isAsync = (req.body && (req.body.async === true || req.body.async === 'true')) || req.query.async === 'true';
     logger.info(`[Admin Request] Manual trigger for email batch dispatch requested (limit: ${limit})`);
     
-    if (req.query.async === 'true') {
+    if (isAsync) {
       dispatchBatch(limit).catch(err => logger.error('[Async Batch Error]:', err));
       return res.json({
         success: true,
@@ -1046,8 +1069,10 @@ server.listen(PORT, () => {
     logger.warn(`Initial DB warm-up ping: ${err.message}`);
   });
 
-  // Execute initial lifecycle sweep to close any expired exams and hanging sessions
-  startDailyEmailScheduler();
+  // Run daily cron scheduler on a single designated node (Redis lock also guards dispatchBatch)
+  if (!process.env.INSTANCE_ID || process.env.INSTANCE_ID === 'cluster_node_1') {
+    startDailyEmailScheduler();
+  }
 
   // High-concurrency write-behind autosave flusher (persists buffered answers in bulk)
   const { startAutosaveFlusher } = require('./services/autosaveBufferService');
@@ -1060,11 +1085,34 @@ server.listen(PORT, () => {
   });
 });
 
-// Enterprise Graceful Shutdown (Zero dropped candidate submissions on deploy/restart)
-const gracefulShutdown = (signal) => {
+// Enterprise Graceful Shutdown (flushes autosave buffer, closes HTTP/Redis/PG cleanly)
+let isShuttingDown = false;
+const gracefulShutdown = (signal, exitCode = 0) => {
+  if (isShuttingDown) return;
+  isShuttingDown = true;
   logger.info(`Received ${signal}. Starting graceful shutdown...`);
+  clearInterval(autoCloseInterval);
+  clearInterval(autoActivateInterval);
+
+  const forceTimer = setTimeout(() => {
+    logger.error('Forced shutdown due to 15s timeout.');
+    process.exit(exitCode || 1);
+  }, 15000);
+  forceTimer.unref();
+
   server.close(async () => {
-    logger.info('HTTP & WebSocket server closed. Closing database connection pool...');
+    logger.info('HTTP & WebSocket server closed. Flushing autosave buffer and closing pools...');
+    try {
+      const { flushDirtySessions } = require('./services/autosaveBufferService');
+      await flushDirtySessions();
+    } catch (err) {
+      logger.error('Error flushing autosave buffer during shutdown:', err);
+    }
+    try {
+      await closeRedisClients();
+    } catch (err) {
+      logger.error('Error closing Redis clients:', err);
+    }
     try {
       const { pool } = require('./config/database');
       await pool.end();
@@ -1072,25 +1120,20 @@ const gracefulShutdown = (signal) => {
     } catch (err) {
       logger.error('Error closing database pool:', err);
     }
-    process.exit(0);
+    process.exit(exitCode);
   });
-
-  setTimeout(() => {
-    logger.error('Forced shutdown due to 15s timeout.');
-    process.exit(1);
-  }, 15000);
 };
 
-process.on('SIGTERM', () => gracefulShutdown('SIGTERM'));
-process.on('SIGINT', () => gracefulShutdown('SIGINT'));
+process.on('SIGTERM', () => gracefulShutdown('SIGTERM', 0));
+process.on('SIGINT', () => gracefulShutdown('SIGINT', 0));
 
-// Process-level Crash Guards: Prevent one bad request from taking down entire active exam
 process.on('unhandledRejection', (reason) => {
   logger.error('Unhandled Promise Rejection:', reason);
 });
 
 process.on('uncaughtException', (err) => {
-  logger.error('Uncaught Exception:', err);
+  logger.error('Uncaught Exception — initiating clean worker restart:', err);
+  gracefulShutdown('uncaughtException', 1);
 });
 
 module.exports = { app, io };

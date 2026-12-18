@@ -141,6 +141,58 @@ const getStreamSubscriberCount = async (studentId) => {
   return null;
 };
 
+/**
+ * Atomic distributed lock via Redis SET NX PX (safe across N replicas).
+ * Returns lock token string if acquired, null if already held or Redis unavailable.
+ */
+const acquireDistributedLock = async (lockName, ttlMs = 60000) => {
+  if (!isRedisConnected || !redisClient || !redisClient.isOpen) {
+    return null;
+  }
+  try {
+    const token = `${process.env.INSTANCE_ID || process.pid}-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+    const result = await redisClient.set(`lock:${lockName}`, token, { NX: true, PX: ttlMs });
+    return result === 'OK' ? token : null;
+  } catch (_) {
+    return null;
+  }
+};
+
+const releaseDistributedLock = async (lockName, token) => {
+  if (!token || !isRedisConnected || !redisClient || !redisClient.isOpen) return;
+  try {
+    const script = `if redis.call("get", KEYS[1]) == ARGV[1] then return redis.call("del", KEYS[1]) else return 0 end`;
+    await redisClient.eval(script, { keys: [`lock:${lockName}`], arguments: [token] });
+  } catch (_) {}
+};
+
+const CACHE_INVALIDATION_CHANNEL = 'examshield:user_cache_invalidate';
+const publishCacheInvalidation = async (role, id) => {
+  if (!role || !id || !isRedisConnected || !redisClient || !redisClient.isOpen) return;
+  try {
+    await redisClient.publish(CACHE_INVALIDATION_CHANNEL, JSON.stringify({ role, id }));
+  } catch (_) {}
+};
+
+const subscribeCacheInvalidation = async (onInvalidate) => {
+  if (!subClient || !subClient.isOpen || typeof onInvalidate !== 'function') return;
+  try {
+    await subClient.subscribe(CACHE_INVALIDATION_CHANNEL, (message) => {
+      try {
+        const parsed = JSON.parse(message);
+        if (parsed?.role && parsed?.id) onInvalidate(parsed.role, parsed.id);
+      } catch (_) {}
+    });
+  } catch (_) {}
+};
+
+const closeRedisClients = async () => {
+  try { if (redisClient?.isOpen) await redisClient.quit(); } catch (_) {}
+  try { if (subClient?.isOpen) await subClient.quit(); } catch (_) {}
+  try { if (pubClient?.isOpen) await pubClient.quit(); } catch (_) {}
+  isRedisConnected = false;
+};
+
 module.exports = {
   initRedisAdapter,
   getRedisClient,
@@ -148,4 +200,9 @@ module.exports = {
   addStreamSubscriber,
   removeStreamSubscriber,
   getStreamSubscriberCount,
+  acquireDistributedLock,
+  releaseDistributedLock,
+  publishCacheInvalidation,
+  subscribeCacheInvalidation,
+  closeRedisClients,
 };

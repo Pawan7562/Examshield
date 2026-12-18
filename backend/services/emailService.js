@@ -216,9 +216,9 @@ const sendWithRetry = async (mailOptions, maxRetries = 3, retryDelayMs = 4000) =
   const opts = { ...mailOptions, from, replyTo, headers, attachments: mailAttachments };
 
   // ── Priority 1: Brevo REST API (Fastest, uses HTTPS 443, immune to cloud SMTP port blocks) ──
-  const brevoApiKey = process.env.BREVO_API_KEY || 
+  const brevoApiKey = process.env.BREVO_API_KEY ||
     (process.env.EMAIL_PASS && process.env.EMAIL_PASS.startsWith('xkeysib-') ? process.env.EMAIL_PASS : null) ||
-    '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';
+    null;
 
   let brevoApiError = null;
   if (brevoApiKey) {

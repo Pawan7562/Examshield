@@ -2,6 +2,7 @@
 const cron = require('node-cron');
 const { pool } = require('../config/database');
 const { sendExamNotification, sendStudentCredentials } = require('./emailService');
+const { acquireDistributedLock, releaseDistributedLock } = require('../config/redis');
 const bcrypt = require('bcryptjs');
 
 const generatePassword = () => {
@@ -21,12 +22,23 @@ const generatePassword = () => {
  * all notifications for that exam automatically stop.
  */
 const dispatchBatch = async (maxLimit = 300) => {
+  const lockToken = await acquireDistributedLock('cron:daily_email_batch', 600000);
+  if (process.env.REDIS_URL && !lockToken) {
+    console.log('ℹ️ [AutoEmailBatch] Another cluster worker holds the batch lock. Skipping duplicate run.');
+    return { success: true, skipped: true, message: 'Skipped — another cluster worker is running the batch', sentCount: 0 };
+  }
+
+  try {
   console.log(`\n===============================================================`);
   console.log(`⏰ [AutoEmailBatch] Running automated exam email dispatcher (Brevo 300/day)...`);
   console.log(`   Timestamp: ${new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })} IST`);
   console.log(`===============================================================`);
 
-  const apiKey = process.env.BREVO_API_KEY || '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';
+  const apiKey = process.env.BREVO_API_KEY;
+  if (!apiKey) {
+    console.warn('[AutoEmailBatch] BREVO_API_KEY is not configured. Skipping batch dispatch.');
+    return { success: false, message: 'BREVO_API_KEY not configured', sentCount: 0 };
+  }
 
   // 1. Verify available Brevo quota / credits for today (300 max/day)
   let availableCredits = maxLimit;
@@ -120,6 +132,13 @@ const dispatchBatch = async (maxLimit = 300) => {
         const chunk = examNotifs.slice(i, i + CHUNK_SIZE);
         await Promise.allSettled(chunk.map(async (item) => {
           try {
+            // Atomic claim prevents duplicate notifications across workers
+            const claimRes = await pool.query(
+              'UPDATE exam_assignments SET notification_sent_at = NOW() WHERE id = $1 AND notification_sent_at IS NULL RETURNING id',
+              [item.assignment_id]
+            );
+            if (claimRes.rowCount === 0) return;
+
             const notifRes = await sendExamNotification({
               name: item.student_name,
               email: item.student_email,
@@ -134,12 +153,6 @@ const dispatchBatch = async (maxLimit = 300) => {
               examId: item.exam_id,
               studentId: item.student_id
             });
-
-            // Mark assignment as notification sent
-            await pool.query(
-              'UPDATE exam_assignments SET notification_sent_at = NOW() WHERE id = $1',
-              [item.assignment_id]
-            );
 
             if (notifRes && notifRes.skipped) {
               console.log(`  ℹ️ Skipped past exam notification for ${item.student_email}`);
@@ -197,12 +210,14 @@ const dispatchBatch = async (maxLimit = 300) => {
             const tempPassword = generatePassword();
             const hashedPassword = await bcrypt.hash(tempPassword, 10);
 
-            await pool.query(
+            const claimStudent = await pool.query(
               `UPDATE students 
                SET password = $1, credentials_sent_at = NOW(), updated_at = NOW() 
-               WHERE id = $2`,
+               WHERE id = $2 AND credentials_sent_at IS NULL
+               RETURNING id`,
               [hashedPassword, student.id]
             );
+            if (claimStudent.rowCount === 0) return;
 
             await sendStudentCredentials({
               name: student.name || 'Candidate',
@@ -240,6 +255,9 @@ const dispatchBatch = async (maxLimit = 300) => {
   console.log(`===============================================================\n`);
 
   return { success: true, sentCount: totalSent, failCount: totalFailed };
+  } finally {
+    await releaseDistributedLock('cron:daily_email_batch', lockToken);
+  }
 };
 
 /**

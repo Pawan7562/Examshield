@@ -284,12 +284,13 @@ const apiGeneralLimiter = rateLimit({
   standardHeaders: true,
   legacyHeaders: false,
   store: new ClusterRateLimitStore('rl:api_general:'),
+  // Verify JWT signature before trusting user ID for rate-limit bucketing (prevents unsigned-JWT bypass)
   keyGenerator: (req) => {
     const authHeader = req.headers.authorization;
-    if (authHeader && authHeader.startsWith('Bearer ')) {
+    if (authHeader && authHeader.startsWith('Bearer ') && process.env.JWT_SECRET) {
       try {
         const token = authHeader.slice(7);
-        const decoded = jwt.decode(token);
+        const decoded = jwt.verify(token, process.env.JWT_SECRET);
         if (decoded && decoded.id) {
           return `user:${decoded.role || 'u'}:${decoded.id}`;
         }
@@ -326,9 +327,9 @@ const codeExecutionLimiter = rateLimit({
   store: new ClusterRateLimitStore('rl:code_exec:'),
   keyGenerator: (req) => {
     const authHeader = req.headers.authorization;
-    if (authHeader && authHeader.startsWith('Bearer ')) {
+    if (authHeader && authHeader.startsWith('Bearer ') && process.env.JWT_SECRET) {
       try {
-        const decoded = jwt.decode(authHeader.slice(7));
+        const decoded = jwt.verify(authHeader.slice(7), process.env.JWT_SECRET);
         if (decoded && decoded.id) {
           return `student:${decoded.id}`;
         }
@@ -351,6 +352,42 @@ const codeExecutionLimiter = rateLimit({
   }
 });
 
+const publicEnquiryLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 15,
+  standardHeaders: true,
+  legacyHeaders: false,
+  store: new ClusterRateLimitStore('rl:public_enquiry:'),
+  keyGenerator: (req) => getClientIp(req),
+  skip: (req) => req.method === 'OPTIONS',
+  handler: (req, res) => {
+    res.status(429).json({
+      success: false,
+      code: 'RATE_LIMIT_EXCEEDED',
+      message: 'Too many enquiries submitted from this network. Please wait a few minutes and try again.',
+      retryAfter: 900
+    });
+  }
+});
+
+const applicationStatusLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 30,
+  standardHeaders: true,
+  legacyHeaders: false,
+  store: new ClusterRateLimitStore('rl:app_status:'),
+  keyGenerator: (req) => getClientIp(req),
+  skip: (req) => req.method === 'OPTIONS',
+  handler: (req, res) => {
+    res.status(429).json({
+      success: false,
+      code: 'RATE_LIMIT_EXCEEDED',
+      message: 'Too many status lookup attempts. Please wait a moment and try again.',
+      retryAfter: 900
+    });
+  }
+});
+
 module.exports = {
   superAdminLoginLimiter,
   collegeLoginLimiter,
@@ -361,5 +398,7 @@ module.exports = {
   passwordRecoveryLimiter,
   apiGeneralLimiter,
   codeExecutionLimiter,
+  publicEnquiryLimiter,
+  applicationStatusLimiter,
   getClientIp
 };

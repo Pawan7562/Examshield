@@ -183,15 +183,15 @@ const flushDirtySessions = async () => {
 
   isFlushing = true;
   try {
-    // Pop up to 300 dirty sessions per cycle (scaled for 800+ concurrent students)
-    const dirtyItems = await redis.sPop(DIRTY_SESSIONS_SET, 300);
-    if (!dirtyItems || (Array.isArray(dirtyItems) && dirtyItems.length === 0)) {
+    // Peek dirty sessions instead of destructive sPop so crashes/errors never orphan unsaved answers
+    const rawItems = await redis.sRandMemberCount(DIRTY_SESSIONS_SET, 200);
+    if (!rawItems || (Array.isArray(rawItems) && rawItems.length === 0)) {
       return;
     }
 
-    const items = Array.isArray(dirtyItems) ? dirtyItems : [dirtyItems];
+    const items = Array.isArray(rawItems) ? rawItems : [rawItems];
     const allRows = [];
-    const keysToDelete = [];
+    const snapshotBySession = []; // { item, hashKey, fieldEntries: [[field, rawJson]] }
 
     for (const item of items) {
       if (!item) continue;
@@ -200,15 +200,19 @@ const flushDirtySessions = async () => {
 
       const hashKey = `autosave:session:${sessionId}:answers`;
       const entries = await redis.hGetAll(hashKey);
-      if (!entries || Object.keys(entries).length === 0) continue;
+      if (!entries || Object.keys(entries).length === 0) {
+        await redis.sRem(DIRTY_SESSIONS_SET, item);
+        continue;
+      }
 
-      for (const raw of Object.values(entries)) {
+      const fieldEntries = Object.entries(entries);
+      for (const [, raw] of fieldEntries) {
         try {
           const parsed = JSON.parse(raw);
           if (parsed) allRows.push(parsed);
         } catch (_) {}
       }
-      keysToDelete.push(hashKey);
+      snapshotBySession.push({ item, hashKey, fieldEntries });
     }
 
     let totalFlushedRows = 0;
@@ -219,16 +223,32 @@ const flushDirtySessions = async () => {
         await persistAnswersToPostgres(chunk);
       }
       totalFlushedRows = allRows.length;
-      if (keysToDelete.length > 0) {
-        await redis.del(keysToDelete);
+
+      // Only delete fields whose exact serialized snapshot was committed; newer concurrent edits stay safe
+      const compareDelScript = `
+        local cur = redis.call('HGET', KEYS[1], ARGV[1])
+        if cur == ARGV[2] then
+          redis.call('HDEL', KEYS[1], ARGV[1])
+          return 1
+        end
+        return 0
+      `;
+      for (const sess of snapshotBySession) {
+        for (const [field, raw] of sess.fieldEntries) {
+          await redis.eval(compareDelScript, { keys: [sess.hashKey], arguments: [field, raw] });
+        }
+        const remaining = await redis.hLen(sess.hashKey);
+        if (remaining === 0) {
+          await redis.sRem(DIRTY_SESSIONS_SET, sess.item);
+        }
       }
     }
 
     if (totalFlushedRows > 0) {
-      logger.info(`[AUTOSAVE-BUFFER] Flushed ${totalFlushedRows} student answers to PostgreSQL across ${items.length} sessions.`);
+      logger.info(`[AUTOSAVE-BUFFER] Flushed ${totalFlushedRows} student answers to PostgreSQL across ${snapshotBySession.length} sessions.`);
     }
   } catch (err) {
-    logger.error(`Error during autosave buffer flush: ${err.message}`);
+    logger.error(`Error during autosave buffer flush (sessions remain queued for retry): ${err.message}`);
   } finally {
     isFlushing = false;
   }
@@ -248,5 +268,6 @@ module.exports = {
   bufferAnswer,
   bufferAnswersBulk,
   flushSessionAnswers,
+  flushDirtySessions,
   startAutosaveFlusher
 };
