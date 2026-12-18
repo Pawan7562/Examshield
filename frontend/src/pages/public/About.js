@@ -36,7 +36,7 @@ const values = [
   {
     icon: Globe,
     title: 'Privacy by Design',
-    desc: 'FERPA, GDPR, and ISO 27001 compliance is built into our architecture from the ground up — not bolted on as an afterthought.',
+    desc: 'Privacy-by-design safeguards aligned with India’s DPDP Act, 2023 and IT Act principles — zero third-party ad tracking.',
     color: 'blue',
   },
   {

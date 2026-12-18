@@ -173,6 +173,11 @@ export default function PricingPage() {
               <ArrowRight size={14} aria-hidden="true" />
             </Link>
           </div>
+          <p style={{ margin: '14px 0 0', textAlign: 'center', fontSize: '0.8rem', color: '#64748b' }}>
+            All prices are in INR. Applicable taxes (including GST where registered) are disclosed before payment. Subscription duration starts upon Super Admin approval — see our{' '}
+            <Link to="/refund-policy" style={{ color: '#1d4ed8', fontWeight: 600 }}>Refund &amp; Cancellation Policy</Link> and{' '}
+            <Link to="/terms" style={{ color: '#1d4ed8', fontWeight: 600 }}>Terms &amp; Conditions</Link>.
+          </p>
         </div>
       </section>
 

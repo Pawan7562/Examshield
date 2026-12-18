@@ -161,6 +161,10 @@ export default function PricingPreview() {
             <span>Compare detailed plan matrix &amp; institutional quotas</span>
             <ArrowRight size={15} aria-hidden="true" />
           </Link>
+          <p style={{ margin: '10px 0 0', fontSize: '0.78rem', color: '#64748b' }}>
+            Prices in INR; applicable GST (where registered) is itemized at checkout. Payments processed via hosted Razorpay checkout — zero card storage. See our{' '}
+            <Link to="/refund-policy" style={{ color: '#1d4ed8', fontWeight: 600 }}>Refund &amp; Cancellation Policy</Link>.
+          </p>
         </div>
       </div>
     </section>

@@ -91,11 +91,42 @@ export default function Footer() {
           </div>
         </div>
 
+        {/* Legal, Privacy & Compliance Bar */}
+        <div
+          style={{
+            marginTop: '28px',
+            paddingTop: '20px',
+            borderTop: '1px solid rgba(148, 163, 184, 0.14)',
+            display: 'flex',
+            flexWrap: 'wrap',
+            alignItems: 'center',
+            gap: '8px 18px',
+            fontSize: '0.78rem',
+          }}
+          aria-label="Legal and compliance policies"
+        >
+          <span style={{ color: '#f8fafc', fontWeight: 700, fontSize: '0.72rem', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
+            Legal &amp; Trust:
+          </span>
+          <Link to="/legal" className="es-footer-util-link">Compliance Center</Link>
+          <Link to="/privacy" className="es-footer-util-link">Privacy Policy</Link>
+          <Link to="/terms" className="es-footer-util-link">Terms &amp; Conditions</Link>
+          <Link to="/cookie-policy" className="es-footer-util-link">Cookie Policy</Link>
+          <Link to="/data-processing" className="es-footer-util-link">Data Processing</Link>
+          <Link to="/data-notice" className="es-footer-util-link">Consent Notice</Link>
+          <Link to="/refund-policy" className="es-footer-util-link">Refund &amp; Cancellation</Link>
+          <Link to="/data-retention" className="es-footer-util-link">Data Retention</Link>
+          <Link to="/proctoring-disclosure" className="es-footer-util-link">Proctoring Disclosure</Link>
+          <Link to="/security-disclosure" className="es-footer-util-link">Security &amp; CERT-In</Link>
+          <Link to="/grievance" className="es-footer-util-link">Grievance Officer</Link>
+          <Link to="/accessibility" className="es-footer-util-link">Accessibility</Link>
+        </div>
+
         {/* Bottom Bar */}
         <div className="es-footer-bottom">
           <div className="es-footer-bottom-left">
             <span className="es-footer-copyright">
-              &copy; {new Date().getFullYear()} {BRAND_INFO.legalName}. All rights reserved.
+              &copy; {new Date().getFullYear()} {BRAND_INFO.legalName}. Not government-affiliated. Policies aligned for Indian legal review.
             </span>
             <span className="es-footer-mesh-badge">
               <span className="es-live-status-dot" aria-hidden="true" />

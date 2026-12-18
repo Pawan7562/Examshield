@@ -25,6 +25,7 @@ import StudentLayout from './components/student/StudentLayout';
 import SuperAdminLayout from './components/admin/SuperAdminLayout';
 
 // Route-level code-splitting: loads heavy page components only on demand
+const LegalPage = lazy(() => import('./pages/public/LegalPage'));
 const AdminDashboard = lazy(() => import('./pages/admin/Dashboard'));
 const StudentManagement = lazy(() => import('./pages/admin/StudentManagement'));
 const ExamManagement = lazy(() => import('./pages/admin/ExamManagement'));
@@ -156,6 +157,25 @@ function App() {
             {/* Educational Knowledge Hub & Blog Engine */}
             <Route path="/blog" element={<BlogIndex />} />
             <Route path="/blog/:slug" element={<BlogPost />} />
+
+            {/* Legal, Privacy & Indian Regulatory Compliance Center */}
+            <Route path="/legal" element={<LegalPage docSlug="legal" />} />
+            <Route path="/legal-center" element={<Navigate to="/legal" replace />} />
+            <Route path="/privacy" element={<LegalPage docSlug="privacy" />} />
+            <Route path="/privacy-policy" element={<Navigate to="/privacy" replace />} />
+            <Route path="/terms" element={<LegalPage docSlug="terms" />} />
+            <Route path="/terms-and-conditions" element={<Navigate to="/terms" replace />} />
+            <Route path="/cookie-policy" element={<LegalPage docSlug="cookie-policy" />} />
+            <Route path="/cookies" element={<Navigate to="/cookie-policy" replace />} />
+            <Route path="/data-processing" element={<LegalPage docSlug="data-processing" />} />
+            <Route path="/data-notice" element={<LegalPage docSlug="data-notice" />} />
+            <Route path="/refund-policy" element={<LegalPage docSlug="refund-policy" />} />
+            <Route path="/grievance" element={<LegalPage docSlug="grievance" />} />
+            <Route path="/data-retention" element={<LegalPage docSlug="data-retention" />} />
+            <Route path="/proctoring-disclosure" element={<LegalPage docSlug="proctoring-disclosure" />} />
+            <Route path="/security-disclosure" element={<LegalPage docSlug="security-disclosure" />} />
+            <Route path="/security" element={<Navigate to="/security-disclosure" replace />} />
+            <Route path="/accessibility" element={<LegalPage docSlug="accessibility" />} />
           <Route path="/login" element={<Login />} />
           <Route path="/admin/login" element={<Login role="admin" />} />
           <Route path="/register" element={<Register />} />

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Send, CheckCircle2, ShieldCheck, Building2, User, Mail, Phone, Users, AlertCircle } from 'lucide-react';
 import axios from 'axios';
 import toast from 'react-hot-toast';
@@ -19,6 +20,7 @@ export default function InstitutionalDemoForm({
     requirements: ''
   });
 
+  const [consentChecked, setConsentChecked] = useState(false);
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
@@ -38,11 +40,17 @@ export default function InstitutionalDemoForm({
       return;
     }
 
+    if (!consentChecked) {
+      setErrorMsg('Please confirm consent to our Privacy Policy and Data Usage Notice before submitting.');
+      return;
+    }
+
     setLoading(true);
     try {
       const payload = {
         ...formData,
-        source_page: sourcePage
+        source_page: sourcePage,
+        consent_accepted: true
       };
 
       const res = await axios.post('/api/public/enquiries', payload);
@@ -225,6 +233,37 @@ export default function InstitutionalDemoForm({
             className="es-demo-input"
           />
         </div>
+
+        {/* Explicit Unchecked Affirmative Consent (E-Commerce Rules 2020 & DPDP Readiness) */}
+        <label
+          style={{
+            display: 'flex',
+            alignItems: 'flex-start',
+            gap: '9px',
+            margin: '4px 0 14px',
+            fontSize: '0.78rem',
+            lineHeight: 1.5,
+            color: '#475569',
+            cursor: 'pointer',
+          }}
+        >
+          <input
+            type="checkbox"
+            checked={consentChecked}
+            onChange={(e) => {
+              setConsentChecked(e.target.checked);
+              if (errorMsg) setErrorMsg('');
+            }}
+            required
+            style={{ marginTop: '3px', width: '15px', height: '15px', accentColor: '#1d4ed8', flexShrink: 0 }}
+          />
+          <span>
+            I agree to Nexify Forge processing my contact details strictly to respond to this demo enquiry, per the{' '}
+            <Link to="/privacy" style={{ color: '#1d4ed8', fontWeight: 600 }}>Privacy Policy</Link>,{' '}
+            <Link to="/data-notice" style={{ color: '#1d4ed8', fontWeight: 600 }}>Data Usage Notice</Link>, and{' '}
+            <Link to="/terms" style={{ color: '#1d4ed8', fontWeight: 600 }}>Terms</Link>.
+          </span>
+        </label>
 
         <button
           type="submit"

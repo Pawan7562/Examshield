@@ -76,12 +76,18 @@ export default function SecurityAndFaq() {
               ))}
             </div>
 
-            <div className="nx-sec-links-row">
-              <Link to={PORTAL_LINKS.features} className="nx-inline-link">
-                Explore Features &amp; Architecture <ArrowRight size={14} aria-hidden="true" />
+            <div className="nx-sec-links-row" style={{ flexWrap: 'wrap', gap: '14px 22px' }}>
+              <Link to="/security-disclosure" className="nx-inline-link">
+                Security &amp; CERT-In Disclosure <ArrowRight size={14} aria-hidden="true" />
               </Link>
-              <Link to={PORTAL_LINKS.contact} className="nx-inline-link muted">
-                Privacy &amp; Data Inquiries
+              <Link to="/proctoring-disclosure" className="nx-inline-link muted">
+                Proctoring Disclosure
+              </Link>
+              <Link to="/privacy" className="nx-inline-link muted">
+                Privacy Policy
+              </Link>
+              <Link to="/legal" className="nx-inline-link muted">
+                Trust &amp; Legal Center
               </Link>
             </div>
           </div>
