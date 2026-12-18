@@ -4,7 +4,7 @@ import SEOHead from '../../components/common/SEOHead';
 import {
   ArrowRight, Eye, Mic, Monitor, ShieldCheck, Lock, ScanFace,
   FileText, Layers, Activity, CheckCircle2, Zap, BarChart3,
-  Clock, Users, AlertTriangle, ChevronRight, Sparkles, Building2,
+  Clock, Users, AlertTriangle, ChevronRight, Building2,
   Volume2, LockKeyhole, GraduationCap, Globe, Server, Database,
   TrendingUp, Award, Shield, Cpu, Wifi, RefreshCcw, X,
 } from 'lucide-react';
@@ -353,7 +353,7 @@ export default function FeaturesPage() {
       {/* ── Hero ── */}
       <section className="features-hero-section public-shell" aria-labelledby="features-hero-h1">
         <div className="features-hero-eyebrow">
-          <Sparkles size={14} aria-hidden="true" />
+          <Layers size={13} aria-hidden="true" />
           <span>Complete Platform Capabilities</span>
         </div>
         <h1 id="features-hero-h1">

@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import PublicLayout from '../../components/public/PublicLayout';
 import SEOHead from '../../components/common/SEOHead';
 import { blogArticles } from './blogData';
-import { BookOpen, Clock, Calendar, ArrowRight, User, Search, Sparkles, ShieldCheck } from 'lucide-react';
+import { BookOpen, Clock, Calendar, ArrowRight, User, Search, FileText, ShieldCheck } from 'lucide-react';
 import './Blog.css';
 
 export default function BlogIndex() {
@@ -89,7 +89,7 @@ export default function BlogIndex() {
         {selectedCategory === 'All' && !searchQuery && (
           <section className="featured-post-card">
             <div className="featured-badge">
-              <Sparkles size={14} /> Featured Architecture Guide
+              <FileText size={13} /> Featured Architecture Guide
             </div>
             <span className="featured-cat">{featured.category}</span>
             <h2>
@@ -124,7 +124,7 @@ export default function BlogIndex() {
               <p className="card-summary">{art.summary}</p>
               <div className="card-footer">
                 <div className="card-author">
-                  <User size={14} color="#4338ca" />
+                  <User size={14} color="#0b4a6f" />
                   <span>{art.author.name}</span>
                 </div>
                 <Link to={`/blog/${art.slug}`} className="card-arrow-link" aria-label={`Read ${art.title}`}>
@@ -143,7 +143,7 @@ export default function BlogIndex() {
 
         {/* Bottom Banner */}
         <section className="blog-cta-banner">
-          <ShieldCheck size={36} color="#818cf8" />
+          <ShieldCheck size={34} color="#8b949e" />
           <h3>Ready to upgrade your institution's examination security?</h3>
           <p>Schedule a live walkthrough with customized questions and start a 14-day faculty trial.</p>
           <Link to="/book-demo" className="btn-primary-action">

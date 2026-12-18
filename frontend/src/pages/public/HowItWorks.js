@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import SEOHead from '../../components/common/SEOHead';
 import {
   ArrowRight, CheckCircle2, ShieldCheck, ScanFace, LockKeyhole,
-  Eye, Mic, FileText, Users, Building2, GraduationCap, Sparkles,
+  Eye, Mic, FileText, Users, Building2, GraduationCap,
   Clock, ChevronRight, Activity, Monitor, AlertTriangle,
 } from 'lucide-react';
 import PublicLayout from '../../components/public/PublicLayout';
@@ -116,8 +116,8 @@ const faqs = [
 ];
 
 const colorMap = {
-  green: '#4338ca',
-  blue: '#0f766e',
+  green: '#111111',
+  blue: '#0b4a6f',
   red: '#dc2626',
   orange: '#d97706',
 };
@@ -145,7 +145,7 @@ export default function HowItWorksPage() {
       {/* Hero */}
       <section className="hiw-hero-section public-shell" aria-labelledby="hiw-hero-h1">
         <div className="hiw-hero-eyebrow">
-          <Sparkles size={14} aria-hidden="true" />
+          <ShieldCheck size={13} aria-hidden="true" />
           <span>End-to-End Exam Lifecycle</span>
         </div>
         <h1 id="hiw-hero-h1">

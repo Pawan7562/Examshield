@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowRight, Mail, Phone, MessageCircle, MapPin, Clock, CheckCircle2, Building2, Users, Sparkles, ShieldCheck, ChevronRight } from 'lucide-react';
+import { ArrowRight, Mail, Phone, MessageCircle, MapPin, Clock, CheckCircle2, Building2, Users, ShieldCheck, ChevronRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import SEOHead from '../../components/common/SEOHead';
 import PublicLayout from '../../components/public/PublicLayout';
@@ -94,7 +94,7 @@ export default function Contact() {
       {/* Hero */}
       <section className="contact-hero-section public-shell" aria-labelledby="contact-hero-h1">
         <div className="contact-hero-eyebrow">
-          <Sparkles size={14} aria-hidden="true" />
+          <Building2 size={13} aria-hidden="true" />
           <span>Enterprise Sales & Support</span>
         </div>
         <h1 id="contact-hero-h1">

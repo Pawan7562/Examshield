@@ -123,10 +123,10 @@
   animation: nxWavePulse 1.35s ease-in-out infinite alternate;
 }
 .nx-wave-bars.tone-emerald span {
-  background: linear-gradient(180deg, #5eead4, #0f766e);
+  background: #15803d;
 }
 .nx-wave-bars.tone-blue span {
-  background: linear-gradient(180deg, #a5b4fc, #4338ca);
+  background: #0b4a6f;
 }
 .nx-wave-bars.tone-amber span {
   background: linear-gradient(180deg, #fbbf24, #d97706);
@@ -685,11 +685,11 @@
   margin-bottom: 12px;
 }
 .nx-cam-tile {
-  background: #090d16;
-  border: 1.5px solid #1e293b;
-  border-radius: 11px;
+  background: #0d1117;
+  border: 1px solid #30363d;
+  border-radius: 6px;
   padding: 10px 11px;
-  color: #f8fafc;
+  color: #f0f6fc;
   position: relative;
 }
 .nx-cam-tile.warn {
@@ -712,8 +712,8 @@
 .nx-cam-reticle {
   position: absolute;
   inset: 10px 26%;
-  border: 1.5px solid rgba(94, 234, 212, 0.72);
-  border-radius: 6px;
+  border: 1.5px solid rgba(63, 185, 80, 0.68);
+  border-radius: 4px;
 }
 .nx-cam-tile.warn .nx-cam-reticle {
   border-color: rgba(251, 191, 36, 0.8);

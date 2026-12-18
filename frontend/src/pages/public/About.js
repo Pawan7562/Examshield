@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import SEOHead from '../../components/common/SEOHead';
 import {
   ArrowRight, ShieldCheck, Building2, Users, Globe, Award,
-  CheckCircle2, Sparkles, TrendingUp, Heart, Lightbulb, Target,
+  CheckCircle2, TrendingUp, Heart, Lightbulb, Target,
   ChevronRight,
 } from 'lucide-react';
 import PublicLayout from '../../components/public/PublicLayout';
@@ -145,7 +145,7 @@ export default function AboutPage() {
       {/* ── Hero ── */}
       <section className="about-hero-section public-shell" aria-labelledby="about-h1">
         <div className="features-hero-eyebrow">
-          <Sparkles size={14} aria-hidden="true" />
+          <ShieldCheck size={13} aria-hidden="true" />
           <span>Our Story & Mission</span>
         </div>
         <h1 id="about-h1">

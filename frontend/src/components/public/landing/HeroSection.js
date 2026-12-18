@@ -218,25 +218,10 @@ export default function HeroSection() {
           </ul>
         </div>
 
-        {/* Right Column: Interactive Browser-Chrome Console with Live Visualizations */}
-        <div className="es-hero-visual" style={{ position: 'relative' }}>
-          {/* Floating Telemetry Badge — Top Right */}
-          <div className="nx-hero-float-card top-right" aria-hidden="true">
-            <span className="nx-hero-live-pulse" />
-            <div>
-              <strong>Redis Write-Behind · 18 ms avg</strong>
-              <span>Zero answer loss on disconnect</span>
-            </div>
-          </div>
-
+        {/* Right Column: Grounded Interactive Console Window */}
+        <div className="es-hero-visual">
           <div className="nx-browser-chrome" role="region" aria-label="Nexify Examina interactive console preview">
             <div className="nx-browser-head">
-              <div className="nx-win-dots" aria-hidden="true">
-                <span />
-                <span />
-                <span />
-              </div>
-
               <span className="nx-url-pill">
                 <LockKeyhole size={10} aria-hidden="true" />
                 exam.nexifyforge.in/admin/monitoring
@@ -313,7 +298,7 @@ export default function HeroSection() {
                       <div className="es-kpi-top-line">
                         <span>AUTO-SAVE SYNC</span>
                         <svg width="34" height="12" viewBox="0 0 34 12" fill="none" aria-hidden="true">
-                          <path d="M1 9L7 7L13 8L19 4L25 6L33 2" stroke="#4338ca" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                          <path d="M1 9L7 7L13 8L19 4L25 6L33 2" stroke="#0b4a6f" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
                         </svg>
                       </div>
                       <strong>18 ms</strong>
@@ -362,8 +347,8 @@ export default function HeroSection() {
                     <div className="nx-hero-chart-head">
                       <strong>Session Concurrency &amp; Save Latency (Sample)</strong>
                       <div className="nx-hero-legend">
-                        <span><i style={{ background: '#4338ca' }} /> Active Seats</span>
-                        <span><i style={{ background: '#0f766e' }} /> Save ms</span>
+                        <span><i style={{ background: '#0b4a6f' }} /> Active Seats</span>
+                        <span><i style={{ background: '#15803d' }} /> Save ms</span>
                       </div>
                     </div>
                     <TelemetryAreaChart
@@ -376,14 +361,14 @@ export default function HeroSection() {
                         {
                           key: 'candidates',
                           label: 'Active',
-                          color: '#4338ca',
+                          color: '#0b4a6f',
                           max: 165,
                           format: (v) => `${v} students`,
                         },
                         {
                           key: 'saveMs',
                           label: 'Auto-Save',
-                          color: '#0f766e',
+                          color: '#15803d',
                           max: 35,
                           dashed: true,
                           format: (v) => `${v} ms`,
@@ -399,18 +384,18 @@ export default function HeroSection() {
                       centerValue="99.4%"
                       centerLabel="Clean"
                       segments={[
-                        { label: 'Clear', value: 140, color: '#0f766e' },
-                        { label: 'Warning', value: 1, color: '#d97706' },
-                        { label: 'Flagged', value: 1, color: '#dc2626' },
+                        { label: 'Clear', value: 140, color: '#15803d' },
+                        { label: 'Warning', value: 1, color: '#a16207' },
+                        { label: 'Flagged', value: 1, color: '#b91c1c' },
                       ]}
                     />
                     <div style={{ flex: 1, minWidth: 0 }}>
-                      <strong style={{ display: 'block', fontSize: '0.84rem', color: '#0b0f19', marginBottom: 4 }}>
+                      <strong style={{ display: 'block', fontSize: '0.84rem', color: '#111111', marginBottom: 4 }}>
                         Live Integrity Breakdown (142 Active)
                       </strong>
-                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, fontSize: '0.72rem', color: '#424b5f' }}>
-                        <span><b style={{ color: '#0f766e' }}>140</b> Clear Sessions</span>
-                        <span><b style={{ color: '#b45309' }}>1</b> Tab Warning</span>
+                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, fontSize: '0.72rem', color: '#525252' }}>
+                        <span><b style={{ color: '#15803d' }}>140</b> Clear Sessions</span>
+                        <span><b style={{ color: '#a16207' }}>1</b> Tab Warning</span>
                         <span><b style={{ color: '#b91c1c' }}>1</b> Manual Review</span>
                       </div>
                       <small style={{ display: 'block', marginTop: 6, fontSize: '0.68rem', color: '#64748b' }}>
@@ -426,10 +411,10 @@ export default function HeroSection() {
                   <div className="nx-hero-chart-panel">
                     <div className="nx-hero-chart-head">
                       <strong style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                        <Server size={13} color="#4338ca" aria-hidden="true" />
+                        <Server size={13} color="#0b4a6f" aria-hidden="true" />
                         16 Active Node.js Worker Containers
                       </strong>
-                      <span style={{ fontSize: '0.68rem', fontWeight: 700, color: '#0f766e' }}>16 / 16 Healthy</span>
+                      <span style={{ fontSize: '0.68rem', fontWeight: 700, color: '#15803d' }}>16 / 16 Healthy</span>
                     </div>
                     <div className="nx-node-mini-grid" aria-label="16 healthy worker nodes">
                       {CLUSTER_NODES.map((n) => (
@@ -445,7 +430,7 @@ export default function HeroSection() {
                     <div className="es-app-kpi-box">
                       <div className="es-kpi-top-line">
                         <span>REDIS BUFFER</span>
-                        <Zap size={12} color="#0f766e" aria-hidden="true" />
+                        <Zap size={12} color="#15803d" aria-hidden="true" />
                       </div>
                       <strong>Connected</strong>
                       <small>Write-behind auto-save + WS pub/sub</small>
@@ -453,7 +438,7 @@ export default function HeroSection() {
                     <div className="es-app-kpi-box">
                       <div className="es-kpi-top-line">
                         <span>POSTGRESQL 18</span>
-                        <ShieldCheck size={12} color="#4338ca" aria-hidden="true" />
+                        <ShieldCheck size={12} color="#0b4a6f" aria-hidden="true" />
                       </div>
                       <strong>Dedicated</strong>
                       <small>Tenant-scoped ACID exam records</small>
@@ -468,15 +453,6 @@ export default function HeroSection() {
                 </span>
                 <strong>IST Cluster Sync</strong>
               </div>
-            </div>
-          </div>
-
-          {/* Floating Badge — Bottom Left */}
-          <div className="nx-hero-float-card bottom-left" aria-hidden="true">
-            <ShieldCheck size={18} color="#4338ca" />
-            <div>
-              <strong>Zero Client Installs</strong>
-              <span>100% browser-native lockdown</span>
             </div>
           </div>
         </div>

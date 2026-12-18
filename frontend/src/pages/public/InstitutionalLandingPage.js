@@ -15,7 +15,6 @@ import {
   Users, 
   FileText, 
   Award,
-  Sparkles,
   Building,
   GraduationCap,
   Terminal,
@@ -117,7 +116,7 @@ export default function InstitutionalLandingPage({ forcedSlug = null }) {
         {/* Hero Section */}
         <header className="inst-hero-section">
           <div className="inst-hero-badge">
-            <Sparkles size={14} />
+            <ShieldCheck size={13} />
             <span>{page.badge}</span>
           </div>
 
@@ -140,7 +139,7 @@ export default function InstitutionalLandingPage({ forcedSlug = null }) {
           </div>
 
           <div className="inst-target-audience">
-            <Building size={16} color="#4338ca" />
+            <Building size={16} color="#0b4a6f" />
             <span>Engineered specifically for: <strong>{page.targetAudience}</strong></span>
           </div>
         </header>
@@ -177,10 +176,10 @@ export default function InstitutionalLandingPage({ forcedSlug = null }) {
                 {page.features.map((f, idx) => (
                   <div key={idx} className="inst-feature-item">
                     <div className="feature-icon-box">
-                      {idx === 0 && <Terminal size={22} color="#4338ca" />}
-                      {idx === 1 && <Lock size={22} color="#4338ca" />}
-                      {idx === 2 && <Cpu size={22} color="#4338ca" />}
-                      {idx === 3 && <Award size={22} color="#4338ca" />}
+                      {idx === 0 && <Terminal size={20} color="#111111" />}
+                      {idx === 1 && <Lock size={20} color="#111111" />}
+                      {idx === 2 && <Cpu size={20} color="#111111" />}
+                      {idx === 3 && <Award size={20} color="#111111" />}
                     </div>
                     <div className="feature-details">
                       <h3>{f.title}</h3>
@@ -197,7 +196,7 @@ export default function InstitutionalLandingPage({ forcedSlug = null }) {
                   {page.useCases.map((u, idx) => (
                     <div key={idx} className="use-case-card">
                       <div className="use-case-title">
-                        <CheckCircle size={16} color="#0f766e" />
+                        <CheckCircle size={16} color="#15803d" />
                         <span>{u.title}</span>
                       </div>
                       <p>{u.desc}</p>

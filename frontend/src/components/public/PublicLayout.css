@@ -9,20 +9,20 @@ body {
 }
 
 .public-theme {
-  --landing-yellow: #4338ca;
-  --landing-yellow-deep: #3730a3;
-  --landing-text: var(--es-text-primary, #0b0f19);
-  --landing-muted: var(--es-text-muted, #647087);
-  --landing-border: var(--es-border-subtle, #e5e7eb);
-  --landing-shadow: 0 16px 38px rgba(9, 13, 22, 0.08);
+  --landing-yellow: #111111;
+  --landing-yellow-deep: #262626;
+  --landing-text: var(--es-text-primary, #111111);
+  --landing-muted: var(--es-text-muted, #737373);
+  --landing-border: var(--es-border-subtle, #e5e5e5);
+  --landing-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
   --landing-card-bg: var(--es-bg-surface-elevated, #ffffff);
-  --landing-hover-bg: var(--es-bg-surface, #f4f5f7);
-  --landing-accent: #4338ca;
-  --landing-success: #0f766e;
-  --landing-blue: #4f46e5;
+  --landing-hover-bg: var(--es-bg-surface, #fafafa);
+  --landing-accent: #0b4a6f;
+  --landing-success: #15803d;
+  --landing-blue: #0b4a6f;
   min-height: 100vh;
-  background-color: var(--es-bg-canvas, #fafaf9);
-  color: var(--es-text-primary, #0b0f19);
+  background-color: var(--es-bg-canvas, #ffffff);
+  color: var(--es-text-primary, #111111);
   font-family: var(--es-font-body, 'Inter', sans-serif);
   overflow-x: hidden;
   position: relative;

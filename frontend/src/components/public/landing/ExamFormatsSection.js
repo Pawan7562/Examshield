@@ -4,7 +4,7 @@ import {
   CheckSquare,
   Code2,
   FileText,
-  Sparkles,
+  SlidersHorizontal,
   Check,
   ArrowRight,
   Terminal,
@@ -102,7 +102,7 @@ function getFormatIcon(iconName) {
     case 'FileText':
       return <FileText size={18} aria-hidden="true" />;
     case 'Sparkles':
-      return <Sparkles size={18} aria-hidden="true" />;
+      return <SlidersHorizontal size={18} aria-hidden="true" />;
     case 'CheckSquare':
     default:
       return <CheckSquare size={18} aria-hidden="true" />;
@@ -273,7 +273,7 @@ function FormatPreviewPanel({ index, lang, onSelectLang, runStep, runCount, onRu
             <span />
           </div>
           <span className="nx-sandbox-title">
-            <Sparkles size={13} aria-hidden="true" /> ai-question-studio • Generator
+            <SlidersHorizontal size={13} aria-hidden="true" /> question-studio • Generator
           </span>
           <span className="nx-pill-verified">Blueprint Ready</span>
         </div>
@@ -283,15 +283,15 @@ function FormatPreviewPanel({ index, lang, onSelectLang, runStep, runCount, onRu
               <span>Paper Difficulty Mix (Sample 50-Question Blueprint)</span>
               <strong>30% / 50% / 20%</strong>
             </div>
-            <div style={{ display: 'flex', height: 10, borderRadius: 999, overflow: 'hidden', gap: 2 }}>
-              <span style={{ width: '30%', background: '#14b8a6' }} title="Easy 30%" />
-              <span style={{ width: '50%', background: '#4338ca' }} title="Medium 50%" />
-              <span style={{ width: '20%', background: '#f59e0b' }} title="Hard 20%" />
+            <div style={{ display: 'flex', height: 8, borderRadius: 4, overflow: 'hidden', gap: 2 }}>
+              <span style={{ width: '30%', background: '#15803d' }} title="Easy 30%" />
+              <span style={{ width: '50%', background: '#0b4a6f' }} title="Medium 50%" />
+              <span style={{ width: '20%', background: '#a16207' }} title="Hard 20%" />
             </div>
-            <div style={{ display: 'flex', gap: 14, marginTop: 6, fontSize: '0.68rem', color: '#424b5f', fontWeight: 600 }}>
-              <span><b style={{ color: '#0f766e' }}>●</b> Easy (15)</span>
-              <span><b style={{ color: '#4338ca' }}>●</b> Medium (25)</span>
-              <span><b style={{ color: '#d97706' }}>●</b> Hard (10)</span>
+            <div style={{ display: 'flex', gap: 14, marginTop: 6, fontSize: '0.68rem', color: '#525252', fontWeight: 600 }}>
+              <span><b style={{ color: '#15803d' }}>●</b> Easy (15)</span>
+              <span><b style={{ color: '#0b4a6f' }}>●</b> Medium (25)</span>
+              <span><b style={{ color: '#a16207' }}>●</b> Hard (10)</span>
             </div>
           </div>
 
@@ -353,15 +353,15 @@ function FormatPreviewPanel({ index, lang, onSelectLang, runStep, runCount, onRu
           <div className="nx-mock-opt">C. First-Come First-Served Strict Batch</div>
         </div>
 
-        <div style={{ margin: '14px 0 12px', padding: '12px 14px', background: '#fafaf9', border: '1px solid #e5e7eb', borderRadius: 10 }}>
+        <div style={{ margin: '14px 0 12px', padding: '12px 14px', background: '#fafafa', border: '1px solid #e5e5e5', borderRadius: 6 }}>
           <div className="nx-quota-row" style={{ marginBottom: 8 }}>
             <span>Sample Response Distribution (Faculty Insight)</span>
-            <strong style={{ color: '#0f766e' }}>74% Correct</strong>
+            <strong style={{ color: '#15803d' }}>74% Correct</strong>
           </div>
           <MiniHistogram
             height={92}
-            highlightColor="#0f766e"
-            baseColor="#cbd5e1"
+            highlightColor="#15803d"
+            baseColor="#d4d4d4"
             bars={[
               { label: 'Opt A', value: 12, displayValue: '12%' },
               { label: 'Opt B ✓', value: 74, displayValue: '74%', highlight: true },

@@ -85,7 +85,7 @@ export default function Navbar() {
       {/* Enterprise Company Top Bar */}
       <div className="nx-top-announcement">
         <div className="es-container nx-top-announcement-inner">
-          <span className="nx-ann-pill">NEW</span>
+          <span className="nx-ann-pill">UPDATE</span>
           <span className="nx-ann-text">
             Multi-Language Coding Practicals + 6-Layer MediaPipe Proctoring — zero student downloads
           </span>

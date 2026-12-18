@@ -7,7 +7,6 @@ import {
   Lock,
   Code,
   GraduationCap,
-  Sparkles,
   ArrowRight,
 } from 'lucide-react';
 import PublicLayout from '../../components/public/PublicLayout';
@@ -216,7 +215,7 @@ export default function FAQ() {
         <section className="faq-cta-banner">
           <div className="faq-cta-content">
             <div className="faq-cta-badge">
-              <Sparkles size={14} />
+              <ShieldCheck size={13} />
               <span>Nexify Forge Institutional Support</span>
             </div>
             <h3>Have a specific technical or accreditation inquiry?</h3>
