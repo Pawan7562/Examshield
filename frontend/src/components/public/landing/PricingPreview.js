@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Check, ArrowRight, CreditCard, Building2 } from 'lucide-react';
 import { PRICING_TIERS, PORTAL_LINKS } from '../../../content/landingContent';
+import { useRevealRef } from './LandingVisuals';
 
 const TIER_CLASSIFICATION = {
   basic: 'Department Starter',
@@ -9,11 +10,35 @@ const TIER_CLASSIFICATION = {
   premium: 'University Grid',
 };
 
+const TIER_QUOTAS = {
+  basic: [
+    { label: 'Candidate Seats', value: '50', pct: 25 },
+    { label: 'Monthly Exams', value: '10 / mo', pct: 20 },
+    { label: 'Proctoring Depth', value: 'Kiosk Lock', pct: 50 },
+  ],
+  standard: [
+    { label: 'Candidate Seats', value: '200', pct: 60 },
+    { label: 'Monthly Exams', value: '50 / mo', pct: 65 },
+    { label: 'Proctoring Depth', value: 'AI Face + Audio', pct: 85 },
+  ],
+  premium: [
+    { label: 'Candidate Seats', value: 'Unlimited', pct: 100 },
+    { label: 'Monthly Exams', value: 'Unlimited', pct: 100 },
+    { label: 'Proctoring Depth', value: 'Full 6-Layer', pct: 100 },
+  ],
+};
+
 export default function PricingPreview() {
   const [annual, setAnnual] = useState(false);
+  const [ref, visible] = useRevealRef(0.12);
 
   return (
-    <section id="pricing" className="es-section es-pricing-section" aria-labelledby="pricing-heading">
+    <section
+      id="pricing"
+      ref={ref}
+      className={`es-section es-pricing-section nx-reveal ${visible ? 'is-visible' : ''}`}
+      aria-labelledby="pricing-heading"
+    >
       <div className="es-container">
         <div className="es-section-header">
           <div className="es-section-eyebrow">
@@ -76,6 +101,20 @@ export default function PricingPreview() {
                   </div>
                 )}
 
+                <div className="nx-quota-bars" aria-label={`${tier.name} included quotas`}>
+                  {(TIER_QUOTAS[tier.id] || []).map((q) => (
+                    <div key={q.label}>
+                      <div className="nx-quota-row">
+                        <span>{q.label}</span>
+                        <strong>{q.value}</strong>
+                      </div>
+                      <div className="nx-quota-track">
+                        <div className="nx-quota-fill" style={{ width: `${q.pct}%` }} />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
                 <ul className="es-tier-features" role="list">
                   {tier.features.map((feat) => (
                     <li key={feat} className="es-tier-feat-item">
@@ -86,12 +125,15 @@ export default function PricingPreview() {
                 </ul>
 
                 <Link
-                  to={tier.id === 'premium' ? PORTAL_LINKS.demoRequest : PORTAL_LINKS.registerInstitution}
+                  to={`/register?plan=${tier.id}&billing=${annual ? 'annually' : 'monthly'}`}
                   className={`es-btn es-btn-full es-btn-md ${tier.highlight ? 'es-btn-primary' : 'es-btn-secondary'}`}
                 >
                   <span>{tier.ctaLabel}</span>
                   <ArrowRight size={15} aria-hidden="true" />
                 </Link>
+                <p style={{ margin: '10px 0 0', fontSize: '0.7rem', color: '#64748b', textAlign: 'center' }}>
+                  14-day pilot available · Accounts unlock after Super Admin approval
+                </p>
               </article>
             );
           })}

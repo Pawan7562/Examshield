@@ -14,6 +14,7 @@ import {
   INSTITUTIONAL_FAQS,
   PORTAL_LINKS,
 } from '../../../content/landingContent';
+import { useRevealRef } from './LandingVisuals';
 
 function getSecurityIcon(iconName) {
   switch (iconName) {
@@ -31,6 +32,7 @@ function getSecurityIcon(iconName) {
 
 export default function SecurityAndFaq() {
   const [openIndex, setOpenIndex] = useState(0);
+  const [ref, visible] = useRevealRef(0.12);
 
   const toggleIndex = (idx) => {
     setOpenIndex((prev) => (prev === idx ? -1 : idx));
@@ -39,7 +41,8 @@ export default function SecurityAndFaq() {
   return (
     <section
       id="security"
-      className="es-section nx-sec-faq-section"
+      ref={ref}
+      className={`es-section nx-sec-faq-section nx-reveal ${visible ? 'is-visible' : ''}`}
       aria-labelledby="security-heading"
     >
       <div className="es-container">
@@ -74,11 +77,11 @@ export default function SecurityAndFaq() {
             </div>
 
             <div className="nx-sec-links-row">
-              <Link to="/security" className="nx-inline-link">
-                Read Security & Architecture <ArrowRight size={14} aria-hidden="true" />
+              <Link to={PORTAL_LINKS.features} className="nx-inline-link">
+                Explore Features &amp; Architecture <ArrowRight size={14} aria-hidden="true" />
               </Link>
-              <Link to="/privacy" className="nx-inline-link muted">
-                Privacy Policy
+              <Link to={PORTAL_LINKS.contact} className="nx-inline-link muted">
+                Privacy &amp; Data Inquiries
               </Link>
             </div>
           </div>

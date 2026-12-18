@@ -8,16 +8,14 @@ import {
   X,
   GraduationCap,
   Code2,
-  LayoutDashboard,
-  Users,
-  FileCheck2,
-  Settings,
   LockKeyhole,
-  Eye,
   Activity,
+  Server,
+  Zap,
 } from 'lucide-react';
 import { useAuth } from '../../../context/AuthContext';
 import { PORTAL_LINKS } from '../../../content/landingContent';
+import { TelemetryAreaChart, DonutGauge, LiveWaveformBars } from './LandingVisuals';
 
 const dashboardPathFor = (role) => {
   if (role === 'student') return '/student/dashboard';
@@ -68,10 +66,26 @@ const HERO_SESSION_ROWS = [
   },
 ];
 
+const HERO_TELEMETRY_DATA = [
+  { t: '09:00', candidates: 42, saveMs: 12 },
+  { t: '09:10', candidates: 118, saveMs: 15 },
+  { t: '09:20', candidates: 142, saveMs: 17 },
+  { t: '09:30', candidates: 142, saveMs: 18 },
+  { t: '09:40', candidates: 141, saveMs: 16 },
+  { t: '09:50', candidates: 139, saveMs: 19 },
+  { t: '10:00', candidates: 134, saveMs: 14 },
+];
+
+const CLUSTER_NODES = Array.from({ length: 16 }, (_, idx) => ({
+  id: `N${idx + 1}`,
+  load: `${14 + ((idx * 7) % 19)}%`,
+}));
+
 export default function HeroSection() {
   const { user } = useAuth();
   const [isDemoOpen, setIsDemoOpen] = useState(false);
   const [demoVideoError, setDemoVideoError] = useState(false);
+  const [consoleView, setConsoleView] = useState('monitor');
 
   const demoVideoRef = useRef(null);
   const demoTriggerRef = useRef(null);
@@ -204,26 +218,65 @@ export default function HeroSection() {
           </ul>
         </div>
 
-        {/* Right Column: Rich App Shell Preview */}
-        <div className="es-hero-visual">
-          <div className="es-app-shell" role="region" aria-label="Nexify Examina live invigilation console preview">
-            <div className="es-app-rail" aria-hidden="true">
-              <div className="es-rail-logo">NE</div>
-              <div className="es-rail-icons">
-                <span className="es-rail-btn active"><LayoutDashboard size={15} /></span>
-                <span className="es-rail-btn"><Eye size={15} /></span>
-                <span className="es-rail-btn"><Users size={15} /></span>
-                <span className="es-rail-btn"><FileCheck2 size={15} /></span>
+        {/* Right Column: Interactive Browser-Chrome Console with Live Visualizations */}
+        <div className="es-hero-visual" style={{ position: 'relative' }}>
+          {/* Floating Telemetry Badge — Top Right */}
+          <div className="nx-hero-float-card top-right" aria-hidden="true">
+            <span className="nx-hero-live-pulse" />
+            <div>
+              <strong>Redis Write-Behind · 18 ms avg</strong>
+              <span>Zero answer loss on disconnect</span>
+            </div>
+          </div>
+
+          <div className="nx-browser-chrome" role="region" aria-label="Nexify Examina interactive console preview">
+            <div className="nx-browser-head">
+              <div className="nx-win-dots" aria-hidden="true">
+                <span />
+                <span />
+                <span />
               </div>
-              <div className="es-rail-bottom">
-                <span className="es-rail-btn"><Settings size={15} /></span>
+
+              <span className="nx-url-pill">
+                <LockKeyhole size={10} aria-hidden="true" />
+                exam.nexifyforge.in/admin/monitoring
+              </span>
+
+              <div className="nx-hero-tab-strip" role="tablist" aria-label="Console preview modes">
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={consoleView === 'monitor'}
+                  className={`nx-hero-view-tab ${consoleView === 'monitor' ? 'active' : ''}`}
+                  onClick={() => setConsoleView('monitor')}
+                >
+                  Live Monitor
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={consoleView === 'charts'}
+                  className={`nx-hero-view-tab ${consoleView === 'charts' ? 'active' : ''}`}
+                  onClick={() => setConsoleView('charts')}
+                >
+                  Telemetry
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={consoleView === 'cluster'}
+                  className={`nx-hero-view-tab ${consoleView === 'cluster' ? 'active' : ''}`}
+                  onClick={() => setConsoleView('cluster')}
+                >
+                  Cluster (16)
+                </button>
               </div>
             </div>
 
-            <div className="es-app-main">
-              <div className="es-app-topbar">
+            <div className="es-app-main" style={{ padding: '16px 18px' }}>
+              <div className="es-app-topbar" style={{ marginBottom: 12 }}>
                 <div>
-                  <span className="es-app-crumb">CSE Department / Active Examination</span>
+                  <span className="es-app-crumb">CSE Department / Sample Examination View</span>
                   <h2 className="es-app-title">CS-304 Data Structures &amp; Algorithms</h2>
                 </div>
                 <div className="es-app-status-group">
@@ -234,77 +287,196 @@ export default function HeroSection() {
                 </div>
               </div>
 
-              {/* Clean Metric Cards with SVG Trend Sparklines */}
-              <div className="es-app-kpi-row">
-                <div className="es-app-kpi-box">
-                  <div className="es-kpi-top-line">
-                    <span>FACE PRESENCE AI</span>
-                    <Activity size={12} className="es-kpi-mini-ico" aria-hidden="true" />
+              {consoleView === 'monitor' && (
+                <>
+                  {/* KPI Row with Live Audio Equalizer + Sparkline */}
+                  <div className="es-app-kpi-row" style={{ marginBottom: 12 }}>
+                    <div className="es-app-kpi-box">
+                      <div className="es-kpi-top-line">
+                        <span>FACE PRESENCE AI</span>
+                        <Activity size={12} className="es-kpi-mini-ico" aria-hidden="true" />
+                      </div>
+                      <strong>99.4%</strong>
+                      <div className="es-kpi-bar-track"><span style={{ width: '99%' }} /></div>
+                      <small>On-device MediaPipe</small>
+                    </div>
+                    <div className="es-app-kpi-box">
+                      <div className="es-kpi-top-line">
+                        <span>ACOUSTIC FLOOR</span>
+                        <LiveWaveformBars bars={7} tone="emerald" height={13} />
+                      </div>
+                      <strong>19 dB</strong>
+                      <div className="es-kpi-bar-track"><span style={{ width: '28%' }} /></div>
+                      <small>Ambient voice clear</small>
+                    </div>
+                    <div className="es-app-kpi-box">
+                      <div className="es-kpi-top-line">
+                        <span>AUTO-SAVE SYNC</span>
+                        <svg width="34" height="12" viewBox="0 0 34 12" fill="none" aria-hidden="true">
+                          <path d="M1 9L7 7L13 8L19 4L25 6L33 2" stroke="#1d4ed8" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+                        </svg>
+                      </div>
+                      <strong>18 ms</strong>
+                      <div className="es-kpi-bar-track"><span style={{ width: '94%' }} /></div>
+                      <small>Redis write-behind</small>
+                    </div>
                   </div>
-                  <strong>99.4%</strong>
-                  <div className="es-kpi-bar-track"><span style={{ width: '99%' }} /></div>
-                  <small>On-device MediaPipe</small>
-                </div>
-                <div className="es-app-kpi-box">
-                  <div className="es-kpi-top-line">
-                    <span>KIOSK LOCK</span>
-                    <LockKeyhole size={12} className="es-kpi-mini-ico" aria-hidden="true" />
-                  </div>
-                  <strong>Strict</strong>
-                  <div className="es-kpi-bar-track"><span style={{ width: '100%' }} /></div>
-                  <small>3-Strike tab guard</small>
-                </div>
-                <div className="es-app-kpi-box">
-                  <div className="es-kpi-top-line">
-                    <span>AUTO-SAVE SYNC</span>
-                    <svg width="34" height="12" viewBox="0 0 34 12" fill="none" aria-hidden="true">
-                      <path d="M1 9L7 7L13 8L19 4L25 6L33 2" stroke="#1d4ed8" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                  </div>
-                  <strong>18 ms</strong>
-                  <div className="es-kpi-bar-track"><span style={{ width: '94%' }} /></div>
-                  <small>Redis write-behind</small>
-                </div>
-              </div>
 
-              {/* Crisp Tabular Session Monitor */}
-              <div className="es-app-table-card">
-                <div className="es-app-table-head">
-                  <span>Candidate</span>
-                  <span>Session Telemetry</span>
-                  <span>Integrity</span>
-                </div>
+                  {/* Tabular Live Session Monitor */}
+                  <div className="es-app-table-card">
+                    <div className="es-app-table-head">
+                      <span>Candidate</span>
+                      <span>Session Telemetry</span>
+                      <span>Integrity</span>
+                    </div>
 
-                <div className="es-app-table-body">
-                  {HERO_SESSION_ROWS.map((row) => (
-                    <div key={row.id} className="es-app-table-row">
-                      <div className="es-row-cand-wrap">
-                        <span className={`es-cand-monogram ${row.tone}`} aria-hidden="true">
-                          {row.initials}
-                        </span>
-                        <div className="es-row-cand">
-                          <strong>{row.name}</strong>
-                          <span>{row.id} · {row.dept}</span>
+                    <div className="es-app-table-body">
+                      {HERO_SESSION_ROWS.map((row) => (
+                        <div key={row.id} className="es-app-table-row">
+                          <div className="es-row-cand-wrap">
+                            <span className={`es-cand-monogram ${row.tone}`} aria-hidden="true">
+                              {row.initials}
+                            </span>
+                            <div className="es-row-cand">
+                              <strong>{row.name}</strong>
+                              <span>{row.id} · {row.dept}</span>
+                            </div>
+                          </div>
+                          <div className="es-row-mode">
+                            <span>{row.mode}</span>
+                            <small>{row.audio}</small>
+                          </div>
+                          <div className="es-row-status">
+                            <span className={`es-table-badge ${row.tone}`}>{row.status}</span>
+                          </div>
                         </div>
-                      </div>
-                      <div className="es-row-mode">
-                        <span>{row.mode}</span>
-                        <small>{row.audio}</small>
-                      </div>
-                      <div className="es-row-status">
-                        <span className={`es-table-badge ${row.tone}`}>{row.status}</span>
+                      ))}
+                    </div>
+                  </div>
+                </>
+              )}
+
+              {consoleView === 'charts' && (
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+                  <div className="nx-hero-chart-panel">
+                    <div className="nx-hero-chart-head">
+                      <strong>Session Concurrency &amp; Save Latency (Sample)</strong>
+                      <div className="nx-hero-legend">
+                        <span><i style={{ background: '#1d4ed8' }} /> Active Seats</span>
+                        <span><i style={{ background: '#059669' }} /> Save ms</span>
                       </div>
                     </div>
-                  ))}
-                </div>
-              </div>
+                    <TelemetryAreaChart
+                      data={HERO_TELEMETRY_DATA}
+                      xKey="t"
+                      height={148}
+                      theme="light"
+                      ariaLabel="Sample exam session concurrency and auto-save latency chart"
+                      series={[
+                        {
+                          key: 'candidates',
+                          label: 'Active',
+                          color: '#1d4ed8',
+                          max: 165,
+                          format: (v) => `${v} students`,
+                        },
+                        {
+                          key: 'saveMs',
+                          label: 'Auto-Save',
+                          color: '#059669',
+                          max: 35,
+                          dashed: true,
+                          format: (v) => `${v} ms`,
+                        },
+                      ]}
+                    />
+                  </div>
 
-              <div className="es-app-footer-bar">
+                  <div className="nx-hero-chart-panel" style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+                    <DonutGauge
+                      size={82}
+                      strokeWidth={9}
+                      centerValue="99.4%"
+                      centerLabel="Clean"
+                      segments={[
+                        { label: 'Clear', value: 140, color: '#059669' },
+                        { label: 'Warning', value: 1, color: '#d97706' },
+                        { label: 'Flagged', value: 1, color: '#dc2626' },
+                      ]}
+                    />
+                    <div style={{ flex: 1, minWidth: 0 }}>
+                      <strong style={{ display: 'block', fontSize: '0.84rem', color: '#0b1329', marginBottom: 4 }}>
+                        Live Integrity Breakdown (142 Active)
+                      </strong>
+                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, fontSize: '0.72rem', color: '#475569' }}>
+                        <span><b style={{ color: '#047857' }}>140</b> Clear Sessions</span>
+                        <span><b style={{ color: '#b45309' }}>1</b> Tab Warning</span>
+                        <span><b style={{ color: '#b91c1c' }}>1</b> Manual Review</span>
+                      </div>
+                      <small style={{ display: 'block', marginTop: 6, fontSize: '0.68rem', color: '#64748b' }}>
+                        Illustrative sample data — real exams stream live via WebSocket.
+                      </small>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {consoleView === 'cluster' && (
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+                  <div className="nx-hero-chart-panel">
+                    <div className="nx-hero-chart-head">
+                      <strong style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                        <Server size={13} color="#1d4ed8" aria-hidden="true" />
+                        16 Active Node.js Worker Containers
+                      </strong>
+                      <span style={{ fontSize: '0.68rem', fontWeight: 700, color: '#047857' }}>16 / 16 Healthy</span>
+                    </div>
+                    <div className="nx-node-mini-grid" aria-label="16 healthy worker nodes">
+                      {CLUSTER_NODES.map((n) => (
+                        <div key={n.id} className="nx-node-dot-box" title={`${n.id}: ${n.load} utilization`}>
+                          <span aria-hidden="true" />
+                          {n.id}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="es-app-kpi-row" style={{ gridTemplateColumns: '1fr 1fr', marginBottom: 0 }}>
+                    <div className="es-app-kpi-box">
+                      <div className="es-kpi-top-line">
+                        <span>REDIS BUFFER</span>
+                        <Zap size={12} color="#059669" aria-hidden="true" />
+                      </div>
+                      <strong>Connected</strong>
+                      <small>Write-behind auto-save + WS pub/sub</small>
+                    </div>
+                    <div className="es-app-kpi-box">
+                      <div className="es-kpi-top-line">
+                        <span>POSTGRESQL 18</span>
+                        <ShieldCheck size={12} color="#1d4ed8" aria-hidden="true" />
+                      </div>
+                      <strong>Dedicated</strong>
+                      <small>Tenant-scoped ACID exam records</small>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              <div className="es-app-footer-bar" style={{ marginTop: 12 }}>
                 <span>
                   <LockKeyhole size={12} aria-hidden="true" /> Tamper-proof audit logs · Results sealed until Admin publishes
                 </span>
                 <strong>IST Cluster Sync</strong>
               </div>
+            </div>
+          </div>
+
+          {/* Floating Badge — Bottom Left */}
+          <div className="nx-hero-float-card bottom-left" aria-hidden="true">
+            <ShieldCheck size={18} color="#1d4ed8" />
+            <div>
+              <strong>Zero Client Installs</strong>
+              <span>100% browser-native lockdown</span>
             </div>
           </div>
         </div>
@@ -388,7 +560,7 @@ export default function HeroSection() {
                     <div className="es-demo-fallback-inner">
                       <h3>Request a Personalized Live Walkthrough</h3>
                       <p>
-                        Want to test Nexify Examina with your own institution's questions and students? Book a live 15-minute walkthrough with our engineering team.
+                        Want to test Nexify Examina with your own institution&apos;s questions and students? Book a live 15-minute walkthrough with our engineering team.
                       </p>
                       <Link
                         to="/book-demo"

@@ -24,6 +24,7 @@ export default function Navbar() {
   const { user } = useAuth();
   const location = useLocation();
   const [scrolled, setScrolled] = useState(false);
+  const [scrollPct, setScrollPct] = useState(0);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const isLoginPage =
@@ -38,7 +39,10 @@ export default function Navbar() {
     user?.role === 'student' ? '/student/dashboard' : PORTAL_LINKS.studentLogin;
 
   const handleScroll = useCallback(() => {
-    setScrolled(window.scrollY > 8);
+    const y = window.scrollY;
+    setScrolled(y > 8);
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    setScrollPct(docHeight > 0 ? Math.min(100, Math.max(0, (y / docHeight) * 100)) : 0);
   }, []);
 
   useEffect(() => {
@@ -191,6 +195,9 @@ export default function Navbar() {
               {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
             </button>
           </div>
+        </div>
+        <div className="nx-scroll-progress-track" aria-hidden="true">
+          <div className="nx-scroll-progress-fill" style={{ width: `${scrollPct.toFixed(1)}%` }} />
         </div>
       </header>
 

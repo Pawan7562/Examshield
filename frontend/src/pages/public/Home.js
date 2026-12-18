@@ -3,6 +3,7 @@ import SEOHead from '../../components/common/SEOHead';
 import Navbar from '../../components/public/landing/Navbar';
 import HeroSection from '../../components/public/landing/HeroSection';
 import StatsProofBand from '../../components/public/landing/StatsProofBand';
+import ClusterArchitectureSection from '../../components/public/landing/ClusterArchitectureSection';
 import ExamFormatsSection from '../../components/public/landing/ExamFormatsSection';
 import IntegrityFeatures from '../../components/public/landing/IntegrityFeatures';
 import PlatformShowcase from '../../components/public/landing/PlatformShowcase';
@@ -14,6 +15,7 @@ import Footer from '../../components/public/landing/Footer';
 import ChatBot from '../../components/common/ChatBot';
 import { ThemeProvider } from '../../context/ThemeContext';
 import './Home.css';
+import './LandingViz.css';
 
 export default function Home() {
   const homeJsonLd = {
@@ -70,6 +72,9 @@ export default function Home() {
 
           {/* 2. Verified Scale Metrics & Institutional Segments */}
           <StatsProofBand />
+
+          {/* 2b. High-Concurrency 16-Node Cluster Architecture & Load Telemetry */}
+          <ClusterArchitectureSection />
 
           {/* 3. Assessment Engines (MCQ, Multi-Language Coding IDE, Descriptive, AI Studio) */}
           <ExamFormatsSection />

@@ -12,6 +12,7 @@ import {
   Users,
 } from 'lucide-react';
 import { VERIFIED_METRICS, INSTITUTION_SEGMENTS } from '../../../content/landingContent';
+import { useRevealRef } from './LandingVisuals';
 
 const SEGMENT_ICONS = {
   colleges: GraduationCap,
@@ -29,10 +30,20 @@ const INFRA_BADGES = [
   'IST Synchronized Exam Clocks',
 ];
 
+const KPI_SPARKS = [
+  'M2 14 L12 12 L22 10 L32 8 L42 6 L52 3',
+  'M2 8 L12 8 L22 8 L32 8 L42 8 L52 8',
+  'M2 13 L12 11 L22 9 L32 10 L42 5 L52 3',
+  'M2 14 L12 10 L22 11 L32 6 L42 5 L52 2',
+];
+
 export default function StatsProofBand() {
+  const [ref, visible] = useRevealRef(0.12);
+
   return (
     <section
-      className="nx-proof-band"
+      ref={ref}
+      className={`nx-proof-band nx-reveal ${visible ? 'is-visible' : ''}`}
       aria-label="Platform capabilities and institutional segments"
     >
       <div className="es-container">
@@ -42,10 +53,19 @@ export default function StatsProofBand() {
             const IconComp = KPI_ICONS[idx % KPI_ICONS.length];
             return (
               <div key={metric.label} className="nx-kpi-item" role="listitem">
-                <div className="nx-kpi-top-accent">
+                <div className="nx-kpi-top-accent" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                   <span className="nx-kpi-icon-sm" aria-hidden="true">
                     <IconComp size={15} />
                   </span>
+                  <svg width="54" height="16" viewBox="0 0 54 16" fill="none" aria-hidden="true">
+                    <path
+                      d={KPI_SPARKS[idx % KPI_SPARKS.length]}
+                      stroke={idx === 1 ? '#059669' : '#1d4ed8'}
+                      strokeWidth="1.8"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
                 </div>
                 <div className="nx-kpi-value">{metric.value}</div>
                 <h3 className="nx-kpi-label">{metric.label}</h3>
