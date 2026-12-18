@@ -919,3 +919,175 @@
     display: none;
   }
 }
+
+/* ==========================================================================
+   PLATFORM COMPARISON MATRIX & RESOURCES / COMPANY TRUST STRIP
+   ========================================================================== */
+.nx-cmp-section {
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+}
+.nx-versus-table td {
+  text-align: left;
+  vertical-align: middle;
+}
+.nx-versus-cell {
+  font-size: 0.86rem;
+  color: #475569;
+}
+.nx-versus-cell span,
+.nx-versus-cell strong {
+  vertical-align: middle;
+}
+.nx-versus-cell.is-featured {
+  color: #0b1329;
+  background: rgba(239, 246, 255, 0.55);
+}
+.nx-cmp-ico {
+  vertical-align: -2px;
+  margin-right: 7px;
+  flex-shrink: 0;
+}
+.nx-cmp-ico.yes {
+  color: #059669;
+}
+.nx-cmp-ico.no {
+  color: #dc2626;
+}
+.nx-cmp-ico.warn {
+  color: #94a3b8;
+}
+
+.nx-resources-section {
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+}
+.nx-res-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+}
+.nx-res-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 36px;
+}
+.nx-res-card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+}
+.nx-res-card:hover {
+  background: #ffffff;
+  border-color: #93c5fd;
+  box-shadow: 0 12px 26px -14px rgba(11, 19, 41, 0.14);
+  transform: translateY(-2px);
+}
+.nx-res-meta-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.nx-res-cat {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #1d4ed8;
+}
+.nx-res-time {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.74rem;
+  color: #64748b;
+}
+.nx-res-title {
+  font-size: 1.04rem;
+  font-weight: 700;
+  line-height: 1.38;
+  margin: 0 0 10px;
+}
+.nx-res-title a {
+  color: #0b1329;
+  text-decoration: none;
+}
+.nx-res-title a:hover {
+  color: #1d4ed8;
+}
+.nx-res-summary {
+  font-size: 0.88rem;
+  color: #475569;
+  line-height: 1.58;
+  margin: 0 0 18px;
+  flex-grow: 1;
+}
+.nx-res-read {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #1d4ed8;
+  text-decoration: none;
+}
+.nx-company-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  padding: 20px 22px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+.nx-company-strip-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  color: #1d4ed8;
+}
+.nx-company-strip-item svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.nx-company-strip-item strong,
+.nx-company-strip-item a {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #0b1329;
+  text-decoration: none;
+  line-height: 1.3;
+}
+.nx-company-strip-item a:hover {
+  color: #1d4ed8;
+}
+.nx-company-strip-item span {
+  display: block;
+  font-size: 0.76rem;
+  color: #64748b;
+  margin-top: 2px;
+}
+@media (max-width: 1024px) {
+  .nx-res-grid {
+    grid-template-columns: 1fr;
+  }
+  .nx-company-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .nx-company-strip {
+    grid-template-columns: 1fr;
+  }
+}

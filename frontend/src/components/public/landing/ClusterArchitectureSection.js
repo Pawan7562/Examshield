@@ -227,8 +227,8 @@ export default function ClusterArchitectureSection() {
           <div className="nx-arch-chart-card">
             <div className="nx-arch-card-head">
               <div>
-                <h3>60-minute synchronized exam load-profile telemetry</h3>
-                <span>Hover chart to inspect concurrent sessions, write-behind latency &amp; event throughput</span>
+                <h3>Architecture load-profile telemetry (2,000+ test model)</h3>
+                <span>Hover chart to inspect modeled concurrent sessions, write-behind latency &amp; event throughput</span>
               </div>
               <div className="nx-series-toggles" role="group" aria-label="Toggle telemetry series">
                 {SERIES_META.map((s) => {

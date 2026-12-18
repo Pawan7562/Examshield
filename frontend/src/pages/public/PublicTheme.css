@@ -262,12 +262,20 @@ html[data-theme="light"] body,
   background: #ffffff !important;
   border-bottom: 1px solid #e2e8f0 !important;
 }
+.nx-cmp-section {
+  background: #ffffff !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+}
 .es-pricing-section {
   background: #f8fafc !important;
   border-bottom: 1px solid #e2e8f0 !important;
 }
-.nx-sec-faq-section {
+.nx-resources-section {
   background: #ffffff !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+}
+.nx-sec-faq-section {
+  background: #f8fafc !important;
 }
 
 /* Crisp Editorial Eyebrows */

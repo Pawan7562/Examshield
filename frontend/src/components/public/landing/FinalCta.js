@@ -49,7 +49,7 @@ export default function FinalCta() {
 
             <div className="nx-navy-actions">
               <Link to={PORTAL_LINKS.registerInstitution} className="es-btn es-btn-primary es-btn-md">
-                Start Free Institution Account <ArrowRight size={15} aria-hidden="true" />
+                Start Free Pilot <ArrowRight size={15} aria-hidden="true" />
               </Link>
               <Link to={pricingTarget} className="nx-navy-outline-btn">
                 View INR Pricing Plans

@@ -94,9 +94,9 @@ export default function HeroSection() {
 
   const dashboardPath = dashboardPathFor(user?.role);
   const primaryCtaTarget = user ? dashboardPath : PORTAL_LINKS.demoRequest;
-  const primaryCtaLabel = user ? 'Open Dashboard' : 'Request Institutional Demo';
+  const primaryCtaLabel = user ? 'Open Dashboard' : 'Book a Demo';
   const secondaryCtaTarget = user ? PORTAL_LINKS.features : PORTAL_LINKS.registerInstitution;
-  const secondaryCtaLabel = user ? 'Explore Platform' : 'Start Free Institution';
+  const secondaryCtaLabel = user ? 'Explore Platform' : 'Start Free Pilot';
   const studentTarget = user?.role === 'student' ? '/student/dashboard' : PORTAL_LINKS.studentLogin;
 
   const openDemoModal = () => setIsDemoOpen(true);
