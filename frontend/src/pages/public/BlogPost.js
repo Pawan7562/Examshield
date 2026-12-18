@@ -76,7 +76,7 @@ export default function BlogPost() {
           <div className="post-author-bar">
             <div className="author-info-left">
               <div className="author-avatar-fallback">
-                <User size={20} color="#0b4a6f" />
+                <User size={20} color="#1d4ed8" />
               </div>
               <div>
                 <div className="author-name">{article.author.name}</div>
@@ -102,7 +102,7 @@ export default function BlogPost() {
         {/* Author Bio Box */}
         <div className="author-bio-card">
           <div className="bio-avatar">
-            <User size={30} color="#0b4a6f" />
+            <User size={30} color="#1d4ed8" />
           </div>
           <div>
             <h4>About the Author: {article.author.name}</h4>
@@ -114,7 +114,7 @@ export default function BlogPost() {
 
         {/* Conversion CTA Block */}
         <div className="post-cta-block">
-          <ShieldCheck size={36} color="#8b949e" />
+          <ShieldCheck size={36} color="#60a5fa" />
           <h3>Ready to upgrade your college or school examination system?</h3>
           <p>
             Experience our 16-node high-concurrency cluster with browser lockdown, AI invigilation, and in-browser coding compiler.

@@ -17,18 +17,18 @@
   font-size: clamp(2rem, 3.8vw, 3rem);
   font-weight: 800;
   line-height: 1.12;
-  color: #111111;
+  color: #0b1329;
   margin: 16px 0 14px;
   letter-spacing: -0.03em;
 }
 
 .faq-page-title span {
-  color: #0b4a6f;
+  color: #1d4ed8;
 }
 
 .faq-page-subtitle {
   font-size: 1.05rem;
-  color: #525252;
+  color: #475569;
   line-height: 1.65;
   margin: 0;
 }
@@ -66,16 +66,16 @@
 }
 
 .faq-cat-tab.active {
-  background: #111111;
+  background: #1d4ed8;
   color: #ffffff;
-  border-color: #111111;
+  border-color: #1d4ed8;
   box-shadow: none;
 }
 
 /* FAQ Content Section */
 .faq-content-section {
-  background: #fafafa;
-  border: 1px solid #e5e5e5;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
   border-radius: 16px;
   padding: 36px;
   margin-bottom: 44px;

@@ -44,7 +44,7 @@ function HudPreviewBody({ layerId }) {
             centerValue="0/3"
             centerLabel="Strikes"
             segments={[
-              { label: 'Headroom', value: 100, color: '#58a6ff' },
+              { label: 'Headroom', value: 100, color: '#3b82f6' },
             ]}
           />
           <div className="nx-hud-meters">
@@ -73,7 +73,7 @@ function HudPreviewBody({ layerId }) {
             centerValue="4/4"
             centerLabel="Blocked"
             segments={[
-              { label: 'Protected', value: 100, color: '#3fb950' },
+              { label: 'Protected', value: 100, color: '#10b981' },
             ]}
           />
           <div className="nx-hud-meters">
@@ -187,8 +187,8 @@ function HudPreviewBody({ layerId }) {
             centerValue="18ms"
             centerLabel="Sync"
             segments={[
-              { label: 'Synced', value: 98, color: '#3fb950' },
-              { label: 'Buffer', value: 2, color: '#58a6ff' },
+              { label: 'Synced', value: 98, color: '#10b981' },
+              { label: 'Buffer', value: 2, color: '#3b82f6' },
             ]}
           />
           <div className="nx-hud-meters">
@@ -213,9 +213,9 @@ function HudPreviewBody({ layerId }) {
         <div className="nx-hud-body">
           <div className="nx-hud-reticle" aria-hidden="true">
             <svg viewBox="0 0 80 80" width="64" height="64" fill="none">
-              <path d="M8 22V10H20M60 10H72V22M8 58V70H20M60 70H72V58" stroke="#58a6ff" strokeWidth="2.5" strokeLinecap="round" />
-              <circle cx="40" cy="34" r="11" stroke="#3fb950" strokeWidth="2" />
-              <path d="M24 58C26 49 32 46 40 46C48 46 54 49 56 58" stroke="#3fb950" strokeWidth="2" strokeLinecap="round" />
+              <path d="M8 22V10H20M60 10H72V22M8 58V70H20M60 70H72V58" stroke="#60a5fa" strokeWidth="2.5" strokeLinecap="round" />
+              <circle cx="40" cy="34" r="11" stroke="#93c5fd" strokeWidth="2" />
+              <path d="M24 58C26 49 32 46 40 46C48 46 54 49 56 58" stroke="#93c5fd" strokeWidth="2" strokeLinecap="round" />
             </svg>
           </div>
 

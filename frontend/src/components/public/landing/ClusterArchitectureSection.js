@@ -115,21 +115,21 @@ const SERIES_META = [
   {
     key: 'students',
     label: 'Concurrent Students',
-    color: '#58a6ff',
+    color: '#3b82f6',
     max: 2400,
     format: (v) => `${v.toLocaleString('en-IN')} active`,
   },
   {
     key: 'latency',
     label: 'Auto-Save Latency',
-    color: '#3fb950',
+    color: '#10b981',
     max: 40,
     format: (v) => `${v} ms`,
   },
   {
     key: 'checks',
     label: 'Integrity Events/min',
-    color: '#d29922',
+    color: '#f59e0b',
     max: 6800,
     dashed: true,
     format: (v) => `${v.toLocaleString('en-IN')}/min`,
@@ -262,7 +262,7 @@ export default function ClusterArchitectureSection() {
           <div className="nx-arch-spec-card" role="tabpanel" aria-label={`${activeStage.title} details`}>
             <div className="nx-arch-card-head" style={{ marginBottom: 6 }}>
               <div>
-                <span style={{ color: '#8b949e', fontWeight: 600, letterSpacing: '0.08em', fontSize: '0.68rem', textTransform: 'uppercase', fontFamily: 'var(--es-font-mono)' }}>
+                <span style={{ color: '#60a5fa', fontWeight: 700, letterSpacing: '0.06em', fontSize: '0.68rem', textTransform: 'uppercase' }}>
                   Stage Detail
                 </span>
                 <h3>{activeStage.title}</h3>

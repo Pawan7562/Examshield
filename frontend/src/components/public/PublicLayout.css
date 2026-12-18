@@ -9,20 +9,20 @@ body {
 }
 
 .public-theme {
-  --landing-yellow: #111111;
-  --landing-yellow-deep: #262626;
-  --landing-text: var(--es-text-primary, #111111);
-  --landing-muted: var(--es-text-muted, #737373);
-  --landing-border: var(--es-border-subtle, #e5e5e5);
+  --landing-yellow: #0f172a;
+  --landing-yellow-deep: #1e40af;
+  --landing-text: var(--es-text-primary, #0f172a);
+  --landing-muted: var(--es-text-muted, #64748b);
+  --landing-border: var(--es-border-subtle, #e2e8f0);
   --landing-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
   --landing-card-bg: var(--es-bg-surface-elevated, #ffffff);
-  --landing-hover-bg: var(--es-bg-surface, #fafafa);
-  --landing-accent: #0b4a6f;
-  --landing-success: #15803d;
-  --landing-blue: #0b4a6f;
+  --landing-hover-bg: var(--es-bg-surface, #f8fafc);
+  --landing-accent: #1d4ed8;
+  --landing-success: #059669;
+  --landing-blue: #1d4ed8;
   min-height: 100vh;
   background-color: var(--es-bg-canvas, #ffffff);
-  color: var(--es-text-primary, #111111);
+  color: var(--es-text-primary, #0f172a);
   font-family: var(--es-font-body, 'Inter', sans-serif);
   overflow-x: hidden;
   position: relative;

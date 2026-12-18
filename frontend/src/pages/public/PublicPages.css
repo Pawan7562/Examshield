@@ -1,26 +1,26 @@
 /* ═══════════════════════════════════════════════════════════
    PublicPages.css — ExamShield SaaS Public Pages Design System
    Covers: Features, How It Works, Contact
-   Color palette: Carbon (#111111) · Oxford Blue (#0b4a6f) · Ochre (#a16207)
+   Color palette: Carbon (#0b1329) · Oxford Blue (#1d4ed8) · Ochre (#d97706)
    ═══════════════════════════════════════════════════════════ */
 
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
 
 /* ── Shared Tokens ── */
 :root {
-  --es-green: #0b4a6f;
-  --es-green-light: #f0f7fa;
-  --es-green-mid: #e1eff5;
-  --es-blue: #0b4a6f;
-  --es-blue-light: #f0f7fa;
-  --es-orange: #a16207;
-  --es-orange-light: #fefce8;
-  --es-red: #b91c1c;
+  --es-green: #1d4ed8;
+  --es-green-light: #eff6ff;
+  --es-green-mid: #dbeafe;
+  --es-blue: #1d4ed8;
+  --es-blue-light: #eff6ff;
+  --es-orange: #d97706;
+  --es-orange-light: #fffbeb;
+  --es-red: #dc2626;
   --es-red-light: #fef2f2;
-  --es-text: #111111;
-  --es-muted: #525252;
-  --es-border: #e5e5e5;
-  --es-bg: #fafafa;
+  --es-text: #0b1329;
+  --es-muted: #475569;
+  --es-border: #e2e8f0;
+  --es-bg: #f8fafc;
   --es-card: #ffffff;
   --es-shadow-sm: 0 2px 8px rgba(11, 19, 41, 0.06);
   --es-shadow-md: 0 8px 24px rgba(11, 19, 41, 0.08);
@@ -106,7 +106,7 @@
 }
 
 .feat-cta-primary:hover {
-  background: #262626;
+  background: #1e40af;
   transform: none;
   box-shadow: none;
 }
@@ -574,8 +574,8 @@
   gap: 64px;
   align-items: start;
   padding: 56px;
-  background: #0d1117;
-  border: 1px solid #21262d;
+  background: #0b1329;
+  border: 1px solid #1e293b;
   border-radius: 10px;
   color: #ffffff;
 }
@@ -1519,7 +1519,7 @@
 }
 
 .contact-submit-btn:hover {
-  background: #262626;
+  background: #1e40af;
   transform: none;
   box-shadow: none;
 }
@@ -1758,8 +1758,8 @@
   flex-wrap: wrap;
   margin: 0 0 64px;
   padding: 32px 40px;
-  background: #0d1117;
-  border: 1px solid #21262d;
+  background: #0b1329;
+  border: 1px solid #1e293b;
   border-radius: 8px;
   box-shadow: none;
 }
@@ -2041,7 +2041,7 @@
   background: #fff;
 }
 .feat-vs-table thead tr {
-  background: #0d1117;
+  background: #0b1329;
 }
 .feat-vs-table thead th {
   padding: 18px 20px;
