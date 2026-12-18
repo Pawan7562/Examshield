@@ -87,6 +87,7 @@ services:
       -c max_wal_size=1GB
       -c checkpoint_completion_target=0.9
       -c synchronous_commit=on
+      -c statement_timeout=30000
       -c log_min_duration_statement=250
       -c random_page_cost=1.1
     healthcheck:
@@ -106,6 +107,10 @@ services:
     container_name: examshield_pgbouncer
     restart: always
     logging: *default_logging
+    ulimits:
+      nofile:
+        soft: 65536
+        hard: 65536
     mem_limit: 64m
     cpus: "0.25"
     environment:
@@ -122,7 +127,7 @@ services:
       RESERVE_POOL_SIZE: 10
       RESERVE_POOL_TIMEOUT: 3
       MAX_DB_CONNECTIONS: 60
-      IGNORE_STARTUP_PARAMETERS: extra_float_digits,options
+      IGNORE_STARTUP_PARAMETERS: extra_float_digits,options,statement_timeout
       ADMIN_USERS: ${POSTGRES_USER:-examshield_admin}
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -p 5432 -U \"$${DB_USER}\" -d \"$${DB_NAME}\" || exit 1"]
@@ -208,6 +213,10 @@ services:
     container_name: examshield-backend-1
     restart: always
     logging: *default_logging
+    ulimits:
+      nofile:
+        soft: 65536
+        hard: 65536
     mem_limit: 320m
     cpus: "0.75"
     env_file: ./backend/.env
