@@ -5,6 +5,7 @@ import ChatBot from '../common/ChatBot';
 import { ThemeProvider } from '../../context/ThemeContext';
 import './PublicLayout.css';
 import '../../pages/public/Home.css';
+import '../../pages/public/PublicTheme.css';
 
 export default function PublicLayout({ children, className = '' }) {
   return (

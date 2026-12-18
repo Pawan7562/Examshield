@@ -140,7 +140,7 @@ export default function InstitutionalLandingPage({ forcedSlug = null }) {
           </div>
 
           <div className="inst-target-audience">
-            <Building size={16} color="#1d4ed8" />
+            <Building size={16} color="#4338ca" />
             <span>Engineered specifically for: <strong>{page.targetAudience}</strong></span>
           </div>
         </header>
@@ -177,10 +177,10 @@ export default function InstitutionalLandingPage({ forcedSlug = null }) {
                 {page.features.map((f, idx) => (
                   <div key={idx} className="inst-feature-item">
                     <div className="feature-icon-box">
-                      {idx === 0 && <Terminal size={22} color="#1d4ed8" />}
-                      {idx === 1 && <Lock size={22} color="#1d4ed8" />}
-                      {idx === 2 && <Cpu size={22} color="#1d4ed8" />}
-                      {idx === 3 && <Award size={22} color="#1d4ed8" />}
+                      {idx === 0 && <Terminal size={22} color="#4338ca" />}
+                      {idx === 1 && <Lock size={22} color="#4338ca" />}
+                      {idx === 2 && <Cpu size={22} color="#4338ca" />}
+                      {idx === 3 && <Award size={22} color="#4338ca" />}
                     </div>
                     <div className="feature-details">
                       <h3>{f.title}</h3>
@@ -197,7 +197,7 @@ export default function InstitutionalLandingPage({ forcedSlug = null }) {
                   {page.useCases.map((u, idx) => (
                     <div key={idx} className="use-case-card">
                       <div className="use-case-title">
-                        <CheckCircle size={16} color="#1d4ed8" />
+                        <CheckCircle size={16} color="#0f766e" />
                         <span>{u.title}</span>
                       </div>
                       <p>{u.desc}</p>

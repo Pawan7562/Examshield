@@ -124,7 +124,7 @@ export default function BlogIndex() {
               <p className="card-summary">{art.summary}</p>
               <div className="card-footer">
                 <div className="card-author">
-                  <User size={14} color="#1d4ed8" />
+                  <User size={14} color="#4338ca" />
                   <span>{art.author.name}</span>
                 </div>
                 <Link to={`/blog/${art.slug}`} className="card-arrow-link" aria-label={`Read ${art.title}`}>
@@ -143,7 +143,7 @@ export default function BlogIndex() {
 
         {/* Bottom Banner */}
         <section className="blog-cta-banner">
-          <ShieldCheck size={36} color="#60a5fa" />
+          <ShieldCheck size={36} color="#818cf8" />
           <h3>Ready to upgrade your institution's examination security?</h3>
           <p>Schedule a live walkthrough with customized questions and start a 14-day faculty trial.</p>
           <Link to="/book-demo" className="btn-primary-action">

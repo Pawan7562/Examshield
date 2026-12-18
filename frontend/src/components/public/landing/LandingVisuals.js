@@ -176,7 +176,7 @@ export function TelemetryAreaChart({
               x2={activeX}
               y1={padT}
               y2={padT + chartH}
-              stroke={isDark ? 'rgba(96,165,250,0.55)' : 'rgba(29,78,216,0.4)'}
+              stroke={isDark ? 'rgba(129,140,248,0.55)' : 'rgba(67,56,202,0.4)'}
               strokeDasharray="3 3"
             />
             {series.map((s, sIdx) => (
@@ -186,7 +186,7 @@ export function TelemetryAreaChart({
                 cy={getY(activePoint[s.key], sIdx)}
                 r="4"
                 fill={s.color}
-                stroke={isDark ? '#0b1329' : '#ffffff'}
+                stroke={isDark ? '#090d16' : '#ffffff'}
                 strokeWidth="2"
               />
             ))}

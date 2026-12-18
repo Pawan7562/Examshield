@@ -1,26 +1,26 @@
 /* ═══════════════════════════════════════════════════════════
    PublicPages.css — ExamShield SaaS Public Pages Design System
    Covers: Features, How It Works, Contact
-   Color palette: Deep Emerald (#1d4ed8) · Blue (#0a74da) · Orange (#d97706)
+   Color palette: Royal Indigo (#4338ca) · Precision Teal (#0f766e) · Amber (#d97706)
    ═══════════════════════════════════════════════════════════ */
 
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
 
 /* ── Shared Tokens ── */
 :root {
-  --es-green: #1d4ed8;
-  --es-green-light: #eff6ff;
-  --es-green-mid: #dbeafe;
-  --es-blue: #0a74da;
-  --es-blue-light: #eff6ff;
+  --es-green: #4338ca;
+  --es-green-light: #eef2ff;
+  --es-green-mid: #e0e7ff;
+  --es-blue: #0f766e;
+  --es-blue-light: #f0fdfa;
   --es-orange: #d97706;
   --es-orange-light: #fff7ed;
   --es-red: #dc2626;
   --es-red-light: #fef2f2;
-  --es-text: #0b1329;
-  --es-muted: #475569;
-  --es-border: rgba(11, 19, 41, 0.1);
-  --es-bg: #f8fafc;
+  --es-text: #0b0f19;
+  --es-muted: #424b5f;
+  --es-border: rgba(11, 15, 25, 0.1);
+  --es-bg: #fafaf9;
   --es-card: #ffffff;
   --es-shadow-sm: 0 2px 8px rgba(11, 19, 41, 0.06);
   --es-shadow-md: 0 8px 24px rgba(11, 19, 41, 0.08);
@@ -106,9 +106,9 @@
 }
 
 .feat-cta-primary:hover {
-  background: #1e40af;
+  background: #3730a3;
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(29, 78, 216, 0.3);
+  box-shadow: 0 8px 24px rgba(67, 56, 202, 0.34);
 }
 
 .feat-cta-primary.full-width {
@@ -574,7 +574,11 @@
   gap: 64px;
   align-items: start;
   padding: 56px;
-  background: linear-gradient(135deg, #0b1329 0%, #172554 100%);
+  background:
+    radial-gradient(ellipse 60% 70% at 12% 15%, rgba(79, 70, 229, 0.32), transparent 62%),
+    radial-gradient(ellipse 50% 60% at 90% 85%, rgba(20, 184, 166, 0.16), transparent 60%),
+    #090d16;
+  border: 1px solid rgba(129, 140, 248, 0.25);
   border-radius: 24px;
   color: #ffffff;
 }
@@ -1518,9 +1522,9 @@
 }
 
 .contact-submit-btn:hover {
-  background: #1e40af;
+  background: #3730a3;
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(29, 78, 216, 0.3);
+  box-shadow: 0 8px 24px rgba(67, 56, 202, 0.34);
 }
 
 .contact-form-privacy {
@@ -1757,9 +1761,12 @@
   flex-wrap: wrap;
   margin: 0 0 64px;
   padding: 32px 40px;
-  background: linear-gradient(135deg, #0b1329 0%, #1e3a8a 100%);
+  background:
+    radial-gradient(ellipse 55% 75% at 85% 50%, rgba(79, 70, 229, 0.25), transparent 65%),
+    #090d16;
+  border: 1px solid rgba(129, 140, 248, 0.22);
   border-radius: var(--es-radius-lg);
-  box-shadow: 0 12px 40px rgba(11, 19, 41,0.22);
+  box-shadow: 0 18px 44px -16px rgba(9, 13, 22, 0.32);
 }
 
 .feat-stat-item {
@@ -2039,7 +2046,7 @@
   background: #fff;
 }
 .feat-vs-table thead tr {
-  background: linear-gradient(135deg, #0b1329, #1e3a8a);
+  background: linear-gradient(135deg, #090d16 0%, #1e1b4b 100%);
 }
 .feat-vs-table thead th {
   padding: 18px 20px;

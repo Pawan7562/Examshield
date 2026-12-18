@@ -39,7 +39,7 @@
   transition: all 0.25s ease;
   gap: 8px;
 }
-.about-stat-card:hover { transform: translateY(-4px); box-shadow: var(--es-shadow-md); border-color: rgba(29, 78, 216,0.2); }
+.about-stat-card:hover { transform: translateY(-4px); box-shadow: var(--es-shadow-md); border-color: rgba(67, 56, 202, 0.25); }
 .about-stat-icon { color: var(--es-green); }
 .about-stat-card strong {
   font-family: 'Plus Jakarta Sans', sans-serif;

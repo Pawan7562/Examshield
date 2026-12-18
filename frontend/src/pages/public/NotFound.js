@@ -9,7 +9,7 @@ export default function NotFound() {
       <div style={styles.card}>
         <div style={styles.brandRow}>
           <div style={styles.brandIcon}>
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4338ca" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
             </svg>
           </div>
@@ -27,19 +27,19 @@ export default function NotFound() {
         <div style={styles.quickLinksGrid}>
           <Link to="/student/login" style={styles.quickLink}>
             <span>Student Login</span>
-            <span style={{ color: '#1d4ed8' }}>&rarr;</span>
+            <span style={{ color: '#4338ca' }}>&rarr;</span>
           </Link>
           <Link to="/login" style={styles.quickLink}>
             <span>College Login</span>
-            <span style={{ color: '#1d4ed8' }}>&rarr;</span>
+            <span style={{ color: '#4338ca' }}>&rarr;</span>
           </Link>
           <Link to="/book-demo" style={styles.quickLink}>
             <span>Book Demo</span>
-            <span style={{ color: '#1d4ed8' }}>&rarr;</span>
+            <span style={{ color: '#4338ca' }}>&rarr;</span>
           </Link>
           <Link to="/" style={styles.quickLink}>
             <span>Platform Home</span>
-            <span style={{ color: '#1d4ed8' }}>&rarr;</span>
+            <span style={{ color: '#4338ca' }}>&rarr;</span>
           </Link>
         </div>
 
@@ -58,7 +58,7 @@ export default function NotFound() {
 const styles = {
   wrapper: {
     minHeight: '100vh',
-    backgroundColor: '#f8fafc',
+    backgroundColor: '#fafaf9',
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
@@ -66,27 +66,27 @@ const styles = {
     fontFamily: 'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
     position: 'relative',
     overflow: 'hidden',
-    color: '#0f172a',
+    color: '#0b0f19',
   },
   ambientGlow: {
     position: 'absolute',
     top: '-120px',
     left: '50%',
     transform: 'translateX(-50%)',
-    width: '600px',
-    height: '380px',
-    background: 'radial-gradient(circle, rgba(37, 99, 235, 0.08) 0%, rgba(248, 250, 252, 0) 70%)',
+    width: '620px',
+    height: '400px',
+    background: 'radial-gradient(circle, rgba(99, 102, 241, 0.14) 0%, rgba(20, 184, 166, 0.06) 45%, rgba(250, 250, 249, 0) 72%)',
     pointerEvents: 'none',
   },
   card: {
     maxWidth: '520px',
     width: '100%',
     backgroundColor: '#ffffff',
-    border: '1px solid #e2e8f0',
-    borderRadius: '16px',
+    border: '1px solid #e5e7eb',
+    borderRadius: '18px',
     padding: '44px 36px',
     textAlign: 'center',
-    boxShadow: '0 20px 50px -14px rgba(11, 19, 41, 0.1)',
+    boxShadow: '0 24px 56px -18px rgba(9, 13, 22, 0.14)',
     position: 'relative',
     zIndex: 10,
   },
@@ -99,8 +99,8 @@ const styles = {
   brandIcon: {
     width: '34px',
     height: '34px',
-    backgroundColor: '#eff6ff',
-    border: '1px solid #dbeafe',
+    backgroundColor: '#eef2ff',
+    border: '1px solid #c7d2fe',
     borderRadius: '9px',
     display: 'flex',
     alignItems: 'center',
@@ -109,7 +109,7 @@ const styles = {
   brandTitle: {
     fontSize: '16px',
     fontWeight: 800,
-    color: '#0b1329',
+    color: '#090d16',
     letterSpacing: '-0.02em',
   },
   errorCode: {
@@ -117,15 +117,15 @@ const styles = {
     fontWeight: 800,
     lineHeight: 1,
     letterSpacing: '-0.04em',
-    color: '#0b1329',
+    color: '#090d16',
     marginBottom: '10px',
   },
   statusPill: {
     display: 'inline-flex',
     alignItems: 'center',
-    backgroundColor: '#eff6ff',
-    border: '1px solid #dbeafe',
-    color: '#1d4ed8',
+    backgroundColor: '#eef2ff',
+    border: '1px solid #c7d2fe',
+    color: '#4338ca',
     fontSize: '12px',
     fontWeight: 700,
     textTransform: 'uppercase',
@@ -137,12 +137,12 @@ const styles = {
   heading: {
     fontSize: '22px',
     fontWeight: 700,
-    color: '#0b1329',
+    color: '#090d16',
     marginBottom: '10px',
   },
   subtext: {
     fontSize: '14px',
-    color: '#475569',
+    color: '#424b5f',
     lineHeight: 1.6,
     marginBottom: '24px',
   },
@@ -153,12 +153,12 @@ const styles = {
     marginBottom: '22px',
   },
   quickLink: {
-    backgroundColor: '#f8fafc',
-    border: '1px solid #e2e8f0',
+    backgroundColor: '#fafaf9',
+    border: '1px solid #e5e7eb',
     borderRadius: '10px',
     padding: '12px 14px',
     textDecoration: 'none',
-    color: '#0f172a',
+    color: '#0b0f19',
     fontSize: '13px',
     fontWeight: 600,
     display: 'flex',
@@ -173,13 +173,13 @@ const styles = {
     gap: '8px',
     width: '100%',
     padding: '12px',
-    borderRadius: '8px',
-    backgroundColor: '#1d4ed8',
+    borderRadius: '9px',
+    background: 'linear-gradient(135deg, #4338ca 0%, #4f46e5 100%)',
     color: '#ffffff',
     fontSize: '14px',
     fontWeight: 600,
     textDecoration: 'none',
-    boxShadow: '0 4px 12px rgba(29, 78, 216, 0.25)',
+    boxShadow: '0 8px 20px -6px rgba(67, 56, 202, 0.5)',
     border: 'none',
     cursor: 'pointer',
   },

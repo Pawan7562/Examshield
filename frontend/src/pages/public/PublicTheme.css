@@ -1,0 +1,614 @@
+/* ============================================================================
+   PublicTheme.css — Nexify Examina Flagship Public Design System
+   Signature Palette: "Midnight Obsidian × Royal Indigo × Precision Teal × Warm Alabaster"
+   Single Source of Truth imported by Home.js and PublicLayout.js.
+   ============================================================================ */
+
+:root,
+html[data-theme="light"] {
+  /* Editorial Light Surfaces */
+  --es-bg-canvas: #fafaf9;
+  --es-bg-surface: #f4f5f7;
+  --es-bg-surface-elevated: #ffffff;
+  --es-bg-surface-subtle: #eceef2;
+  --es-bg-code: #090d16;
+
+  /* Obsidian & Ink Hierarchy */
+  --es-navy: #090d16;
+  --es-navy-deep: #05070d;
+  --es-navy-elevated: #111827;
+  --es-text-primary: #0b0f19;
+  --es-text-secondary: #424b5f;
+  --es-text-muted: #647087;
+
+  /* Hairline Borders */
+  --es-border-subtle: #e5e7eb;
+  --es-border-strong: #d1d5db;
+  --es-border-highlight: rgba(67, 56, 202, 0.36);
+
+  /* Brand Accent: Royal Academic Indigo */
+  --es-brand: #4338ca;
+  --es-brand-bright: #4f46e5;
+  --es-brand-glow: #6366f1;
+  --es-brand-hover: #3730a3;
+  --es-brand-subtle: #eef2ff;
+  --es-brand-border: #c7d2fe;
+
+  /* Compatibility aliases */
+  --es-lime: #4338ca;
+  --es-lime-hover: #3730a3;
+  --es-lime-subtle: #eef2ff;
+  --es-lime-dark-text: #ffffff;
+  --es-green: #4338ca;
+  --es-green-light: #eef2ff;
+  --es-green-mid: #e0e7ff;
+  --es-blue: #0f766e;
+  --es-blue-light: #f0fdfa;
+  --es-text: #0b0f19;
+  --es-muted: #424b5f;
+  --es-border: rgba(11, 15, 25, 0.1);
+  --es-bg: #fafaf9;
+  --es-card: #ffffff;
+
+  /* Secondary Precision Teal (Verified, Pass, Telemetry) */
+  --es-verified: #0f766e;
+  --es-verified-bright: #14b8a6;
+  --es-verified-bg: #f0fdfa;
+  --es-verified-border: rgba(15, 118, 110, 0.25);
+
+  /* Signal Amber */
+  --es-amber: #b45309;
+  --es-amber-bg: #fffbeb;
+
+  /* Elevation */
+  --es-shadow-xs: 0 1px 2px rgba(9, 13, 22, 0.05);
+  --es-shadow-card: 0 6px 22px -6px rgba(9, 13, 22, 0.07), 0 1px 3px rgba(9, 13, 22, 0.04);
+  --es-shadow-elevated: 0 28px 64px -18px rgba(9, 13, 22, 0.18), 0 6px 18px -6px rgba(9, 13, 22, 0.06);
+}
+
+/* Force crisp warm-alabaster light canvas on ALL public pages */
+html[data-theme="light"],
+html[data-theme="light"] body,
+.es-landing-wrapper,
+.es-landing-wrapper.public-theme {
+  background-color: var(--es-bg-canvas) !important;
+  color: var(--es-text-primary) !important;
+}
+
+.public-page-main {
+  background-color: var(--es-bg-canvas);
+  color: var(--es-text-primary);
+  min-height: 60vh;
+}
+
+/* ── Top Announcement Bar (Midnight Obsidian + Indigo-Teal Pill) ── */
+.nx-top-announcement {
+  background: linear-gradient(90deg, #090d16 0%, #111827 50%, #0d1323 100%) !important;
+  border-bottom: 1px solid rgba(99, 102, 241, 0.25) !important;
+  color: #e2e8f0 !important;
+}
+.nx-ann-pill {
+  background: linear-gradient(135deg, #4f46e5, #0f766e) !important;
+  color: #ffffff !important;
+  letter-spacing: 0.06em !important;
+  font-weight: 800 !important;
+  box-shadow: 0 0 12px rgba(99, 102, 241, 0.4);
+}
+.nx-ann-cta {
+  color: #a5b4fc !important;
+  font-weight: 700 !important;
+}
+.nx-ann-cta:hover {
+  color: #ffffff !important;
+}
+
+/* ── Sticky Glass Navbar ── */
+.es-navbar-header {
+  background: rgba(250, 250, 249, 0.86) !important;
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  border-bottom: 1px solid rgba(11, 15, 25, 0.08) !important;
+}
+.es-navbar-header.es-navbar-scrolled {
+  background: rgba(255, 255, 255, 0.94) !important;
+  box-shadow: 0 8px 30px -16px rgba(9, 13, 22, 0.14) !important;
+}
+.es-brand-accent {
+  background: linear-gradient(135deg, #4338ca, #0f766e);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+}
+.es-nav-link.active,
+.es-nav-link:hover {
+  color: #4338ca !important;
+}
+.nx-scroll-progress-fill {
+  background: linear-gradient(90deg, #4338ca 0%, #6366f1 55%, #14b8a6 100%) !important;
+}
+
+/* ── Signature Button System ── */
+.es-btn-primary {
+  background: linear-gradient(135deg, #4338ca 0%, #4f46e5 100%) !important;
+  color: #ffffff !important;
+  border-color: #3730a3 !important;
+  box-shadow: 0 8px 20px -8px rgba(67, 56, 202, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+}
+.es-btn-primary:hover {
+  background: linear-gradient(135deg, #3730a3 0%, #4338ca 100%) !important;
+  transform: translateY(-1px);
+  box-shadow: 0 12px 26px -8px rgba(67, 56, 202, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+}
+.es-btn-secondary {
+  background: #ffffff !important;
+  color: #0b0f19 !important;
+  border: 1px solid #d1d5db !important;
+  box-shadow: 0 1px 2px rgba(9, 13, 22, 0.04) !important;
+}
+.es-btn-secondary:hover {
+  background: #f4f5f7 !important;
+  border-color: #a5b4fc !important;
+  color: #3730a3 !important;
+}
+
+/* ── Hero Section Flagship Atmospheric Canvas ── */
+.es-hero-section {
+  background:
+    radial-gradient(ellipse 65% 50% at 14% 12%, rgba(99, 102, 241, 0.11), transparent 62%),
+    radial-gradient(ellipse 55% 48% at 88% 18%, rgba(20, 184, 166, 0.09), transparent 58%),
+    linear-gradient(180deg, #fafaf9 0%, #ffffff 78%, #f4f5f7 100%) !important;
+  border-bottom: 1px solid var(--es-border-subtle);
+}
+.es-hero-badge {
+  background: #eef2ff !important;
+  border: 1px solid #c7d2fe !important;
+  color: #3730a3 !important;
+  font-weight: 700 !important;
+}
+.es-hero-badge-dot {
+  background: #0f766e !important;
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.18) !important;
+}
+.es-heading-accent {
+  background: linear-gradient(125deg, #4338ca 0%, #6366f1 50%, #0f766e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+}
+.es-hero-trust-strip {
+  background: rgba(255, 255, 255, 0.85) !important;
+  border-top: 1px solid var(--es-border-subtle) !important;
+  backdrop-filter: blur(8px);
+}
+.es-trust-chip svg {
+  color: #4338ca !important;
+}
+
+/* ── Alternating Section Surface Rhythm ── */
+.nx-proof-band {
+  background: #ffffff !important;
+  border-bottom: 1px solid var(--es-border-subtle);
+}
+.nx-formats-section {
+  background: #f4f5f7 !important;
+  border-bottom: 1px solid var(--es-border-subtle);
+}
+.nx-editorial-section {
+  background: #ffffff !important;
+  border-bottom: 1px solid var(--es-border-subtle);
+}
+.es-showcase-section {
+  background: #fafaf9 !important;
+  border-bottom: 1px solid var(--es-border-subtle);
+}
+.nx-workflow-section {
+  background: #ffffff !important;
+  border-bottom: 1px solid var(--es-border-subtle);
+}
+.es-pricing-section {
+  background: #f4f5f7 !important;
+  border-bottom: 1px solid var(--es-border-subtle);
+}
+.nx-sec-faq-section {
+  background: #ffffff !important;
+}
+
+/* Eyebrow pills & inline links */
+.nx-eyebrow-pill,
+.es-section-eyebrow {
+  background: #eef2ff !important;
+  border: 1px solid #c7d2fe !important;
+  color: #3730a3 !important;
+}
+.nx-eyebrow-plain {
+  color: #4338ca !important;
+}
+.nx-inline-link,
+.es-link-inline-cta {
+  color: #4338ca !important;
+}
+.nx-inline-link:hover,
+.es-link-inline-cta:hover {
+  color: #312e81 !important;
+}
+.nx-segment-cell:hover {
+  background: #eef2ff !important;
+  border-color: #c7d2fe !important;
+}
+.nx-segment-icon-chip,
+.nx-kpi-icon-sm {
+  background: #eef2ff !important;
+  color: #4338ca !important;
+  border-color: #c7d2fe !important;
+}
+.nx-stepper-node {
+  background: linear-gradient(135deg, #4338ca 0%, #0f766e 100%) !important;
+  color: #ffffff !important;
+  border: none !important;
+  box-shadow: 0 8px 18px -6px rgba(67, 56, 202, 0.45);
+}
+
+/* Tabs & Interactive Cards */
+.nx-format-tab-item.active {
+  background: #ffffff !important;
+  border-color: #6366f1 !important;
+  box-shadow: 0 12px 28px -12px rgba(67, 56, 202, 0.22) !important;
+}
+.nx-format-tab-item.active .nx-format-tab-icon {
+  background: #4338ca !important;
+  color: #ffffff !important;
+}
+.es-showcase-tab-btn.active {
+  background: #090d16 !important;
+  color: #ffffff !important;
+  box-shadow: 0 6px 18px -6px rgba(9, 13, 22, 0.35) !important;
+}
+
+/* Highlighted Pricing Card */
+.es-pricing-card {
+  background: #ffffff !important;
+  border: 1px solid #e5e7eb !important;
+}
+.es-pricing-card.highlighted {
+  border: 2px solid #4338ca !important;
+  box-shadow: 0 24px 54px -20px rgba(67, 56, 202, 0.28), 0 0 0 4px rgba(99, 102, 241, 0.08) !important;
+}
+.es-popular-pill {
+  background: linear-gradient(135deg, #4338ca, #0f766e) !important;
+  color: #ffffff !important;
+}
+.es-billing-btn.active {
+  background: #090d16 !important;
+  color: #ffffff !important;
+}
+.es-save-badge {
+  background: #f0fdfa !important;
+  color: #0f766e !important;
+  border: 1px solid #99f6e4 !important;
+}
+
+/* Final CTA Obsidian Anchor Section */
+.nx-navy-cta-section {
+  background:
+    radial-gradient(ellipse 60% 60% at 15% 20%, rgba(79, 70, 229, 0.28), transparent 62%),
+    radial-gradient(ellipse 50% 50% at 88% 82%, rgba(20, 184, 166, 0.16), transparent 60%),
+    #090d16 !important;
+  border-top: 1px solid rgba(148, 163, 184, 0.14);
+}
+.nx-navy-eyebrow {
+  background: rgba(99, 102, 241, 0.18) !important;
+  border: 1px solid rgba(129, 140, 248, 0.35) !important;
+  color: #c7d2fe !important;
+}
+.nx-navy-checks li svg {
+  color: #5eead4 !important;
+}
+.nx-navy-outline-btn {
+  border-color: rgba(165, 180, 252, 0.4) !important;
+  color: #e0e7ff !important;
+}
+.nx-navy-outline-btn:hover {
+  background: rgba(99, 102, 241, 0.16) !important;
+  border-color: #a5b4fc !important;
+}
+.nx-navy-form-card {
+  border: 1px solid rgba(165, 180, 252, 0.24) !important;
+  box-shadow: 0 28px 64px -18px rgba(0, 0, 0, 0.55) !important;
+}
+
+/* ── Midnight Obsidian Enterprise Footer ── */
+.es-footer {
+  background: #070a12 !important;
+  color: #cbd5e1 !important;
+  border-top: 1px solid rgba(148, 163, 184, 0.14) !important;
+}
+.es-footer .es-brand-name {
+  color: #ffffff !important;
+}
+.es-footer .es-brand-accent {
+  background: linear-gradient(125deg, #818cf8, #5eead4);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+}
+.es-footer-brand-desc {
+  color: #94a3b8 !important;
+}
+.es-footer-heading {
+  color: #f8fafc !important;
+}
+.es-footer-links-list a,
+.es-footer-contact-row a,
+.es-footer-contact-row span,
+.es-footer-util-link {
+  color: #94a3b8 !important;
+}
+.es-footer-links-list a:hover,
+.es-footer-contact-row a:hover,
+.es-footer-util-link:hover {
+  color: #a5b4fc !important;
+}
+.es-contact-icon {
+  color: #818cf8 !important;
+}
+.es-footer-bottom {
+  border-top-color: rgba(148, 163, 184, 0.14) !important;
+}
+.es-footer-copyright {
+  color: #64748b !important;
+}
+.es-footer-mesh-badge {
+  background: rgba(20, 184, 166, 0.12) !important;
+  border: 1px solid rgba(45, 212, 191, 0.28) !important;
+  color: #5eead4 !important;
+}
+.es-live-status-dot,
+.es-live-link-dot {
+  background: #14b8a6 !important;
+  box-shadow: 0 0 8px rgba(20, 184, 166, 0.65) !important;
+}
+.es-back-to-top-btn {
+  background: rgba(255, 255, 255, 0.06) !important;
+  border-color: rgba(148, 163, 184, 0.2) !important;
+  color: #e2e8f0 !important;
+}
+.es-back-to-top-btn:hover {
+  background: #4338ca !important;
+  border-color: #6366f1 !important;
+  color: #ffffff !important;
+}
+
+/* ── Demo Form Card Inputs (Refined Indigo Focus) ── */
+.es-demo-form-pill {
+  background: #eef2ff !important;
+  border-color: #c7d2fe !important;
+  color: #3730a3 !important;
+}
+.es-demo-input:focus {
+  border-color: #4f46e5 !important;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14) !important;
+}
+
+/* ── Dark Telemetry Cluster Band Accent Sync ── */
+.nx-arch-section {
+  background:
+    radial-gradient(ellipse 55% 45% at 80% 15%, rgba(79, 70, 229, 0.22), transparent 60%),
+    radial-gradient(ellipse 45% 40% at 15% 85%, rgba(20, 184, 166, 0.14), transparent 58%),
+    linear-gradient(180deg, #070a12 0%, #0b1020 55%, #070a12 100%) !important;
+}
+.nx-arch-grid-bg {
+  background-image:
+    linear-gradient(rgba(129, 140, 248, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(129, 140, 248, 0.07) 1px, transparent 1px) !important;
+}
+.nx-arch-eyebrow {
+  color: #a5b4fc !important;
+  background: rgba(79, 70, 229, 0.18) !important;
+  border-color: rgba(129, 140, 248, 0.36) !important;
+}
+.nx-arch-node.active {
+  border-color: #6366f1 !important;
+  background: linear-gradient(160deg, rgba(67, 56, 202, 0.34), rgba(15, 23, 42, 0.94)) !important;
+  box-shadow: 0 0 0 1px rgba(99, 102, 241, 0.45), 0 16px 32px -12px rgba(67, 56, 202, 0.5) !important;
+}
+.nx-arch-node-icon {
+  background: rgba(99, 102, 241, 0.18) !important;
+  border-color: rgba(129, 140, 248, 0.35) !important;
+  color: #a5b4fc !important;
+}
+.nx-arch-node-tag {
+  color: #5eead4 !important;
+  background: rgba(20, 184, 166, 0.16) !important;
+}
+.nx-series-btn.active {
+  background: rgba(79, 70, 229, 0.28) !important;
+  border-color: rgba(129, 140, 248, 0.6) !important;
+}
+.nx-arch-spec-list li svg {
+  color: #818cf8 !important;
+}
+.nx-arch-nm-box strong {
+  color: #5eead4 !important;
+}
+
+/* ── Hero Browser Chrome & Viz Accents Sync ── */
+.nx-browser-head {
+  background: #090d16 !important;
+}
+.nx-hero-view-tab.active {
+  background: #4f46e5 !important;
+}
+.nx-node-dot-box {
+  background: #f0fdfa !important;
+  border-color: rgba(15, 118, 110, 0.25) !important;
+  color: #0f766e !important;
+}
+.nx-node-dot-box span {
+  background: #14b8a6 !important;
+}
+.nx-quota-fill {
+  background: linear-gradient(90deg, #4338ca, #14b8a6) !important;
+}
+.nx-pal-btn.active {
+  background: #4338ca !important;
+  border-color: #4338ca !important;
+}
+.nx-pal-btn.answered {
+  background: #f0fdfa !important;
+  border-color: rgba(15, 118, 110, 0.32) !important;
+  color: #0f766e !important;
+}
+.nx-layer-item.is-selectable:hover {
+  border-color: #a5b4fc !important;
+  background: #fafaff !important;
+}
+.nx-layer-item.is-selectable.is-focused {
+  border-color: #4338ca !important;
+  background: #eef2ff !important;
+  box-shadow: 0 12px 26px -12px rgba(67, 56, 202, 0.25) !important;
+}
+.nx-lang-tab-btn.active {
+  color: #a5b4fc !important;
+  border-bottom-color: #6366f1 !important;
+}
+.nx-run-progress span {
+  background: linear-gradient(90deg, #6366f1, #14b8a6) !important;
+}
+.nx-viz-tt-time {
+  color: #4338ca !important;
+}
+.nx-viz-tooltip.is-dark .nx-viz-tt-time {
+  color: #a5b4fc !important;
+}
+.nx-hero-live-pulse {
+  background: #14b8a6 !important;
+  box-shadow: 0 0 0 4px rgba(20, 184, 166, 0.22) !important;
+}
+.nx-proc-hud-card {
+  background: #090d16 !important;
+  border-color: rgba(129, 140, 248, 0.22) !important;
+}
+.nx-hud-title-wrap {
+  color: #a5b4fc !important;
+}
+.nx-hud-dot {
+  background: #14b8a6 !important;
+  box-shadow: 0 0 8px #14b8a6 !important;
+}
+.nx-hud-badge {
+  color: #5eead4 !important;
+  background: rgba(20, 184, 166, 0.16) !important;
+}
+.nx-hud-bar span {
+  background: #14b8a6 !important;
+}
+.nx-hud-bar.blue span {
+  background: #6366f1 !important;
+}
+.nx-sandbox-frame {
+  border-color: rgba(129, 140, 248, 0.2) !important;
+}
+.nx-sandbox-topbar,
+.nx-sandbox-code {
+  background: #090d16 !important;
+}
+.nx-pill-verified {
+  background: #f0fdfa !important;
+  color: #0f766e !important;
+  border-color: #99f6e4 !important;
+}
+.nx-pill-blue {
+  background: #eef2ff !important;
+  color: #4338ca !important;
+}
+.nx-compare-table thead th.is-featured {
+  background: #eef2ff !important;
+  border-bottom-color: #c7d2fe !important;
+}
+.nx-compare-table thead th.is-featured strong {
+  color: #4338ca !important;
+}
+.nx-cmp-val.is-featured {
+  background: rgba(238, 242, 255, 0.5) !important;
+}
+.nx-cmp-yes {
+  background: #f0fdfa !important;
+  color: #0f766e !important;
+}
+.es-table-badge.verified {
+  background: #f0fdfa !important;
+  color: #0f766e !important;
+}
+.es-table-badge.blue {
+  background: #eef2ff !important;
+  color: #4338ca !important;
+}
+.es-status-pill.verified {
+  background: #f0fdfa !important;
+  color: #0f766e !important;
+  border-color: #99f6e4 !important;
+}
+.es-status-dot {
+  background: #14b8a6 !important;
+}
+.es-kpi-bar-track span {
+  background: linear-gradient(90deg, #4338ca, #14b8a6) !important;
+}
+.tp-b1 { background: #4338ca !important; }
+.tp-b2 { background: #818cf8 !important; }
+.tp-b3 { background: #cbd5e1 !important; }
+.es-demo-form-card {
+  background: #ffffff !important;
+  color: #0b0f19 !important;
+}
+.es-demo-input {
+  background: #fafaf9 !important;
+  border-color: #d1d5db !important;
+  color: #0b0f19 !important;
+}
+.es-demo-submitted-icon {
+  background: #f0fdfa !important;
+  color: #0f766e !important;
+}
+.es-demo-submitted-pill {
+  background: #eef2ff !important;
+  color: #3730a3 !important;
+  border-color: #c7d2fe !important;
+}
+
+/* Secondary public page shared refinements */
+.feat-cta-primary {
+  background: linear-gradient(135deg, #4338ca 0%, #4f46e5 100%) !important;
+  box-shadow: 0 8px 20px -8px rgba(67, 56, 202, 0.5) !important;
+}
+.feat-cta-primary:hover {
+  background: linear-gradient(135deg, #3730a3 0%, #4338ca 100%) !important;
+}
+.about-mission-quote {
+  background:
+    radial-gradient(ellipse 65% 65% at 15% 15%, rgba(79, 70, 229, 0.3), transparent 65%),
+    linear-gradient(145deg, #090d16, #111827) !important;
+  border: 1px solid rgba(129, 140, 248, 0.25);
+}
+.faq-cat-tab.active {
+  background: #eef2ff !important;
+  color: #4338ca !important;
+  border-color: #c7d2fe !important;
+}
+.faq-page-title span,
+.about-hero-section h1 span,
+.features-hero-section h1 span,
+.hiw-hero-section h1 span,
+.contact-hero-section h1 span {
+  background: linear-gradient(125deg, #4338ca 0%, #6366f1 50%, #0f766e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+}
+.features-hero-eyebrow,
+.hiw-hero-eyebrow,
+.contact-hero-eyebrow {
+  background: #eef2ff !important;
+  border-color: #c7d2fe !important;
+  color: #3730a3 !important;
+}

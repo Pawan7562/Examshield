@@ -16,6 +16,7 @@ import ChatBot from '../../components/common/ChatBot';
 import { ThemeProvider } from '../../context/ThemeContext';
 import './Home.css';
 import './LandingViz.css';
+import './PublicTheme.css';
 
 export default function Home() {
   const homeJsonLd = {

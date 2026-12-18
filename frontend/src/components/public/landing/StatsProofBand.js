@@ -60,7 +60,7 @@ export default function StatsProofBand() {
                   <svg width="54" height="16" viewBox="0 0 54 16" fill="none" aria-hidden="true">
                     <path
                       d={KPI_SPARKS[idx % KPI_SPARKS.length]}
-                      stroke={idx === 1 ? '#059669' : '#1d4ed8'}
+                      stroke={idx === 1 ? '#0f766e' : '#4338ca'}
                       strokeWidth="1.8"
                       strokeLinecap="round"
                       strokeLinejoin="round"

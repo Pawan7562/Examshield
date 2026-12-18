@@ -5,6 +5,7 @@ import { ArrowRight, Check, X, CreditCard, Building2, ChevronDown } from 'lucide
 import PublicLayout from '../../components/public/PublicLayout';
 import { PRICING_TIERS, PORTAL_LINKS } from '../../content/landingContent';
 import './Home.css';
+import './PublicTheme.css';
 
 const TIER_CLASSIFICATION = {
   basic: 'Department Starter',

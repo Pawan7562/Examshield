@@ -233,17 +233,17 @@ export default function PlatformShowcase() {
                     centerValue="142"
                     centerLabel="Seats"
                     segments={[
-                      { label: 'Clear', value: 140, color: '#059669' },
+                      { label: 'Clear', value: 140, color: '#0f766e' },
                       { label: 'Warn', value: 1, color: '#d97706' },
                       { label: 'Alert', value: 1, color: '#dc2626' },
                     ]}
                   />
                   <div style={{ flex: 1 }}>
-                    <strong style={{ display: 'block', fontSize: '0.78rem', color: '#0b1329' }}>
+                    <strong style={{ display: 'block', fontSize: '0.78rem', color: '#0b0f19' }}>
                       Session Risk Distribution
                     </strong>
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, fontSize: '0.7rem', color: '#475569', marginTop: 2 }}>
-                      <span><b style={{ color: '#047857' }}>140</b> Clear</span>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, fontSize: '0.7rem', color: '#424b5f', marginTop: 2 }}>
+                      <span><b style={{ color: '#0f766e' }}>140</b> Clear</span>
                       <span><b style={{ color: '#b45309' }}>1</b> Warning</span>
                       <span><b style={{ color: '#b91c1c' }}>1</b> Flagged</span>
                     </div>
@@ -280,8 +280,8 @@ export default function PlatformShowcase() {
                   </div>
                   <MiniHistogram
                     height={88}
-                    highlightColor="#1d4ed8"
-                    baseColor="#93c5fd"
+                    highlightColor="#4338ca"
+                    baseColor="#a5b4fc"
                     bars={[
                       { label: '<45', value: 14, displayValue: '14' },
                       { label: '45-59', value: 38, displayValue: '38' },
@@ -323,7 +323,7 @@ export default function PlatformShowcase() {
                   <div className="nx-quota-row" style={{ marginBottom: 5 }}>
                     <span>Interactive Question Palette (click a tile)</span>
                     <span style={{ display: 'inline-flex', gap: 8 }}>
-                      <b style={{ color: '#047857' }}>● Answered</b>
+                      <b style={{ color: '#0f766e' }}>● Answered</b>
                       <b style={{ color: '#b45309' }}>● Flagged</b>
                     </span>
                   </div>
