@@ -116,12 +116,12 @@ services:
       - no-new-privileges:true
     environment:
       NODE_ENV: production
-      PORT: 6000
+      PORT: 6100
       SANDBOX_MAX_CONCURRENT: 3
       SANDBOX_MAX_QUEUE: 60
       SANDBOX_QUEUE_TIMEOUT_MS: 45000
     healthcheck:
-      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:6000/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:6100/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
       interval: 15s
       timeout: 3s
       retries: 3
@@ -169,7 +169,7 @@ services:
       DATABASE_URL_UNPOOLED: postgresql://${POSTGRES_USER:-examshield_admin}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in .env}@postgres:5432/${POSTGRES_DB:-examshield_prod}?sslmode=disable
       PG_POOL_MAX: 20
       PG_CONNECTION_TIMEOUT_MS: 10000
-      SANDBOX_URL: http://sandbox:6000
+      SANDBOX_URL: http://sandbox:6100
       SANDBOX_ALLOW_LOCAL_FALLBACK: "false"
     healthcheck:
       test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:5000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
@@ -202,7 +202,7 @@ services:
       DATABASE_URL_UNPOOLED: postgresql://${POSTGRES_USER:-examshield_admin}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in .env}@postgres:5432/${POSTGRES_DB:-examshield_prod}?sslmode=disable
       PG_POOL_MAX: 20
       PG_CONNECTION_TIMEOUT_MS: 10000
-      SANDBOX_URL: http://sandbox:6000
+      SANDBOX_URL: http://sandbox:6100
       SANDBOX_ALLOW_LOCAL_FALLBACK: "false"
 
   backend_3:
@@ -217,7 +217,7 @@ services:
       DATABASE_URL_UNPOOLED: postgresql://${POSTGRES_USER:-examshield_admin}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in .env}@postgres:5432/${POSTGRES_DB:-examshield_prod}?sslmode=disable
       PG_POOL_MAX: 20
       PG_CONNECTION_TIMEOUT_MS: 10000
-      SANDBOX_URL: http://sandbox:6000
+      SANDBOX_URL: http://sandbox:6100
       SANDBOX_ALLOW_LOCAL_FALLBACK: "false"
 
   backend_4:
@@ -232,7 +232,7 @@ services:
       DATABASE_URL_UNPOOLED: postgresql://${POSTGRES_USER:-examshield_admin}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in .env}@postgres:5432/${POSTGRES_DB:-examshield_prod}?sslmode=disable
       PG_POOL_MAX: 20
       PG_CONNECTION_TIMEOUT_MS: 10000
-      SANDBOX_URL: http://sandbox:6000
+      SANDBOX_URL: http://sandbox:6100
       SANDBOX_ALLOW_LOCAL_FALLBACK: "false"
 
   backend_5:
@@ -247,7 +247,7 @@ services:
       DATABASE_URL_UNPOOLED: postgresql://${POSTGRES_USER:-examshield_admin}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in .env}@postgres:5432/${POSTGRES_DB:-examshield_prod}?sslmode=disable
       PG_POOL_MAX: 20
       PG_CONNECTION_TIMEOUT_MS: 10000
-      SANDBOX_URL: http://sandbox:6000
+      SANDBOX_URL: http://sandbox:6100
       SANDBOX_ALLOW_LOCAL_FALLBACK: "false"
 
   backend_6:
@@ -262,7 +262,7 @@ services:
       DATABASE_URL_UNPOOLED: postgresql://${POSTGRES_USER:-examshield_admin}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in .env}@postgres:5432/${POSTGRES_DB:-examshield_prod}?sslmode=disable
       PG_POOL_MAX: 20
       PG_CONNECTION_TIMEOUT_MS: 10000
-      SANDBOX_URL: http://sandbox:6000
+      SANDBOX_URL: http://sandbox:6100
       SANDBOX_ALLOW_LOCAL_FALLBACK: "false"
 
 networks:

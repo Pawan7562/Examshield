@@ -13,7 +13,7 @@ const path = require('path');
 const crypto = require('crypto');
 const vm = require('vm');
 
-const PORT = parseInt(process.env.PORT || '6000', 10);
+const PORT = parseInt(process.env.PORT || '6100', 10);
 const MAX_CONCURRENT = Math.max(1, parseInt(process.env.SANDBOX_MAX_CONCURRENT || '3', 10));
 const MAX_QUEUE_SIZE = Math.max(10, parseInt(process.env.SANDBOX_MAX_QUEUE || '60', 10));
 const QUEUE_TIMEOUT_MS = Math.max(5000, parseInt(process.env.SANDBOX_QUEUE_TIMEOUT_MS || '45000', 10));
