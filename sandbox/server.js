@@ -73,9 +73,9 @@ function writeOwnedFile(dir, filename, content) {
 }
 
 function handDirToNobody(dir) {
-  // Owner 65534 (nobody) gets rwx; group 0 (sandbox server) gets rx for existsSync without CAP_DAC_OVERRIDE; others get 0
-  fs.chownSync(dir, UNPRIVILEGED_UID, 0);
+  // chmod BEFORE chown (no CAP_FOWNER needed): owner 65534 gets rwx, group 0 gets rx, others get 0
   fs.chmodSync(dir, 0o750);
+  fs.chownSync(dir, UNPRIVILEGED_UID, 0);
 }
 
 function cleanupJobDir(dir) {
