@@ -1,12 +1,19 @@
 # Production Hardened & Right-Sized Cluster Orchestration for ExamShield (KVM 2 VPS, Dual-Project Safe)
 # Requires /var/www/examshield/.env (chmod 600, gitignored) defining POSTGRES_PASSWORD (and optional POSTGRES_USER / POSTGRES_DB).
 
+x-logging: &default_logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
 services:
   # 1. Reverse Proxy & Cluster Load Balancer (Bound to 127.0.0.1:8081 for outer TLS proxy)
   load_balancer:
     image: nginx:alpine
     container_name: examshield_load_balancer
     restart: always
+    logging: *default_logging
     mem_limit: 128m
     cpus: "0.5"
     ports:
@@ -36,6 +43,7 @@ services:
     image: redis:7-alpine
     container_name: examshield_redis
     restart: always
+    logging: *default_logging
     mem_limit: 256m
     cpus: "0.5"
     command: ["redis-server", "--appendonly", "yes", "--appendfsync", "everysec", "--maxmemory", "256mb", "--maxmemory-policy", "noeviction"]
@@ -57,6 +65,7 @@ services:
     image: postgres:alpine
     container_name: examshield_postgres
     restart: always
+    logging: *default_logging
     mem_limit: 1200m
     cpus: "1.0"
     environment:
@@ -99,6 +108,7 @@ services:
     image: examshield-sandbox:latest
     container_name: examshield_sandbox
     restart: always
+    logging: *default_logging
     mem_limit: 512m
     memswap_limit: 512m
     cpus: "1.0"
@@ -140,6 +150,7 @@ services:
     image: examshield-frontend:latest
     container_name: examshield-frontend-1
     restart: always
+    logging: *default_logging
     mem_limit: 64m
     cpus: "0.25"
     environment:
@@ -158,6 +169,7 @@ services:
     image: examshield-backend:latest
     container_name: examshield-backend-1
     restart: always
+    logging: *default_logging
     mem_limit: 320m
     cpus: "0.75"
     env_file: ./backend/.env
