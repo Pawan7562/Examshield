@@ -2,7 +2,12 @@
 // Production-grade test runner orchestrating compilation, test case execution, comparison, and scoring
 
 const { generateCompleteSource } = require('./wrapperGenerator');
-const { compileOnce } = require('./secureSandbox');
+const {
+  compileOnce,
+  executeBatchInSandbox,
+  isRemoteSandboxEnabled,
+  isRemoteSandboxLanguage,
+} = require('./secureSandbox');
 const { compareOutputs, normalizeOutput } = require('./comparator');
 const { scheduleExecution } = require('./executionQueue');
 
@@ -91,8 +96,56 @@ async function _runEvaluation(studentCode, language, testCases, resolvedMetadata
   const { completeSource, executionMode, resolvedMetadata: metaUsed, adapter } = generateCompleteSource(studentCode, language, resolvedMetadata);
   const activeMetadata = metaUsed || resolvedMetadata;
 
-  // 2. Compile ONCE
-  const compiled = await compileOnce(language, completeSource, { timeLimitMs, memoryLimitMb });
+  // 2. Normalize test cases upfront so remote air-gapped sandbox compiles ONCE and runs ALL cases in one call
+  const normalizedCases = normalizeTestCaseList(testCases);
+
+  let precomputedBatch = null;
+  if (isRemoteSandboxEnabled() && isRemoteSandboxLanguage(language)) {
+    const formattedInputs = normalizedCases.map((tc) => ({
+      stdin: executionMode === 'FUNCTION_BASED'
+        ? adapter.formatTestInput(tc.input, activeMetadata)
+        : (typeof tc.input === 'object' ? JSON.stringify(tc.input) : String(tc.input)),
+      timeoutMs: timeLimitMs,
+    }));
+
+    precomputedBatch = await executeBatchInSandbox(language, completeSource, formattedInputs, {
+      timeLimitMs,
+      memoryLimitMb,
+    });
+
+    if (precomputedBatch.compileFailed) {
+      return {
+        status: 'Compilation Error',
+        judgeStatus: 'Compilation Error',
+        error: precomputedBatch.error,
+        stderr: precomputedBatch.error,
+        totalTestCases: testCases.length,
+        passedTestCases: 0,
+        failedTestCases: testCases.length,
+        scorePercentage: 0,
+        earnedMarks: 0,
+        maxMarks: questionMarks,
+        executionTimeMs: precomputedBatch.compileTimeMs || 0,
+        memoryKb: 0,
+        testCases: (testCases || []).map((tc, i) => ({
+          testCaseIndex: i + 1,
+          input: typeof tc.input === 'object' ? JSON.stringify(tc.input) : String(tc.input ?? tc.stdin ?? ''),
+          expectedOutput: typeof tc.output === 'object' ? JSON.stringify(tc.output) : String(tc.output ?? tc.expectedOutput ?? tc.expected_output ?? ''),
+          actualOutput: '',
+          output: '',
+          passed: false,
+          error: precomputedBatch.error,
+          status: 'Compilation Error'
+        })),
+        executionMode,
+      };
+    }
+  }
+
+  // 2b. Local/fallback Compile ONCE when remote sandbox wasn't used
+  const compiled = precomputedBatch
+    ? { compileFailed: false, cleanup: () => {}, runTestCase: async () => null }
+    : await compileOnce(language, completeSource, { timeLimitMs, memoryLimitMb });
 
   if (compiled.compileFailed) {
     return {
@@ -122,7 +175,6 @@ async function _runEvaluation(studentCode, language, testCases, resolvedMetadata
     };
   }
 
-  const normalizedCases = normalizeTestCaseList(testCases);
   const results = [];
   let totalTime = 0;
   let maxMemory = 0;
@@ -143,7 +195,17 @@ async function _runEvaluation(studentCode, language, testCases, resolvedMetadata
 
       let execResult;
       try {
-        execResult = await compiled.runTestCase(formattedInput, timeLimitMs);
+        execResult = precomputedBatch
+          ? (precomputedBatch.results?.[i] || {
+              status: 'Runtime Error',
+              judgeStatus: 'Runtime Error',
+              stdout: '',
+              stderr: 'Missing sandbox execution result',
+              error: 'Missing sandbox execution result',
+              timeMs: 0,
+              memoryKb: 0,
+            })
+          : await compiled.runTestCase(formattedInput, timeLimitMs);
       } catch (runErr) {
         execResult = {
           status: 'Runtime Error',

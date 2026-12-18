@@ -1,16 +1,25 @@
-# Production High-Concurrency Cluster Orchestration for ExamShield on KVM 2 VPS (Dual-Project Safe)
+# Production Hardened & Right-Sized Cluster Orchestration for ExamShield (KVM 2 VPS, Dual-Project Safe)
+# Requires /var/www/examshield/.env (chmod 600, gitignored) defining POSTGRES_PASSWORD (and optional POSTGRES_USER / POSTGRES_DB).
+
 services:
-  # 1. Reverse Proxy & Cluster Load Balancer (Bound to 127.0.0.1:8081 for Host Nginx)
+  # 1. Reverse Proxy & Cluster Load Balancer (Bound to 127.0.0.1:8081 for outer TLS proxy)
   load_balancer:
     image: nginx:alpine
     container_name: examshield_load_balancer
     restart: always
     mem_limit: 128m
+    cpus: "0.5"
     ports:
       - "127.0.0.1:8081:80"
     volumes:
       - ./nginx/nginx.kvm2.conf:/etc/nginx/nginx.conf:ro
       - ./nginx/error_pages:/usr/share/nginx/html/error_pages:ro
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1/api/health || exit 1"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
     depends_on:
       - backend_1
       - backend_2
@@ -18,66 +27,111 @@ services:
       - backend_4
       - backend_5
       - backend_6
-      - backend_7
-      - backend_8
-      - backend_9
-      - backend_10
-      - backend_11
-      - backend_12
-      - backend_13
-      - backend_14
-      - backend_15
-      - backend_16
       - frontend
     networks:
       - examshield_network
 
-  # 2. Redis Cache & Socket.IO Pub/Sub Backbone
+  # 2. Redis Cache, Cron Lock Manager & Socket.IO Pub/Sub Backbone (noeviction protects autosaves & locks)
   redis:
     image: redis:7-alpine
     container_name: examshield_redis
     restart: always
     mem_limit: 256m
-    command: ["redis-server", "--appendonly", "yes", "--maxmemory", "256mb", "--maxmemory-policy", "allkeys-lru"]
+    cpus: "0.5"
+    command: ["redis-server", "--appendonly", "yes", "--appendfsync", "everysec", "--maxmemory", "256mb", "--maxmemory-policy", "noeviction"]
     volumes:
       - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 15s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
     networks:
       examshield_network:
         aliases:
           - redis
 
-  # 3. Dedicated High-Performance PostgreSQL
+  # 3. Dedicated Durable PostgreSQL (synchronous_commit=on, tuned for 6 workers x 20 pool = 120 max conns)
   postgres:
     image: postgres:alpine
     container_name: examshield_postgres
     restart: always
-    mem_limit: 800m
+    mem_limit: 1200m
+    cpus: "1.0"
     environment:
-      POSTGRES_DB: examshield_prod
-      POSTGRES_USER: examshield_admin
-      POSTGRES_PASSWORD: ${DB_PASSWORD:-Ex@mShield_Pr0d_Db_2026!}
+      POSTGRES_DB: ${POSTGRES_DB:-examshield_prod}
+      POSTGRES_USER: ${POSTGRES_USER:-examshield_admin}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in .env}
       PGDATA: /var/lib/postgresql/data
     volumes:
       - postgres_data:/var/lib/postgresql/data
     command: >
       postgres
-      -c max_connections=400
-      -c shared_buffers=256MB
-      -c effective_cache_size=768MB
+      -c max_connections=200
+      -c shared_buffers=512MB
+      -c effective_cache_size=1536MB
       -c work_mem=8MB
-      -c maintenance_work_mem=64MB
+      -c maintenance_work_mem=128MB
       -c wal_buffers=16MB
       -c min_wal_size=256MB
       -c max_wal_size=1GB
       -c checkpoint_completion_target=0.9
-      -c synchronous_commit=off
+      -c synchronous_commit=on
+      -c log_min_duration_statement=250
       -c random_page_cost=1.1
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
     networks:
       examshield_network:
         aliases:
           - postgres
 
-  # 4. Frontend Application Server (Pre-built React SPA)
+  # 4. Air-Gapped Code Compilation & Execution Sandbox (internal network: ZERO internet, DB, Redis, or secrets)
+  sandbox:
+    build:
+      context: ./sandbox
+      dockerfile: Dockerfile
+    image: examshield-sandbox:latest
+    container_name: examshield_sandbox
+    restart: always
+    mem_limit: 512m
+    memswap_limit: 512m
+    cpus: "1.0"
+    pids_limit: 128
+    read_only: true
+    tmpfs:
+      - /tmp:rw,exec,nosuid,nodev,size=128m,mode=1777
+    cap_drop:
+      - ALL
+    cap_add:
+      - SETUID
+      - SETGID
+      - CHOWN
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      NODE_ENV: production
+      PORT: 6000
+      SANDBOX_MAX_CONCURRENT: 3
+      SANDBOX_MAX_QUEUE: 60
+      SANDBOX_QUEUE_TIMEOUT_MS: 45000
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:6000/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
+    networks:
+      sandbox_internal:
+        aliases:
+          - sandbox
+
+  # 5. Frontend Application Server (Pre-built React SPA)
   frontend:
     build:
       context: ./frontend
@@ -86,37 +140,55 @@ services:
     container_name: examshield-frontend-1
     restart: always
     mem_limit: 64m
+    cpus: "0.25"
     environment:
       NODE_ENV: production
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1/ || exit 1"]
+      interval: 20s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
     networks:
       - examshield_network
 
-  # 5. Scaled Backend Cluster Nodes (Nodes 1 - 6)
+  # 6. Right-Sized Backend Cluster Nodes (6 Nodes for 2 vCPU host; 6 x 20 pool = 120 max DB conns)
   backend_1: &backend_template
-    build:
-      context: ./backend
-      dockerfile: Dockerfile
     image: examshield-backend:latest
     container_name: examshield-backend-1
     restart: always
-    mem_limit: 300m
+    mem_limit: 320m
+    cpus: "0.75"
     env_file: ./backend/.env
     environment:
       NODE_ENV: production
       PORT: 5000
       INSTANCE_ID: cluster_node_1
       REDIS_URL: redis://redis:6379
-      DATABASE_URL: postgresql://examshield_admin:Ex%40mShield_Pr0d_Db_2026%21@postgres:5432/examshield_prod?sslmode=disable
-      DATABASE_URL_UNPOOLED: postgresql://examshield_admin:Ex%40mShield_Pr0d_Db_2026%21@postgres:5432/examshield_prod?sslmode=disable
-      PG_POOL_MAX: 15
+      DATABASE_URL: postgresql://${POSTGRES_USER:-examshield_admin}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in .env}@postgres:5432/${POSTGRES_DB:-examshield_prod}?sslmode=disable
+      DATABASE_URL_UNPOOLED: postgresql://${POSTGRES_USER:-examshield_admin}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in .env}@postgres:5432/${POSTGRES_DB:-examshield_prod}?sslmode=disable
+      PG_POOL_MAX: 20
       PG_CONNECTION_TIMEOUT_MS: 10000
+      SANDBOX_URL: http://sandbox:6000
+      SANDBOX_ALLOW_LOCAL_FALLBACK: "false"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:5000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
     depends_on:
-      - redis
-      - postgres
+      redis:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+      sandbox:
+        condition: service_healthy
     networks:
       examshield_network:
         aliases:
           - backend
+      sandbox_internal: {}
 
   backend_2:
     <<: *backend_template
@@ -126,10 +198,12 @@ services:
       PORT: 5000
       INSTANCE_ID: cluster_node_2
       REDIS_URL: redis://redis:6379
-      DATABASE_URL: postgresql://examshield_admin:Ex%40mShield_Pr0d_Db_2026%21@postgres:5432/examshield_prod?sslmode=disable
-      DATABASE_URL_UNPOOLED: postgresql://examshield_admin:Ex%40mShield_Pr0d_Db_2026%21@postgres:5432/examshield_prod?sslmode=disable
-      PG_POOL_MAX: 15
+      DATABASE_URL: postgresql://${POSTGRES_USER:-examshield_admin}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in .env}@postgres:5432/${POSTGRES_DB:-examshield_prod}?sslmode=disable
+      DATABASE_URL_UNPOOLED: postgresql://${POSTGRES_USER:-examshield_admin}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in .env}@postgres:5432/${POSTGRES_DB:-examshield_prod}?sslmode=disable
+      PG_POOL_MAX: 20
       PG_CONNECTION_TIMEOUT_MS: 10000
+      SANDBOX_URL: http://sandbox:6000
+      SANDBOX_ALLOW_LOCAL_FALLBACK: "false"
 
   backend_3:
     <<: *backend_template
@@ -139,10 +213,12 @@ services:
       PORT: 5000
       INSTANCE_ID: cluster_node_3
       REDIS_URL: redis://redis:6379
-      DATABASE_URL: postgresql://examshield_admin:Ex%40mShield_Pr0d_Db_2026%21@postgres:5432/examshield_prod?sslmode=disable
-      DATABASE_URL_UNPOOLED: postgresql://examshield_admin:Ex%40mShield_Pr0d_Db_2026%21@postgres:5432/examshield_prod?sslmode=disable
-      PG_POOL_MAX: 15
+      DATABASE_URL: postgresql://${POSTGRES_USER:-examshield_admin}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in .env}@postgres:5432/${POSTGRES_DB:-examshield_prod}?sslmode=disable
+      DATABASE_URL_UNPOOLED: postgresql://${POSTGRES_USER:-examshield_admin}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in .env}@postgres:5432/${POSTGRES_DB:-examshield_prod}?sslmode=disable
+      PG_POOL_MAX: 20
       PG_CONNECTION_TIMEOUT_MS: 10000
+      SANDBOX_URL: http://sandbox:6000
+      SANDBOX_ALLOW_LOCAL_FALLBACK: "false"
 
   backend_4:
     <<: *backend_template
@@ -152,10 +228,12 @@ services:
       PORT: 5000
       INSTANCE_ID: cluster_node_4
       REDIS_URL: redis://redis:6379
-      DATABASE_URL: postgresql://examshield_admin:Ex%40mShield_Pr0d_Db_2026%21@postgres:5432/examshield_prod?sslmode=disable
-      DATABASE_URL_UNPOOLED: postgresql://examshield_admin:Ex%40mShield_Pr0d_Db_2026%21@postgres:5432/examshield_prod?sslmode=disable
-      PG_POOL_MAX: 15
+      DATABASE_URL: postgresql://${POSTGRES_USER:-examshield_admin}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in .env}@postgres:5432/${POSTGRES_DB:-examshield_prod}?sslmode=disable
+      DATABASE_URL_UNPOOLED: postgresql://${POSTGRES_USER:-examshield_admin}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in .env}@postgres:5432/${POSTGRES_DB:-examshield_prod}?sslmode=disable
+      PG_POOL_MAX: 20
       PG_CONNECTION_TIMEOUT_MS: 10000
+      SANDBOX_URL: http://sandbox:6000
+      SANDBOX_ALLOW_LOCAL_FALLBACK: "false"
 
   backend_5:
     <<: *backend_template
@@ -165,10 +243,12 @@ services:
       PORT: 5000
       INSTANCE_ID: cluster_node_5
       REDIS_URL: redis://redis:6379
-      DATABASE_URL: postgresql://examshield_admin:Ex%40mShield_Pr0d_Db_2026%21@postgres:5432/examshield_prod?sslmode=disable
-      DATABASE_URL_UNPOOLED: postgresql://examshield_admin:Ex%40mShield_Pr0d_Db_2026%21@postgres:5432/examshield_prod?sslmode=disable
-      PG_POOL_MAX: 15
+      DATABASE_URL: postgresql://${POSTGRES_USER:-examshield_admin}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in .env}@postgres:5432/${POSTGRES_DB:-examshield_prod}?sslmode=disable
+      DATABASE_URL_UNPOOLED: postgresql://${POSTGRES_USER:-examshield_admin}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in .env}@postgres:5432/${POSTGRES_DB:-examshield_prod}?sslmode=disable
+      PG_POOL_MAX: 20
       PG_CONNECTION_TIMEOUT_MS: 10000
+      SANDBOX_URL: http://sandbox:6000
+      SANDBOX_ALLOW_LOCAL_FALLBACK: "false"
 
   backend_6:
     <<: *backend_template
@@ -178,149 +258,24 @@ services:
       PORT: 5000
       INSTANCE_ID: cluster_node_6
       REDIS_URL: redis://redis:6379
-      DATABASE_URL: postgresql://examshield_admin:Ex%40mShield_Pr0d_Db_2026%21@postgres:5432/examshield_prod?sslmode=disable
-      DATABASE_URL_UNPOOLED: postgresql://examshield_admin:Ex%40mShield_Pr0d_Db_2026%21@postgres:5432/examshield_prod?sslmode=disable
-      PG_POOL_MAX: 15
+      DATABASE_URL: postgresql://${POSTGRES_USER:-examshield_admin}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in .env}@postgres:5432/${POSTGRES_DB:-examshield_prod}?sslmode=disable
+      DATABASE_URL_UNPOOLED: postgresql://${POSTGRES_USER:-examshield_admin}:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in .env}@postgres:5432/${POSTGRES_DB:-examshield_prod}?sslmode=disable
+      PG_POOL_MAX: 20
       PG_CONNECTION_TIMEOUT_MS: 10000
-
-  backend_7:
-    <<: *backend_template
-    container_name: examshield-backend-7
-    environment:
-      NODE_ENV: production
-      PORT: 5000
-      INSTANCE_ID: cluster_node_7
-      REDIS_URL: redis://redis:6379
-      DATABASE_URL: postgresql://examshield_admin:Ex%40mShield_Pr0d_Db_2026%21@postgres:5432/examshield_prod?sslmode=disable
-      DATABASE_URL_UNPOOLED: postgresql://examshield_admin:Ex%40mShield_Pr0d_Db_2026%21@postgres:5432/examshield_prod?sslmode=disable
-      PG_POOL_MAX: 15
-      PG_CONNECTION_TIMEOUT_MS: 10000
-
-  backend_8:
-    <<: *backend_template
-    container_name: examshield-backend-8
-    environment:
-      NODE_ENV: production
-      PORT: 5000
-      INSTANCE_ID: cluster_node_8
-      REDIS_URL: redis://redis:6379
-      DATABASE_URL: postgresql://examshield_admin:Ex%40mShield_Pr0d_Db_2026%21@postgres:5432/examshield_prod?sslmode=disable
-      DATABASE_URL_UNPOOLED: postgresql://examshield_admin:Ex%40mShield_Pr0d_Db_2026%21@postgres:5432/examshield_prod?sslmode=disable
-      PG_POOL_MAX: 15
-      PG_CONNECTION_TIMEOUT_MS: 10000
-
-  backend_9:
-    <<: *backend_template
-    container_name: examshield-backend-9
-    environment:
-      NODE_ENV: production
-      PORT: 5000
-      INSTANCE_ID: cluster_node_9
-      REDIS_URL: redis://redis:6379
-      DATABASE_URL: postgresql://examshield_admin:Ex%40mShield_Pr0d_Db_2026%21@postgres:5432/examshield_prod?sslmode=disable
-      DATABASE_URL_UNPOOLED: postgresql://examshield_admin:Ex%40mShield_Pr0d_Db_2026%21@postgres:5432/examshield_prod?sslmode=disable
-      PG_POOL_MAX: 15
-      PG_CONNECTION_TIMEOUT_MS: 10000
-
-  backend_10:
-    <<: *backend_template
-    container_name: examshield-backend-10
-    environment:
-      NODE_ENV: production
-      PORT: 5000
-      INSTANCE_ID: cluster_node_10
-      REDIS_URL: redis://redis:6379
-      DATABASE_URL: postgresql://examshield_admin:Ex%40mShield_Pr0d_Db_2026%21@postgres:5432/examshield_prod?sslmode=disable
-      DATABASE_URL_UNPOOLED: postgresql://examshield_admin:Ex%40mShield_Pr0d_Db_2026%21@postgres:5432/examshield_prod?sslmode=disable
-      PG_POOL_MAX: 15
-      PG_CONNECTION_TIMEOUT_MS: 10000
-
-  backend_11:
-    <<: *backend_template
-    container_name: examshield-backend-11
-    environment:
-      NODE_ENV: production
-      PORT: 5000
-      INSTANCE_ID: cluster_node_11
-      REDIS_URL: redis://redis:6379
-      DATABASE_URL: postgresql://examshield_admin:Ex%40mShield_Pr0d_Db_2026%21@postgres:5432/examshield_prod?sslmode=disable
-      DATABASE_URL_UNPOOLED: postgresql://examshield_admin:Ex%40mShield_Pr0d_Db_2026%21@postgres:5432/examshield_prod?sslmode=disable
-      PG_POOL_MAX: 15
-      PG_CONNECTION_TIMEOUT_MS: 10000
-
-  backend_12:
-    <<: *backend_template
-    container_name: examshield-backend-12
-    environment:
-      NODE_ENV: production
-      PORT: 5000
-      INSTANCE_ID: cluster_node_12
-      REDIS_URL: redis://redis:6379
-      DATABASE_URL: postgresql://examshield_admin:Ex%40mShield_Pr0d_Db_2026%21@postgres:5432/examshield_prod?sslmode=disable
-      DATABASE_URL_UNPOOLED: postgresql://examshield_admin:Ex%40mShield_Pr0d_Db_2026%21@postgres:5432/examshield_prod?sslmode=disable
-      PG_POOL_MAX: 15
-      PG_CONNECTION_TIMEOUT_MS: 10000
-
-  backend_13:
-    <<: *backend_template
-    container_name: examshield-backend-13
-    environment:
-      NODE_ENV: production
-      PORT: 5000
-      INSTANCE_ID: cluster_node_13
-      REDIS_URL: redis://redis:6379
-      DATABASE_URL: postgresql://examshield_admin:Ex%40mShield_Pr0d_Db_2026%21@postgres:5432/examshield_prod?sslmode=disable
-      DATABASE_URL_UNPOOLED: postgresql://examshield_admin:Ex%40mShield_Pr0d_Db_2026%21@postgres:5432/examshield_prod?sslmode=disable
-      PG_POOL_MAX: 15
-      PG_CONNECTION_TIMEOUT_MS: 10000
-
-  backend_14:
-    <<: *backend_template
-    container_name: examshield-backend-14
-    environment:
-      NODE_ENV: production
-      PORT: 5000
-      INSTANCE_ID: cluster_node_14
-      REDIS_URL: redis://redis:6379
-      DATABASE_URL: postgresql://examshield_admin:Ex%40mShield_Pr0d_Db_2026%21@postgres:5432/examshield_prod?sslmode=disable
-      DATABASE_URL_UNPOOLED: postgresql://examshield_admin:Ex%40mShield_Pr0d_Db_2026%21@postgres:5432/examshield_prod?sslmode=disable
-      PG_POOL_MAX: 15
-      PG_CONNECTION_TIMEOUT_MS: 10000
-
-  backend_15:
-    <<: *backend_template
-    container_name: examshield-backend-15
-    environment:
-      NODE_ENV: production
-      PORT: 5000
-      INSTANCE_ID: cluster_node_15
-      REDIS_URL: redis://redis:6379
-      DATABASE_URL: postgresql://examshield_admin:Ex%40mShield_Pr0d_Db_2026%21@postgres:5432/examshield_prod?sslmode=disable
-      DATABASE_URL_UNPOOLED: postgresql://examshield_admin:Ex%40mShield_Pr0d_Db_2026%21@postgres:5432/examshield_prod?sslmode=disable
-      PG_POOL_MAX: 15
-      PG_CONNECTION_TIMEOUT_MS: 10000
-
-  backend_16:
-    <<: *backend_template
-    container_name: examshield-backend-16
-    environment:
-      NODE_ENV: production
-      PORT: 5000
-      INSTANCE_ID: cluster_node_16
-      REDIS_URL: redis://redis:6379
-      DATABASE_URL: postgresql://examshield_admin:Ex%40mShield_Pr0d_Db_2026%21@postgres:5432/examshield_prod?sslmode=disable
-      DATABASE_URL_UNPOOLED: postgresql://examshield_admin:Ex%40mShield_Pr0d_Db_2026%21@postgres:5432/examshield_prod?sslmode=disable
-      PG_POOL_MAX: 15
-      PG_CONNECTION_TIMEOUT_MS: 10000
+      SANDBOX_URL: http://sandbox:6000
+      SANDBOX_ALLOW_LOCAL_FALLBACK: "false"
 
 networks:
   examshield_network:
     name: examshield_network
     driver: bridge
+  sandbox_internal:
+    name: examshield_sandbox_internal
+    driver: bridge
+    internal: true
 
 volumes:
   redis_data:
     name: examshield_redis_data
   postgres_data:
     name: examshield_postgres_data
-

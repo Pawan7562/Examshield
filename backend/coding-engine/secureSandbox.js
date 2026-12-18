@@ -10,6 +10,48 @@ const vm = require('vm');
 
 const JUDGE0_URL = process.env.JUDGE0_API_URL || 'https://ce.judge0.com';
 const JUDGE0_KEY = process.env.JUDGE0_API_KEY || '';
+const SANDBOX_URL = (process.env.SANDBOX_URL || '').replace(/\/$/, '');
+const SANDBOX_ALLOW_LOCAL_FALLBACK = process.env.SANDBOX_ALLOW_LOCAL_FALLBACK !== 'false';
+const REMOTE_SANDBOX_LANGUAGES = new Set(['cpp', 'c++', 'c', 'java', 'python', 'py', 'python3', 'javascript', 'js', 'node']);
+
+/**
+ * Executes a compile-once + multi-test-case job inside the isolated air-gapped sandbox container.
+ */
+async function executeBatchInSandbox(language, sourceCode, testCases = [], options = {}) {
+  if (!SANDBOX_URL) {
+    throw new Error('SANDBOX_URL is not configured.');
+  }
+  const timeLimitMs = Math.min(5000, Math.max(100, parseInt(options.timeLimitMs, 10) || 2000));
+  const memoryLimitMb = Math.min(256, Math.max(32, parseInt(options.memoryLimitMb, 10) || 128));
+  const cases = Array.isArray(testCases) && testCases.length > 0 ? testCases : [{ stdin: '' }];
+
+  const totalTimeoutMs = Math.min(60000, 15000 + cases.length * (timeLimitMs + 1000));
+  const response = await fetch(`${SANDBOX_URL}/execute`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      language,
+      sourceCode,
+      testCases: cases.map((tc) => ({
+        stdin: typeof tc === 'string' ? tc : (tc?.stdin ?? ''),
+        timeoutMs: tc?.timeoutMs || timeLimitMs,
+      })),
+      timeLimitMs,
+      memoryLimitMb,
+    }),
+    signal: AbortSignal.timeout(totalTimeoutMs),
+  });
+
+  if (!response.ok) {
+    let errMsg = `Sandbox returned HTTP ${response.status}`;
+    try {
+      const errBody = await response.json();
+      if (errBody && errBody.error) errMsg = errBody.error;
+    } catch (_) {}
+    throw new Error(errMsg);
+  }
+  return await response.json();
+}
 
 const JUDGE0_LANG_IDS = {
   javascript: 63,
@@ -306,6 +348,55 @@ async function compileOnce(language, completeSource, options = {}) {
   const lang = (language || 'javascript').toLowerCase();
   const timeLimitMs = options.timeLimitMs || 2000;
   const memoryLimitMb = options.memoryLimitMb || 256;
+
+  // ── 0. AIR-GAPPED REMOTE SANDBOX (Production Default) ───────────────────────
+  if (SANDBOX_URL && REMOTE_SANDBOX_LANGUAGES.has(lang)) {
+    return {
+      compileFailed: false,
+      isRemoteSandbox: true,
+      language: lang,
+      cleanup: () => {},
+      runTestCase: async (stdinText, caseTimeoutMs = timeLimitMs) => {
+        const batch = await executeBatchInSandbox(lang, completeSource, [{ stdin: stdinText, timeoutMs: caseTimeoutMs }], {
+          timeLimitMs: caseTimeoutMs,
+          memoryLimitMb,
+        });
+        if (batch.compileFailed) {
+          return {
+            status: 'Compilation Error',
+            judgeStatus: 'Compilation Error',
+            stdout: '',
+            stderr: batch.error || 'Compilation error',
+            error: batch.error || 'Compilation error',
+            timeMs: batch.compileTimeMs || 0,
+            memoryKb: 0,
+          };
+        }
+        return batch.results?.[0] || {
+          status: 'Runtime Error',
+          judgeStatus: 'Runtime Error',
+          stdout: '',
+          stderr: 'Empty sandbox result',
+          error: 'Empty sandbox result',
+          timeMs: 0,
+          memoryKb: 0,
+        };
+      },
+    };
+  }
+
+  if (SANDBOX_URL && !SANDBOX_ALLOW_LOCAL_FALLBACK) {
+    return {
+      compileFailed: false,
+      language: lang,
+      isCloudFallback: true,
+      cleanup: () => {},
+      runTestCase: async (stdinText, caseTimeoutMs = timeLimitMs) => {
+        const timeLimitSec = Math.max(1, Math.round(caseTimeoutMs / 1000));
+        return await executeOnJudge0(completeSource, lang, stdinText, timeLimitSec, memoryLimitMb);
+      },
+    };
+  }
 
   // ── 1. C++ LOCAL COMPILE-ONCE ───────────────────────────────────────────────
   if (lang === 'cpp' || lang === 'c++' || lang === 'c') {
@@ -1008,6 +1099,9 @@ module.exports = {
   findPythonPath,
   sanitizeCompilerError,
   executeOnJudge0,
+  executeBatchInSandbox,
+  isRemoteSandboxEnabled: () => Boolean(SANDBOX_URL),
+  isRemoteSandboxLanguage: (lang) => REMOTE_SANDBOX_LANGUAGES.has(String(lang || '').toLowerCase()),
   compileOnce,
   getSanitizedEnv,
 };

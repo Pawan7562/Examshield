@@ -336,6 +336,7 @@ const {
   findJavaPaths,
   findPythonPath,
   sanitizeCompilerError,
+  isRemoteSandboxEnabled,
 } = require('../coding-engine/secureSandbox');
 
 /**
@@ -348,12 +349,12 @@ async function runSingleCase(sourceCode, language, stdin = '', timeLimitMs = 200
   const lang = (language || 'javascript').toLowerCase();
   const timeLimitSec = Math.max(1, Math.round(timeLimitMs / 1000));
 
-  // 1. JavaScript: local Node.js (instant 10ms execution)
-  if (lang === 'javascript' || lang === 'js' || lang === 'node') {
+  // 1. JavaScript: route through air-gapped remote sandbox in production; local Node only in dev
+  if ((lang === 'javascript' || lang === 'js' || lang === 'node') && !isRemoteSandboxEnabled()) {
     return await executeLocalNode(sourceCode, stdin, timeLimitMs);
   }
 
-  // 2. High-speed local sandboxed execution (C++, Python, Java)
+  // 2. Sandboxed execution (remote air-gapped container when SANDBOX_URL is set, else local)
   try {
     const handle = await compileOnce(lang, sourceCode, { timeLimitMs, memoryLimitMb });
     if (handle.compileFailed) {
@@ -378,6 +379,9 @@ async function runSingleCase(sourceCode, language, stdin = '', timeLimitMs = 200
       }
     }
   } catch (localErr) {
+    if (isRemoteSandboxEnabled() && process.env.SANDBOX_ALLOW_LOCAL_FALLBACK === 'false') {
+      throw localErr;
+    }
     console.warn(`Local execution notice for ${language}: ${localErr.message}. Attempting Judge0...`);
   }
 
